@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace CommonHouse.Content
 {
-    /// <summary>Provisional, non-case-evidence opening copy kept apart from Case 01 records.</summary>
+    /// <summary>Opening copy that is not case evidence, kept apart from Case 01 records.</summary>
     public static class OpeningContent
     {
         public sealed class Line
@@ -20,9 +20,9 @@ namespace CommonHouse.Content
 
         private static readonly Line[] Care =
         {
-            new Line("Ren (provisional)", "I left food by the desk. Eat if you want; you do not owe anyone a performance."),
-            new Line("Ren (provisional)", "The radio log keeps a transcript. You can replay a missed message without rushing."),
-            new Line("Ivo (provisional)", "The headset is private when it is checked. The room speaker carries to everyone here. We can read the endpoint labels together."),
+            new Line("Ren", "I left food by the desk. Eat if you want; you do not owe anyone a performance."),
+            new Line("Ren", "The radio log keeps a transcript. You can replay a missed message without rushing."),
+            new Line("Ivo", "The headset is private when it is checked. The room speaker carries to everyone here. We can read the endpoint labels together."),
         };
 
         public static IReadOnlyList<Line> CareLines => Array.AsReadOnly(Care);

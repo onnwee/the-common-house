@@ -55,9 +55,9 @@ Read/replay C01 [ren]: Ren: Mara was my network name. My location was relayed wi
 Complete evidence: E01, E04
 Ren explicitly authorizes refusal; this is separate from acquiring E04.
 Resume with draft, refusal authorization, and both follow-up leads intact.
-Read/replay T03 [ada]: Ada describes a mundane repair shared with Mara at the house. [Specific repair detail remains provisional.]
+Read/replay T03 [ada]: Ada: The workshop door never shut. Mara and I packed the gap with felt from an old coat, and I put the first row of tacks in upside down.
 Complete evidence: E01, E04
-Read/replay C02 [ren]: Ren corroborates the shared repair detail described by Ada. [Specific repair detail remains provisional.]
+Read/replay C02 [ren]: Ren: It was the felt on the workshop door. Ada put the first row of tacks in upside down, and we left it like that.
 Complete evidence: E01, E04, E06
 Both repair accounts complete E06. Inspect diagram and actual private connection; no new consent yet.
 Ren explicitly agrees to private contact in the later conversation.

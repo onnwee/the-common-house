@@ -1,0 +1,29 @@
+{
+  "id": "resident-kit",
+  "note": "Kit (he), late 20s, lean. The design is provisional.",
+  "phenotype": {
+    "gender": 1.0,
+    "age": 0.53,
+    "muscle": 0.4,
+    "weight": 0.3,
+    "proportions": 0.6,
+    "height": 0.6,
+    "race": {
+      "african": 0.85,
+      "asian": 0.05,
+      "caucasian": 0.1
+    }
+  },
+  "skin": "young_african_male/young_african_male.mhmat",
+  "eyes": "high-poly/high-poly.mhclo",
+  "eyebrows": "eyebrow003/eyebrow003.mhclo",
+  "eyelashes": "eyelashes01/eyelashes01.mhclo",
+  "teeth": "teeth_base/teeth_base.mhclo",
+  "tongue": "tongue01/tongue01.mhclo",
+  "hair": "afro01/afro01.mhclo",
+  "clothes": [
+    "male_casualsuit02/male_casualsuit02.mhclo",
+    "shoes06/shoes06.mhclo"
+  ],
+  "rig": "game_engine"
+}

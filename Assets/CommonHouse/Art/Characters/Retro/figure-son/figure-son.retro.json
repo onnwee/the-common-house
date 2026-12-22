@@ -1,0 +1,20 @@
+{
+  "faces": 733,
+  "id": "figure-son",
+  "recipe": "figure-son.json",
+  "sources": [
+    "clothes/male_casualsuit05/male_casualsuit05_ao.png",
+    "clothes/male_casualsuit05/male_casualsuit05_diffuse.png",
+    "clothes/male_casualsuit05/male_casualsuit05_normal.png",
+    "clothes/shoes04/shoes04_diffuse.png",
+    "clothes/shoes04/shoes04_normal.png",
+    "eyebrows/eyebrow001/eyebrow001.png",
+    "eyelashes/eyelashes01/eyelashes01.png",
+    "eyes/materials/brown_eye.png",
+    "hair/short01/short01_diffuse.png",
+    "skins/young_caucasian_male2/young_lightskinned_male_diffuse2.png",
+    "teeth/teeth_base/teeth.png",
+    "tongue/tongue01/tongue01_diffuse.png"
+  ],
+  "texture_size": 128
+}

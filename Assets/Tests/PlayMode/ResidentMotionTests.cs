@@ -83,13 +83,13 @@ namespace CommonHouse.Tests
             TickAll(1f);
             Assert.That(ivo.IsTalking, Is.True);
             Assert.That(ren.IsTalking, Is.False);
-            AssertClip(ivo, "talking");
+            AssertClip(ivo, "acknowledging");
             Assert.That(Target("ren").Interact(), Is.True);
             Assert.That(dialogue.SelectCurrent(), Is.True);
             TickAll(1f);
             Assert.That(ivo.IsTalking, Is.False);
             Assert.That(ren.IsTalking, Is.True);
-            AssertClip(ren, "talking");
+            AssertClip(ren, "acknowledging");
             modal.HandleCancel();
             TickAll(0f);
             Assert.That(residents.All(item => !item.IsTalking), Is.True);
@@ -149,7 +149,7 @@ namespace CommonHouse.Tests
             Assert.That(dialogue.SelectCurrent(), Is.True);
             Tick(ivo, 100f);
             Assert.That(ivo.transform.position, Is.EqualTo(position));
-            AssertClip(ivo, "talking");
+            AssertClip(ivo, "acknowledging");
             dialogue.Close();
             modal.transform.position = new Vector3(-10f, 0f, 0f);
             Tick(ivo, 0.1f);

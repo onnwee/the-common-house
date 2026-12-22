@@ -13,6 +13,7 @@
 *.ogg binary
 *.mp3 binary
 *.fbx binary
+*.ttf binary
 
 # Unity textures and models go through Git LFS (decision D-22). Images under docs/ stay in
 # plain Git and remain subject to scripts/check_binary_sizes.py.

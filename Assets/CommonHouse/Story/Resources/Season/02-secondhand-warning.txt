@@ -1,0 +1,174 @@
+# Episode 2. IDs come from docs/design/episodes/secondhand-warning/script.md and season-01-transition-scenes.md (ST).
+episode SW 2 Secondhand warning
+  card: Everybody would like it to be fine.
+
+cast jo kitchen-chair-a if !SW-S01
+cast jo sofa-a if SW-S01
+cast ivo kitchen-counter if !ST-S02
+cast ivo radio-seat if ST-S02 & !SW-S05
+cast ivo kitchen-chair-b if SW-S05
+cast ren counter
+cast min terminals
+cast dev bench
+cast kit repair
+
+source SW-T01 The bench warning
+  tag: Stored | hotline voice message | before the incident, device time unverified
+  ~ relay | A relay clicks.
+  Mara (recorded): If the bypass is still fitted, do not restart B. Call the bench first.
+  ~ tone | The end-of-message tone. The recording stops there.
+  limit: A warning with a condition in it. It says nothing about what is fitted today.
+
+source SW-T02 South Relay, this morning
+  tag: Live radio check | Mara agrees to share it with you and Ivo
+  Mara (live): I can see the blanking plate where the bypass used to be. I can read the old tag. I cannot see behind the lower cover from here.
+  limit: What Mara can see from where she is standing. It is not a clean bill of health for the pump.
+
+compare SW-E01 SW-T01 SW-T02
+  ask: The old message says not to restart B if the bypass is still fitted. Read beside this morning's check, what does it warn about?
+  - What will happen if B is restarted today. => It was recorded before the incident. It can't know about today.
+  + A bypass that has since been taken out. => There is a blanking plate where it used to be. The warning was real, and it was about a different B.
+  - Nothing. Somebody faked it. => It is Mara's own voice. Old is not the same as false.
+  ask: So is B safe to restart?
+  - Yes. The bypass was the problem, and it is gone. => That is the sentence everybody would like. Mara can't see behind the lower cover.
+  + Neither record can say. => One is out of date and the other stops at the lower cover. Somebody still has to look.
+  shows: The warning concerns a bypass that has been removed. It is not a forecast.
+  open: How old the message is, how it got here, and whether B will restart.
+
+outcome SW-O01 A private check-in
+  act: Mara asks Ivo to listen while she reads out the current checklist.
+  to: Mara, Ivo, you
+  sends: The checklist, and what has not been checked yet.
+  outside: No external transmission. Nobody is told that the equipment is safe.
+
+outcome SW-O02 Mara corrects her own report
+  act: Mara sends a correction, in her own voice. You do not speak for her.
+  to: Everyone listening to the South Relay district channel, where she gave the first assurance
+  sends: That her last report was premature, and that the restart is delayed until B has been inspected.
+  outside: This leaves the house. It goes out once.
+
+scene ST-S02 at jo "Sit down for breakfast"
+  @goal Breakfast.
+  Jo [ST-L010]: There is enough for two.
+  if MD-O02
+    > Min's shift note is still on the table. "First half quiet. Second half was Jo."
+  else
+    > The second chair is still beside the receiver, where you left it. Nobody has moved it back.
+  Ivo [ST-L011]: South Relay asked for someone who understands pumps.
+  Jo [ST-L012]: Then why did you come in here?
+  Ivo [ST-L013]: They also asked for someone who listens.
+  Jo [ST-L014]: Better odds.
+
+scene SW-S00 at receiver "Answer South Relay"
+  @needs ST-S02
+  @goal South Relay wants someone who listens. Ivo is at the radio desk.
+  ~ tune | The channel is already open. Behind the voice there is an enormous amount of water.
+  Mara (radio) [SW-L001]: If you give me a minute, I can tell you why this is definitely fine.
+  Ivo [SW-L002]: You can also tell us why you need a minute.
+  Mara (radio) [SW-L003]: That would take longer.
+
+scene SW-S01 at receiver "Listen to what Mara has sent"
+  @needs SW-S00
+  @goal Listen to both of Mara's messages.
+  Mara (radio): So a recording of me turned up overnight, telling me not to do what I told everybody this morning I was about to do. I'd like it to be somebody else. It isn't.
+  source SW-T01
+  Ivo: And that is you.
+  Mara (radio): That's me. I don't know when. I sound like I'd slept.
+  Mara (radio): Right. I'm standing in front of it now. You can share this with whoever's at the desk. Just the desk.
+  source SW-T02
+  Ivo: We should put those two next to each other before anybody says "fine" again.
+
+scene SW-S02 at reader "Compare the two messages"
+  @needs SW-T01 & SW-T02
+  @goal Compare the two messages at the reading desk in the archive.
+  compare SW-E01
+  > You bring the comparison back over the house line. Mara is still there. So is the water.
+  You [SW-L004]: The warning says "if the bypass is still fitted." Is it?
+  Mara (radio) [SW-L005]: No. We took it out. I should have started with that.
+  You [SW-L006]: What has someone checked today?
+  Mara (radio) [SW-L007]: Not enough for me to say what I just said.
+
+scene SW-C1 at ivo "Ask Ivo what he makes of it"
+  @needs SW-S01 & !SW-DONE
+  @optional
+  Ivo [SW-C01]: Two clips can both be true and still describe different machines. Ask what changed between them.
+  note SW-C01 Ivo on two true clips | Ivo, to you | Two clips can both be true and still describe different machines. Ask what changed between them.
+
+scene SW-S03 at receiver "Offer Mara a private check-in"
+  @needs SW-E01 & !SW-DONE
+  @optional
+  @goal Mara has stayed on the line. You could ask how she is.
+  > A side channel, agreed with Mara. Ivo and you on this end. Nobody else is listening.
+  ? Would you like to talk about it?
+  + We've got time, if you have.
+  + Not now.
+    end undone
+  Mara (private channel) [SW-L008]: I used to tell people there was no stupid question.
+  Ivo [SW-L009]: Did you mean it?
+  Mara (private channel) [SW-L010]: For them. Apparently I had terms and conditions.
+  pause
+  ~ water | Water, and a long breath that is almost a laugh.
+
+scene SW-S04 at receiver "Talk to Mara about what happens next"
+  @needs SW-E01 & !SW-DONE
+  @goal Mara has already told people it was fine. Ask her what she wants to do.
+  Mara (radio): So. I said it was fine, on the big channel, with my big voice. What do I do about that?
+  :choose
+  ?
+  + [SW-Q01-A] Offer a private check-in with Ivo
+    Mara (radio) [SW-Q01-A]: Stay on this channel. I want to read the uncertainties aloud before I make another announcement.
+    outcome SW-O01 else choose
+    ~ paper | Paper, a good deal of it. Mara reads. Ivo says "go on" eleven times and nothing else.
+  + [SW-Q01-B] Help Mara correct her own public statement
+    Mara (radio) [SW-Q01-B]: I will say the last report was premature. I want that to be my voice.
+    outcome SW-O02 else choose
+    ~ transmit | The district channel opens. A hundred kitchens go quiet, or one does. There is no way to hear which.
+  + [SW-Q01-C] Leave this open for now.
+    You [SW-Q01-C]: We can come back to it.
+    end undone
+  stage
+
+scene SW-S05 at ivo "Check in with Ivo"
+  @needs SW-DONE
+  @goal Evening. See how it went with South Relay.
+  > The set is on low. Somebody at South Relay has left the channel open on purpose.
+  Mara (radio) [SW-L011]: We are delaying the restart. That is the report.
+  Mara (radio) [SW-L012]: And whoever wrote "no biscuit left behind" on your request sheet, I have questions.
+  if SW-O01
+    > There is a new sheet of paper in the kitchen. SECOND PAIR OF EARS, it says, and under it one name in Ivo's careful capitals: MARA. The rest of the lines are empty, for now.
+  else
+    > There is a new notice beside the receiver. Three columns: REPORTED, CHECKED, UNKNOWN. The third column is the longest. Mara follows her report with four minutes on the ranking of biscuits.
+  Ivo: People are kinder about "I don't know yet" than you would think. I wish somebody had told me sooner. I wish I had asked.
+
+scene SW-END at cot "Turn in"
+  @needs SW-S05
+  @goal Get some sleep.
+  > Somewhere a pump is switched off, and the people beside it know why. That seems to be the good version.
+  next
+
+scene SW-C2 at jo "Talk to Jo"
+  @chat
+  Jo: I fixed the kitchen set. It gets three stations now. Two of them are the same station.
+
+scene SW-C3 at ren "Talk to Ren"
+  @chat
+  Ren: If anybody asks you to decide something for them, you can give it back. It's allowed. I practise on Ivo.
+
+scene SW-C4 at min "Talk to Min"
+  @chat
+  Min: Funny thing. The relay cabinets that are wired together all hear each other fine. The little portable one on the shelf hears nobody. Same house. I'm not saying it means anything. I'm writing it down.
+
+scene SW-C5 at dev "Talk to Dev"
+  @chat
+  Dev: Pumps are honest. A pump has never once told me it was fine.
+
+scene SW-C6 at kit "Talk to Kit"
+  @chat
+  if SW-S05
+    Kit: "No biscuit left behind" was me. If South Relay asks again, it was policy.
+  else
+    Kit: I added a line to the request sheet for South Relay. "No biscuit left behind." If anybody asks, it was policy.
+
+scene SW-C7 at ivo "Talk to Ivo"
+  @chat
+  Ivo: I like Mara. She says the wrong thing at such a speed that she has time to come back for it.

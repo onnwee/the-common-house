@@ -1,0 +1,19 @@
+{
+  "faces": 733,
+  "id": "resident-kit",
+  "recipe": "resident-kit.json",
+  "sources": [
+    "clothes/male_casualsuit02/male_casualsuit02_ao.png",
+    "clothes/male_casualsuit02/male_casualsuit02_diffuse.png",
+    "clothes/male_casualsuit02/male_casualsuit02_normal.png",
+    "clothes/shoes06/shoes06_diffuse.png",
+    "eyebrows/eyebrow003/eyebrow003.png",
+    "eyelashes/eyelashes01/eyelashes01.png",
+    "eyes/materials/brown_eye.png",
+    "hair/afro01/afro_diffuse.png",
+    "skins/young_african_male/young_darkskinned_male_diffuse.png",
+    "teeth/teeth_base/teeth.png",
+    "tongue/tongue01/tongue01_diffuse.png"
+  ],
+  "texture_size": 128
+}

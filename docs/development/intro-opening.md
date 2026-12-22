@@ -1,5 +1,8 @@
 # Playable arrival opening
 
+The [playable game](playable-game.md) plays Arrival in the house scene from `00-arrival.txt`. This separate
+scene remains a tested prototype and is not in the game build.
+
 Issue [#95](https://git.subcult.tv/subculture-collective/the-common-house/issues/95) implements IN-3 from the [intro handoff](../planning/intro-agent-handoff.md). The [content](intro-content.md) and [state rehearsal](intro-state.md) prerequisites were committed locally as `812c2a3`; native issues #92 and #94 remain open for review. The [intro script](../design/episodes/intro/script.md) and [scene contract](../design/episodes/intro/case-contract.md) own the narrative.
 
 Open `Assets/CommonHouse/Scenes/IntroOpening.unity` in Unity 6000.4.10f1 and enter Play mode. This is a separate opening scene; it does not replace the Case 01 scene or change the ordinary POC build's entry point. Temporary geometry stages a threshold inside the refuge, a reception counter, and a welcome table. It offers no expedition into disrupted space. Materials and the retro rendering components reuse existing project assets. The signs and interaction objects are primitive placeholders, not final resident designs or company branding.

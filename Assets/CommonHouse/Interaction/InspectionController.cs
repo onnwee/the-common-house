@@ -45,6 +45,7 @@ namespace CommonHouse.Interaction
         private WorldInteractionTarget currentWorldFocus;
         private InspectionTarget openTarget;
         private string lastActionMessage = string.Empty;
+        private int pausedFrame = -2;
 
         public InspectionTarget CurrentFocus => currentFocus;
         public WorldInteractionTarget CurrentWorldFocus => currentWorldFocus;
@@ -73,6 +74,9 @@ namespace CommonHouse.Interaction
         {
             if (Application.isBatchMode || string.Equals(Environment.GetEnvironmentVariable("COMMON_HOUSE_ENV"), "test", StringComparison.Ordinal)) return;
             RefreshFocus();
+            // The pause menu uses the same key, also in the frame that closes it.
+            if (modalInput != null && modalInput.IsPaused) pausedFrame = Time.frameCount;
+            if (Time.frameCount - pausedFrame <= 1) return;
             Tick(new InspectionInputFrame(Input.GetKeyDown(KeyCode.E), false, Input.GetKeyDown(KeyCode.Return)));
         }
 

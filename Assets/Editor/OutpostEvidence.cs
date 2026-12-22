@@ -122,9 +122,9 @@ namespace CommonHouse.Editor
             return overrides != null && clip != null ? overrides[clip] : clip;
         }
 
-        private static int renderLines;
+        internal static int renderLines;
 
-        private static void Save(Camera camera, string path)
+        internal static void Save(Camera camera, string path)
         {
             var previous = RenderTexture.active;
             var target = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);

@@ -1,0 +1,7 @@
+{
+  "name": "CommonHouse.Audio",
+  "rootNamespace": "CommonHouse.Audio",
+  "references": [
+    "CommonHouse.Interface"
+  ]
+}

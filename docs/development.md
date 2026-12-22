@@ -1,10 +1,12 @@
 # Development environment
 
-The repository includes an Editor-generated Unity `6000.4.10f1` project,
-primitive outpost with first-person movement, and Case 01 domain model alongside
-the design pack. It has no database or web game server. Inspection, radio review, an evidence notebook, and a dialogue presenter are
-available. The complete case scene loop is not yet wired. The existing T3 profile remains
-a document-source preview and link check using Python 3; it does not launch Unity.
+The repository includes a Unity `6000.4.10f1` project and the design pack. The
+[playable game](development/playable-game.md) page explains how to build and
+start the game, its controls and saves, and how its parts fit together. The
+[season content format](development/season-content.md) describes the text files
+that hold the story. There is no database or web game server. The existing T3
+profile remains a document-source preview and link check using Python 3; it does
+not launch Unity.
 
 ## Actions and commands
 

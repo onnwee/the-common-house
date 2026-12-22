@@ -1,0 +1,29 @@
+{
+  "id": "resident-ivo",
+  "note": "Ivo (he), a tidy former office worker, about 60. The design is provisional.",
+  "phenotype": {
+    "gender": 1.0,
+    "age": 0.77,
+    "muscle": 0.35,
+    "weight": 0.3,
+    "proportions": 0.55,
+    "height": 0.55,
+    "race": {
+      "african": 0.05,
+      "asian": 0.05,
+      "caucasian": 0.9
+    }
+  },
+  "skin": "middleage_caucasian_male/middleage_caucasian_male.mhmat",
+  "eyes": "high-poly/high-poly.mhclo",
+  "eyebrows": "eyebrow001/eyebrow001.mhclo",
+  "eyelashes": "eyelashes01/eyelashes01.mhclo",
+  "teeth": "teeth_base/teeth_base.mhclo",
+  "tongue": "tongue01/tongue01.mhclo",
+  "hair": "short02/short02.mhclo",
+  "clothes": [
+    "male_elegantsuit01/male_elegantsuit01.mhclo",
+    "shoes04/shoes04.mhclo"
+  ],
+  "rig": "game_engine"
+}

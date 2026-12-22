@@ -1,0 +1,197 @@
+# Season finale. IDs come from docs/design/episodes/common-channel/script.md and season-01-transition-scenes.md (ST).
+episode CC 9 Common channel
+  card: Half the chairs.
+
+cast ren kitchen-counter if !CC-S01
+cast ren archive if CC-S01 & !CC-S02
+cast ren kitchen-counter if CC-S02
+cast ivo kitchen-chair-b if !CC-S00
+cast ivo counter if CC-S00 & !CC-S02
+cast ivo kitchen-chair-b if CC-S02 & !CC-DONE
+cast ivo kitchen-side if CC-DONE
+cast jo kitchen-chair-a
+cast min kitchen-side if !ST-S09
+cast min radio-seat if ST-S09 & !CC-S01
+cast min map-side if CC-S01 & !CC-S02
+cast min kitchen-side if CC-S02 & !CC-S03
+cast min radio-seat if CC-S03 & !CC-DONE
+cast min kitchen-chair-b if CC-DONE
+cast kit kitchen-door if !CC-S01
+cast kit repair if CC-S01 & !CC-DONE
+cast kit kitchen-door if CC-DONE
+cast dev bench if !CC-DONE
+cast dev kitchen-north if CC-DONE
+
+source CC-D01 The ledger and the replies
+  tag: Present day | crew inspection ledger, and the answers from each station
+  Crew (by radio): We approve reports from the staffed endpoints only. No person is crossing the uninspected leg.
+  Orchard operator (by radio): We agree to the contact test, not to publish household names.
+  Mara (by radio): South Relay agrees to the test. I'll say what I hear, and what I don't.
+  > Under INSPECTED there are two short runs. Under NOT INSPECTED there is one, and it has a gap drawn in it that you recognise.
+  limit: What each station has agreed to, and what the crew have seen with their own eyes.
+
+source CC-T01 The proposal
+  tag: Present day | encoded document, forwarded by Orchard | outer envelope NM-14
+  image: proposal
+  > A maintenance plan. Two inspected links, neatly drawn. Then a third, joining them to everything else, marked COMPLETE. It cites an old service table.
+  Min: The continuation is a record, not today's cable. We can inspect the proposal without opening a reply path.
+  limit: A plan, and the records it was made from. Reading it answers nobody.
+
+source CC-T02 The contact test
+  tag: Present day | ordinary radio | recorded with everyone's agreement
+  ~ stations | One after another, a long way apart, stations come up out of the noise.
+  Orchard operator (radio): Our endpoint heard South Relay.
+  Mara (radio): Ours heard Orchard.
+  Crew (radio): Reported contact only. No travel result.
+  Ren: Those are the words going in the shared ledger.
+  limit: Two places can hear each other along a wire that somebody has looked at. That is all, and it is new.
+
+compare CC-E01 CC-D01 CC-T01
+  ask: The proposal says there is a complete line. What does the crew's ledger say?
+  - The same. Two sources agree. => They agree about the two short runs. The third comes from an old service table.
+  + The third leg has a gap in it. => The crew stood in front of it. The proposal is working from an older record.
+  - The proposal is a trap. => It might be. Everything in it would also be explained by somebody trusting an old record.
+  ask: So what can be tested?
+  - All three. Somebody could walk the last one and see. => Nobody is a test packet.
+  + The two links the crew inspected, with a person at each end. => Everybody involved has said yes to that, and to nothing further.
+  shows: Two links have been inspected. The third comes from an old service table, and is not a route anybody can vouch for today.
+  open: Who or what is proposing it, whether it can be trusted anywhere else, and whether any of this will ever get anybody home.
+
+outcome CC-O01 Test it, and answer the proposal
+  act: The stations test the two inspected links. Min sends the process one typed reply.
+  to: Orchard, South Relay and the crew, by radio. Separately, endpoint NM-14, by text. Who else can read that is not known.
+  sends: To the stations: the test they have each agreed to. To the process: "Inspected endpoints only. No household histories. You may propose a check, not authorize a crossing."
+  outside: This leaves the house. If the maintenance route was closed, this opens a new one, for text only.
+
+outcome CC-O02 Test it, by human radio only
+  act: The stations test the two inspected links. Nobody answers the proposal.
+  to: Orchard, South Relay and the crew, by radio
+  sends: The test they have each agreed to.
+  outside: This leaves the house by ordinary radio. Nothing is sent to NM-14, and the proposal goes in a closed folder.
+
+scene ST-S09 at ren "Come in for breakfast"
+  @goal The kitchen is full.
+  Ren [ST-L080]: Orchard is asking if we will host the check-in.
+  Ivo [ST-L081]: We have the table.
+  Jo [ST-L082]: We have half the chairs.
+  Kit [ST-L083]: I can make a welcome segment.
+  Min [ST-L084]: Let us agree what is being welcomed before you record it.
+
+scene CC-S00 at kit "Help Kit with the station ID"
+  @needs ST-S09
+  @goal Kit needs voices for a station ID.
+  Kit [CC-L001]: Five seconds. Name the station, say hello, stop.
+  Jo [CC-L002]: I can do two of those.
+  Ivo [CC-L003]: Nobody has ever done the third.
+  > It takes nineteen attempts. The one he keeps is the one where everybody is laughing and nobody has said the name of the station.
+
+scene CC-S01 at receiver "Open what Orchard has forwarded"
+  @needs CC-S00
+  @goal Orchard has forwarded something, and all the stations have answered. Go through it with Min.
+  source CC-D01
+  Min: And then there's this. It came through Orchard, but Orchard didn't write it.
+  source CC-T01
+  if DR-O01
+    Min: It hasn't come in on the channel we left open. It's come by way of somebody we know. I can't tell you who's asking, or if that's manners.
+  else
+    Min: We closed that door, and nobody has tried the handle. It's come by way of somebody we know. I can't tell you who's asking, or if that's manners.
+  > She prints it, so that it can be read without being answered.
+
+scene CC-S02 at reader "Compare the proposal and the ledger"
+  @needs CC-D01 & CC-T01
+  @goal Check the proposal against what the crew actually saw.
+  compare CC-E01
+  > Min and Ren are at the map. It has a gap in it, drawn with great care, exactly where the proposal has a line.
+  Min [CC-L004]: The plan thinks the old junction is still there.
+  You [CC-L005]: The crew marked a physical gap.
+  Ren [CC-L006]: Then that leg is out. Nobody is a test packet.
+  Min [CC-L007]: We can still use the links they actually inspected.
+
+scene CC-S03 at ivo "Sit in on the meeting"
+  @needs CC-E01
+  @goal The house is meeting at the kitchen table. There is a chair.
+  > Ren, Ivo, Jo, Min, and you. There is nothing on the table except cups and the ledger. The set is off. Everyone has checked.
+  Ivo [CC-L008]: What do we tell the places that cannot join?
+  Ren [CC-L009]: That this is what we checked. Not the border of who matters.
+  Jo [CC-L010]: Leave room in the ledger. There will be more people than lines.
+  > Ivo turns to a clean page and rules it, very wide.
+
+scene CC-S04 at receiver "Host the check-in"
+  @needs CC-S03 & !CC-DONE
+  @goal The stations are waiting. Go to the radio desk when you are ready.
+  > The proposal is on the desk, face up. Every lamp on the receiver is lit. You had not known that it could do that.
+  Min: They've all said yes to the two links. What's left is whether we say anything to whoever drew this.
+  :choose
+  ?
+  + [CC-Q01-A] Approve the bounded human-led test with a restricted process reply
+    Min (typed) [CC-Q01-A]: Inspected endpoints only. No household histories. You may propose a check, not authorize a crossing.
+    > She has not sent it. She turns the keyboard so that you can read it first.
+    outcome CC-O01 else choose
+    ~ key | She presses the key once.
+    pause
+    Process (typed) [CC-Q01-A]: Records cannot tell me whether a person can return. Your observations change the model. I cannot make the absent leg continuous.
+    Min: Well. No. Neither can we.
+  + [CC-Q01-B] Approve the bounded test using human radio only
+    Ren [CC-Q01-B]: We can read a proposal without giving its sender a place at the table. Keep the inspected links. Let the people at each end answer for them.
+    outcome CC-O02 else choose
+    > Min puts the proposal in a folder, closes it, and writes the date on the front. She doesn't write a name, because there isn't one.
+  + [CC-Q01-C] Leave this open for now.
+    You [CC-Q01-C]: We can come back to it.
+    end undone
+  > Then you open the channel. You say the name of the house, and hello, and stop.
+  source CC-T02
+  > For a while nobody signs off.
+  stage
+
+scene CC-S05 at jo "Come and eat"
+  @needs CC-DONE
+  @goal It is late, and the kitchen light is on.
+  if CC-O01
+    > You came past reception. The shared ledger lies open on the counter, beside a card that says what may be typed to NM-14, and what may not.
+  else
+    > You came past reception. The shared ledger lies open on the counter, with a person's name beside every report. The proposal is there too, in its closed folder, for anyone who asks.
+  > There are more chairs than there were. One of them used to be the deputy regional director.
+  Jo [CC-L011]: I saved you a place.
+  You [CC-L012]: At the desk?
+  Jo [CC-L013]: At the table. The desk will still be there.
+  > So you sit. Somebody passes you the mug that doesn't leak.
+  Ren [CC-L014]: When you are ready, someone at Orchard wants to say hello.
+  ?
+  + In a minute.
+    Ren: No hurry. I'll tell them you're finding a chair.
+  + Tell them I'm eating.
+    Ren: That counts.
+
+scene CC-END at receiver "Say hello to Orchard"
+  @needs CC-S05
+  @goal Someone at Orchard wants to say hello, when you are ready.
+  > The radio room is dark apart from one lamp. You sit down. You know where the switch is now. The red light comes on, and you know what it means.
+  ~ tune | Static, and then a room, with people in it, a long way off or not.
+  Orchard operator (live): There you are. Did you find a chair?
+  pause
+  You: Yes. Hello.
+  finish
+
+scene CC-C2 at jo "Talk to Jo"
+  @chat
+  Jo: Nineteen goes to say hello. When I think of the time we could have been eating.
+
+scene CC-C3 at dev "Talk to Dev"
+  @chat
+  Dev: I have labelled the ledger. It says LEDGER. Underneath it says who ruled the lines, who mended the spine, and who found the pen.
+
+scene CC-C4 at kit "Talk to Kit"
+  @chat
+  Kit: I'm keeping the other eighteen. Not for anything. I'm just keeping them.
+
+scene CC-C5 at ivo "Talk to Ivo"
+  @chat
+  Ivo: All the lines lit at once. The last time I saw that, I did it wrong. I'm glad to have had another look.
+
+scene CC-C6 at min "Talk to Min"
+  @chat
+  Min: It's a beautiful plan. Whoever drew it never stood in front of the hole.
+
+scene CC-C7 at ren "Talk to Ren"
+  @chat
+  Ren: Two places can hear each other. It isn't home. I'm still going to be cheerful about it for at least an hour.

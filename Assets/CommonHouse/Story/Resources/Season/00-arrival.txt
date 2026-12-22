@@ -1,0 +1,220 @@
+# Arrival. Lines with an ID come from docs/design/episodes/intro/script.md and must match it.
+episode IN 0 Arrival
+  card: There is a building with its lights on.
+
+cast ren doorstep if IN-OPEN & !IN-S02
+cast ren commons if IN-S02 & !IN-S03
+cast ren kitchen-chair-a if IN-S03
+cast ren reception-side if !IN-OPEN
+cast ivo counter if !IN-S04
+cast ivo radio-seat if IN-S04
+cast jo sofa-a if IN-S03
+cast kit bench if IN-S03
+
+source IN-D01 The service-area map
+  tag: Document on the reception wall
+  image: map
+  > An old service-area map, printed for a company that no longer answers its phone.
+  > The roads are the company's. The rest has been added by hand: ORCHARD, SOUTH RELAY and a few other names, each with a question mark. Distances have been written in and crossed out again.
+  limit: The names are places the house talks to. The crossed-out numbers are not directions.
+
+source IN-T05 The office greeting
+  tag: Stored | telephone recording | sender and date unknown
+  ~ dial | A line opens. Tape hiss, then a recorded voice.
+  Recorded voice [IN-L100]: Thank you for calling. Our office is currently closed. Please call again during normal business hours.
+  Recorded voice [IN-L101]: This is the local service office.
+  ~ click | The recording ends. The line stays open for a second and then does not.
+  limit: Ivo recognises the greeting. Nobody can say who sent it, or when.
+
+scene IN-S00 at entrance "Knock"
+  @goal There is a building with its lights on. Find someone to ask where you are.
+  > The company name over the entrance has been painted out. Somebody has hung laundry in an upstairs window and put a tomato plant on the step.
+  ~ knock | You knock on the glass. Inside, a chair moves.
+  Ren (inside) [IN-L001]: There's someone by the steps.
+  Ivo (inside) [IN-L002]: Someone from where?
+  Ren (inside) [IN-L003]: I don't know. Get the door.
+  ~ door | The lock turns.
+  set IN-OPEN
+  stage
+
+scene IN-S01 at ren "Speak to the person at the door"
+  @needs IN-S00
+  @goal Someone has opened the door.
+  Ren [IN-L010]: Come up here. Are you hurt?
+  Ren [IN-L011]: Was there anyone with you?
+  ?
+  + [IN-Q01-A] I was following a path.
+    Ren [IN-L012]: You can show us from the doorway. Come in first.
+  + [IN-Q01-B] I thought this was somewhere else.
+    Ren [IN-L013]: That happens. I can tell you what we know.
+  + [IN-Q01-C] I don't know how I got here.
+    Ren [IN-L014]: All right. You don't have to work it out standing there.
+  + [IN-Q01-D] Can I come inside?
+    Ren [IN-L015]: Yes. There's water inside.
+  + I need a minute.
+    Ren: Take it. The door's open and I'm not going anywhere.
+    end undone
+  > They hand you a glass of water before they ask you anything else.
+
+scene IN-S02 at ren "Ask about getting back"
+  @needs IN-S01
+  @goal Ask the person at the door how you get back.
+  You [IN-L020]: How do I get back?
+  Ren [IN-L021]: Can you show me where you came from?
+  ?
+  + [IN-L022] I think so.
+    > You start to turn toward the dark.
+  + I can't show you.
+    > You look at the dark past the step. It could have been any of it.
+  Ren [IN-L023]: From here. Show me from here.
+  Ren [IN-L024]: The paths change between places like this. Instruments don't give us a route we can trust.
+  Ren [IN-L025]: You might get to that fence. You might turn around and find us behind you.
+  ?
+  * [IN-L026] And if I don't?
+    Ren [IN-L027]: That's why I'm asking you to stay where you can see the building.
+    Ren [IN-L028]: You can be all right out there and still not find your way back.
+  * [IN-L029] Has that happened to someone here?
+    Ren [IN-L027]: That's why I'm asking you to stay where you can see the building.
+    Ren [IN-L028]: You can be all right out there and still not find your way back.
+    Ren [IN-L030]: People have left. We haven't heard from all of them. That doesn't tell us where they are.
+  Ren: I'm Ren. Ivo's on the desk. He'll want to write something down. You can let him or not.
+
+scene IN-S03 at ivo "Check in at reception"
+  @needs IN-S02
+  @goal Go inside and check in at the reception counter.
+  > An old customer counter. A ledger, a stack of bedding, and a bell nobody has wanted to ring in a while.
+  Ivo [IN-L040]: What should I put down?
+  ?
+  + [IN-L041] My name.
+    Ivo: Good. Say it however you like it said.
+    > He writes, turns the ledger so you can see it, and waits until you nod.
+  + [IN-L042] Leave it blank for now.
+    Ivo [IN-L043]: All right. We can fill it in later.
+  Ren [IN-L044]: Do we still have the spare bedding?
+  Ivo [IN-L045]: Which spare bedding?
+  Ren [IN-L046]: The bedding we keep saying is spare.
+  :questions
+  ? Ivo sets the bedding on the counter in front of you.
+  * [IN-L047] Does this happen often?
+    Ivo [IN-L048]: At first, every day. Sometimes several people. It's been a while now.
+    -> questions
+  * [IN-L049] How long since it happened?
+    Ivo [IN-L050]: A few months. We keep the dates here, but they don't always help with someone who's just arrived.
+    -> questions
+  + Thank you. I'll look around.
+    Ivo: Kitchen's straight through, across the corridor. Radio room's the door to the left of it. Nothing in here is off limits unless somebody's asleep in it.
+
+scene IN-MAP at map "Look at the service-area map"
+  @needs IN-S03
+  @optional
+  source IN-D01
+  > Somebody has drawn a small house in blue pen near the middle, and written HERE beside it. Then, underneath: MORE OR LESS.
+
+scene IN-S04 at receiver "Listen to the radio desk"
+  @needs IN-S03
+  @goal Listen to the radio desk.
+  > Two receivers, a transmitter with a hand-lettered card reading ASK FIRST, and a mug holding pencils. A dial glows. It is already tuned to somebody.
+  ~ music | Music, a long way down in the noise.
+  Music presenter (radio) [IN-L060]: This one's for the night shift at Orchard. Your request finally reached us.
+  ~ tune | The dial turns. Static, then a steadier voice.
+  News reader (radio) [IN-L061]: South Relay reports that their upper tanks are working again. We haven't heard directly from the households downstream.
+  ~ tune | Static again.
+  Repair operator (radio) [IN-L062]: I didn't say cut it. I said disconnect it.
+  Second operator (radio) [IN-L063]: Well, it's disconnected.
+  > Ivo sits down beside you and switches on the desk microphone. A red lamp comes on. He points at it, so that you know.
+  Orchard operator (live) [IN-L064]: Is Ren there? Tell them the recording was terrible. I'm sending it back.
+  Ren (from the doorway) [IN-L065]: They asked for something cheerful.
+  Orchard operator (live) [IN-L066]: And who's new? I can hear you finding another chair.
+  Ivo [IN-L067]: We've had an arrival. We'll check in later.
+  > He switches the microphone off. The lamp goes out. He did not give them a name.
+  :questions
+  ?
+  * [IN-L068] Where are they?
+    Ivo [IN-L069]: They call their place Orchard.
+    -> questions
+  * [IN-L070] How far away?
+    Ivo [IN-L071]: We don't know.
+    -> questions
+  + Who else is out there?
+    Ivo [IN-L072]: Some stations speak for whole districts. Some are one person in a house. Radio is how we reach each other.
+
+scene IN-S05 at ren "Sit down at the kitchen table"
+  @needs IN-S03
+  @goal There is food in the kitchen.
+  > This was a meeting room. The projector bracket is still on the ceiling, with a pan hanging from it. Three different people have labelled the shelves and none of them agreed.
+  Ren [IN-L080]: That mug leaks. Take the other one.
+  Ivo (calling through) [IN-L081]: We can put the bedding in the archive for tonight.
+  Ren [IN-L082]: There's room. We'll move the boxes.
+  Ivo (calling through) [IN-L083]: Let's check before we promise them a room.
+  Ren [IN-L084]: Somewhere to sleep, then.
+  Ren [IN-L085]: You don't have to decide anything tonight.
+  You [IN-L086]: Decide what?
+  Ren [IN-L087]: Whether you're staying.
+  ?
+  + [IN-Q02-A] Thank you.
+    Ren [IN-L088]: We'll show you where things are.
+  + [IN-Q02-B] I still want to find a way back.
+    Ren [IN-L089]: I understand. We can talk about it tomorrow.
+  + [IN-Q02-C] I'd rather be on my own for a bit.
+    Ren [IN-L090]: All right. The food will be here.
+
+scene IN-S06 at receiver "Check the new recording"
+  @needs IN-S04 & IN-S05
+  @goal A lamp has come on at the radio desk.
+  > A small amber lamp on the receiver. Something has arrived while you were eating. It is a recording, not a call.
+  source IN-T05
+  Ivo [IN-L102]: That was our greeting.
+  Ren [IN-L103]: Do you know where it came from?
+  Ivo [IN-L104]: No sender I can identify. I'll keep it in the log.
+  Ren [IN-L105]: Has it happened before?
+  Ivo [IN-L106]: I've heard that recording before. Coming through like this? No.
+  > He writes the time in the log. He looks at the clock, then at his watch, and writes both.
+
+scene IN-S07 at ren "Talk to Ren about tomorrow"
+  @needs IN-S06
+  @goal Find Ren before you turn in.
+  Ren [IN-L110]: Eat first. Tomorrow I can show you the desk.
+  ?
+  + [IN-L111] I'd like that.
+    set IN-DESK
+  + [IN-L112] I'll think about it.
+  Ren [IN-L113]: All right. Get some rest.
+  Ren: Quiet room, end of the corridor. The bed by the far wall is yours tonight. Nobody will move your things.
+
+scene IN-END at cot "Lie down"
+  @needs IN-S07
+  @goal Your bed is in the quiet room, by the far wall.
+  > Clean sheets. Somebody has left a torch and a biscuit on the pillow.
+  > Through the wall you can hear the radio desk, turned low, and two people trying to argue quietly.
+  next
+
+scene IN-C1 at jo "Say hello"
+  @needs IN-S03
+  @chat
+  if IN-S04
+    Jo: You're the chair. Ivo says Orchard heard you sit down.
+  else
+    Jo: You're the chair. We went and found another one.
+  Jo: Jo. I fix the radios. If anyone tells you I broke them first, ask to see their evidence.
+
+scene IN-C2 at kit "Say hello"
+  @needs IN-S03
+  @chat
+  Kit: Hi. Kit. I do the music, and I do the station IDs nobody asked for.
+  Kit: You don't have to have a favourite song yet. People panic. It's fine.
+
+scene IN-C3 at ivo "Talk to Ivo"
+  @needs IN-S03
+  @chat
+  Ivo: The door isn't locked. I want you to know that. It's only closed because of the draught.
+  Ivo: If you do go and look, tell somebody. And keep the building where you can see it.
+
+scene IN-C4 at ren "Talk to Ren"
+  @needs IN-S03
+  @chat
+  Ren: You found the kitchen. That's most of it, honestly.
+
+scene IN-X1 at door "Look out"
+  @needs IN-S03
+  @chat
+  > The step, the tomato plant, the light falling a few metres and then stopping. You can see the fence from here. You think you can see the fence.

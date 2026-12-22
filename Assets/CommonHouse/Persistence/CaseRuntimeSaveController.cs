@@ -1,15 +1,16 @@
 using System;
 using System.Linq;
 using CommonHouse.Interaction;
+using CommonHouse.Interface;
 using CommonHouse.Runtime;
 using UnityEngine;
 
 namespace CommonHouse.Persistence
 {
     /// <summary>
-    /// Scene-level, explicitly configured development save controls. It owns no
-    /// user or production save location: callers inject a store or a chosen
-    /// development root, and validated loads replace the active CaseSession.
+    /// Saves the running case. In the shipped game it keeps one save in the player's own data folder,
+    /// written after every recorded change and picked up again when the case opens. Development and
+    /// test runs name their own root instead, and validated loads replace the active CaseSession.
     /// </summary>
     public sealed class CaseRuntimeSaveController : MonoBehaviour, ICaseSaveCheckpoint
     {
@@ -17,6 +18,12 @@ namespace CommonHouse.Persistence
         [SerializeField] private bool developmentEnvironmentEnabled;
         private CaseSaveStore store;
         private string lastStatus = string.Empty;
+        private bool playing, recovered;
+        private string kept;
+        private float nextCheck;
+
+        /// <summary>Where the shipped game keeps this case.</summary>
+        public static string PlayerRoot => System.IO.Path.Combine(Application.persistentDataPath, "case-01");
 
         public bool IsConfigured => store != null && session != null;
         public string LastStatus => lastStatus;
@@ -48,10 +55,43 @@ namespace CommonHouse.Persistence
             if (Input.GetKeyDown(KeyCode.F5)) Save();
             if (Input.GetKeyDown(KeyCode.F8)) SaveCheckpoint();
             if (Input.GetKeyDown(KeyCode.F9)) Load();
+            if (playing) KeepUp();
+        }
+
+        /// <summary>Writes the case when something has been recorded since the last write.</summary>
+        private void KeepUp()
+        {
+            if (Time.unscaledTime < nextCheck) return;
+            nextCheck = Time.unscaledTime + 0.5f;
+            var now = JsonUtility.ToJson(session.State.CaptureSnapshot());
+            if (now == kept || !Save()) return;
+            kept = now;
+            lastStatus = string.Empty;
+        }
+
+        private void StartPlaying()
+        {
+            playing = true;
+            Configure(session, new CaseSaveStore(session.Content, PlayerRoot));
+            if (System.IO.File.Exists(store.SavePath) || System.IO.File.Exists(store.BackupPath))
+            {
+                var loaded = Load();
+                var whole = loaded && !recovered;
+                lastStatus = whole ? string.Empty : loaded ? "The last save was damaged, so this is the one before it." : "The save could not be read. It has been moved aside.";
+                // The store refuses to write over a damaged save, so it must not stay in the way.
+                if (!whole && System.IO.File.Exists(store.SavePath))
+                {
+                    System.IO.File.Delete(store.SavePath + ".damaged");
+                    System.IO.File.Move(store.SavePath, store.SavePath + ".damaged");
+                }
+            }
+            else lastStatus = string.Empty;
+            kept = JsonUtility.ToJson(session.State.CaptureSnapshot());
         }
 
         private void OnGUI()
         {
+            if (playing) { DrawPlaying(); return; }
             if (!IsHudVisible) return;
             CaseUi.HandleKeyboardScale();
             var wrapped = CaseUi.WrappedLabel();
@@ -67,6 +107,15 @@ namespace CommonHouse.Persistence
             GUILayout.Label(controls, wrapped);
             if (!string.IsNullOrEmpty(lastStatus)) GUILayout.Label(lastStatus, wrapped);
             GUILayout.EndArea();
+        }
+
+        private void DrawPlaying()
+        {
+            var modalInput = GetComponent<ModalInputCoordinator>();
+            if (modalInput != null && (modalInput.HasOwner || modalInput.IsPaused)) return;
+            var hint = GameUi.Hint(("E", "Use"), ("N", "Notebook"), ("R", "Transcripts"), ("H", "Hint"), ("Esc", "Menu"));
+            GameUi.Tag(new Vector2(Screen.width / 2f, Screen.height - GameUi.Px(44)), string.IsNullOrEmpty(lastStatus) ? hint : lastStatus,
+                GameUi.Style(15, Face.Mono, TextAnchor.UpperCenter), GameUi.Dim);
         }
 
         public void Configure(CaseSession caseSession, CaseSaveStore caseStore)
@@ -135,7 +184,8 @@ namespace CommonHouse.Persistence
                 // replacement so derived lists rebuild from loaded facts rather
                 // than from the previous scene state.
                 ResetPresentationForLoadedState();
-                lastStatus = result.RecoveredFromBackup
+                recovered = result.RecoveredFromBackup;
+                lastStatus = recovered
                     ? "Loaded validated backup development save."
                     : "Loaded validated development save.";
                 return true;
@@ -169,6 +219,11 @@ namespace CommonHouse.Persistence
             {
                 store = new CaseSaveStore(session.Content, System.IO.Path.Combine(Application.persistentDataPath, "test-saves"));
                 lastStatus = "Isolated test save controls configured.";
+                return;
+            }
+            if (string.IsNullOrEmpty(environment) && !Application.isBatchMode && !Application.isEditor)
+            {
+                StartPlaying();
                 return;
             }
             if (!string.Equals(environment, "development", StringComparison.Ordinal))

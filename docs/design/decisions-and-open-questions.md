@@ -3,7 +3,7 @@ title: Decisions and Open Questions
 type: documentation
 status: draft
 created: 2026-09-24
-updated: 2026-09-29
+updated: 2026-12-22
 visibility: private
 tags:
 - project/the-common-house
@@ -65,6 +65,8 @@ tags:
 
 | D-42 | Remove camera-dependent texture distortion and vertex wobble for now. | 2026-09-29: owner reported textures moving with the camera and requested "let's get rid of the filter at least for now". | Revises the unstable surface effects used for D-24. Keep the low-poly models and small textures; use ordinary perspective-correct mapping and unsnapped geometry in the shared shader. |
 
+| D-43 | Turn the proof of concept into a playable game, with open choices left to the agent. | 2026-12-21: "Take this as far as you can to being a playable game I will not be available to answer questions or make decisions so use your recommendations". | Extends the scope past D-15 and the Case 01 baseline: the arrival, Episodes 1–8 and the finale are playable, with a title screen, player saves, settings and sound. It selects no release, price, platform, licence or final canon. The choices made under it are P-12 to P-20 and stay open to change. |
+
 ## Proposed working choices
 
 | ID | Proposal | Reason | Revisit when |
@@ -80,6 +82,15 @@ tags:
 | P-09 | Unfinished relationships influence which signals reach people | Gives personal attraction a concrete writing basis | Selecting signal-attraction rules |
 | P-10 | The AI investigates identity and continuity across incompatible places and times | Connects its distributed existence to human stories | Selecting its metaphysical goal |
 | P-11 | Use the porch-camera story as a future case seed | Tests source limits, emotional investment, and domestic aftermath | Owner review and a complete factual spine |
+| P-12 | Play Season 1 in one house scene, in order, with one required outcome for each episode; an episode can be started again from the title screen | Matches the written season and lets household traces build up | Playtest evidence about pace and order |
+| P-13 | Keep Case 01 outside the season, as a case file on the title screen with its own save | The roadmap gives it no season slot, and its cast and events overlap with the season | Choosing whether Case 01 belongs in the season |
+| P-14 | Write short connecting lines around the scripted ones, without line IDs | The scripts describe staging and alternatives that need words in play | Owner review of the season text |
+| P-15 | Make every sound from code and caption every story cue; speech is a tone for each syllable, not a voice | Needs no recordings, licences or actors, and keeps clues in text | Choosing music, effects and voices |
+| P-16 | Use Barlow Semi Condensed and Share Tech Mono under the SIL Open Font License 1.1 | Unity's default font did not suit the interface; the licence allows bundling | Final interface and brand work |
+| P-17 | Give the house its own furniture layout, different from the Case 01 rooms, in the same shell | Ten units need more places to sit, stand and look than Case 01 | Settling one floor plan |
+| P-18 | Name places on the service-area map Mill Lock, The Terrace and North Steps | The map needed more names than the scripts give | Answering Q-02 |
+| P-19 | Make the shared repair detail in Case 01 felt on the workshop door with its first row of tacks upside down | The sources said "(provisional)" where the player has to compare them | Finalizing case content (Q-04) |
+| P-20 | Start the built game as "The Common House" by SUBCULT, version 0.2.0 | Fixes where player saves live | Before any release; changing either name moves the save folder |
 
 ## Disposition of original questions
 
@@ -144,5 +155,7 @@ Release structure, commercial platforms, full-game length beyond the selected Se
 2026-09-29, home-base reconciliation: Preserved the writing-room decisions D-26–D-38 and recorded the parallel environment expansion as D-39. The modern-office reference and provisional ground-floor locations remain compatible with the telecommunications refuge in D-28.
 
 2026-09-29, city assets: Recorded D-40 for more frequent flashbacks and a reusable city kit. This authorizes asset preparation, not a new Case 01 memory sequence or city expedition.
+
+2026-12-22, playable game: Recorded D-43 and the choices made under it as P-12 to P-20. The season text comes from the reviewed scripts; the connecting lines are new and unreviewed. No memory scene, external service, release plan or licence change was added. Case 01 keeps its six clues, three resolutions, consent, recipient visibility and refusal outcome.
 
 When a choice changes, record its date, rationale, affected documents, and remaining limits. Preserve superseded decisions explicitly.

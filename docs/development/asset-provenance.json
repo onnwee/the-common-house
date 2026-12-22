@@ -524,6 +524,104 @@
       "sha256": "15b9250cf1b485c5f748f37376b5909358ab3d97ef792e362b38937147fcb876"
     },
     {
+      "path": "Assets/CommonHouse/Art/Characters/Retro/figure-son/figure-son.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/retro_bake.py",
+      "sha256": "1af2ec9089229497cdbebdfa1ab6ce1e5ef76e1e9ac128d7ffc8315ccb92ab97",
+      "changes": "Low-poly export of tools/characters/recipes/figure-son.json with MakeHuman CC0 assets (makehuman_system_assets), MPFB 2.0.17 proxy741 body; built by scripts/characters.py retro in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Retro/figure-son/figure-son_albedo.png",
+      "kind": "generated",
+      "generator": "tools/characters/retro_bake.py",
+      "sha256": "886350f2a7b14d03c6498a1cfcbd7ecb92e4c4cc4c41554ca8102554dabd995b",
+      "changes": "Colour of the detailed character from tools/characters/recipes/figure-son.json with MakeHuman CC0 assets (makehuman_system_assets), MPFB 2.0.17 proxy741 body baked onto the proxy's UVs with Cycles, shrunk to 128 px."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Retro/resident-dev/resident-dev.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/retro_bake.py",
+      "sha256": "d627df9c399fdcfea84de0e544568d8e0debaa161b3bf4e1ed582847c1642c2e",
+      "changes": "Low-poly export of tools/characters/recipes/resident-dev.json with MakeHuman CC0 assets (makehuman_system_assets, skins01), MPFB 2.0.17 proxy741 body; built by scripts/characters.py retro in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Retro/resident-dev/resident-dev_albedo.png",
+      "kind": "generated",
+      "generator": "tools/characters/retro_bake.py",
+      "sha256": "8af50ce1d9557db21739e4224aa5d45c8ce1f664c1997e3f8241e0bfd4bc6316",
+      "changes": "Colour of the detailed character from tools/characters/recipes/resident-dev.json with MakeHuman CC0 assets (makehuman_system_assets, skins01), MPFB 2.0.17 proxy741 body baked onto the proxy's UVs with Cycles, shrunk to 128 px."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Retro/resident-ivo/resident-ivo.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/retro_bake.py",
+      "sha256": "ff7a2147b5244ec5144e7b4ada1cf4c98049768be83305d47e77b7fcc3460033",
+      "changes": "Low-poly export of tools/characters/recipes/resident-ivo.json with MakeHuman CC0 assets (makehuman_system_assets), MPFB 2.0.17 proxy741 body; built by scripts/characters.py retro in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Retro/resident-ivo/resident-ivo_albedo.png",
+      "kind": "generated",
+      "generator": "tools/characters/retro_bake.py",
+      "sha256": "88e22503207b8e8ca291396ab6d10b5a1f437a2d8fe69f5f465f5665e97d18a4",
+      "changes": "Colour of the detailed character from tools/characters/recipes/resident-ivo.json with MakeHuman CC0 assets (makehuman_system_assets), MPFB 2.0.17 proxy741 body baked onto the proxy's UVs with Cycles, shrunk to 128 px."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Retro/resident-jo/resident-jo.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/retro_bake.py",
+      "sha256": "0aadb8d828862bd4705161d419af4d89ef0eb81a297840a9a3481cb9a5303bbc",
+      "changes": "Low-poly export of tools/characters/recipes/resident-jo.json with MakeHuman CC0 assets (makehuman_system_assets), MPFB 2.0.17 proxy741 body; built by scripts/characters.py retro in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Retro/resident-jo/resident-jo_albedo.png",
+      "kind": "generated",
+      "generator": "tools/characters/retro_bake.py",
+      "sha256": "ec8d63d096c86eed5edf9f30de111d0b9a39d4ae22e3fe3b225e0a46ebcdcc5d",
+      "changes": "Colour of the detailed character from tools/characters/recipes/resident-jo.json with MakeHuman CC0 assets (makehuman_system_assets), MPFB 2.0.17 proxy741 body baked onto the proxy's UVs with Cycles, shrunk to 128 px."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Retro/resident-kit/resident-kit.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/retro_bake.py",
+      "sha256": "7ff22f209372f86d55e0fce9bb942dd3328da48b0231c4ec99584dc4ab4fc807",
+      "changes": "Low-poly export of tools/characters/recipes/resident-kit.json with MakeHuman CC0 assets (makehuman_system_assets), MPFB 2.0.17 proxy741 body; built by scripts/characters.py retro in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Retro/resident-kit/resident-kit_albedo.png",
+      "kind": "generated",
+      "generator": "tools/characters/retro_bake.py",
+      "sha256": "24f593f578d53afa27a8dc11d9db129f399bddc725f2017bb85c58d4a8ae6388",
+      "changes": "Colour of the detailed character from tools/characters/recipes/resident-kit.json with MakeHuman CC0 assets (makehuman_system_assets), MPFB 2.0.17 proxy741 body baked onto the proxy's UVs with Cycles, shrunk to 128 px."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Retro/resident-min/resident-min.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/retro_bake.py",
+      "sha256": "a1a5c0703477d77da8bbf2dc06905e01cd1142be552c688a8da8a27ebe74eaf0",
+      "changes": "Low-poly export of tools/characters/recipes/resident-min.json with MakeHuman CC0 assets (makehuman_system_assets), MPFB 2.0.17 proxy741 body; built by scripts/characters.py retro in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Retro/resident-min/resident-min_albedo.png",
+      "kind": "generated",
+      "generator": "tools/characters/retro_bake.py",
+      "sha256": "3384654cd425cb233bcc62c275bc654901c96b9f55dde29a6a91b1e9144fca57",
+      "changes": "Colour of the detailed character from tools/characters/recipes/resident-min.json with MakeHuman CC0 assets (makehuman_system_assets), MPFB 2.0.17 proxy741 body baked onto the proxy's UVs with Cycles, shrunk to 128 px."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Retro/resident-ren/resident-ren.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/retro_bake.py",
+      "sha256": "5926963c5b59b563ea612277af4a6a11336c2fa51ad0a6f9a6888edb0521669a",
+      "changes": "Low-poly export of tools/characters/recipes/resident-ren.json with MakeHuman CC0 assets (makehuman_system_assets, skins01), MPFB 2.0.17 proxy741 body; built by scripts/characters.py retro in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Retro/resident-ren/resident-ren_albedo.png",
+      "kind": "generated",
+      "generator": "tools/characters/retro_bake.py",
+      "sha256": "80ced2e22478795493e94ea659f63ffada0a19f7fa51e915a31d49097c2d6104",
+      "changes": "Colour of the detailed character from tools/characters/recipes/resident-ren.json with MakeHuman CC0 assets (makehuman_system_assets, skins01), MPFB 2.0.17 proxy741 body baked onto the proxy's UVs with Cycles, shrunk to 128 px."
+    },
+    {
       "path": "Assets/CommonHouse/Art/Characters/Retro/test-resident-01/test-resident-01.fbx",
       "kind": "generated",
       "generator": "tools/characters/retro_bake.py",
@@ -1063,6 +1161,24 @@
       "changes": "Original procedural office surface or bitmap graphic for the converted-office home base."
     },
     {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/door-glass.png",
+      "kind": "generated",
+      "sha256": "b00152894bb65585c839c811a51a59e3169708bc83b4c2d2cc94cc0f2f8bc9c5",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/door-pane-lit.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/door-pane.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
       "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/exterior-glass.png",
       "kind": "generated",
       "generator": "Assets/Editor/OfficeAssetKit.cs",
@@ -1105,6 +1221,12 @@
       "changes": "Original procedural office surface or bitmap graphic for the converted-office home base."
     },
     {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/leaves.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
       "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/linen.png",
       "kind": "generated",
       "generator": "Assets/Editor/OfficeAssetKit.cs",
@@ -1119,11 +1241,83 @@
       "changes": "Original procedural office surface or bitmap graphic for the converted-office home base."
     },
     {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/night-bark.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/night-crown.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/night-grass.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/night-kerb.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/night-masonry.png",
+      "kind": "generated",
+      "sha256": "7fdfcbecc56bf1dee59589d334b305b69d8c299f2317a652f6b20815f076ed20",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/night-path.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/night-post.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/night-window-commons.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/night-window-dim.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/night-window-lit.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/night-window.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
       "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/office-carpet.png",
       "kind": "generated",
       "generator": "Assets/Editor/OfficeAssetKit.cs",
       "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
       "changes": "Original procedural office surface or bitmap graphic for the converted-office home base."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/painted-out.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
     },
     {
       "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/pale-masonry.png",
@@ -1175,11 +1369,29 @@
       "changes": "Original procedural office surface or bitmap graphic for the converted-office home base."
     },
     {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sheet-paper.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
       "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-exterior-house.png",
       "kind": "generated",
       "generator": "Assets/Editor/OfficeAssetKit.cs",
       "sha256": "303e8f6d916776df37e1323e69883749f788e64768ef55cfccb352bfb7ccc3b4",
       "changes": "Original procedural office surface or bitmap graphic for the converted-office home base."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-house-name.png",
+      "kind": "generated",
+      "sha256": "303e8f6d916776df37e1323e69883749f788e64768ef55cfccb352bfb7ccc3b4",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-house-rota.png",
+      "kind": "generated",
+      "sha256": "b20cd06698832f4673f324fd5f9b642f83629f0cb5ab41c40b184eadf38ab23c",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
     },
     {
       "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-north--9.5.png",
@@ -1301,6 +1513,60 @@
       "changes": "Original procedural office surface or bitmap graphic for the converted-office home base."
     },
     {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-hc-o01.png",
+      "kind": "generated",
+      "sha256": "52a81f8ec95b8b363be2228e22fbf2c0908ccf8aac734c7d5a7fca42728bc4f9",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-hc-o02.png",
+      "kind": "generated",
+      "sha256": "88dbf260d64ccc47b54b35d03b30b217d3ee7d6e4c0e85488ca27fac5c9d751e",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-md-o02.png",
+      "kind": "generated",
+      "sha256": "53cb0048467ec97256279bef5b9d7721535f467cff7bde2ce9a538f67cd74d69",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-pa-o01.png",
+      "kind": "generated",
+      "sha256": "cd0eb49c79496900c172bd532dd094d5e65e9ed9231105ea883d6861a0e9bd1c",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-pa-o02.png",
+      "kind": "generated",
+      "sha256": "41bdf3340a15438fe2bc2a2c649e52432791d9d6950cdac319595e230a386929",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-sb-o01.png",
+      "kind": "generated",
+      "sha256": "7967f563d1ab63a9c95fe002b939bbb2df7d43b2e4cd6458e70f7e138c524fd6",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-sb-o02.png",
+      "kind": "generated",
+      "sha256": "e9f1dbcc348b1a3cf859979ac227bb60960d99ae680821e98b7c121da9c12d5c",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-sw-o01.png",
+      "kind": "generated",
+      "sha256": "693f38108dadbb2f92490e9e9304c5fbe57cd8fff2dab72d1bd624d40178d8b2",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-sw-o02.png",
+      "kind": "generated",
+      "sha256": "a53b6f655db68a969d8ea93aa12026dc95576aee4e8e9dd1390a85840fb497d2",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
       "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-upper-access.png",
       "kind": "generated",
       "generator": "Assets/Editor/OfficeAssetKit.cs",
@@ -1329,6 +1595,30 @@
       "changes": "Original procedural office surface or bitmap graphic for the converted-office home base."
     },
     {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/tape-box-0.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/tape-box-1.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/tape-box-2.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/tape-box-3.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
+    },
+    {
       "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/telecom-steel.png",
       "kind": "generated",
       "generator": "Assets/Editor/TelecomAssetKit.cs",
@@ -1348,6 +1638,12 @@
       "generator": "Assets/Editor/OfficeAssetKit.cs",
       "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
       "changes": "Original procedural office surface or bitmap graphic for the converted-office home base."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/terracotta.png",
+      "kind": "generated",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f",
+      "generator": "Assets/Editor/OfficeAssetKit.cs"
     },
     {
       "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/workshop-rug.png",
@@ -2845,6 +3141,75 @@
       "license": "CC0-1.0",
       "retrieved": "2026-09-26",
       "sha256": "da86ecd63bc84ea2d371a90bae30f3914796056d93617f247aac51d79e9fa0f3"
+    },
+    {
+      "path": "Assets/CommonHouse/House/Resources/Images/map.png",
+      "kind": "generated",
+      "sha256": "d338a5ecd43d0e43fa885ae1b1127b3c170e41a2bfef00d67122e869a933aa8a",
+      "generator": "tools/season/draw_images.py"
+    },
+    {
+      "path": "Assets/CommonHouse/House/Resources/Images/md-v01.png",
+      "kind": "generated",
+      "sha256": "23140f423e3f86df846bee11767e689572a0f282af80dab6b48cbf9eaa6be9a0",
+      "generator": "tools/season/draw_images.py"
+    },
+    {
+      "path": "Assets/CommonHouse/House/Resources/Images/md-v02.png",
+      "kind": "generated",
+      "sha256": "33315ec4ba32a9bde092a6e1b7b5663faf680e4131d80945558c6ea63ad6ff76",
+      "generator": "tools/season/draw_images.py"
+    },
+    {
+      "path": "Assets/CommonHouse/House/Resources/Images/md-v03.png",
+      "kind": "generated",
+      "sha256": "b0205a9c73a15fadf059ea2e2a550543f32a2ee3422e353e9dc687020087a96d",
+      "generator": "tools/season/draw_images.py"
+    },
+    {
+      "path": "Assets/CommonHouse/House/Resources/Images/proposal.png",
+      "kind": "generated",
+      "sha256": "27c6c302cddfa59bf19979e79cd8d50df3f85bc8f3bced6cb24a1389ad7a2609",
+      "generator": "tools/season/draw_images.py"
+    },
+    {
+      "path": "Assets/CommonHouse/House/Resources/Images/survey.png",
+      "kind": "generated",
+      "sha256": "6b3a99e4afb096217366f38e6cbc859fcde6c6015cb018e39522db709e660559",
+      "generator": "tools/season/draw_images.py"
+    },
+    {
+      "path": "Assets/CommonHouse/Interface/Resources/Fonts/BarlowSemiCondensed-Bold.ttf",
+      "kind": "licensed",
+      "sha256": "5bd6757e459a110da81b44532f0f43058e2dab2401688abca84f2fdbde193cbb",
+      "source": "Google Fonts",
+      "url": "https://fonts.google.com/specimen/Barlow+Semi+Condensed",
+      "license": "OFL-1.1",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "path": "Assets/CommonHouse/Interface/Resources/Fonts/BarlowSemiCondensed-Medium.ttf",
+      "kind": "licensed",
+      "sha256": "4998b693a190b76f2b11315844345a8546c1e2e6a320905507a9eed04edf8b48",
+      "source": "Google Fonts",
+      "url": "https://fonts.google.com/specimen/Barlow+Semi+Condensed",
+      "license": "OFL-1.1",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "path": "Assets/CommonHouse/Interface/Resources/Fonts/ShareTechMono-Regular.ttf",
+      "kind": "licensed",
+      "sha256": "9ceab1f87414829af259c0f537573ae03ef7dd3147c0b27a36a1a0beb6732677",
+      "source": "Google Fonts",
+      "url": "https://fonts.google.com/specimen/Share+Tech+Mono",
+      "license": "OFL-1.1",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "path": "Assets/CommonHouse/Interface/icon.png",
+      "kind": "generated",
+      "sha256": "bb5658d8ab3b327cc917cf974e1c4df60692dd8e2cbddf8c81fa21302f1c5523",
+      "generator": "tools/season/draw_images.py"
     }
   ]
 }

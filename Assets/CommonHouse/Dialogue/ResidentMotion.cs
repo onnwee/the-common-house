@@ -154,7 +154,7 @@ namespace CommonHouse.Dialogue
             animator.speed = held && !IsTalking ? 0f : 1f;
             if (IsTalking)
             {
-                Play(Phase == ResidentMotionPhase.Seated ? "sitting-talking" : "talking");
+                Play(Phase == ResidentMotionPhase.Seated ? "sitting-talking" : "acknowledging");
                 wasTalking = true;
             }
             else

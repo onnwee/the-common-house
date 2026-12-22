@@ -1,0 +1,144 @@
+# Things that are in the house whatever the episode. Household traces appear once their outcome has been chosen.
+episode HOUSE 0 The house
+
+scene H-NOTICE at noticeboard "Read the noticeboard"
+  @chat
+  > LOST: one glove, left, green. FOUND: one glove, left, green. The two notices are in different handwriting and have been up for weeks.
+  > Below them: ANYONE CAN COOK. ANYONE CAN STOP COOKING.
+
+scene H-PRINT at print "Look at the print"
+  @chat
+  > MAKE ROOM FOR EACH OTHER. It has been printed over an old fire-assembly notice. The arrow still points at the car park.
+
+scene H-MAP at map "Look at the service-area map"
+  @chat
+  > The company's roads, the house's handwriting. Every name on it has a question mark, including yours.
+
+scene H-CLOCK at clock "Look at the clock"
+  @chat
+  > It agrees with Ivo's watch to within a minute or two. Nobody will say which of them was set from the other.
+
+scene H-KETTLE at kettle "Look at the kettle"
+  @chat
+  > A label on the lid says KETTLE. A label on the label says YES.
+
+scene H-FRIDGE at rota "Read the rota"
+  @chat
+  > Washing up, in pencil. Every name has been rubbed out and written in again at least once. Jo's has been underlined, by Jo.
+
+scene H-RACK at racks "Look at the racks"
+  @chat
+  > Twelve machines from the old server room. Nine of them have been unplugged and are used as shelves. The other three are why there is hot water.
+
+scene H-BATTERY at battery "Look at the batteries"
+  @chat
+  > POWER IS SHARED. Somebody has chalked today's figure on the casing, and yesterday's, and drawn a small, encouraging arrow.
+
+scene H-TOOLS at tools "Look at the tool board"
+  @chat
+  > Every tool has its own outline, painted by hand. One outline is empty, and has been labelled YOU KNOW WHO YOU ARE.
+
+scene H-TAPES at tapes "Look along the tapes"
+  @chat
+  > Answering-machine tapes, meeting tapes, one marked DO NOT TAPE OVER, which has been taped over. The writing on the newer ones is Ivo's.
+
+scene H-LOCKER at locker "Look at the lockers"
+  @chat
+  > Four lockers, no locks. The one nearest your bed is empty, and somebody has wiped it out.
+
+scene H-SOFA at sofa "Look at the sofa"
+  @chat
+  > It has been mended with a piece of a different sofa.
+
+scene H-DOOR at door "Look out"
+  @chat
+  > The step, the tomato plant, the light falling a few metres and then stopping. You stay where you can see the building. You are in the building. It still seems worth checking.
+
+scene H-RADIO at receiver "Listen for a while"
+  @chat
+  ~ tune | Static. A burst of dance music. Somebody reading out a list of names, not sadly. Static.
+  > Nobody is calling. It is company, all the same.
+
+scene H-READER at reader "Look at the reading desk"
+  @chat
+  > Two lamps, two stands, one chair. It is set up so that you can put any two things side by side and not have to remember one of them.
+
+scene H-BENCH at bench-desk "Look at the bench"
+  @chat
+  > A kettle in eleven pieces. The pieces are in order.
+
+scene H-COT at cot "Sit on the bed"
+  @chat
+  > It isn't time yet. The house is still up.
+
+scene T-MD-O01 at trace-md-o01 "Look at the chair"
+  @chat
+  > The second chair, still beside the receiver. Jo sits in one and looks at the other as if somebody has just got up.
+
+scene T-MD-O02 at trace-md-o02 "Read the shift note"
+  @chat
+  > FIRST HALF: MIN. SECOND HALF: JO. After that the shifts go on in alternating handwriting, one under the other.
+
+scene T-SW-O01 at trace-sw-o01 "Read the roster"
+  @chat
+  > SECOND PAIR OF EARS. Mara's name is first. There are more names each time you look, and some of them have been on both sides of the page.
+
+scene T-SW-O02 at trace-sw-o02 "Read the notice"
+  @chat
+  > REPORTED. CHECKED. UNKNOWN. People have started bringing things to it. Under UNKNOWN, someone has written "dinner".
+
+scene T-RR-O01 at trace-rr-o01 "Read the tool card"
+  @chat
+  > INTERFACE BY DEV. RECOVERY ROUTINE BY LATCHKEY. The bulletin's receipt is taped underneath: received by eleven stations.
+
+scene T-RR-O02 at trace-rr-o02 "Read the manual"
+  @chat
+  > INTERFACE BY DEV. RECOVERY ROUTINE BY LATCHKEY. On the facing page there is a repair sheet with a blank box, which now has two names in it.
+
+scene T-PA-O01 at trace-pa-o01 "Read the card"
+  @chat
+  > PRIVATE on the left. PUBLIC on the right. The line down the middle has been gone over several times, by several people.
+
+scene T-PA-O02 at trace-pa-o02 "Read the replay list"
+  @chat
+  > WITHHELD AT SOURCE'S REQUEST. The line stays on the list, so that nobody has to wonder where it went.
+
+scene T-SB-O01 at trace-sb-o01 "Read the show card"
+  @chat
+  > THIS IS A NEW SHOW. MUSIC BY KIT AND SOL. There is a receipt from the music channel, on which Kit has drawn a star.
+
+scene T-SB-O02 at trace-sb-o02 "Read the rehearsal card"
+  @chat
+  > REHEARSAL. ALL WELCOME. NOT ON AIR. The chair beside it is almost always warm.
+
+scene T-LS-O01 at trace-ls-o01 "Look at the gap"
+  @chat
+  > A line, two circles, and a space. Nobody has written in the space.
+
+scene T-LS-O02 at trace-ls-o02 "Look at the gap"
+  @chat
+  > CAME THROUGH UNHARMED. COULD NOT GET BACK. Sable's words, and nothing added to them.
+
+scene T-HC-O01 at trace-hc-o01 "Read the history card"
+  @chat
+  > WHAT HAPPENED HERE, in several hands. Beside it, WHAT WE DON'T KNOW. Somebody has added a line to the second list since you last looked.
+
+scene T-HC-O02 at trace-hc-o02 "Read the event card"
+  @chat
+  > A date, a diversion, a call that was answered. Then a ruled space, for anyone who wants to add to this. It is still empty. It is dusted.
+
+scene T-DR-O01 at trace-dr-o01 "Read the input card"
+  @chat
+  > NM-14. TEXT ONLY. MAINTENANCE AND INVENTED EXAMPLES. NO VOICES, NO ARCHIVE. And, in a different pen: ASK FIRST.
+
+scene T-DR-O02 at trace-dr-o02 "Look at the loose lead"
+  @chat
+  > One lead, one empty socket, and a hand's width of desk between them.
+
+scene T-CC-O01 at trace-cc-o01 "Read the shared ledger"
+  @chat
+  > Two links, three stations, four names. Beside the ledger there is a card for the one participant who isn't a station. It may propose a check.
+
+scene T-CC-O02 at trace-cc-o02 "Read the shared ledger"
+  @chat
+  > Two links, three stations, four names, and a very wide margin. Under the ledger is a closed folder with a date on it.

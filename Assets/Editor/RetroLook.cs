@@ -63,8 +63,11 @@ namespace CommonHouse.Editor
             AssetDatabase.SaveAssets();
         }
 
-        /// <summary>Converts the generated outpost below <paramref name="root"/> to the look.</summary>
-        public static void Apply(Transform root)
+        /// <summary>
+        /// Converts a generated scene below <paramref name="root"/> to the look. The Case 01 outpost also
+        /// gets its two residents and the record of texture sources; other scenes place their own people.
+        /// </summary>
+        public static void Apply(Transform root, bool outpost = true)
         {
             var shader = Shader.Find(ShaderName) ?? throw new InvalidOperationException("Missing shader " + ShaderName);
             Directory.CreateDirectory(TextureRoot);
@@ -73,7 +76,7 @@ namespace CommonHouse.Editor
             var sources = new SourceList();
 
             ReplaceProps(root, shader, variants, sources);
-            PlaceResidents(root, shader);
+            if (outpost) PlaceResidents(root, shader);
             foreach (var renderer in root.GetComponentsInChildren<Renderer>(true))
             {
                 renderer.shadowCastingMode = ShadowCastingMode.Off;
@@ -93,7 +96,7 @@ namespace CommonHouse.Editor
             hd.allowDynamicResolution = true;
             camera.gameObject.AddComponent<RetroScreen>();
 
-            File.WriteAllText(SourcesPath, JsonUtility.ToJson(sources, true) + "\n");
+            if (outpost) File.WriteAllText(SourcesPath, JsonUtility.ToJson(sources, true) + "\n");
             AssetDatabase.SaveAssets();
         }
 
@@ -139,7 +142,7 @@ namespace CommonHouse.Editor
         }
 
         /// <summary>Imports a retro character as a humanoid with one retro material from its baked texture.</summary>
-        private static GameObject RetroCharacter(string character, Shader shader)
+        internal static GameObject RetroCharacter(string character, Shader shader)
         {
             var folder = CharacterAssets.Root + "/Retro/" + character;
             var fbx = folder + "/" + character + ".fbx";

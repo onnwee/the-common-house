@@ -34,8 +34,8 @@ Shader "CommonHouse/Retro"
         float _Cull;
     CBUFFER_END
 
-    float4 _RetroLightPositions[8];
-    float4 _RetroLightColors[8];
+    float4 _RetroLightPositions[16];
+    float4 _RetroLightColors[16];
     int _RetroLightCount;
     float4 _RetroAmbient;
     float4 _RetroFogColor;
@@ -64,7 +64,8 @@ Shader "CommonHouse/Retro"
         UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
         float3 positionRWS = TransformObjectToWorld(input.positionOS);
         float3 positionAWS = GetAbsolutePositionWS(positionRWS);
-        float3 normalWS = normalize(TransformObjectToWorldNormal(input.normalOS));
+        // Some imported faces have no normal at all, and dividing by its length would light them pure white.
+        float3 normalWS = SafeNormalize(TransformObjectToWorldNormal(input.normalOS, false));
         float4 positionCS = TransformWorldToHClip(positionRWS);
 
         float2 uv = TRANSFORM_TEX(input.uv, _MainTex);

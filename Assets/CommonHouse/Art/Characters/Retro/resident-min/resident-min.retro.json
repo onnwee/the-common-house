@@ -1,0 +1,19 @@
+{
+  "faces": 733,
+  "id": "resident-min",
+  "recipe": "resident-min.json",
+  "sources": [
+    "clothes/male_casualsuit06/male_casualsuit06_ao.png",
+    "clothes/male_casualsuit06/male_casualsuit06_diffuse.png",
+    "clothes/male_casualsuit06/male_casualsuit06_normal.png",
+    "clothes/shoes05/shoes05_diffuse.png",
+    "eyebrows/eyebrow006/eyebrow006.png",
+    "eyelashes/eyelashes02/eyelashes02.png",
+    "eyes/materials/brown_eye.png",
+    "hair/braid01/braid01_diffuse.png",
+    "skins/young_asian_female/young_lightskinned_female_diffuse3.png",
+    "teeth/teeth_base/teeth.png",
+    "tongue/tongue01/tongue01_diffuse.png"
+  ],
+  "texture_size": 128
+}

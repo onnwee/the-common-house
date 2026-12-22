@@ -1,0 +1,175 @@
+# Episode 4. IDs come from docs/design/episodes/public-address/script.md and season-01-transition-scenes.md (ST).
+episode PA 4 Public address
+  card: Is this just you?
+
+cast kit radio-stand if !PA-S01
+cast kit repair if PA-S01
+cast min radio-seat
+cast ren kitchen-counter if !PA-S05
+cast ren kitchen-chair-b if PA-S05
+cast ivo counter
+cast jo archive
+cast dev bench
+
+source PA-T01 The private channel log
+  tag: Stored | local radio logger | Nessa allows you the routing excerpt only
+  Nessa (recorded): Is this just you?
+  Bex (recorded): Just me. The news line is closed.
+  > The logger's header names the private channel. The rest of the call has been withheld at Nessa's request. There is a block of grey where it would be.
+  limit: It shows which channel the call was on, and what Bex promised. What Nessa said after that is hers.
+
+source PA-D01 The news rundown
+  tag: Document and event log | held by Bex, shown to you with her permission
+  > THE EVENING RUNDOWN. Weather by window. Water. Lost property. The third item is a copied segment. Its file identifier is the same as the private recording's.
+  > THE LOGGER. The segment played once, on the district news channel, at the usual time.
+  Bex (radio): I copied it into my list. I did not check which channel it came from.
+  limit: It shows how the call reached the news channel. It cannot show who heard it, or who kept a copy.
+
+compare PA-E01 PA-T01 PA-D01
+  ask: Bex says the network has been repeating a private call. What do the two records show?
+  - The network copied it by itself. => Nothing here is unusual enough to need that. There is a rundown, and a line on it.
+  + A segment of the call was put into the news by hand. => Same file identifier, third item, played at the usual time. It is an ordinary mistake with an ordinary route.
+  - Somebody broke into the private channel. => Nobody had to. The recording was already on Bex's desk.
+  ask: What don't the records tell you?
+  - Which channel it played on. => The logger names it: the district news channel.
+  + How many people heard it, or kept it. => A log records what was sent. It doesn't record who was in the room at the other end.
+  shows: Bex copied a private recording into her own rundown and played it. Nothing supernatural was needed.
+  open: Who heard it, who kept it, and whether a correction would reach them. Why Nessa called is private, and you do not need it.
+
+outcome PA-O01 Bex corrects it on the news channel
+  act: Bex sends a correction in the words Nessa has agreed to.
+  to: The district news channel. Whoever is listening.
+  sends: "I played a private recording on the news channel. That was my error. Please do not forward it. I will not repeat its contents here."
+  outside: This leaves the house. It goes out once, and some people who heard the call will not hear this.
+
+outcome PA-O02 Stop it here, and wait for Nessa
+  act: Bex takes the segment out of replay. The written correction stays in her tray until Nessa decides.
+  to: Nobody new
+  sends: Nothing.
+  outside: No external transmission.
+
+scene ST-S04 at kit "Ask Kit about the microphone"
+  @goal Kit is standing very still in the radio room.
+  Kit [ST-L030]: Is this microphone off?
+  Min [ST-L031]: That one is.
+  Kit [ST-L032]: I would like the record to show that I asked.
+  if RR-O01
+    > There is a clipping pinned over the desk: last night's bulletin, with Dev's correction ringed in pencil. Two names. No reasons.
+  else
+    > The house manual is on the desk, open at Dev's new credit card. Two names. Somebody has already spilled something on it.
+  ~ tune | The set comes up by itself. Somebody is already talking, and then stops, and starts again.
+  Bex (radio) [ST-L033]: Can you check something before the evening bulletin?
+  Min [ST-L034]: We can inspect it. Is it for this room or the bulletin?
+  Bex (radio) [ST-L035]: That is the problem.
+
+scene PA-S00 at receiver "Talk to Bex"
+  @needs ST-S04
+  @goal Bex, from the district news, is waiting on the line.
+  > You know this voice. It does the weather, one window at a time. It is not doing that now.
+  Bex (radio) [PA-L001]: The network has been repeating something it should not have.
+  Min [PA-L002]: Repeating, or receiving a copy?
+  Bex (radio) [PA-L003]: I would prefer the first one.
+
+scene PA-S01 at receiver "Open the two records"
+  @needs PA-S00
+  @goal Look at what Bex and Nessa have let you see.
+  Min: Nessa's sent the header and the first two lines. That's what she's agreed to. If the rest turned up I would close it.
+  source PA-T01
+  Bex (radio): And this is mine. I've got it in front of me. I've had it in front of me for a while.
+  source PA-D01
+
+scene PA-S02 at reader "Compare the log and the rundown"
+  @needs PA-T01 & PA-D01
+  @goal Compare the two records at the reading desk.
+  compare PA-E01
+  > You take the house line. Bex picks up before it rings.
+  You [PA-L004]: The file identifier matches your rundown.
+  Bex (radio) [PA-L005]: I know.
+  You [PA-L006]: Then we can explain the route without playing the call again.
+  Bex (radio) [PA-L007]: I was going to include it so people knew what I meant.
+  > Neither of you says anything. Then she says "oh", very quietly, off the microphone.
+
+scene PA-S03 at receiver "Answer Nessa on the private channel"
+  @needs PA-E01 & !PA-DONE
+  @optional
+  @goal A lamp is lit on the private channel. It is Nessa, and it is up to you both.
+  > Min unplugs her own headset, puts it on the desk where you can see it, and leaves the room.
+  > Nessa asked for this channel. Bex is not on it.
+  ? Would you like to talk about it?
+  + I'm here. It's just me.
+  + Not now.
+    end undone
+  Nessa (private channel) [PA-C01]: Tell them you played something you had promised to keep private. Do not tell them what it was. I do not need an apology with a trailer.
+  note PA-C01 What Nessa wants said | Private. Nessa told you, on her own channel. | "Tell them you played something you had promised to keep private. Do not tell them what it was." Those are the words she wants said. She has not said why she called, and you did not ask.
+  Nessa (private channel) [PA-L008]: I do not want to be the reason everyone has a meeting.
+  You [PA-L009]: What would you like us to do now?
+  Nessa (private channel) [PA-L010]: Leave my part out. You can tell them what happened to it.
+
+scene PA-S04 at receiver "Settle what happens to the recording"
+  @needs PA-E01 & !PA-DONE
+  @goal The evening bulletin is coming. Ask Bex and Nessa what should happen.
+  > Two lamps. Bex on one line and Nessa on the other, and both of them know it.
+  :choose
+  ?
+  + [PA-Q01-A] Help Bex send the scoped public correction
+    Bex (radio) [PA-Q01-A]: I played a private recording on the news channel. That was my error. Please do not forward it. I will not repeat its contents here.
+    Nessa (radio): Those words. No others.
+    outcome PA-O01 else choose
+    ~ transmit | The news channel opens. She reads it at the speed she reads the weather. Then she reads the weather.
+  + [PA-Q01-B] Keep the correction ready while Bex stops local replay
+    Nessa (radio) [PA-Q01-B]: Stop playing it here. I can decide about another announcement tomorrow.
+    Bex (radio): Then I'll take it out of the list. The correction is written. It can wait, face down.
+    outcome PA-O02 else choose
+    ~ click | A key is pressed, a long way away. Something that was going to play again does not.
+  + [PA-Q01-C] Leave this open for now.
+    You [PA-Q01-C]: We can come back to it.
+    end undone
+  stage
+
+scene PA-S05 at receiver "Listen in on the evening"
+  @needs PA-DONE
+  @goal The bulletin is over. See how things are at the radio desk.
+  if PA-O01
+    > Min has drawn a line down the middle of a sheet of card. PRIVATE on one side, PUBLIC on the other. The old segment is gone from the replay list. Its log entry is still there.
+  else
+    > The replay list has a grey line in it: WITHHELD AT SOURCE'S REQUEST. Bex says there is a sheet of paper face down in her tray, and that she keeps not looking at it.
+  Bex (radio) [PA-L011]: I cannot tell whether this reaches everyone who heard it.
+  Nessa (radio) [PA-L012]: Then do not say it does.
+  Bex (radio) [PA-L013]: I will not.
+  Min: House rule, then. Keeping a thing so we know what happened is one list. Things we're allowed to play is another list.
+
+scene PA-END at cot "Turn in"
+  @needs PA-S05
+  @goal Get some sleep.
+  > On your way past the radio room you check that the microphone is off. Everybody has been doing it all evening.
+  next
+
+scene PA-C2 at jo "Talk to Jo"
+  @needs PA-S00
+  @chat
+  Jo: I used to listen to Bex do the windows. "North window, grey. East window, grey with ambitions." I'd like her to be able to do that again.
+
+scene PA-C3 at dev "Talk to Dev"
+  @chat
+  if RR-O01
+    Dev: One line, the right people named, no life story. I am available as a consultant.
+  else
+    Dev: Say what you did, fix the copy in front of you, and do not decorate it. I read that in a manual. I wrote it in the manual.
+
+scene PA-C4 at ren "Talk to Ren"
+  @needs PA-S00
+  @chat
+  Ren: It's the promise that gets broken. The recording is only how.
+
+scene PA-C5 at ivo "Talk to Ivo"
+  @chat
+  Ivo: We used to say calls may be recorded for quality. I never met the quality.
+
+scene PA-C6 at kit "Talk to Kit"
+  @chat
+  Kit: I've said some things near that microphone. Musical things. Unfinished things. I'd rather they stayed in the room.
+
+scene PA-C7 at min "Talk to Min"
+  @needs PA-S00
+  @chat
+  Min: People always ask what the computer did. Mostly somebody copied a line.

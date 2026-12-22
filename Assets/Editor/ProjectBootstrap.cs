@@ -14,8 +14,8 @@ namespace CommonHouse.Editor
         {
             if (File.Exists(ScenePath))
                 throw new InvalidOperationException("Bootstrap scene exists; preserving current project settings.");
-            PlayerSettings.companyName = "CommonHouseDevelopment";
-            PlayerSettings.productName = "The Common House POC";
+            PlayerSettings.companyName = "SUBCULT";
+            PlayerSettings.productName = "The Common House";
             EditorSettings.serializationMode = SerializationMode.ForceText;
             EditorSettings.defaultBehaviorMode = EditorBehaviorMode.Mode3D;
             Directory.CreateDirectory("Assets/CommonHouse/Scenes");

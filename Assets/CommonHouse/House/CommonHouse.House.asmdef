@@ -1,0 +1,13 @@
+{
+  "name": "CommonHouse.House",
+  "rootNamespace": "CommonHouse.House",
+  "references": [
+    "CommonHouse.Story",
+    "CommonHouse.Interface",
+    "CommonHouse.Audio",
+    "CommonHouse.Shell",
+    "CommonHouse.Player",
+    "CommonHouse.Interaction",
+    "CommonHouse.Persistence"
+  ]
+}

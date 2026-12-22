@@ -81,8 +81,11 @@ python3 scripts/characters.py retro <id> ...
 ```
 
 For each recipe, `tools/characters/retro_bake.py` builds the detailed character and fits MPFB's
-`proxy741` body (730 faces). It keeps the proxy whole under the clothes, and bakes the detailed
-character's colour onto the proxy's UVs with Cycles. The bake is 1024 px, shrunk to 128 px. The
+`proxy741` body. The proxy has open holes for the eyes and mouth, so `tools/characters/face_holes.py`
+closes them with small painted eyes and a mouth (733 faces in all). It keeps the proxy whole under the
+clothes, and bakes the detailed character's colour onto the proxy's UVs with Cycles. Where loose clothes
+sit too far from the proxy for the bake to find, `fill_missed.py` fills the black holes from the colours
+around them. The bake is 1024 px, shrunk to 128 px. The
 FBX (game-engine rig and proxy), the texture, and a small description go to
 `Assets/CommonHouse/Art/Characters/Retro/<id>/`, with `generated` provenance entries. `RetroLook`
 imports them as humanoids with one retro material each.

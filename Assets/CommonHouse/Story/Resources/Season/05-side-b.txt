@@ -1,0 +1,189 @@
+# Episode 5. IDs come from docs/design/episodes/side-b/script.md and season-01-transition-scenes.md (ST).
+episode SB 5 Side B
+  card: A program with no announcements.
+
+cast kit kitchen-counter if !SB-S00
+cast kit radio-stand if SB-S00 & !SB-DONE
+cast kit radio-seat if SB-DONE
+cast jo radio-door if SB-E01 & !SB-DONE
+cast jo kitchen-chair-a if !SB-E01
+cast jo radio-stand if SB-DONE
+cast min radio-seat if !SB-S01
+cast min terminals if SB-S01 & !SB-DONE
+cast min radio-west if SB-DONE
+cast ren commons if !SB-DONE
+cast ren radio-door if SB-DONE
+cast ivo counter
+cast dev repair
+
+source SB-T01 The rehearsal
+  tag: Stored | studio livestream | private production link | Kit is letting you hear it
+  ~ tape | A room with egg boxes on the walls. You can hear the egg boxes.
+  Sol (recorded): Use the instrumental bed if you want. Say it is ours. Please do not use this conversation as your opening.
+  Kit (recorded): What am I supposed to say instead?
+  Sol (recorded): Something you mean now.
+  limit: An offer, with an edge around it. It does not tell you how Sol feels today.
+
+source SB-D01 The file notice
+  tag: Stored | production-channel notice | same take identifier as the rehearsal
+  Sol (file notice): Side B, instrumental only. Credit Kit and Sol.
+  ~ song | The attached audio. There is no speech in it. It ends with four counted clicks.
+  > The envelope around it is new. Route label NM-14. It asks for a receipt. Nobody has sent one.
+  limit: It covers the music, with a credit. Asking for a receipt is not permission to send Kit's face when he heard it.
+
+compare SB-E01 SB-T01 SB-D01
+  ask: Kit has both of these in one folder. What has he been given permission to use?
+  - All of it. Sol sent it. => "Please do not use this conversation as your opening." It is hard to be clearer than that.
+  + The instrumental, with both names on it. => Both records say so: once out loud, and once in the notice.
+  - None of it, until Sol can be asked. => Sol has said, in both of them. The answer has a yes in it.
+  ask: What does the recording not tell you?
+  - Whether Kit may make something new with the music. => It says he can. "Something you mean now."
+  + Whether Sol would like to hear from him. => It was recorded before. Nobody knows where Sol is, or what Sol would say.
+  shows: Kit may use the music in a new show, credited to Kit and Sol. The conversation stays private.
+  open: Where Sol is, whether Sol is safe, and what Sol would want now.
+
+outcome SB-O01 A new show, on the air
+  act: Kit broadcasts the instrumental, with its credit, as the opening of a new show.
+  to: The regular music channel
+  sends: The music, and Kit's own opening words, beginning "Music by Kit and Sol."
+  outside: This leaves the house. The conversation with Sol is not part of it.
+
+outcome SB-O02 A house-only rehearsal
+  act: Kit plays the first show for whoever is in the room.
+  to: Kit, Jo, you, and anyone who pulls up a chair
+  sends: Nothing. The music is played here, with its credit.
+  outside: No external transmission.
+
+scene ST-S05 at kit "Ask Kit what the pan is for"
+  @goal Kit is making an announcement in the kitchen.
+  Kit [ST-L040]: We are having a program with no announcements.
+  Jo [ST-L041]: You have just announced it.
+  Kit [ST-L042]: That was the last one.
+  Jo [ST-L043]: That was another.
+  Kit [ST-L044]: I have found a serious flaw in the format.
+
+scene SB-S00 at kit "Stay for the technical test"
+  @needs ST-S05
+  @goal Kit is testing something. Loudly.
+  ~ pan | A saucepan is struck, once, with ceremony.
+  Kit [SB-L001]: This one is a technical test. All complaints count as interference.
+  Jo [SB-L002]: It is interfering with breakfast.
+  Kit [SB-L003]: The test is working.
+  > Then the receiver chimes, down the hall, and he stops with the spoon in the air. He recognises the chime. It is one of his.
+
+scene SB-S01 at receiver "Listen with Kit"
+  @needs SB-S00
+  @goal Something has arrived for Kit. He would like you to be there.
+  Kit: It's from before. It's me and Sol. We did a show. I can tell from the room, listen, nobody else had a room that bad.
+  Kit: You can hear it. Just you. I'll stand over here.
+  source SB-T01
+  Kit: And there's a file with it.
+  source SB-D01
+  Kit: Four clicks. We used to get counted out as well as in. Nobody does that.
+  Kit: The envelope wants a receipt. Min says I don't owe it one.
+
+scene SB-S02 at reader "Compare the rehearsal and the notice"
+  @needs SB-T01 & SB-D01
+  @goal Work out what Kit has actually been given.
+  compare SB-E01
+  > Kit has followed you as far as the shelves. He is reading the spines of the tapes with great attention.
+  You [SB-L004]: The instrumental file and the conversation have separate permissions.
+  Kit [SB-L005]: I kept them in the same folder.
+  You [SB-L006]: The folder does not have to decide what the show is.
+  Kit [SB-L007]: It has been doing a lot of management lately.
+
+scene SB-S03 at kit "Ask Kit about the old show"
+  @needs SB-E01 & !SB-DONE
+  @optional
+  @goal Kit is sitting with the transmitter off.
+  > He has turned the desk microphone to face the wall.
+  ? Would you like to talk about it?
+  + Go on.
+  + Not now.
+    end undone
+  Kit [SB-C01]: We did not finish being angry. That is not the same as not finishing a song.
+  note SB-C01 Kit on not finishing | Private. Kit told you. | "We did not finish being angry. That is not the same as not finishing a song."
+  Kit: Jo's been pretending to look for a fuse outside that door for ten minutes. Do you mind if I let her in?
+  ?
+  + Let her in.
+    set SB-JO
+    > Jo comes in with a fuse. She sits down with it.
+  + I think it should just be us.
+    > He nods. Down the hall, somebody finds a fuse.
+  Kit [SB-L008]: If I make a new opening, that is admitting the old one ended.
+  if SB-JO
+    Jo [SB-L009]: You can still keep it.
+  else
+    You: It can end and still have happened.
+  Kit [SB-L010]: I know. I might have to stop living in it.
+
+scene SB-S04 at kit "Ask Kit about tonight's show"
+  @needs SB-E01 & !SB-DONE
+  @goal Kit has a slot tonight and no opening. Ask him what he wants to do with it.
+  Kit: Ten seconds of music, four clicks, and then I have to say something. That's the bit I'd like somebody else to do.
+  :choose
+  ?
+  + [SB-Q01-A] Help Kit debut the new credited music bed
+    Kit [SB-Q01-A]: Music by Kit and Sol. This is a new show. I have not learned to stop touching the microphone.
+    outcome SB-O01 else choose
+    stage
+    ~ song | It goes out. Ten seconds of music, two names, four clicks.
+    Kit (on air): Music by Kit and Sol. This is a new show.
+    > He takes his hand off the microphone, and it squeaks. He did warn them.
+  + [SB-Q01-B] Make the first new show a house-only rehearsal
+    Kit [SB-Q01-B]: No transmission tonight. Pull up a chair. I need someone to tell me when I am hiding behind the levels.
+    outcome SB-O02 else choose
+    stage
+    ~ song | The transmitter stays dark. The music plays into a room with six people and four chairs in it.
+    Kit: Hello. This is a new show. You can all stop looking at me like that.
+    > Somebody tells him he is hiding behind the levels. He is delighted.
+  + [SB-Q01-C] Leave this open for now.
+    You [SB-Q01-C]: We can come back to it.
+    end undone
+
+scene SB-S05 at kit "Stay after the show"
+  @needs SB-DONE
+  @goal Everyone is in the radio room. Stay a while.
+  if SB-O01
+    > There is a new card on the desk where the old show's card used to be. He has not thrown the old one away. It is in his shirt pocket, and you can read half of it.
+  else
+    > A handwritten card on the desk says REHEARSAL, and there is a chair beside it that nobody has taken back to the kitchen.
+  Kit [SB-L011]: Was it better?
+  Jo [SB-L012]: It was different.
+  Kit [SB-L013]: I will take different.
+  :stay
+  ? The tape is still in the machine.
+  + Play it again.
+    ~ song | He plays it again. Ren hums the wrong part, and it turns out to be a harmony.
+    -> stay
+  + Goodnight, everyone.
+
+scene SB-END at cot "Turn in"
+  @needs SB-S05
+  @goal Get some sleep.
+  > You can hear four clicks through the wall, every so often, long after the music has stopped. He is practising the ending.
+  next
+
+scene SB-C2 at jo "Talk to Jo"
+  @chat
+  Jo: If he asks, I hate it. If he's not asking, the second verse is very good.
+
+scene SB-C3 at dev "Talk to Dev"
+  @chat
+  Dev: He wants a jingle for the workshop. I have told him the workshop has a noise already. It is me.
+
+scene SB-C4 at min "Talk to Min"
+  @chat
+  Min: The envelope keeps asking for a receipt. It doesn't say what for. If I send one, all it learns is that somebody was home.
+
+scene SB-C5 at ren "Talk to Ren"
+  @chat
+  Ren: I requested something cheerful once. They're still sending it back.
+
+scene SB-C6 at ivo "Talk to Ivo"
+  @chat
+  Ivo: We had hold music. Eleven seconds, on a loop. I find that I miss it, and I would like that not to be repeated.
+
+scene SB-C7 at kit "Talk to Kit"
+  @chat
+  Kit: Music in, two names, clicks, me. It's the "me" that needs an arrangement.

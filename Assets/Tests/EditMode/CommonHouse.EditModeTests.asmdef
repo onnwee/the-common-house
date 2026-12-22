@@ -10,6 +10,8 @@
   "references": [
     "CommonHouse.Content",
     "CommonHouse.Domain",
-    "CommonHouse.Persistence"
+    "CommonHouse.Persistence",
+    "CommonHouse.Story",
+    "CommonHouse.House"
   ]
 }

@@ -17,6 +17,8 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import face_holes  # noqa: E402
+import fill_missed  # noqa: E402
 import mpfb_build  # noqa: E402  (shares recipe handling with the detailed build)
 
 PROXY = "proxy741/proxy741.proxy"
@@ -101,8 +103,12 @@ def main():
     bpy.context.view_layer.objects.active = proxy
     bpy.ops.object.bake(type="DIFFUSE", pass_filter={"COLOR"}, use_selected_to_active=True,
                         cage_extrusion=0.03, max_ray_distance=0.12, margin=4)
-    # Baked large for clean edges, then shrunk to console size.
+    # Baked large for clean edges, then shrunk to console size. Holes go first, or shrinking smears them.
+    fill_missed.fill_image(image)
     image.scale(size, size)
+    if face_holes.close(proxy, size) != (2, 1):
+        fail("expected two open eyes and one open mouth on the proxy")
+    face_holes.paint(image)
     albedo = os.path.join(output, character + "_albedo.png")
     image.filepath_raw = albedo
     image.file_format = "PNG"

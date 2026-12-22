@@ -1,0 +1,183 @@
+# Episode 7. IDs come from docs/design/episodes/held-calls/script.md and season-01-transition-scenes.md (ST).
+episode HC 7 Held calls
+  card: All of our operators are busy.
+
+cast ren map-stand if !ST-S07
+cast ren commons if ST-S07 & !HC-S01
+cast ren kitchen-counter if HC-S01 & !HC-DONE
+cast ren commons if HC-DONE
+cast ivo archive if !ST-S07
+cast ivo counter if ST-S07 & !HC-S01
+cast ivo kitchen-chair-b if HC-S01 & !HC-DONE
+cast ivo counter if HC-DONE
+cast min map-side if !ST-S07
+cast min radio-seat if ST-S07
+cast jo sofa-a
+cast dev bench
+cast kit repair
+
+source HC-T01 The staff line
+  tag: Stored | staff teleconference | the first day
+  ~ switchboard | A switchboard, all of it ringing.
+  Tess (recorded): You moved the staff line ahead of the public queue.
+  Ivo (recorded): I know who is on it.
+  Tess (recorded): You do not know who is on the others. I am taking the oldest waiting call.
+  limit: What two operators said to each other. It does not say who was calling, or what became of them.
+
+source HC-D01 The queue
+  tag: Stored | queue snapshot | same operator sessions as the recording | caller numbers redacted
+  > STAFF LINE. Diverted to front. Operator: IVO.
+  > OLDEST WAITING. Assigned. Operator: TESS.
+  > Then a column of DISCONNECTED, DISCONNECTED, DISCONNECTED, and an empty column headed REASON.
+  > The envelope around it is modern, and carries route label NM-14. The session numbers inside are the originals.
+  limit: It shows the order calls were taken in. It does not show why the others ended.
+
+compare HC-E01 HC-T01 HC-D01
+  ask: What do the recording and the queue show together?
+  + Ivo took a call from somebody he knew ahead of people who had waited longer. => The recording says so, and the queue shows where it went.
+  - Ivo let the other callers go. => The queue shows disconnections, and nothing under REASON. He moved one call. The record can't give you more than that.
+  - It was somebody else's decision. => "I know who is on it." It was his.
+  ask: And the call Tess took?
+  - It proves the oldest caller was all right. => It was answered. The record stops there.
+  + It shows that somebody saw the order was wrong, and used a line to put one call right. => One, out of a column of them.
+  shows: Ivo made an unequal choice, and Tess corrected what she could reach.
+  open: What happened to Tess, and to most of the callers. Why each line went dead.
+
+outcome HC-O01 Ivo tells the house
+  act: Ivo tells the household what the record shows, and why he chose it.
+  to: Ren, Jo, Min, Dev, Kit, and you
+  sends: His own account, and the redacted record. No names from the queue.
+  outside: No external transmission.
+
+outcome HC-O02 Keep the technical record
+  act: The redacted queue excerpt goes into the house archive.
+  to: Residents of the house
+  sends: What the record shows, staff diversion included. Anything Ivo tells you himself stays with you, and the gap is left as a gap.
+  outside: No external transmission.
+
+scene ST-S07 at ren "Help Ren with the wall"
+  @goal Ren is hanging something in the archive.
+  > The map with its one careful gap has been pinned up properly. There is a lighter patch of wall beside it, exactly the size of something else.
+  Ren [ST-L060]: We should put the old office plan beside it.
+  Ivo [ST-L061]: That plan is not much use anymore.
+  Ren [ST-L062]: It would tell people what these rooms were.
+  Ivo [ST-L063]: I can tell them.
+  Min [ST-L064]: There is a queue recording attached to it.
+  pause
+  Ivo [ST-L065]: Then perhaps we should read it first.
+
+scene HC-S00 at ivo "Find Ivo at reception"
+  @needs ST-S07
+  @goal Ivo has gone back to reception and started mending a chair.
+  > The chair is upside down on the counter. Ivo has a screwdriver, and a second screwdriver, and has not used either.
+  Ren [HC-L001]: That one is the deputy regional director.
+  Ivo [HC-L002]: It is a chair.
+  Ren [HC-L003]: It also folds under pressure.
+  > It is an old joke between them. It nearly works.
+  Ivo: You should hear it before I tell you about it. Otherwise you'll only hear me telling you about it. Min has it on the desk.
+
+scene HC-S01 at receiver "Open the queue recording"
+  @needs HC-S00
+  @goal Listen to what was attached to the office plan.
+  Min: This building. The day it happened. I've taken the callers' numbers out, and I've told Ivo what's left.
+  source HC-T01
+  source HC-D01
+  Min: That label again. It's on the envelope, not on Ivo. Something is going round picking up old recordings and readdressing them, and I would very much like to know what.
+
+scene HC-S02 at reader "Compare the recording and the queue"
+  @needs HC-T01 & HC-D01
+  @goal Read the recording and the queue side by side.
+  compare HC-E01
+  > Ivo has come to the archive door. He has not come through it.
+  You [HC-L004]: Tess answered the oldest waiting call. The log does not tell us what happened to the rest.
+  Ivo [HC-L005]: It tells you what I did first.
+  You [HC-L006]: Yes.
+  Ivo [HC-L007]: I was hoping you would make it more complicated.
+
+scene HC-S03 at ivo "Sit with Ivo"
+  @needs HC-E01 & !HC-DONE
+  @optional
+  @goal Ivo is in the kitchen. He has made tea for more people than there are.
+  > He moves a chair out for you with his foot.
+  ? Would you like to talk about it?
+  + If you would.
+  + Not now.
+    end undone
+  Ivo [HC-C01]: I knew one voice. I acted as if that made it the one I could not afford to lose. Then I kept living in a building full of the other lines.
+  note HC-C01 Ivo and the other lines | Private. Ivo told you, in the kitchen. | "I knew one voice. I acted as if that made it the one I could not afford to lose. Then I kept living in a building full of the other lines."
+  Ivo: I'd like Ren to hear the next part. If you don't mind being here for it.
+  ?
+  + I'll get them.
+    set HC-REN
+    > Ren comes, looks at the number of cups, and takes one.
+    Ivo [HC-L008]: Do I have to explain this to keep living here?
+    Ren [HC-L009]: No.
+    Ivo [HC-L010]: That does not make it easier.
+    Ren [HC-L011]: I did not say it would.
+  + Ask me first, if it's easier.
+    Ivo [HC-L008]: Do I have to explain this to keep living here?
+    You: You have a place here. We can leave the account for now.
+    Ivo [HC-L010]: That does not make it easier.
+  > He drinks his tea. Then he drinks somebody else's.
+
+scene HC-S04 at ivo "Ask Ivo what should happen to the record"
+  @needs HC-E01 & !HC-DONE
+  @goal The plan is still not on the wall. Ask Ivo what should go beside it.
+  Ivo: It's part of the building. I can't very well hang up the plan and leave that off it.
+  :choose
+  ?
+  + [HC-Q01-A] Help Ivo give a scoped account to the house
+    Ivo [HC-Q01-A]: Say what the record shows. I will tell them why I chose it. No names from the queue.
+    outcome HC-O01 else choose
+    > Everyone fits in the kitchen if nobody minds the draining board. You read out what the record shows. It takes less than a minute.
+    > Then Ivo tells them why. That takes longer. Nobody votes on anything. When he has finished, Jo asks him if he has eaten.
+  + [HC-Q01-B] Write the redacted technical record without his private account
+    Ivo [HC-Q01-B]: Keep the staff diversion in it. Do not leave it out because I cannot sit through the meeting tonight.
+    outcome HC-O02 else choose
+    > You type it up together. He corrects your spelling of "diverted" and does not soften the word.
+  + [HC-Q01-C] Leave this open for now.
+    You [HC-Q01-C]: We can come back to it.
+    end undone
+  stage
+
+scene HC-S05 at ivo "Look in at reception"
+  @needs HC-DONE
+  @goal There is something new on the reception counter.
+  if HC-O01
+    > A card, in more than one person's handwriting. WHAT HAPPENED HERE. It says that there was a queue, and that it was not answered in order. Beside it there is a second list, headed WHAT WE DON'T KNOW. It is longer, and it has been left room to grow.
+  else
+    > A typed card gives the diversion, and the call that Tess took. Underneath, a ruled blank space, and a line in small letters: FOR ANYONE WHO WANTS TO ADD TO THIS. Ren has stopped calling it old paperwork.
+  > The chair is the right way up.
+  Ivo [HC-L012]: The spare chair is fixed.
+  Ren [HC-L013]: Who is it for?
+  Ivo [HC-L014]: Whoever comes next.
+
+scene HC-END at cot "Turn in"
+  @needs HC-S05
+  @goal Get some sleep.
+  > Somewhere in the walls there are still a few hundred metres of the old telephone wire. Nobody has ever been able to tell you which of it is dead.
+  next
+
+scene HC-C2 at jo "Talk to Jo"
+  @chat
+  Jo: He's mended every chair in this place. I did wonder who he was mending them at.
+
+scene HC-C3 at dev "Talk to Dev"
+  @chat
+  Dev: Office plans are fiction. This one says I am standing in "Collaboration Zone B". I have never collaborated in a zone.
+
+scene HC-C4 at kit "Talk to Kit"
+  @chat
+  Kit: I found the hold music. I'm not going to play it. I want you to know what that costs me.
+
+scene HC-C5 at min "Talk to Min"
+  @chat
+  Min: Three envelopes, same label. Dev's receipt, Kit's song, this. It isn't the sender. It's more like the same van keeps turning up.
+
+scene HC-C6 at ren "Talk to Ren"
+  @chat
+  Ren: Nobody here had to be good first. I'd like that to go on being true on the days it's difficult.
+
+scene HC-C7 at ivo "Talk to Ivo"
+  @chat
+  Ivo: A chair wants to stand up. You just remove its reasons not to.

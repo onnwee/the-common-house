@@ -20,9 +20,10 @@ SOURCED_ROOT = "Assets/CommonHouse/Art/Sourced/"
 # Approved external sources and the host their asset pages must use. Extend only with a recorded decision.
 SOURCES = {"Poly Haven": "polyhaven.com", "ambientCG": "ambientcg.com", "MakeHuman": "makehumancommunity.org"}
 LICENSES = {"CC0-1.0"}
-# Non-CC0 sources allowed by a decision (D-25), with their licence name and the only folder
-# their files may be in. These files may not be redistributed as raw files.
+# Non-CC0 sources allowed by a decision (D-25, P-16), with their licence name and the only folder
+# their files may be in. Mixamo's raw files may not be redistributed; OFL fonts may, with their licence.
 LICENSED_SOURCES = {
+    "Google Fonts": {"host": "fonts.google.com", "license": "OFL-1.1", "folder": "Assets/CommonHouse/Interface/Resources/Fonts/"},
     "Mixamo": {"host": "mixamo.com", "license": "Adobe-Mixamo-Terms", "folder": "Assets/CommonHouse/Art/Animations/Mixamo/"},
 }
 COMMON_FIELDS = {"path", "kind", "sha256"}

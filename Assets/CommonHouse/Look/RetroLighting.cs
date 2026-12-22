@@ -9,7 +9,7 @@ namespace CommonHouse.Look
     [ExecuteAlways]
     public sealed class RetroLighting : MonoBehaviour
     {
-        public const int MaxLights = 8;
+        public const int MaxLights = 16;
 
         [Tooltip("Colour added to every vertex before lights.")]
         public Color ambient = new Color(0.4f, 0.38f, 0.36f);
@@ -32,18 +32,32 @@ namespace CommonHouse.Look
         private static readonly int Fog = Shader.PropertyToID("_RetroFog");
         private static readonly int Snap = Shader.PropertyToID("_RetroSnapResolution");
 
+        private readonly Vector4[] positions = new Vector4[MaxLights];
+        private readonly Vector4[] colors = new Vector4[MaxLights];
+        private Light[] lights;
+
         private void OnEnable() => Apply();
-        private void Update() => Apply();
+
+        private void Update()
+        {
+            // Lights are placed by hand and never created in play, so one search is enough there.
+            if (Application.isPlaying && lights != null) Send();
+            else Apply();
+        }
 
         /// <summary>Sets the shader globals from the enabled point and spot lights.</summary>
         public void Apply()
         {
-            var positions = new Vector4[MaxLights];
-            var colors = new Vector4[MaxLights];
+            lights = FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            Send();
+        }
+
+        private void Send()
+        {
             var count = 0;
-            foreach (var light in FindObjectsByType<Light>(FindObjectsSortMode.None))
+            foreach (var light in lights)
             {
-                if (count == MaxLights || !light.isActiveAndEnabled || light.type == LightType.Directional) continue;
+                if (light == null || count == MaxLights || !light.isActiveAndEnabled || light.type == LightType.Directional) continue;
                 var p = light.transform.position;
                 positions[count] = new Vector4(p.x, p.y, p.z, light.range);
                 var strength = light.intensity / Mathf.Max(referenceLumens, 1f);

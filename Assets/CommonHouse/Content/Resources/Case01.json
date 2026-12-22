@@ -3,17 +3,17 @@
   "residents": [
     {
       "id": "ren",
-      "text": "Ren (provisional)"
+      "text": "Ren"
     },
     {
       "id": "ivo",
-      "text": "Ivo (provisional)"
+      "text": "Ivo"
     }
   ],
   "callers": [
     {
       "id": "ada",
-      "text": "Ada (provisional)"
+      "text": "Ada"
     }
   ],
   "recoveries": [
@@ -118,7 +118,7 @@
       "id": "T03",
       "kind": "transmission",
       "speakerId": "ada",
-      "text": "Ada describes a mundane repair shared with Mara at the house. [Specific repair detail remains provisional.]",
+      "text": "Ada: The workshop door never shut. Mara and I packed the gap with felt from an old coat, and I put the first row of tacks in upside down.",
       "caption": "",
       "recoveryId": "ada-follow-up"
     },
@@ -126,7 +126,7 @@
       "id": "C02",
       "kind": "conversation",
       "speakerId": "ren",
-      "text": "Ren corroborates the shared repair detail described by Ada. [Specific repair detail remains provisional.]",
+      "text": "Ren: It was the felt on the workshop door. Ada put the first row of tacks in upside down, and we left it like that.",
       "caption": "",
       "recoveryId": "ren-follow-up"
     }

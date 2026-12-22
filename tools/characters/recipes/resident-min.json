@@ -1,0 +1,29 @@
+{
+  "id": "resident-min",
+  "note": "Min (she), about 30, slight. The design is provisional.",
+  "phenotype": {
+    "gender": 0.0,
+    "age": 0.53,
+    "muscle": 0.3,
+    "weight": 0.3,
+    "proportions": 0.6,
+    "height": 0.5,
+    "race": {
+      "african": 0.05,
+      "asian": 0.85,
+      "caucasian": 0.1
+    }
+  },
+  "skin": "young_asian_female/young_asian_female.mhmat",
+  "eyes": "high-poly/high-poly.mhclo",
+  "eyebrows": "eyebrow006/eyebrow006.mhclo",
+  "eyelashes": "eyelashes02/eyelashes02.mhclo",
+  "teeth": "teeth_base/teeth_base.mhclo",
+  "tongue": "tongue01/tongue01.mhclo",
+  "hair": "braid01/braid01.mhclo",
+  "clothes": [
+    "male_casualsuit06/male_casualsuit06.mhclo",
+    "shoes05/shoes05.mhclo"
+  ],
+  "rig": "game_engine"
+}

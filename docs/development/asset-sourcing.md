@@ -16,6 +16,12 @@ Animations from Mixamo are the one non-CC0 source ([D-25](../design/decisions-an
 They are recorded as `licensed` entries, allowed only under
 `Assets/CommonHouse/Art/Animations/Mixamo/`; see [characters](characters.md#animation).
 
+The interface fonts, Barlow Semi Condensed and Share Tech Mono, come from
+[Google Fonts](https://fonts.google.com/) under the SIL Open Font License 1.1
+([P-16](../design/decisions-and-open-questions.md)). They are `licensed` entries too. Each licence text
+is beside its font in `Assets/CommonHouse/Interface/Resources/Fonts/`, and `scripts/build_game.py`
+copies it into the built game.
+
 Check the license on the asset page when downloading. Adding another source or license needs
 a new decision; the checker rejects anything else.
 

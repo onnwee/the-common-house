@@ -13,6 +13,8 @@ using CommonHouse.Content;
 using CommonHouse.Aftermath;
 using CommonHouse.Hints;
 using CommonHouse.Persistence;
+using CommonHouse.Audio;
+using CommonHouse.Shell;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -28,7 +30,7 @@ namespace CommonHouse.Editor
         private const float WallThickness = 0.25f;
         private const float DoorHalfWidth = 1.3f;
 
-        [MenuItem("Common House/Generate Outpost Blockout")]
+        [UnityEditor.MenuItem("Common House/Generate Outpost Blockout")]
         public static void Generate()
         {
             Directory.CreateDirectory(Path.GetDirectoryName(OutpostLayout.ScenePath) ?? "Assets");
@@ -36,13 +38,7 @@ namespace CommonHouse.Editor
             var root = new GameObject("OutpostBlockout");
             var layout = root.AddComponent<OutpostLayout>();
 
-            CreateRoom(root.transform, OutpostLayout.RadioRoom, -9.5f, 9f);
-            CreateRoom(root.transform, OutpostLayout.Kitchen, 0f, 10f);
-            CreateRoom(root.transform, OutpostLayout.ArchiveWorkshop, 9.5f, 9f);
-            CreateOuterWalls(root.transform);
-            CreateDoorwayWall(root.transform, -5f);
-            CreateDoorwayWall(root.transform, 5f);
-            ApplyMaterials(root.transform, OutpostMaterials.Build());
+            BuildShell(root.transform);
 
             AddAnchor(root.transform, OutpostLayout.RadioRoom, "radio-console", new Vector3(-11.5f, 0.5f, -2.5f));
             AddAnchor(root.transform, OutpostLayout.RadioRoom, "radio-receiver", new Vector3(-8f, 0.5f, -2.5f));
@@ -74,6 +70,18 @@ namespace CommonHouse.Editor
                 .Append(new EditorBuildSettingsScene(OutpostLayout.ScenePath, true))
                 .ToArray();
             AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>The three original rooms: floors, ceilings, walls, and doorways, without furniture or story.</summary>
+        internal static void BuildShell(Transform root)
+        {
+            CreateRoom(root, OutpostLayout.RadioRoom, -9.5f, 9f);
+            CreateRoom(root, OutpostLayout.Kitchen, 0f, 10f);
+            CreateRoom(root, OutpostLayout.ArchiveWorkshop, 9.5f, 9f);
+            CreateOuterWalls(root);
+            CreateDoorwayWall(root, -5f);
+            CreateDoorwayWall(root, 5f);
+            ApplyMaterials(root, OutpostMaterials.Build());
         }
 
         private static void CreateRoom(Transform root, string roomId, float centerX, float width)
@@ -220,7 +228,7 @@ namespace CommonHouse.Editor
             return item;
         }
 
-        private static void CreateLighting(Transform root)
+        internal static void CreateLighting(Transform root)
         {
             var light = AddLight("Temporary Directional Light", root, LightType.Directional);
             // HDRP uses physical units; pairs with the fixed exposure in OutpostVolume.
@@ -283,6 +291,8 @@ namespace CommonHouse.Editor
             var inspection = player.AddComponent<InspectionController>();
             inspection.Configure(camera, movement, modalInput);
             player.AddComponent<InspectionOverlay>();
+            camera.gameObject.AddComponent<AudioListener>();
+            player.AddComponent<PauseMenu>().Configure(ControlsReference.SharedText);
             var session = player.AddComponent<CaseSession>();
             var saves = player.AddComponent<CaseRuntimeSaveController>();
             saves.EnableDevelopmentEnvironment();
@@ -328,6 +338,16 @@ namespace CommonHouse.Editor
             care.AddComponent<OpeningWorldTarget>().Configure(opening, OpeningWorldAction.Care);
             var firstCall = CreatePrimitive(root, "WaitingFirstCall", PrimitiveType.Cube, new Vector3(-8f, 1.4f, -2.5f), new Vector3(0.7f, 0.5f, 0.3f), true);
             firstCall.AddComponent<OpeningWorldTarget>().Configure(opening, OpeningWorldAction.ReceiveFirstCall);
+            foreach (var (loop, position, volume, range) in new[]
+            {
+                ("loop-room", Vector3.zero, 0.5f, 0f), ("loop-radio", new Vector3(-12f, 1f, -2.5f), 0.35f, 7f), ("loop-racks", new Vector3(6.65f, 1f, -14.8f), 0.4f, 6f),
+            })
+            {
+                var sound = new GameObject("Sound: " + loop).AddComponent<AmbientSound>();
+                sound.transform.SetParent(root, false);
+                sound.transform.position = position;
+                sound.Configure(loop, volume, range);
+            }
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color(0.04f, 0.05f, 0.08f);
         }

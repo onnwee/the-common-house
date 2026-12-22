@@ -41,6 +41,7 @@ namespace CommonHouse.Player
             set => mouseSensitivity = Mathf.Max(0.01f, value);
         }
 
+        public bool InvertLook { get; set; }
         public bool HeadBobEnabled => headBobEnabled;
         public bool CameraShakeEnabled => cameraShakeEnabled;
         public bool MenuOpen => menuOpen;
@@ -95,7 +96,7 @@ namespace CommonHouse.Player
             characterController.Move(worldMove * deltaTime);
 
             transform.Rotate(Vector3.up, frame.Look.x * mouseSensitivity, Space.World);
-            pitch = Mathf.Clamp(pitch - frame.Look.y * mouseSensitivity, -85f, 85f);
+            pitch = Mathf.Clamp(pitch - frame.Look.y * mouseSensitivity * (InvertLook ? -1f : 1f), -85f, 85f);
             viewTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
         }
 
@@ -120,6 +121,43 @@ namespace CommonHouse.Player
         {
             viewTransform = value != null ? value : transform;
             pitch = NormalizePitch(viewTransform.localEulerAngles.x);
+        }
+
+        /// <summary>Turns the view towards a point by at most this many degrees, as when somebody starts speaking.</summary>
+        public void TurnToward(Vector3 point, float degrees)
+        {
+            var direction = point - viewTransform.position;
+            if (direction.sqrMagnitude < 0.0001f) return;
+            var goal = Quaternion.LookRotation(direction).eulerAngles;
+            // Ease in as the target gets close, so the turn settles instead of stopping dead.
+            var yaw = Mathf.DeltaAngle(transform.eulerAngles.y, goal.y);
+            var tilt = Mathf.DeltaAngle(pitch, goal.x);
+            var share = Mathf.Min(1f, degrees / Mathf.Max(1f, new Vector2(yaw, tilt).magnitude));
+            transform.Rotate(Vector3.up, yaw * share * 0.5f, Space.World);
+            pitch = Mathf.Clamp(pitch + tilt * share * 0.5f, -85f, 85f);
+            viewTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+        }
+
+        /// <summary>Moves back from a point by at most this far, until it is at the given distance or something is in the way.</summary>
+        public void StepBack(Vector3 point, float distance, float most)
+        {
+            var away = transform.position - point;
+            away.y = 0f;
+            var gap = away.magnitude;
+            if (gap >= distance || most <= 0f) return;
+            characterController.Move((gap > 0.05f ? away / gap : -transform.forward) * Mathf.Min(most, distance - gap));
+        }
+
+        /// <summary>Puts the player somewhere else, facing a heading, with a level view.</summary>
+        public void Place(Vector3 position, float heading)
+        {
+            var wasEnabled = characterController.enabled;
+            characterController.enabled = false;
+            transform.SetPositionAndRotation(position, Quaternion.Euler(0f, heading, 0f));
+            characterController.enabled = wasEnabled;
+            verticalVelocity = 0f;
+            pitch = 0f;
+            viewTransform.localRotation = Quaternion.identity;
         }
 
         /// <summary>Called by menu or pause presentation before it takes focus.</summary>

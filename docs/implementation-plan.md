@@ -10,6 +10,12 @@ There is no release schedule or commercial scope in this plan.
 [Issue tracker](https://git.subcult.tv/subculture-collective/the-common-house/issues) ·
 [Milestones](https://git.subcult.tv/subculture-collective/the-common-house/milestones)
 
+On 2026-12-21 the owner asked for a playable game
+([D-43](design/decisions-and-open-questions.md)). That work goes past this plan: it adds the season,
+a title screen, player saves, settings and sound around the finished case. See
+[the playable game](development/playable-game.md). The rest of this page stays as the plan for Case 01.
+Milestone M4, evaluation with real players, is still open and now applies to the season too.
+
 ## Current evidence and boundaries
 
 The inspected revision `12010f0` contains the design pack, with no Unity project,

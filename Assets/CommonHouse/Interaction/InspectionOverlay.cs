@@ -12,6 +12,8 @@ namespace CommonHouse.Interaction
 
         /// <summary>Read-model seam for the same plain-pause help rendered by OnGUI.</summary>
         public bool IsPauseGuidanceVisible => controller != null && !controller.IsOpen && modalInput != null && modalInput.IsPaused;
+        /// <summary>False when a pause menu presents the pause state instead.</summary>
+        public bool DrawsPauseText { get; set; } = true;
         public string VisiblePauseGuidanceText => IsPauseGuidanceVisible ? ControlsReference.PauseText : string.Empty;
 
         private void Awake()
@@ -27,6 +29,7 @@ namespace CommonHouse.Interaction
             {
                 if (IsPauseGuidanceVisible)
                 {
+                    if (!DrawsPauseText) return;
                     CaseUi.HandleKeyboardScale();
                     var pausePanel = CaseUi.Panel();
                     CaseUi.DrawOpaquePanel(pausePanel);

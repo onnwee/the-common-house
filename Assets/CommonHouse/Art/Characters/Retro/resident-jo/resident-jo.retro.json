@@ -1,0 +1,20 @@
+{
+  "faces": 733,
+  "id": "resident-jo",
+  "recipe": "resident-jo.json",
+  "sources": [
+    "clothes/male_casualsuit03/male_casualsuit03_ao.png",
+    "clothes/male_casualsuit03/male_casualsuit03_diffuse.png",
+    "clothes/male_casualsuit03/male_casualsuit03_normal.png",
+    "clothes/shoes01/shoes01_diffuse.png",
+    "clothes/shoes01/shoes01_normal.png",
+    "eyebrows/eyebrow010/eyebrow010.png",
+    "eyelashes/eyelashes02/eyelashes02.png",
+    "eyes/materials/brown_eye.png",
+    "hair/ponytail01/ponytail01_diffuse.png",
+    "skins/middleage_caucasian_female/middleage_lightskinned_female_diffuse.png",
+    "teeth/teeth_base/teeth.png",
+    "tongue/tongue01/tongue01_diffuse.png"
+  ],
+  "texture_size": 128
+}

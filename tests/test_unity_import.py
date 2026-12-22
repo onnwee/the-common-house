@@ -62,7 +62,7 @@ class UnityImportGuards(unittest.TestCase):
             unity.validate_log(log, require_import=True)
 
     def test_save_namespace_is_unique_and_changes_only_the_copy(self):
-        original = '  companyName: CommonHouseDevelopment\n  productName: The Common House POC\n'
+        original = '  companyName: SUBCULT\n  productName: The Common House\n'
         (self.root / 'ProjectSettings/ProjectSettings.asset').write_text(original)
         unity.snapshot(self.root, self.destination)
         path = unity.isolate_save_identity(self.destination)

@@ -1,0 +1,171 @@
+# Episode 3. IDs come from docs/design/episodes/read-receipt/script.md and season-01-transition-scenes.md (ST).
+episode RR 3 Read receipt
+  card: Delivered. That is all it says.
+
+cast dev bench
+cast min terminals if !RR-S00
+cast min radio-seat if RR-S00
+cast ren kitchen-counter
+cast ivo counter
+cast jo archive if !RR-S01
+cast jo kitchen-chair-a if RR-S01
+cast kit sofa-a
+
+source RR-D01 The old project chat
+  tag: Stored | chat export | order comes from the message identifiers
+  latchkey (typed): Use the routine. Put latchkey on the credit line. Keep my name out of it.
+  Dev (typed): Of course. I am not putting your name anywhere.
+  limit: A request, and an answer to it. It does not say what was finally published.
+
+source RR-T01 The receipt and the release note
+  tag: Stored | mail-server receipt with a file attached
+  > DELIVERY RECEIPT. The credit request was accepted into Dev's mailbox. The time on it is earlier than the release note's.
+  > RELEASE NOTE, by Dev. "Recovery routine and interface by Dev."
+  > There is no read event on the receipt.
+  > The outer envelope is modern. It carries a route label, NM-14, that the old mail server never had.
+  limit: Delivered is not the same as opened. The label belongs to whatever carried this here, not to whoever wrote it.
+
+compare RR-E01 RR-D01 RR-T01
+  ask: latchkey asked for a credit, and the release note names only Dev. What do these two records show about the request?
+  - He read the request and ignored it. => There is no read event. The receipt can't tell you what he did, only where the message was.
+  + The request reached his mailbox before he published. => Accepted, then released. In that order, on the original server's own clock.
+  - latchkey sent this to the house last night. => NM-14 is on the envelope, not in the letter. Something carried it here. That is all the label says.
+  ask: And the recovery routine?
+  - Dev's, as the release note says. => He had already agreed, in writing, to put latchkey on the credit line.
+  + latchkey gave it to him to use, and the release note says it is his. => "Use the routine." Then, later, "by Dev." The note has claimed one thing too many.
+  - It shows that latchkey made the whole tool. => The chat is about one routine. Nothing here says who built the rest.
+  shows: latchkey offered a routine and asked for a credit. Dev agreed. The request reached his mailbox before a release that left latchkey out.
+  open: Whether Dev opened it. Who latchkey was, where they are, and what they would want now.
+
+outcome RR-O01 Correct the credit in public
+  act: Dev sends a corrected credit line to the repair bulletin channel.
+  to: Everyone connected to the repair bulletin. That is wider than this room.
+  sends: "Interface by Dev. Recovery routine by latchkey." The handle only. No real name, and no explanation of why they are absent.
+  outside: This leaves the house. It goes out once.
+
+outcome RR-O02 Correct the house copy
+  act: Dev changes the credit in the house's own manual.
+  to: Residents of the house
+  sends: "Interface by Dev. Recovery routine by latchkey."
+  outside: No external transmission. The bulletin still says what it said.
+
+scene ST-S03 at dev "See what Dev is printing"
+  @goal Something in the workshop is printing, repeatedly.
+  ~ printer | A label printer, going like a very small train.
+  Dev [ST-L020]: I made labels. Before anyone says we did not need labels, I made one for that.
+  You [ST-L021]: "Unsolicited labels."
+  Dev [ST-L022]: Exactly.
+  Min (across the room) [ST-L023]: Your old handle is on something in the receiver.
+  Dev [ST-L024]: That is what handles are for. They keep the person out of it.
+
+scene RR-S00 at dev "Take a label"
+  @needs ST-S03
+  @goal Dev is holding out a label.
+  Dev [RR-L001]: The printer can smell fear. Take the label before it changes its mind.
+  > It says VISITOR. Underneath, smaller, it says (PERMANENT).
+  Min [RR-L002]: Something came in with your old handle.
+  Dev [RR-L003]: Then it is probably someone being wrong about me.
+  > He says it to the printer. Min goes ahead to the radio room.
+
+scene RR-S01 at receiver "Open what came in"
+  @needs RR-S00
+  @goal Min is at the radio desk with something that has Dev's old handle on it.
+  Min: Two things in one envelope. I've opened the envelope. I haven't opened an opinion about it.
+  source RR-D01
+  Min: That's a real chat. The message numbers run in order, even though it arrived here in pieces.
+  source RR-T01
+  Min: The wrapper's new. The letter's old. People mix those up. I have mixed those up.
+
+scene RR-S02 at reader "Compare the chat and the receipt"
+  @needs RR-D01 & RR-T01
+  @goal Compare the two records at the reading desk before anyone asks Dev.
+  compare RR-E01
+  > Dev is in the archive doorway. He has a label in his hand and has not stuck it to anything.
+  You [RR-L004]: The receipt proves delivery. It does not prove you opened it.
+  Dev [RR-L005]: Thank you.
+  You [RR-L006]: What would the complete credit line say?
+  Dev [RR-L007]: Interface by Dev. Recovery routine by latchkey.
+  > It takes him no time at all. He has had it ready.
+
+scene RR-S03 at dev "Ask Dev if he wants to talk"
+  @needs RR-E01 & !RR-DONE
+  @optional
+  @goal Dev is at his bench, not repairing anything.
+  > The workshop. The printer is off. Dev closes the door to the corridor himself.
+  ? Would you like to talk about it?
+  + If you want to.
+  + Not now.
+    end undone
+  Dev [RR-C01]: I read it. The interface was mine. I kept rehearsing that sentence until it sounded like the answer to a different question.
+  note RR-C01 Dev read the message | Private. Dev told you, in the workshop. | He read latchkey's request before he published. "The interface was mine. I kept rehearsing that sentence until it sounded like the answer to a different question."
+  Dev [RR-L008]: I wanted them to think I could do it again.
+  You [RR-L009]: Can you?
+  Dev [RR-L010]: Not alone. That was the useful part I kept leaving out.
+
+scene RR-S04 at dev "Ask what he wants to do about the credit"
+  @needs RR-E01 & !RR-DONE
+  @goal The credit line is still wrong. Ask Dev what he wants to do.
+  Dev: Say it, then. You've got the face of somebody with a form.
+  :choose
+  ?
+  + [RR-Q01-A] Help write a correction under the old handle
+    Dev [RR-Q01-A]: Both contributions. No real name. And no explanation about why they are absent.
+    outcome RR-O01 else choose
+    ~ transmit | The bulletin channel opens. He reads one line, exactly as written, and lets go of the key.
+    Dev: Shortest thing I've ever published.
+  + [RR-Q01-B] Correct the house copy first
+    Dev [RR-Q01-B]: I can change this one today. I am not asking you to call that the whole repair.
+    outcome RR-O02 else choose
+    ~ printer | The printer runs once.
+    Dev: That's one copy. There are others, and I know where they are.
+  + [RR-Q01-C] Leave this open for now.
+    You [RR-Q01-C]: We can come back to it.
+    end undone
+  stage
+
+scene RR-S05 at dev "Look in on the workshop"
+  @needs RR-DONE
+  @goal Look in on the workshop before the end of the day.
+  if RR-O01
+    > There is a card on the tool shelf now, two lines long, with two names on it. Next to it is a sheet headed REPAIR: KETTLE, and before anything else on it, in Dev's writing: WHO ELSE?
+  else
+    > The manual is open on the bench with a new card taped inside the cover. On the next repair sheet he has left a space beside his own name, and drawn a box around it so that nobody can miss it.
+  Dev [RR-L011]: Do not put "anonymous genius" on it. They gave us a handle.
+  Dev [RR-L012]: And leave the interface credit. I did make the bloody interface.
+
+scene RR-END at cot "Turn in"
+  @needs RR-S05
+  @goal Get some sleep.
+  > There is a label on your bed. It says BED. You leave it on.
+  next
+
+scene RR-X1 at min "Ask Min about the envelope"
+  @needs RR-S01
+  @optional
+  Min: NM-14. It's a route label. Something in between picked this up, put it in a new envelope, and sent it on.
+  You: So who sent it?
+  Min: That's two questions, sorry. Who wrote it is in the letter. What forwarded it is on the envelope, and I don't have a "who" for that one.
+  if SW-O02
+    > She writes NM-14 under UNKNOWN on the notice by the receiver.
+  else
+    > She writes NM-14 on the back of her hand, and then, after a moment, on paper.
+
+scene RR-C2 at jo "Talk to Jo"
+  @chat
+  Jo: He's labelled my tea. It says TEA. I can't fault the work.
+
+scene RR-C3 at kit "Talk to Kit"
+  @chat
+  Kit: I used to have a band. Well. Half a band. I'm told the other half was the good half, mostly by the other half.
+
+scene RR-C4 at ren "Talk to Ren"
+  @chat
+  Ren: Dev will argue with you about everything except the thing. If he goes quiet, that's the thing.
+
+scene RR-C5 at ivo "Talk to Ivo"
+  @chat
+  Ivo: In my old job a read receipt meant somebody could be blamed. I turned mine off. I was thought to be difficult.
+
+scene RR-C6 at dev "Talk to Dev"
+  @chat
+  Dev: That kettle is not broken. It is making a point.

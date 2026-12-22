@@ -1,0 +1,181 @@
+# Episode 6. IDs come from docs/design/episodes/line-of-sight/script.md and season-01-transition-scenes.md (ST).
+episode LS 6 Line of sight
+  card: Two people walked along a wire and came back.
+
+cast ivo radio-seat if !LS-S01
+cast ivo counter if LS-S01
+cast ren radio-stand if !LS-S01
+cast ren map-stand if LS-S01
+cast min radio-west if !LS-S02
+cast min terminals if LS-S02
+cast jo sofa-a
+cast dev bench
+cast kit repair
+
+source LS-T01 The crew's report
+  tag: Recorded radio report | from the trial crew | they allow a technical summary, not anyone's travel history
+  Crew operator (recorded): Both crossings used the same marked service run. We kept contact at the two staffed endpoints. We have not tried the broken junction or anything beyond it.
+  limit: Two crossings of one run. Not a way of travelling.
+
+source LS-D01 The crew's survey
+  tag: Encoded diagram, with description | made by the same crew
+  image: survey
+  > One unbroken service run between two staffed endpoints.
+  > A physical gap, marked separately.
+  > Beyond the gap, the line is dotted, and then it is not drawn.
+  limit: The distances are local estimates. They are not coordinates between refuges.
+
+compare LS-E01 LS-T01 LS-D01
+  ask: Two crossings along the wire, both safe. What have the crew shown?
+  - That following a cable gets you home. => Nobody went home. They went between two places with people standing at both of them.
+  + That one unbroken run held, twice, with someone at each end. => It is in the report and in the diagram. It is a small thing, and it is true.
+  - That the paths have stopped changing. => They have not tested the paths. They tested a run.
+  ask: What belongs in the first sentence?
+  - The number of crossings. => Two. People will read "two" and hear "always".
+  + The gap. => It is where the crew stopped. It is also where anybody would stop checking and start hoping.
+  shows: One continuous run was followed twice between staffed ends. There is a known break, and nobody has crossed it.
+  open: Whether it holds anywhere else, how to trace what is underground, and whether anyone's old home can be reached.
+
+outcome LS-O01 Publish the technical summary
+  act: The crew's summary goes to the repair bulletin channel, with the gap in the first sentence.
+  to: Everyone connected to the repair bulletin
+  sends: The two trials, the two staffed ends, and the break. Approved by the crew.
+  outside: This leaves the house. Sable's own account is not part of it, and nobody is being asked to make a trip.
+
+outcome LS-O02 Publish it with Sable's warning
+  act: The crew's summary goes to the repair bulletin channel, together with a warning in Sable's words.
+  to: Everyone connected to the repair bulletin
+  sends: The two trials and the break, approved by the crew. And, approved by Sable: "I came through unharmed and could not get back."
+  outside: This leaves the house. No old address, and no invitation to find her a route.
+
+scene ST-S06 at ivo "Watch the chess"
+  @goal Ivo is playing chess with somebody who isn't here.
+  > A real board, and a voice.
+  Sable (radio) [ST-L050]: Describe the square.
+  Ivo [ST-L051]: White bishop, black square.
+  Sable (radio) [ST-L052]: It cannot have got there.
+  Ivo [ST-L053]: I think we are on different boards.
+  Sable (radio) [ST-L054]: Everyone is. Start again from the corner.
+  if SB-O01
+    Sable (radio) [ST-L055]: Your new opening reached us. Tell Kit we heard the credit line.
+
+scene LS-S00 at receiver "Say hello to Sable"
+  @needs ST-S06
+  @goal Say hello to Sable. She carries messages, when there is anywhere to carry them.
+  Sable (radio) [LS-L001]: I have lost a bishop and possibly my entire kitchen.
+  Ren [LS-L002]: In the game?
+  Sable (radio) [LS-L003]: The bishop, yes.
+  > Ren looks at the set for a moment longer than the joke needs.
+
+scene LS-S01 at receiver "Open the crew's report"
+  @needs LS-S00
+  @goal A crew has walked along a wire and come back. Read what they sent.
+  Sable (radio): There's a crew over here who followed a service run. Two crossings. They want it checked before it goes in the bulletin.
+  if SW-O02
+    Sable (radio): They asked for your table because you keep three columns on everything.
+  else
+    Sable (radio): They asked for your table because you say so when you don't know.
+  source LS-T01
+  source LS-D01
+  Ren: People are going to want this to be more than it is.
+  Sable (radio): People already do. I've had four calls.
+
+scene LS-S02 at reader "Compare the report and the survey"
+  @needs LS-T01 & LS-D01
+  @goal Check the crew's report against their survey.
+  compare LS-E01
+  > You take the house line back to Sable.
+  You [LS-L004]: The crew stopped at the break. Your line ended at a break too.
+  Sable (radio) [LS-L005]: Do not turn that into directions.
+  You [LS-L006]: It is a limit we should put on their report.
+  Sable (radio) [LS-L007]: Then put it in the first sentence.
+
+scene LS-S03 at receiver "Ask Sable if she would like to talk"
+  @needs LS-E01 & !LS-DONE
+  @optional
+  @goal Sable has moved to a private channel. She has not asked for anything.
+  > The desk is empty. You close the door, and tell her that you have.
+  ? Would you like to talk about it?
+  + I've got a while.
+  + Not now.
+    end undone
+  Sable (private channel) [LS-C01]: I turned around at the gap. The building behind me was not mine. I could still walk. Everyone keeps telling me how lucky I was.
+  note LS-C01 Sable at the gap | Private. Sable told you, on her own channel. | "I turned around at the gap. The building behind me was not mine. I could still walk. Everyone keeps telling me how lucky I was."
+  Sable (private channel): Is Ren there? I don't mind if it's Ren.
+  ?
+  + I'll ask them in.
+    set LS-REN
+    > Ren comes in, sits on the floor with their back to the cabinet, and says hello so that she knows.
+  + Would you rather it was just us?
+    Sable (private channel): Yes, all right. That's easier.
+  Sable (private channel) [LS-L008]: Nothing happened to me, they say. As if where you are is nothing.
+  if LS-REN
+    Ren [LS-L009]: What would you like the report to say?
+  else
+    You: What would you like the report to say?
+  Sable (private channel) [LS-L010]: That a person can arrive safely and still lose the way back.
+
+scene LS-S04 at receiver "Settle what goes in the bulletin"
+  @needs LS-E01 & !LS-DONE
+  @goal The bulletin wants the crew's report. Ask Sable and the crew what goes in it.
+  Crew operator (radio): We're happy with "two crossings, one break". Put the break first.
+  :choose
+  ?
+  + [LS-Q01-A] Publish only the bounded technical summary
+    Sable (radio) [LS-Q01-A]: Use the crew's trials. My story stays here. Mark the gap.
+    outcome LS-O01 else choose
+    ~ transmit | The bulletin channel opens. The first word you send is "Gap".
+  + [LS-Q01-B] Add Sable's approved warning to the summary
+    Sable (radio) [LS-Q01-B]: You can say I came through unharmed and could not get back. No old address. No invitation to find me a route.
+    outcome LS-O02 else choose
+    ~ transmit | The bulletin channel opens. You read the crew's part. Then you read her sentence, and leave the key down one second too long.
+  + [LS-Q01-C] Leave this open for now.
+    You [LS-Q01-C]: We can come back to it.
+    end undone
+  stage
+
+scene LS-S05 at ren "Look at the map with Ren"
+  @needs LS-DONE
+  @goal Ren is changing something on the map in the archive.
+  > One of the guessed distances has been rubbed out. In its place there is a solid line, two small circles, and a space.
+  if LS-O02
+    > Under the space, in Ren's handwriting: CAME THROUGH UNHARMED. COULD NOT GET BACK. Ren has crossed SAFE ARRIVALS off the top of the page, and has not decided what to call it instead.
+  else
+    > Nothing is written in the space. Ren has drawn its edges very carefully, so that it cannot be mistaken for paper.
+  > The set on the shelf is on. Sable has been listening to the pencil.
+  Sable (radio) [LS-L011]: I will help mark what people actually saw.
+  You [LS-L012]: Are you volunteering for another crossing?
+  Sable (radio) [LS-L013]: No. I am volunteering for a pencil.
+
+scene LS-END at cot "Turn in"
+  @needs LS-S05
+  @goal Get some sleep.
+  > The bed is exactly where you left it. You had not thought of that as something a bed could fail to be.
+  next
+
+scene LS-C2 at jo "Talk to Jo"
+  @chat
+  Jo: You can come in unhurt and still be hurt. Ask anyone in this kitchen. Don't, though.
+
+scene LS-C3 at dev "Talk to Dev"
+  @chat
+  Dev: A cable is two ends and a promise. I have seen what people do to the middle.
+
+scene LS-C4 at kit "Talk to Kit"
+  @chat
+  if SB-O01
+    Kit: She heard the credit line. All that way, and she heard the credit line.
+  else
+    Kit: I might ask Sable to listen to something. Not yet. I'm just saying the word "might" in a room.
+
+scene LS-C5 at min "Talk to Min"
+  @chat
+  Min: The wired cabinets, the wired crossing. I've got two dots and I'm not allowed to draw a line through them. I made that rule. I hate that rule.
+
+scene LS-C6 at ren "Talk to Ren"
+  @chat
+  Ren: I tell everybody to stay where they can see the building. One good wire doesn't change that. I'd like it to.
+
+scene LS-C7 at ivo "Talk to Ivo"
+  @chat
+  Ivo: She has taken my queen from a different board. I am fairly sure that isn't allowed. I'm enjoying it a great deal.

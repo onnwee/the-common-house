@@ -1,30 +1,34 @@
 using System;
+using CommonHouse.Interface;
 using UnityEngine;
 
 namespace CommonHouse.Interaction
 {
-    /// <summary>Shared temporary IMGUI scale, panel, and keyboard-scroll behavior for essential case text.</summary>
+    /// <summary>Shared IMGUI scale, panel, and keyboard-scroll behavior for essential case text.</summary>
     public static class CaseUi
     {
         public const float MinimumTextScale = 1f;
         public const float MaximumTextScale = 1.5f;
-        private static float textScale = MinimumTextScale;
         private static int lastScaleFrame = -1;
         private static int lastScrollFrame = -1;
         public static float TextScale
         {
-            get => textScale;
-            set => textScale = Mathf.Clamp(value, MinimumTextScale, MaximumTextScale);
+            get => GameSettings.TextScale;
+            set => GameSettings.TextScale = value;
         }
+
+        // Automated runs lay out text for a fixed 720-line window whatever the host screen is.
+        private static float ScreenScale => GameSettings.Automated ? 1f : Mathf.Max(1f, Screen.height / 720f);
+        private static int FontSize => Mathf.RoundToInt(16f * TextScale * ScreenScale);
 
         public static GUIStyle WrappedLabel()
         {
             return CreateWrappedStyle(GUI.skin.label);
         }
 
-        public static GUIStyle CreateWrappedStyle(GUIStyle baseStyle) => new GUIStyle(baseStyle) { wordWrap = true, fontSize = Mathf.RoundToInt(16f * TextScale) };
+        public static GUIStyle CreateWrappedStyle(GUIStyle baseStyle) => new GUIStyle(baseStyle) { wordWrap = true, font = GameUi.Font(Face.Body), fontSize = FontSize };
 
-        public static GUIStyle Label() => new GUIStyle(GUI.skin.label) { fontSize = Mathf.RoundToInt(16f * TextScale) };
+        public static GUIStyle Label() => new GUIStyle(GUI.skin.label) { font = GameUi.Font(Face.Body), fontSize = FontSize };
 
         public static Rect Panel(float x = .08f, float y = .08f, float width = .84f, float height = .84f)
         {
@@ -40,10 +44,7 @@ namespace CommonHouse.Interaction
 
         public static void DrawOpaquePanel(Rect panel, string title = null)
         {
-            var previous = GUI.color;
-            GUI.color = new Color(.04f, .05f, .08f, 1f);
-            GUI.DrawTexture(panel, Texture2D.whiteTexture);
-            GUI.color = previous;
+            GameUi.Panel(panel, GameUi.Teal, 1f);
             if (title != null) GUI.Label(new Rect(panel.x + 12f, panel.y + 8f, panel.width - 24f, 28f), title, Label());
         }
 

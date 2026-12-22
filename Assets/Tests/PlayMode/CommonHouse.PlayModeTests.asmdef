@@ -18,6 +18,11 @@
     "CommonHouse.Aftermath",
     "CommonHouse.Hints",
     "CommonHouse.Persistence",
-    "CommonHouse.Intro"
+    "CommonHouse.Intro",
+    "CommonHouse.Story",
+    "CommonHouse.Interface",
+    "CommonHouse.Audio",
+    "CommonHouse.Shell",
+    "CommonHouse.House"
   ]
 }

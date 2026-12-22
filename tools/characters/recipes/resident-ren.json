@@ -1,0 +1,29 @@
+{
+  "id": "resident-ren",
+  "note": "Ren (they/them), the calm host of the house. The design is provisional.",
+  "phenotype": {
+    "gender": 0.5,
+    "age": 0.6,
+    "muscle": 0.45,
+    "weight": 0.5,
+    "proportions": 0.55,
+    "height": 0.55,
+    "race": {
+      "african": 0.1,
+      "asian": 0.35,
+      "caucasian": 0.55
+    }
+  },
+  "skin": "cutoff3d_indian_female_enhanced/cutoff3d_indian_female_enhanced.mhmat",
+  "eyes": "high-poly/high-poly.mhclo",
+  "eyebrows": "eyebrow004/eyebrow004.mhclo",
+  "eyelashes": "eyelashes01/eyelashes01.mhclo",
+  "teeth": "teeth_base/teeth_base.mhclo",
+  "tongue": "tongue01/tongue01.mhclo",
+  "hair": "short03/short03.mhclo",
+  "clothes": [
+    "male_casualsuit01/male_casualsuit01.mhclo",
+    "shoes02/shoes02.mhclo"
+  ],
+  "rig": "game_engine"
+}
