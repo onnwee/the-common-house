@@ -23,7 +23,7 @@ using UnityEngine.SceneManagement;
 
 namespace CommonHouse.Editor
 {
-    /// <summary>Creates the Case 01 outpost from primitives, with CC0 materials and props, temporary lighting, and the D-24 retro look.</summary>
+    /// <summary>Creates the Case 01 outpost from primitives, with CC0 materials and props, and the game's look (D-44).</summary>
     public static class OutpostSceneGenerator
     {
         private const float WallHeight = 3f;
@@ -52,17 +52,13 @@ namespace CommonHouse.Editor
             CreateCamera(root.transform);
             Furnish(root.transform);
             OfficeComplex.Build(root.transform);
-            // The chosen look (D-24) is applied last, over the realistic materials and props.
+            // The retro look makes the low-poly models and small textures; real light then replaces the rest of it.
             RetroLook.Configure();
+            RealLook.Configure();
             RetroLook.Apply(root.transform);
-            // The larger office shell needs a longer fog range, retaining the same retro haze treatment.
-            var lighting = root.GetComponentInChildren<CommonHouse.Look.RetroLighting>();
-            lighting.fogStart = 10f;
-            lighting.fogEnd = 85f;
-            lighting.fogColor = new Color(0.23f, 0.27f, 0.30f);
-            var cameraData = root.GetComponentInChildren<Camera>().GetComponent<HDAdditionalCameraData>();
-            cameraData.clearColorMode = HDAdditionalCameraData.ClearColorMode.Color;
-            cameraData.backgroundColorHDR = new Color(0.07f, 0.11f, 0.16f);
+            RealLook.RestoreProps(root.transform);
+            PlaceResidents(root.transform);
+            RealLook.Apply(root.transform, root.GetComponentInChildren<Camera>());
             if (!EditorSceneManager.SaveScene(scene, OutpostLayout.ScenePath))
                 throw new InvalidOperationException("Could not save the outpost blockout scene.");
             EditorBuildSettings.scenes = EditorBuildSettings.scenes
@@ -70,6 +66,7 @@ namespace CommonHouse.Editor
                 .Append(new EditorBuildSettingsScene(OutpostLayout.ScenePath, true))
                 .ToArray();
             AssetDatabase.SaveAssets();
+            RealLook.Bake(root.transform, "Outpost");
         }
 
         /// <summary>The three original rooms: floors, ceilings, walls, and doorways, without furniture or story.</summary>
@@ -168,11 +165,52 @@ namespace CommonHouse.Editor
             Place("metal_stool_01", 10.8f, 0f, 2.6f, south);
             Place("mounted_fluorescent_lights", 9.5f, WallHeight - 0.035f, 0f, north);
 
+            // Where Ivo and Ren sit down between conversations; see PlaceResidents.
+            Place("painted_wooden_chair_01", IvoSeat.x, 0f, IvoSeat.z, south);
+            Place("painted_wooden_chair_01", RenSeat.x, 0f, RenSeat.z, south);
+
             foreach (var name in ReplacedPlaceholders)
             {
                 var placeholder = root.GetComponentsInChildren<Transform>(true).SingleOrDefault(item => item.name == name)
                                   ?? throw new InvalidOperationException("Missing placeholder " + name);
                 placeholder.GetComponent<MeshRenderer>().enabled = false;
+            }
+        }
+
+        private static readonly Vector3 IvoSeat = new Vector3(-1f, 0f, 2f), RenSeat = new Vector3(12.4f, 0f, 2.5f);
+
+        private static readonly (string Capsule, string Character, string Idle, Vector3 Seat, float StandingSeconds)[] Residents =
+        {
+            ("IvoConversation", "resident-ivo", "breathing-idle", IvoSeat, 20f),
+            ("RenPrivateConversation", "resident-ren", "neutral-idle", RenSeat, 32f),
+        };
+
+        /// <summary>
+        /// Stands the season's Ivo and Ren at their capsules. The capsules keep their colliders and
+        /// dialogue targets; only their meshes are hidden.
+        /// </summary>
+        private static void PlaceResidents(Transform root)
+        {
+            var holder = new GameObject("Residents").transform;
+            holder.SetParent(root, false);
+            var animation = ResidentAnimation.Build() ?? throw new InvalidOperationException("No resident animations have been imported.");
+            var dialogue = root.GetComponentInChildren<DialoguePresenter>();
+            var modal = root.GetComponentInChildren<ModalInputCoordinator>();
+            foreach (var (capsuleName, character, idle, seat, standingSeconds) in Residents)
+            {
+                var capsule = root.Find(capsuleName);
+                capsule.GetComponent<MeshRenderer>().enabled = false;
+                var resident = (GameObject)PrefabUtility.InstantiatePrefab(CharacterAssets.Prepare(character), holder);
+                resident.name = "Resident " + character + " at " + capsuleName;
+                // MPFB characters face +Z; turn them to face into the room.
+                resident.transform.SetPositionAndRotation(new Vector3(capsule.position.x, 0f, capsule.position.z), Quaternion.Euler(0f, 180f, 0f));
+                var animator = resident.GetComponent<Animator>();
+                animator.runtimeAnimatorController = ResidentAnimation.ForResident(animation, character, idle);
+                animator.applyRootMotion = false;
+                resident.AddComponent<ResidentMotion>().Configure(dialogue, modal, capsule, capsule.GetComponent<ResidentDialogueTarget>().ResidentId, seat, standingSeconds);
+                foreach (var renderer in resident.GetComponentsInChildren<SkinnedMeshRenderer>())
+                    // Sitting and walking leave the imported bounds.
+                    renderer.updateWhenOffscreen = true;
             }
         }
 

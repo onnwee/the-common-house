@@ -82,7 +82,7 @@ namespace CommonHouse.Tests
         }
 
         [Test]
-        public void OriginalPropKitAndOfficeShellUseTheChosenRetroMaterials()
+        public void OriginalPropKitAndOfficeShellUseTheChosenMaterials()
         {
             var conversion = layout.transform.Find("OfficeConversion");
             var names = conversion.GetComponentsInChildren<Transform>().Select(item => item.name).ToArray();
@@ -90,7 +90,7 @@ namespace CommonHouse.Tests
                 Assert.That(names, Does.Contain(name));
             foreach (var renderer in conversion.GetComponentsInChildren<Renderer>())
             foreach (var material in renderer.sharedMaterials)
-                Assert.That(material.shader.name, Is.EqualTo("CommonHouse/Retro"), renderer.name);
+                Assert.That(material.shader.name, Is.EqualTo("HDRP/Lit"), renderer.name);
             var shell = layout.transform.Find("OfficeExteriorMassing");
             Assert.That(shell, Is.Not.Null);
             Assert.That(shell.GetComponentsInChildren<Transform>().Count(item => item.name == "Pale masonry wing"), Is.EqualTo(2));

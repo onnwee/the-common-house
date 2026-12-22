@@ -1,16 +1,17 @@
 # How the game is drawn
 
-There are two looks. The season's house and title screen use [real light](#the-seasons-look)
-(D-44). Case 01 and the older scenes use [the retro look](#the-retro-look) (D-24).
+The whole game, which is the title screen, the house and Case 01, uses [real light](#the-games-look)
+(D-44). The older scenes that are not in the game keep [the retro look](#the-retro-look) (D-24).
 
-## The season's look
+## The game's look
 
 [D-44](../design/decisions-and-open-questions.md) keeps the simple low-poly rooms and their small
 square-edged textures, lights them with real lamps, and puts detailed people in them.
 
 [Verification](../verification/real-light.md) has pictures and frame rates.
 
-`HouseSceneGenerator` builds each scene and runs `RetroLook` for the low-poly models. Then
+`HouseSceneGenerator` and `OutpostSceneGenerator` build the scenes and run `RetroLook` for the low-poly
+models and small textures. Then
 `CommonHouse.Editor.RealLook` replaces everything that stood in for light:
 
 | Part | What it does |
@@ -20,16 +21,17 @@ square-edged textures, lights them with real lamps, and puts detailed people in 
 | Residents | The detailed characters in `Art/Characters/resident-*`; see [characters](characters.md). |
 | Lamps | Every lamp casts shadows. Colours are 40% closer to white than in the retro look, because skin turns orange otherwise. |
 | Faces | A weak light beside the player's head reaches only the residents, so that somebody with a lamp behind them still has a face. |
-| Bounced light | Worked out once, when the scene is generated, and stored in light probes half a metre apart (`Art/RealLight/HouseProbes*`). Outside the rooms, the sky's light is used. |
+| Bounced light | Worked out once, when the scene is generated, and stored in light probes half a metre apart (`HouseProbes*` and `OutpostProbes*` in `Art/RealLight/`). Outside the rooms, the sky's light is used. |
 | Frame | At most 1080 lines, scaled up by HDRP's temporal upscaler, with thin haze and a little bloom. |
 
-Regenerate both scenes with:
+Regenerate the house and the title screen, or Case 01, with:
 
 ```sh
 python3 scripts/run_editor_method.py CommonHouse.Editor.HouseSceneGenerator.Generate --copy-back
+python3 scripts/build_outpost.py
 ```
 
-It needs a graphics card. **After moving a lamp, wall or piece of furniture, generate again**, or the
+Both need a graphics card. **After moving a lamp, wall or piece of furniture, generate again**, or the
 bounced light will belong to the old room.
 
 ### What keeps it fast
@@ -52,18 +54,21 @@ Measured on the development laptop (RTX 3050 Ti, 2560×1440); times are for the 
   Unity asks for an OpenCL driver.
 - `Bake` describes the objects to Unity in very small textures. With the usual size, the thousand objects
   in the house filled the graphics card and crashed the Editor.
-- Pictures for review: `CommonHouse.Editor.HouseEvidence.Capture`.
+- Orange spots on the walls mean too few rays for each probe; `Bake` uses eight times Unity's usual number.
+- Pictures for review: `CommonHouse.Editor.HouseEvidence.Capture` for the house and
+  `python3 scripts/capture_outpost.py` for Case 01.
 
 ## The retro look
 
-The outpost is drawn in the look chosen in [D-24](../design/decisions-and-open-questions.md):
-models and graphics after late-1990s and early-2000s console games (GTA 3, Silent Hill,
+Case 01 was drawn in this look until D-44. It is still the first step for every scene, and the older
+scenes, such as `IntroOpening` and the asset reviews, stop there. It was chosen in
+[D-24](../design/decisions-and-open-questions.md): models and graphics after late-1990s and early-2000s console games (GTA 3, Silent Hill,
 GoldenEye 007, Mission: Impossible 64, Resident Evil, Mizzurna Falls, System Shock). The base is
 PS1-style surfaces, with a PS2-era treatment over them. Gameplay, the first-person camera, and tone
 are unchanged. The experiments that led here are on the `experiment/*` branches and in
 `docs/experiments/` there.
 
-### Regenerating the outpost
+### Regenerating Case 01
 
 ```sh
 python3 scripts/characters.py setup   # once: pinned Blender, used for decimation
@@ -77,14 +82,13 @@ disposable copy, copies the result back, strips Unity's trailing whitespace, and
 FBX export embeds a timestamp. Rebuilding unchanged models would only add churn.
 
 The generator first builds the realistic outpost (CC0 materials, props, lights). Then
-`CommonHouse.Editor.RetroLook` converts it:
+`CommonHouse.Editor.RetroLook` converts it as below, before `RealLook` replaces the light:
 
 | Part | What it does |
 |---|---|
 | Surfaces | Every material becomes a `CommonHouse/Retro` material. The shader lights and fogs each vertex and samples small textures without filtering. Geometry is not snapped to a pixel grid, and textures use ordinary perspective correction. |
 | Textures | Each colour map is area-averaged to 64 px (`Art/Retro/Textures/`). Walls, floors, and ceilings repeat every 1.6 m. |
 | Props | Each Poly Haven prop is swapped for its decimated model, lined up with the original's bounds. The chalkboard and pendant lamp keep their original meshes, because decimation broke them. |
-| Residents | Low-poly placeholder characters from `scripts/characters.py retro` stand at Ivo's and Ren's positions. The capsules keep their colliders and dialogue targets. See [characters](characters.md#retro-characters). |
 | Lighting | `RetroLighting` passes the scene's point lights, ambient colour, and fog (5–22 m, brownish grey) to the shader. Shadows are off. |
 | Frame | `RetroScreen` on the player camera renders 448 lines through HDRP dynamic resolution, scaled up with Catmull-Rom. Then `HazeFilter` (glow, warm tint, lifted blacks) and `ColorDepth` (6 bits per channel, light ordered dither) run. |
 

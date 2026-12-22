@@ -3757,14 +3757,14 @@
       "path": "Assets/CommonHouse/Art/RealLight/HouseProbes-Default.CellData.bytes",
       "kind": "generated",
       "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "b1260afa4a21f6becd4140cf09d22cbcd56a31c1fff516c943aad426fe0db6fd",
+      "sha256": "64b22c7e79fe6f81d08419545b175106589499cd6bf5a394913bc6d7bb0c2aa6",
       "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
     },
     {
       "path": "Assets/CommonHouse/Art/RealLight/HouseProbes-Default.CellOptionalData.bytes",
       "kind": "generated",
       "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "6f72129c24b78172d727c3510ed315c4ea6682ec6be7dcc59b00444b361c0064",
+      "sha256": "9c3b373c06c15ccbfdc0f358455e3f4972f48606a73f8787d714b2f082c9276e",
       "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
     },
     {
@@ -3778,15 +3778,50 @@
       "path": "Assets/CommonHouse/Art/RealLight/HouseProbes.CellSharedData.bytes",
       "kind": "generated",
       "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "ffee37930f18df5612ba86fa5c7e7992f028b71bce5494d3ce55c66bac1ded27",
+      "sha256": "23176558752154765f77a54e7260414629ea77795b418f387c5ad915acdcdd4e",
       "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
     },
     {
       "path": "Assets/CommonHouse/Art/RealLight/HouseProbes.CellSupportData.bytes",
       "kind": "generated",
       "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "b2f27a500d5909e9b76aff68e5e6b57f903903f230d728a5a46fa194cabe7d47",
+      "sha256": "f030cb7c058e5d0aa21170f948a21ac67b1508bf764906ab51a4bd4b37070e92",
       "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/OutpostProbes-Default.CellData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "01a321625d3f93b4496d06b7b758d046737b98e624e6e2f2462c0e5c9ec19ef4",
+      "changes": "Bounced light of Case 01, baked into light probes by Unity 6000.4.10f1 when OutpostSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/OutpostProbes-Default.CellOptionalData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "1513bb89b6bb00c628f6639337caca15c8fa5990034cb1cb93e9e043f093577c",
+      "changes": "Bounced light of Case 01, baked into light probes by Unity 6000.4.10f1 when OutpostSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/OutpostProbes.CellBricksData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "4f11c68e5676f70c10ce2914dce5dfea334d8d8e681b5be8a9513b7d931f8ae5",
+      "changes": "Bounced light of Case 01, baked into light probes by Unity 6000.4.10f1 when OutpostSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/OutpostProbes.CellSharedData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "5b89178b8276c6a567fea34ecf68d6a785d840b56b72538004921ccf4a5d6284",
+      "changes": "Bounced light of Case 01, baked into light probes by Unity 6000.4.10f1 when OutpostSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/OutpostProbes.CellSupportData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "47cc0b4eac09e830fda6ee0f1e2d066db32f29f1396412f78beaac8a9c5b052e",
+      "changes": "Bounced light of Case 01, baked into light probes by Unity 6000.4.10f1 when OutpostSceneGenerator builds the scene."
     }
   ]
 }

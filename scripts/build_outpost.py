@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate the outpost scene with the D-24 look and record provenance for generated assets.
+"""Regenerate the Case 01 outpost scene with the game's look and record provenance for generated assets.
 
     python3 scripts/build_outpost.py [--redecimate]
 

@@ -57,7 +57,7 @@ def main(argv=None):
     parser.add_argument("--target", choices=["local"], required=True)
     parser.add_argument("--smoke", action="store_true", help="Launch the actual Linux player using the explicit disposable R2 route.")
     parser.add_argument("--editor")
-    parser.add_argument("--timeout", type=int, default=300)
+    parser.add_argument("--timeout", type=int, default=1800)
     args = parser.parse_args(argv)
     if args.timeout <= 0:
         parser.error("Provide a positive timeout")

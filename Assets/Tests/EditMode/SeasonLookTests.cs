@@ -9,14 +9,16 @@ using UnityEngine.Rendering.HighDefinition;
 
 namespace CommonHouse.Tests
 {
-    /// <summary>The season's scenes use the look of decision D-44, with nothing of the retro one left in them.</summary>
+    /// <summary>The season's scenes and Case 01 use the look of decision D-44, with nothing of the retro one left in them.</summary>
     public sealed class SeasonLookTests
     {
         private const string House = "Assets/CommonHouse/Scenes/House.unity";
         private const string Title = "Assets/CommonHouse/Scenes/Title.unity";
+        private const string CaseFile = "Assets/CommonHouse/Scenes/OutpostBlockout.unity";
 
         [TestCase(House)]
         [TestCase(Title)]
+        [TestCase(CaseFile)]
         public void SceneIsDrawnWithRealLight(string path)
         {
             EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
@@ -31,10 +33,11 @@ namespace CommonHouse.Tests
         }
 
         /// <summary>The light that keeps faces readable must not brighten the wall behind them.</summary>
-        [Test]
-        public void FaceLightReachesOnlyPeople()
+        [TestCase(House)]
+        [TestCase(CaseFile)]
+        public void FaceLightReachesOnlyPeople(string path)
         {
-            EditorSceneManager.OpenScene(House, OpenSceneMode.Single);
+            EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
             var layers = (uint)GameObject.Find("Face light").GetComponent<HDAdditionalLightData>().lightlayersMask;
             var people = GameObject.Find("Residents").GetComponentsInChildren<Renderer>(true);
             var lit = Object.FindObjectsByType<Renderer>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(item => (item.renderingLayerMask & layers) != 0);
@@ -42,13 +45,14 @@ namespace CommonHouse.Tests
             Assert.That(lit, Is.EquivalentTo(people));
         }
 
-        [Test]
-        public void HouseHasItsBouncedLight()
+        [TestCase(House)]
+        [TestCase(CaseFile)]
+        public void SceneHasItsBouncedLight(string path)
         {
-            EditorSceneManager.OpenScene(House, OpenSceneMode.Single);
+            EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
             var baked = Object.FindObjectsByType<ProbeVolumePerSceneData>(FindObjectsInactive.Include, FindObjectsSortMode.None).Single().bakingSet;
             Assert.That(baked.HasBakedData(), Is.True);
-            Assert.That(baked.sceneGUIDs, Does.Contain(AssetDatabase.AssetPathToGUID(House)));
+            Assert.That(baked.sceneGUIDs, Does.Contain(AssetDatabase.AssetPathToGUID(path)));
         }
     }
 }

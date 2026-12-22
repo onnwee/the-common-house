@@ -40,7 +40,7 @@ namespace CommonHouse.Tests
         }
 
         [Test]
-        public void PrintsAreDistinctRetroAssetsWithoutCaseBehavior()
+        public void PrintsAreDistinctPixelAssetsWithoutCaseBehavior()
         {
             var textures = new System.Collections.Generic.HashSet<Texture>();
             foreach (var id in new[] { "patch-share", "keep-listening", "use-pass" })
@@ -48,8 +48,8 @@ namespace CommonHouse.Tests
                 var print = dressing.Find("Original print: " + id);
                 Assert.That(print, Is.Not.Null);
                 var material = print.Find("Printed paper").GetComponent<Renderer>().sharedMaterial;
-                Assert.That(material.shader.name, Is.EqualTo("CommonHouse/Retro"));
-                var texture = material.GetTexture("_MainTex");
+                Assert.That(material.shader.name, Is.EqualTo("HDRP/Lit"));
+                var texture = material.GetTexture("_BaseColorMap");
                 Assert.That(texture.width, Is.EqualTo(128));
                 Assert.That(texture.height, Is.EqualTo(192));
                 Assert.That(texture.filterMode, Is.EqualTo(FilterMode.Point));

@@ -12,7 +12,7 @@ tags:
 
 # Art Audio and UX Direction
 
-[Project home](README.md) · Creative direction and proposed treatments. D-24 in the [decision register](decisions-and-open-questions.md) owns the confirmed console-era rendering direction. The initial procedural studies remain in [Style Board v0.1](style-board.md).
+[Project home](README.md) · Creative direction and proposed treatments. D-24 and D-44 in the [decision register](decisions-and-open-questions.md) own the confirmed rendering direction: low-poly rooms with real light. The initial procedural studies remain in [Style Board v0.1](style-board.md).
 
 ## Visual premise
 

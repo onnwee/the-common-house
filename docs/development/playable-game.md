@@ -98,8 +98,8 @@ judge whether it is clear, frightening or fun.
 
 ## Frame times
 
-The same command with `--common-house-smoke=frames` measures how fast the build draws the house. With no
-frame limit, `HouseFrames` looks once all the way round from six places with people in them. It writes
+The same command with `--common-house-smoke=frames` measures how fast the build draws the house and
+Case 01. With no frame limit, `HouseFrames` looks once all the way round from nine places with people in them. It writes
 `frames/frames.txt` and a picture of each place. Times for the graphics card alone (`card-ms`) appear only
 in a build made with **Frame Timing Stats** on in the player settings, which is off here. Other programs
 running at the same time make the results slower.

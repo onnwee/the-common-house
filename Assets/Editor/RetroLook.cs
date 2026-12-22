@@ -65,7 +65,7 @@ namespace CommonHouse.Editor
 
         /// <summary>
         /// Converts a generated scene below <paramref name="root"/> to the look. The Case 01 outpost also
-        /// gets its two residents and the record of texture sources; other scenes place their own people.
+        /// writes the record of texture sources. Scenes place their own people afterwards.
         /// </summary>
         public static void Apply(Transform root, bool outpost = true)
         {
@@ -76,7 +76,6 @@ namespace CommonHouse.Editor
             var sources = new SourceList();
 
             ReplaceProps(root, shader, variants, sources);
-            if (outpost) PlaceResidents(root, shader);
             foreach (var renderer in root.GetComponentsInChildren<Renderer>(true))
             {
                 renderer.shadowCastingMode = ShadowCastingMode.Off;
@@ -98,47 +97,6 @@ namespace CommonHouse.Editor
 
             if (outpost) File.WriteAllText(SourcesPath, JsonUtility.ToJson(sources, true) + "\n");
             AssetDatabase.SaveAssets();
-        }
-
-        // Placeholder residents: pipeline test characters, not resident designs.
-        private static readonly (string Capsule, string Character, string Idle)[] Residents =
-        {
-            ("IvoConversation", "test-resident-01", "breathing-idle"),
-            ("RenPrivateConversation", "test-resident-02", "neutral-idle"),
-        };
-
-        /// <summary>
-        /// Stands a low-poly character (see scripts/characters.py retro) at each resident capsule.
-        /// The capsules keep their colliders and dialogue targets; only their meshes are hidden.
-        /// </summary>
-        private static void PlaceResidents(Transform root, Shader shader)
-        {
-            var animation = ResidentAnimation.Build();
-            foreach (var (capsuleName, character, idle) in Residents)
-            {
-                var model = RetroCharacter(character, shader);
-                if (model == null) continue;
-                var capsule = root.GetComponentsInChildren<Transform>(true).Single(item => item.name == capsuleName);
-                capsule.GetComponent<MeshRenderer>().enabled = false;
-                var resident = (GameObject)PrefabUtility.InstantiatePrefab(model, capsule.parent);
-                resident.name = "Resident " + character + " at " + capsuleName;
-                // MPFB characters face +Z; turn them to face into the room.
-                resident.transform.SetPositionAndRotation(new Vector3(capsule.position.x, 0f, capsule.position.z), Quaternion.Euler(0f, 180f, 0f));
-                var animator = resident.GetComponent<Animator>();
-                if (animation != null && animator != null)
-                {
-                    animator.runtimeAnimatorController = ResidentAnimation.ForResident(animation, character, idle);
-                    animator.applyRootMotion = false;
-                    var target = capsule.GetComponent<CommonHouse.Dialogue.ResidentDialogueTarget>();
-                    var dialogue = root.GetComponentInChildren<CommonHouse.Dialogue.DialoguePresenter>();
-                    var modal = root.GetComponentInChildren<CommonHouse.Interaction.ModalInputCoordinator>();
-                    var seat = resident.transform.position + Vector3.right * (target.ResidentId == "ivo" ? -1f : 0.9f);
-                    var chair = OutpostProps.Place(root, "painted_wooden_chair_01", seat, Vector3.back);
-                    chair.name = target.ResidentId + " routine chair";
-                    resident.AddComponent<CommonHouse.Dialogue.ResidentMotion>().Configure(
-                        dialogue, modal, capsule, target.ResidentId, seat, target.ResidentId == "ivo" ? 20f : 32f);
-                }
-            }
         }
 
         /// <summary>Imports a retro character as a humanoid with one retro material from its baked texture.</summary>

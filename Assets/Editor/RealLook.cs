@@ -13,7 +13,7 @@ using UnityEngine.Rendering.HighDefinition;
 namespace CommonHouse.Editor
 {
     /// <summary>
-    /// The season's look (decision D-44): real light on simple rooms, with detailed people in them. It runs
+    /// The game's look (decision D-44): real light on simple rooms, with detailed people in them. It runs
     /// on a scene that RetroLook has already converted, keeps the low-poly models and small sharp-edged
     /// textures, and replaces everything that stood in for light: HDRP materials, lamps with shadows,
     /// bounced light, thin haze, and a full-resolution frame. The lamps and rooms never move, so their
@@ -25,8 +25,6 @@ namespace CommonHouse.Editor
         public const string Root = "Assets/CommonHouse/Art/RealLight";
         public const string MaterialRoot = Root + "/Materials";
         public const string ProfilePath = Root + "/RealLightVolumeProfile.asset";
-        public const string LightingPath = Root + "/HouseLighting.lighting";
-        public const string ProbesPath = Root + "/HouseProbes.asset";
         /// <summary>Lines drawn at most; larger screens are filled by HDRP's temporal upscaler.</summary>
         public const int Lines = 1080;
 
@@ -34,7 +32,7 @@ namespace CommonHouse.Editor
         private static readonly string[] DetailedProps =
         {
             "dining_table", "metal_office_desk", "painted_wooden_cabinet", "vintage_radio_transceiver",
-            "portable_cassette_player", "pot_enamel_01", "vintage_electric_kettle", "wall_clock",
+            "portable_cassette_player", "pot_enamel_01", "vintage_electric_kettle", "wall_clock", "clipboard", "binder_notebook",
         };
 
         /// <summary>Turns on what this look needs in the HDRP asset.</summary>
@@ -135,8 +133,10 @@ namespace CommonHouse.Editor
             // The retro shader drew anything brighter than white as if it shone; here those surfaces do.
             var colour = source.GetColor("_Color");
             var brightest = colour.maxColorComponent;
-            var shines = brightest > 1.2f || Has("terminal-screen") || name == "signal" || name == "fixture";
-            material.SetColor("_BaseColor", shines ? colour / Mathf.Max(1f, brightest) : colour);
+            // Bright only to look like daylight, on walls that nobody in Case 01 can see.
+            var facade = name.StartsWith("exterior-");
+            var shines = brightest > 1.2f && !facade || Has("terminal-screen") || name == "signal" || name == "fixture";
+            material.SetColor("_BaseColor", shines || facade ? colour / Mathf.Max(1f, brightest) : colour);
             material.SetTexture("_EmissiveColorMap", shines && Printed(name) ? texture : null);
             var strength = name == "signal" ? 14f : name == "fixture" ? 70f : Has("screen") ? 22f : name == "on-air" ? 2f : 5f;
             // Lamplight seen through a window keeps its warmth only if its colour is stronger than white's.
@@ -247,8 +247,9 @@ namespace CommonHouse.Editor
         /// <summary>
         /// Works out how the lamps' light bounces around the rooms and stores it in light probes beside the
         /// scene, which must be open and saved. The front of the house and the street use the sky's light.
+        /// Each scene keeps its own files, which start with <paramref name="name"/>.
         /// </summary>
-        public static void Bake(Transform root)
+        public static void Bake(Transform root, string name)
         {
             var scene = root.gameObject.scene;
             foreach (var renderer in root.GetComponentsInChildren<MeshRenderer>().Where(item => Still(item.transform)))
@@ -268,19 +269,21 @@ namespace CommonHouse.Editor
             probes.overridesSubdivLevels = true;
             probes.lowestSubdivLevelOverride = probes.highestSubdivLevelOverride = 0;
 
-            var settings = Kept<LightingSettings>(LightingPath);
+            var settings = Kept<LightingSettings>(Root + "/" + name + "Lighting.lighting");
             settings.bakedGI = true;
             settings.realtimeGI = false;
             settings.mixedBakeMode = MixedLightingMode.IndirectOnly;
             settings.lightmapper = LightingSettings.Lightmapper.ProgressiveGPU;
             settings.maxBounces = 4;
+            // With Unity's usual 4, single probes caught a stray bright ray and left orange spots on the walls.
+            settings.lightProbeSampleCountMultiplier = 32f;
             // Unity describes each object's colour in a texture of this many dots a metre, and there are a thousand objects.
             settings.lightmapResolution = 1f;
             settings.indirectResolution = 0.1f;
             EditorUtility.SetDirty(settings);
             Lightmapping.lightingSettings = settings;
 
-            var set = Kept<ProbeVolumeBakingSet>(ProbesPath);
+            var set = Kept<ProbeVolumeBakingSet>(Root + "/" + name + "Probes.asset");
             // Unity fills in a new set only when its own window makes one.
             if (set.sceneGUIDs.Count == 0) typeof(ProbeVolumeBakingSet).GetMethod("SetDefaults", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(set, null);
             set.TryAddScene(AssetDatabase.AssetPathToGUID(scene.path));
@@ -300,6 +303,11 @@ namespace CommonHouse.Editor
             // makes Unity use the graphics card directly. The Editor's own loop would move this forward.
             if (AdaptiveProbeVolumes.BakeAsync()) while (AdaptiveProbeVolumes.isRunning) EditorApplication.update();
             if (!set.HasBakedData()) throw new InvalidOperationException("The bounced light could not be worked out.");
+            // Unity always uses this name, so the next scene would replace this one's file.
+            var data = Root + "/" + name + "LightingData.asset";
+            AssetDatabase.DeleteAsset(data);
+            var error = AssetDatabase.MoveAsset(Root + "/LightingData-0.asset", data);
+            if (error.Length > 0) throw new InvalidOperationException(error);
             EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
         }

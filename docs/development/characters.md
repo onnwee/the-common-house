@@ -70,12 +70,12 @@ maps are applied. Run it on a disposable copy and bring the results back with:
 python3 scripts/run_editor_method.py CommonHouse.Editor.CharacterAssets.PrepareAll --copy-back
 ```
 
-The season uses these detailed residents (D-44). `CharacterAssets` cools the colour of Ren's skin
+The season and Case 01 use these detailed residents (D-44). `CharacterAssets` cools the colour of Ren's skin
 texture, which is much more saturated than the others and turned orange under the lamps.
 
 ## Retro characters
 
-Case 01 keeps the D-24 look, which uses low-poly characters like late-1990s console games, with face, clothes, and
+The D-24 look used low-poly characters like late-1990s console games, with face, clothes, and
 hair painted into one small texture rather than modelled:
 
 ```sh
@@ -91,7 +91,8 @@ sit too far from the proxy for the bake to find, `fill_missed.py` fills the blac
 around them. The bake is 1024 px, shrunk to 128 px. The
 FBX (game-engine rig and proxy), the texture, and a small description go to
 `Assets/CommonHouse/Art/Characters/Retro/<id>/`, with `generated` provenance entries. `RetroLook`
-imports them as humanoids with one retro material each.
+imports them as humanoids with one retro material each. Since D-44 no scene in the game uses them; one
+is still the source of a picture made by `SeasonImages`.
 
 Hair is painted onto the head, and eyes and teeth are part of the texture. Pick hair and clothes by
 their colour at small size: `bob02`, for example, is dyed teal, which read as white.
@@ -115,7 +116,7 @@ name. Unity's humanoid retargeting maps Mixamo's skeleton onto the MPFB game-eng
 
 Transitions and single actions (names containing `-to-`, `start-`, `stop-`, `turn`, or `open`)
 play once; the rest loop. Each resident gets an override controller whose default state plays
-its own idle, set in `RetroLook.Residents`, so residents do not move in step.
+its own idle, set in `OutpostSceneGenerator.Residents`, so residents do not move in step.
 
 The full downloaded library (1,254 animations and 22 packs) is kept outside the repository in
 `~/Documents/Common House Assets/Mixamo/` on Kvant. Only the clips the game uses are imported;

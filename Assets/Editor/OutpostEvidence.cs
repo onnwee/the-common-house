@@ -30,6 +30,7 @@ namespace CommonHouse.Editor
             SampleDefaultClips(1.2f);
             var retroScreen = camera.GetComponent<CommonHouse.Look.RetroScreen>();
             renderLines = retroScreen != null ? retroScreen.lines : 0;
+            settleFrames = 40;
             camera.fieldOfView = 75;
             camera.nearClipPlane = 0.05f;
             camera.farClipPlane = 100;

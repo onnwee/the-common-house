@@ -108,7 +108,7 @@ namespace CommonHouse.Editor
             if (playable) Direct(root, camera);
             RealLook.Apply(root, camera);
             if (!EditorSceneManager.SaveScene(scene, playable ? HousePath : TitlePath)) throw new InvalidOperationException("Could not save the season scene.");
-            if (playable) RealLook.Bake(root);
+            if (playable) RealLook.Bake(root, "House");
         }
 
         // ---- Shell ----------------------------------------------------------------------------------
