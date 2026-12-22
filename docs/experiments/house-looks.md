@@ -1,4 +1,4 @@
-# Five looks for the current house
+# Six looks for the current house
 
 Made on 2026-12-22 so the owner can choose an art direction. This is an experiment:
 D-24 still sets the look, and nothing here is used by the game.
@@ -12,14 +12,16 @@ Each picture shows the same camera, room and residents.
 | `anime` | Flat color, a hard shadow edge on people, soft light in rooms, ink lines | Detailed |
 | `lit` | Real shadows, bounced light and light haze; textures stay small and sharp-edged | Low-poly, 512 px faces |
 | `real` | The same light as `lit` with the scanned materials | Detailed |
+| `mix` | The rooms and light of `lit` | Detailed residents, low-poly furniture |
 
 Pictures: [front step](house-looks/compare-step.jpg), [commons](house-looks/compare-commons.jpg),
 [kitchen](house-looks/compare-kitchen.jpg), [radio room](house-looks/compare-radio.jpg),
 [repair](house-looks/compare-repair.jpg), [Ren](house-looks/compare-ren.jpg).
+The mix was added later: [`lit`, `mix` and `real` side by side](house-looks/compare-lit-mix-real.jpg).
 
 ## Limits
 
-- These are Editor stills, averaged over 40 frames at 1440 lines. None of the four new looks
+- These are Editor stills, averaged over 40 frames at 1440 lines. None of the new looks
   has been played, and no frame rate has been measured.
 - The office furniture, windows and plant are simple boxes in every look. They stand out most in `real`.
 - Residents' faces are the current ones. No look includes new modeling.

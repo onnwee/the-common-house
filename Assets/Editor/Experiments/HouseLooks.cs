@@ -14,7 +14,7 @@ using UnityEngine.Rendering.HighDefinition;
 namespace CommonHouse.Editor.Experiments
 {
     /// <summary>
-    /// Pictures of the current house in five looks, for choosing an art direction. Everything is changed
+    /// Pictures of the current house in six looks, for choosing an art direction. Everything is changed
     /// in memory after opening the scene; nothing is saved. See docs/experiments/house-looks.md.
     /// </summary>
     public static class HouseLooks
@@ -47,7 +47,7 @@ namespace CommonHouse.Editor.Experiments
                 var only = System.Environment.GetEnvironmentVariable(variable);
                 return string.IsNullOrEmpty(only) || only.Split(',').Contains(name);
             }
-            foreach (var look in new[] { "now", "clean", "anime", "lit", "real" })
+            foreach (var look in new[] { "now", "clean", "anime", "lit", "real", "mix" })
             {
                 if (!Wanted("COMMON_HOUSE_LOOKS", look)) continue;
                 Made.Clear();
@@ -60,9 +60,9 @@ namespace CommonHouse.Editor.Experiments
                 var lighting = root.GetComponentInChildren<RetroLighting>();
                 var data = camera.GetComponent<HDAdditionalCameraData>();
                 if (look == "now") root.GetComponent<RetroSurfaces>().Apply();
-                if (look == "anime" || look == "real")
+                if (look == "anime" || look == "real") DetailedProps(root);
+                if (look == "anime" || look == "real" || look == "mix")
                 {
-                    DetailedProps(root);
                     foreach (var id in residents.Keys.ToList()) residents[id] = Detailed(id, residents[id]);
                 }
                 if (look == "clean" || look == "anime")
@@ -76,9 +76,9 @@ namespace CommonHouse.Editor.Experiments
                         data.backgroundColorHDR = lighting.fogColor.linear;
                     }
                 }
-                if (look == "lit" || look == "real")
+                if (look == "lit" || look == "real" || look == "mix")
                 {
-                    Convert(root, material => Lit(material, look == "real"));
+                    Convert(root, material => Lit(material, look == "real" || look == "mix" && IsPerson(material)));
                     RealLights(root);
                     volume.sharedProfile = RealAir(look == "real");
                     data.backgroundColorHDR = new Color(0.02f, 0.03f, 0.07f) * 3f;
