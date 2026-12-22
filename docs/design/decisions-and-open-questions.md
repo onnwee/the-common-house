@@ -67,6 +67,8 @@ tags:
 
 | D-43 | Turn the proof of concept into a playable game, with open choices left to the agent. | 2026-12-21: "Take this as far as you can to being a playable game I will not be available to answer questions or make decisions so use your recommendations". | Extends the scope past D-15 and the Case 01 baseline: the arrival, Episodes 1–8 and the finale are playable, with a title screen, player saves, settings and sound. It selects no release, price, platform, licence or final canon. The choices made under it are P-12 to P-20 and stay open to change. |
 
+| D-44 | Draw the season with real light on simple low-poly rooms, with detailed residents in them. | 2026-12-22, after five looks were rendered on the same rooms: "I can't decide between realistic and real light simple models", then, offered simple rooms with detailed people, "go with the mix". | Revises D-24 for the season's two scenes, the house and the title screen. Low-poly rooms and small square-edged textures stay. Vertex lighting, the 448-line picture, haze, dither and the painted residents go. Case 01 and the older scenes keep the D-24 look until the owner decides about them. The owner has not walked around in it yet; see [the season's look](../development/look.md#the-seasons-look). |
+
 ## Proposed working choices
 
 | ID | Proposal | Reason | Revisit when |
@@ -157,5 +159,7 @@ Release structure, commercial platforms, full-game length beyond the selected Se
 2026-09-29, city assets: Recorded D-40 for more frequent flashbacks and a reusable city kit. This authorizes asset preparation, not a new Case 01 memory sequence or city expedition.
 
 2026-12-22, playable game: Recorded D-43 and the choices made under it as P-12 to P-20. The season text comes from the reviewed scripts; the connecting lines are new and unreviewed. No memory scene, external service, release plan or licence change was added. Case 01 keeps its six clues, three resolutions, consent, recipient visibility and refusal outcome.
+
+2026-12-22, season look: Recorded D-44. It covers the house and the title screen only. The five compared looks stay on `experiment/house-looks`. No story, consent, recipient, clue or refusal behaviour changed.
 
 When a choice changes, record its date, rationale, affected documents, and remaining limits. Preserve superseded decisions explicitly.

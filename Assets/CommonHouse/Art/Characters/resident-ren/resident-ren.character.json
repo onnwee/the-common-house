@@ -1,0 +1,141 @@
+{
+  "id": "resident-ren",
+  "materials": [
+    {
+      "diffuse": "skins/cutoff3d_indian_female_enhanced/indian_skin3e.png",
+      "kind": "basemesh",
+      "name": "Human.body"
+    },
+    {
+      "diffuse": "eyebrows/eyebrow004/eyebrow004.png",
+      "kind": "eyebrows",
+      "name": "Human.eyebrow004"
+    },
+    {
+      "diffuse": "eyelashes/eyelashes01/eyelashes01.png",
+      "kind": "eyelashes",
+      "name": "Human.eyelashes01"
+    },
+    {
+      "diffuse": "eyes/materials/brown_eye.png",
+      "kind": "eyes",
+      "name": "Human.high-poly"
+    },
+    {
+      "ao": "clothes/male_casualsuit01/male_casualsuit01_ao.png",
+      "diffuse": "clothes/male_casualsuit01/male_casualsuit01_diffuse.png",
+      "kind": "clothes",
+      "name": "Human.male_casualsuit01",
+      "normal": "clothes/male_casualsuit01/male_casualsuit01_normal.png"
+    },
+    {
+      "diffuse": "clothes/shoes02/shoes02_diffuse.png",
+      "kind": "clothes",
+      "name": "Human.shoes02"
+    },
+    {
+      "diffuse": "hair/short03/short03_diffuse.png",
+      "kind": "hair",
+      "name": "Human.short03"
+    },
+    {
+      "diffuse": "teeth/teeth_base/teeth.png",
+      "kind": "teeth",
+      "name": "Human.teeth_base"
+    },
+    {
+      "diffuse": "tongue/tongue01/tongue01_diffuse.png",
+      "kind": "tongue",
+      "name": "Human.tongue01"
+    }
+  ],
+  "recipe": "resident-ren.json",
+  "textures": [
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/male_casualsuit01/male_casualsuit01_ao.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/male_casualsuit01/male_casualsuit01_diffuse.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/male_casualsuit01/male_casualsuit01_normal.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/shoes02/shoes02_diffuse.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "eyebrows/eyebrow004/eyebrow004.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "eyelashes/eyelashes01/eyelashes01.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "eyes/materials/brown_eye.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "hair/short03/short03_diffuse.png"
+    },
+    {
+      "authors": [
+        "CutOff3D"
+      ],
+      "path": "skins/cutoff3d_indian_female_enhanced/indian_skin3e.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "teeth/teeth_base/teeth.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "tongue/tongue01/tongue01_diffuse.png"
+    }
+  ]
+}

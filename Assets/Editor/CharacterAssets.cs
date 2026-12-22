@@ -141,9 +141,11 @@ namespace CommonHouse.Editor
             var cutout = entry.kind == "hair" || entry.kind == "eyebrows" || entry.kind == "eyelashes" || entry.kind == "eyes";
             material.SetTexture("_BaseColorMap", entry.diffuse == null ? null : Texture(entry.diffuse, cutout, false));
             material.SetTexture("_NormalMap", entry.normal == null ? null : Texture(entry.normal, false, true));
-            material.SetColor("_BaseColor", Color.white);
+            // This skin is far more saturated than the others, and turns orange under a warm lamp.
+            material.SetColor("_BaseColor", entry.diffuse != null && entry.diffuse.Contains("cutoff3d_indian_female_enhanced") ? new Color(0.94f, 1.1f, 1.14f) : Color.white);
             material.SetFloat("_Metallic", 0f);
             material.SetFloat("_Smoothness", Smoothness(entry.kind));
+            if (entry.kind == "hair") material.SetFloat("_SpecularOcclusionMode", 0f);
             HDMaterial.SetAlphaClipping(material, cutout);
             if (cutout) HDMaterial.SetAlphaCutoff(material, entry.kind == "eyes" ? 0.5f : entry.kind == "hair" ? 0.35f : 0.25f);
             material.SetFloat("_DoubleSidedEnable", cutout && entry.kind != "eyes" ? 1f : 0f);
@@ -172,7 +174,10 @@ namespace CommonHouse.Editor
                 case "eyes": return 0.9f;
                 case "teeth": return 0.6f;
                 case "tongue": return 0.55f;
-                case "hair": return 0.35f;
+                // Cards of hair shine like glass when a lamp is close.
+                case "hair":
+                case "eyebrows":
+                case "eyelashes": return 0.12f;
                 default: return 0.25f;
             }
         }

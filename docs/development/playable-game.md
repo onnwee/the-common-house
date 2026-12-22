@@ -95,3 +95,11 @@ COMMON_HOUSE_ENV=test COMMON_HOUSE_TEST_DATA_PATH=/some/empty/folder \
 `smoke/season-result.txt` and screenshots under the data path. `COMMON_HOUSE_SMOKE_TEXT_SCALE=1.5`
 runs it at the largest text size. It proves that the season can be finished in a build. It does not
 judge whether it is clear, frightening or fun.
+
+## Frame times
+
+The same command with `--common-house-smoke=frames` measures how fast the build draws the house. With no
+frame limit, `HouseFrames` looks once all the way round from six places with people in them. It writes
+`frames/frames.txt` and a picture of each place. Times for the graphics card alone (`card-ms`) appear only
+in a build made with **Frame Timing Stats** on in the player settings, which is off here. Other programs
+running at the same time make the results slower.

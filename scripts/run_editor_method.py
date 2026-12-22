@@ -5,6 +5,8 @@ Use for one-time configuration and scene generation. The copy-back step replaces
 Assets/, Packages/, and ProjectSettings/ in this checkout; review the Git diff afterwards.
 """
 import argparse
+import hashlib
+import json
 import shutil
 import sys
 
@@ -14,6 +16,24 @@ except ImportError:
     import unity_common as unity
 
 SOURCES = ["Assets", "Packages", "ProjectSettings"]
+MANIFEST = "docs/development/asset-provenance.json"
+
+
+def refresh_provenance(root):
+    """Records the new hash of every generated file that this run wrote again."""
+    manifest = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
+    changed = []
+    for entry in manifest["assets"]:
+        path = root / entry["path"]
+        if entry["kind"] != "generated" or not path.is_file():
+            continue
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != entry["sha256"]:
+            entry["sha256"] = digest
+            changed.append(entry["path"])
+    if changed:
+        (root / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return changed
 
 
 def main(argv=None):
@@ -40,6 +60,7 @@ def main(argv=None):
             for name in SOURCES:
                 shutil.rmtree(unity.ROOT / name)
                 shutil.copytree(project / name, unity.ROOT / name, symlinks=False)
+            refresh_provenance(unity.ROOT)
         unity.receipt(evidence, status="passed", editor_version=version, methods=args.methods, copied_back=args.copy_back)
         print(f"PASS: {', '.join(args.methods)}. Evidence: {evidence}")
         return 0

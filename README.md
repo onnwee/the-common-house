@@ -37,8 +37,9 @@ change, and it has not been playtested.
 - **Keyboard play**: the whole game can be played from the keyboard, with no timed
   choices, no colour-only decisions and captions for every sound that matters. Text
   scales from 100% to 150%.
-- **Look and sound**: HDRP on Vulkan, drawn like a late-1990s console game, with CC0
-  scanned materials and models. All sound is made from code. Nobody is voiced.
+- **Look and sound**: HDRP on Vulkan, with real light on simple low-poly rooms, detailed
+  people in them, and CC0 scanned materials and models. All sound is made from code.
+  Nobody is voiced.
 
 City streets for later flashbacks, a prop kit and an exterior camera set have
 their own review scenes and are not in the game.

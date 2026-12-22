@@ -1,0 +1,134 @@
+{
+  "id": "resident-ivo",
+  "materials": [
+    {
+      "diffuse": "skins/middleage_caucasian_male/middleage_lightskinned_male_diffuse.png",
+      "kind": "basemesh",
+      "name": "Human.body"
+    },
+    {
+      "diffuse": "eyebrows/eyebrow001/eyebrow001.png",
+      "kind": "eyebrows",
+      "name": "Human.eyebrow001"
+    },
+    {
+      "diffuse": "eyelashes/eyelashes01/eyelashes01.png",
+      "kind": "eyelashes",
+      "name": "Human.eyelashes01"
+    },
+    {
+      "diffuse": "eyes/materials/brown_eye.png",
+      "kind": "eyes",
+      "name": "Human.high-poly"
+    },
+    {
+      "diffuse": "clothes/male_elegantsuit01/male_elegantsuit01_diffuse.png",
+      "kind": "clothes",
+      "name": "Human.male_elegantsuit01"
+    },
+    {
+      "diffuse": "clothes/shoes04/shoes04_diffuse.png",
+      "kind": "clothes",
+      "name": "Human.shoes04",
+      "normal": "clothes/shoes04/shoes04_normal.png"
+    },
+    {
+      "diffuse": "hair/short02/short02_diffuse.png",
+      "kind": "hair",
+      "name": "Human.short02"
+    },
+    {
+      "diffuse": "teeth/teeth_base/teeth.png",
+      "kind": "teeth",
+      "name": "Human.teeth_base"
+    },
+    {
+      "diffuse": "tongue/tongue01/tongue01_diffuse.png",
+      "kind": "tongue",
+      "name": "Human.tongue01"
+    }
+  ],
+  "recipe": "resident-ivo.json",
+  "textures": [
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/male_elegantsuit01/male_elegantsuit01_diffuse.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/shoes04/shoes04_diffuse.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/shoes04/shoes04_normal.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "eyebrows/eyebrow001/eyebrow001.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "eyelashes/eyelashes01/eyelashes01.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "eyes/materials/brown_eye.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "hair/short02/short02_diffuse.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "skins/middleage_caucasian_male/middleage_lightskinned_male_diffuse.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "teeth/teeth_base/teeth.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "tongue/tongue01/tongue01_diffuse.png"
+    }
+  ]
+}

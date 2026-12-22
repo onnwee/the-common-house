@@ -12,6 +12,9 @@
     "CommonHouse.Domain",
     "CommonHouse.Persistence",
     "CommonHouse.Story",
-    "CommonHouse.House"
+    "CommonHouse.House",
+    "CommonHouse.Look",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.HighDefinition.Runtime"
   ]
 }

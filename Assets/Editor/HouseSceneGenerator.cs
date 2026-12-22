@@ -69,6 +69,7 @@ namespace CommonHouse.Editor
         public static void Generate()
         {
             RetroLook.Configure();
+            RealLook.Configure();
             SeasonImages.Import();
             Build(true);
             Build(false);
@@ -101,21 +102,13 @@ namespace CommonHouse.Editor
                 foreach (var (id, x, z, heading, seated, idle) in Spots) Spot(root, id, new Vector3(x, Seat(id), z), heading, seated, idle);
             }
             RetroLook.Apply(root, false);
+            RealLook.RestoreProps(root);
             if (playable) Residents(root);
             SolidFurniture(root);
-            root.gameObject.AddComponent<RetroSurfaces>();
-            var lighting = root.GetComponentInChildren<RetroLighting>();
-            lighting.ambient = playable ? new Color(0.36f, 0.35f, 0.37f) : new Color(0.27f, 0.30f, 0.38f);
-            // Evening indoors: the same lamps as Case 01, seen a little brighter against a dark front.
-            lighting.referenceLumens = 760f;
-            lighting.fogColor = new Color(0.10f, 0.13f, 0.21f);
-            lighting.fogStart = playable ? 12f : 26f;
-            lighting.fogEnd = playable ? 62f : 95f;
-            var data = camera.GetComponent<HDAdditionalCameraData>();
-            data.clearColorMode = HDAdditionalCameraData.ClearColorMode.Color;
-            data.backgroundColorHDR = lighting.fogColor.linear;
             if (playable) Direct(root, camera);
+            RealLook.Apply(root, camera);
             if (!EditorSceneManager.SaveScene(scene, playable ? HousePath : TitlePath)) throw new InvalidOperationException("Could not save the season scene.");
+            if (playable) RealLook.Bake(root);
         }
 
         // ---- Shell ----------------------------------------------------------------------------------
@@ -293,9 +286,23 @@ namespace CommonHouse.Editor
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(SeasonOneAssetKit.Root + "/Prefabs/" + id + ".prefab") ?? throw new InvalidOperationException("Missing season prop " + id);
             var item = (GameObject)PrefabUtility.InstantiatePrefab(prefab, root);
-            if (support != null) position.y = WorldBounds(root.Find("Props/Prop: " + support)).max.y;
+            if (support != null) position.y = Top(root.Find("Props/Prop: " + support), position);
             item.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
             return item;
+        }
+
+        /// <summary>How high a prop's surface is under a point; a tablecloth is not flat.</summary>
+        private static float Top(Transform prop, Vector3 at)
+        {
+            var height = float.MinValue;
+            Physics.SyncTransforms();
+            foreach (var filter in prop.GetComponentsInChildren<MeshFilter>())
+            {
+                var surface = filter.gameObject.AddComponent<MeshCollider>();
+                if (surface.Raycast(new Ray(new Vector3(at.x, 3f, at.z), Vector3.down), out var hit, 3f)) height = Mathf.Max(height, hit.point.y);
+                UnityEngine.Object.DestroyImmediate(surface);
+            }
+            return height > 0f ? height : throw new InvalidOperationException(prop.name + " has nothing under " + at);
         }
 
         private static Bounds WorldBounds(Transform item)
@@ -534,7 +541,7 @@ namespace CommonHouse.Editor
             Small("DR-O02", "loose-patch-lead", -11.05f, 0.85f, -14.0f, 0f);
             foreach (var outcome in new[] { "CC-O01", "CC-O02" })
             {
-                var ledger = Made(outcome, -0.15f, 0.76f, 1.35f, 180f, new Vector3(0.55f, 0.2f, 0.4f), Vector3.up * 0.1f);
+                var ledger = Made(outcome, -0.15f, Top(root.Find("Props/Prop: dining_table"), new Vector3(-0.15f, 0f, 1.35f)), 1.35f, 180f, new Vector3(0.55f, 0.2f, 0.4f), Vector3.up * 0.1f);
                 Prefab(ledger, "SeasonOne", "contact-ledger", ledger.position, 0f);
                 if (outcome == "CC-O02") Prefab(ledger, "SeasonOne", "folder-closed", ledger.position + new Vector3(-0.45f, 0f, 0f), 12f);
             }
@@ -575,11 +582,10 @@ namespace CommonHouse.Editor
         private static void Residents(Transform root)
         {
             var holder = Group(root, "Residents", Vector3.zero);
-            var shader = Shader.Find("CommonHouse/Retro");
             var animation = ResidentAnimation.Build() ?? throw new InvalidOperationException("No resident animations have been imported.");
             foreach (var (id, name, character, idle) in People)
             {
-                var model = RetroLook.RetroCharacter(character, shader) ?? throw new InvalidOperationException("Missing character " + character);
+                var model = CharacterAssets.Prepare(character);
                 var person = (GameObject)PrefabUtility.InstantiatePrefab(model, holder);
                 person.name = "Resident: " + id;
                 var animator = person.GetComponent<Animator>();
@@ -592,11 +598,8 @@ namespace CommonHouse.Editor
                 person.AddComponent<HouseResident>().Configure(id, name, idle);
                 person.AddComponent<HouseTarget>().Configure(id, Vector3.up * 1.3f, Vector3.up * 0.75f);
                 foreach (var renderer in person.GetComponentsInChildren<SkinnedMeshRenderer>())
-                {
-                    renderer.shadowCastingMode = ShadowCastingMode.Off;
                     // Sitting and walking leave the imported bounds.
                     renderer.updateWhenOffscreen = true;
-                }
             }
         }
 

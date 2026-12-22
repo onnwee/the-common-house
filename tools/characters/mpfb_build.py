@@ -69,8 +69,12 @@ def human_info(recipe):
     return info
 
 
+# These asset files name nobody; the pack's own page, which the provenance entry links, does.
+AUTHORS_ON_PACK_PAGE = {"cutoff3d_indian_female_skin": "CutOff3D", "cutoff3d_indian_female_enhanced": "CutOff3D"}
+
+
 def asset_authors(texture):
-    """Copyright holders named in the header of the MakeHuman asset file beside a texture."""
+    """Copyright holders named in the header of the MakeHuman asset file beside a texture, or on its pack's page."""
     folder = os.path.dirname(texture)
     authors = []
     for name in sorted(os.listdir(folder)):
@@ -87,6 +91,8 @@ def asset_authors(texture):
                     holder = " ".join(word for word in holder.split() if not word.isdigit())
                     if holder and holder not in authors:
                         authors.append(holder)
+    if not authors and os.path.basename(folder) in AUTHORS_ON_PACK_PAGE:
+        authors.append(AUTHORS_ON_PACK_PAGE[os.path.basename(folder)])
     if not authors:
         fail(f"no copyright holders found beside {texture}")
     return authors

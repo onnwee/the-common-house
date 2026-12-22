@@ -123,6 +123,8 @@ namespace CommonHouse.Editor
         }
 
         internal static int renderLines;
+        /// <summary>Frames drawn for one picture. Temporal anti-aliasing and haze need a few dozen to settle.</summary>
+        internal static int settleFrames = 2;
 
         internal static void Save(Camera camera, string path)
         {
@@ -135,8 +137,12 @@ namespace CommonHouse.Editor
                 target.Create();
                 camera.targetTexture = low ?? target;
                 // HDRP applies exposure from the previous frame; the first render only primes it.
-                camera.Render();
-                camera.Render();
+                for (var i = 0; i < settleFrames; i++)
+                {
+                    camera.Render();
+                    // The sky's light is read back from the graphics card; without waiting, a first picture is tinted.
+                    if (settleFrames > 2) AsyncGPUReadback.WaitAllRequests();
+                }
                 if (low != null) Graphics.Blit(low, target);
                 RenderTexture.active = target;
                 pixels.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0);

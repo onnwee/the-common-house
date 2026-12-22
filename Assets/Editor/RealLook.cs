@@ -1,0 +1,368 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using CommonHouse.Look;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.HighDefinition;
+
+namespace CommonHouse.Editor
+{
+    /// <summary>
+    /// The season's look (decision D-44): real light on simple rooms, with detailed people in them. It runs
+    /// on a scene that RetroLook has already converted, keeps the low-poly models and small sharp-edged
+    /// textures, and replaces everything that stood in for light: HDRP materials, lamps with shadows,
+    /// bounced light, thin haze, and a full-resolution frame. The lamps and rooms never move, so their
+    /// bounced light is worked out here once and stored in light probes; doing it every frame cost more
+    /// than everything else together.
+    /// </summary>
+    public static class RealLook
+    {
+        public const string Root = "Assets/CommonHouse/Art/RealLight";
+        public const string MaterialRoot = Root + "/Materials";
+        public const string ProfilePath = Root + "/RealLightVolumeProfile.asset";
+        public const string LightingPath = Root + "/HouseLighting.lighting";
+        public const string ProbesPath = Root + "/HouseProbes.asset";
+        /// <summary>Lines drawn at most; larger screens are filled by HDRP's temporal upscaler.</summary>
+        public const int Lines = 1080;
+
+        // Real light shows where decimation broke these, and the player stands right beside them.
+        private static readonly string[] DetailedProps =
+        {
+            "dining_table", "metal_office_desk", "painted_wooden_cabinet", "vintage_radio_transceiver",
+            "portable_cassette_player", "pot_enamel_01", "vintage_electric_kettle", "wall_clock",
+        };
+
+        /// <summary>Turns on what this look needs in the HDRP asset.</summary>
+        public static void Configure()
+        {
+            var asset = (HDRenderPipelineAsset)GraphicsSettings.defaultRenderPipeline;
+            var settings = asset.currentPlatformRenderPipelineSettings;
+            settings.lightProbeSystem = RenderPipelineSettings.LightProbeSystem.AdaptiveProbeVolumes;
+            settings.supportLightLayers = true;
+            settings.hdShadowInitParams.cachedPunctualLightShadowAtlas = 4096;
+            asset.currentPlatformRenderPipelineSettings = settings;
+            EditorUtility.SetDirty(asset);
+            AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>Puts the original models back for a few props. Run it before anything measures the furniture.</summary>
+        public static void RestoreProps(Transform root)
+        {
+            foreach (var holder in root.GetComponentsInChildren<Transform>(true).Where(item => DetailedProps.Any(prop => item.name == "Prop: " + prop)).ToList())
+            {
+                OutpostProps.Place(holder.parent, holder.name.Substring("Prop: ".Length), holder.position, -holder.forward);
+                UnityEngine.Object.DestroyImmediate(holder.gameObject);
+            }
+        }
+
+        public static void Apply(Transform root, Camera camera)
+        {
+            Directory.CreateDirectory(MaterialRoot);
+            UnityEngine.Object.DestroyImmediate(root.GetComponentInChildren<RetroLighting>().gameObject);
+            var made = new Dictionary<Material, Material>();
+            foreach (var renderer in root.GetComponentsInChildren<Renderer>(true))
+            {
+                renderer.sharedMaterials = renderer.sharedMaterials.Select(material => Lit(material, made)).ToArray();
+                // A lamp's own glass and tube would only shade the light inside them.
+                var bulb = renderer.name.Contains("fluorescent") || renderer.name.Contains("industrial_lamp");
+                // Nor do teeth, eyes and lashes need shadows of their own.
+                var inner = new[] { ".teeth", ".tongue", ".eye", ".high-poly" }.Any(renderer.name.Contains);
+                renderer.shadowCastingMode = bulb || inner ? ShadowCastingMode.Off : ShadowCastingMode.On;
+                renderer.receiveShadows = true;
+            }
+            foreach (var renderer in root.GetComponentsInChildren<Renderer>(true).Where(item => Still(item.transform))) renderer.renderingLayerMask |= StillThings;
+            Lamps(root);
+            FaceLight(root, camera);
+            root.GetComponentsInChildren<Volume>(true).Single(item => item.isGlobal).sharedProfile = Profile();
+
+            var data = camera.GetComponent<HDAdditionalCameraData>();
+            data.clearColorMode = HDAdditionalCameraData.ClearColorMode.Color;
+            data.antialiasing = HDAdditionalCameraData.AntialiasingMode.TemporalAntialiasing;
+            data.TAAQuality = HDAdditionalCameraData.TAAQualityLevel.High;
+            data.backgroundColorHDR = new Color(0.06f, 0.09f, 0.21f);
+            var screen = camera.GetComponent<RetroScreen>();
+            screen.lines = Lines;
+            screen.temporal = true;
+            AssetDatabase.SaveAssets();
+        }
+
+        // ---- Materials ------------------------------------------------------------------------------
+
+        /// <summary>Signs, posters and screens, drawn in square letters or in full.</summary>
+        private static bool Printed(string name) => new[] { "sign-", "graphic-", "print-", "map-wall", "terminal-screen" }.Any(name.Contains);
+
+        private static Material Lit(Material source, Dictionary<Material, Material> made)
+        {
+            // People and glass that HDRP already lights stay as they are.
+            if (source == null || source.shader.name != "CommonHouse/Retro") return source;
+            if (made.TryGetValue(source, out var existing)) return existing;
+            var name = source.name.Replace("Office ", "");
+            // Several kits have a "steel", so each keeps its own folder: Art/<kit>/Materials/<file>.mat.
+            var parts = AssetDatabase.GetAssetPath(source).Split('/');
+            if (parts.Length < 3) throw new InvalidOperationException("Not a saved material: " + source.name);
+            var folder = MaterialRoot + "/" + parts[parts.Length - 3];
+            var file = Path.GetFileNameWithoutExtension(parts[parts.Length - 1]);
+            var path = folder + "/" + file + ".mat";
+            Directory.CreateDirectory(folder);
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                material = new Material(Shader.Find("HDRP/Lit")) { name = file };
+                AssetDatabase.CreateAsset(material, path);
+            }
+            bool Has(params string[] words) => words.Any(name.Contains);
+
+            var texture = source.GetTexture("_MainTex");
+            if (texture != null) Filter(texture);
+            material.SetTexture("_BaseColorMap", texture);
+            material.SetTextureScale("_BaseColorMap", source.GetTextureScale("_MainTex"));
+            var world = source.GetFloat("_WorldUV") > 0.5f;
+            material.SetFloat("_UVBase", world ? 5f : 0f);
+            material.SetFloat("_TexWorldScale", world ? source.GetFloat("_WorldUVScale") : 1f);
+
+            var metal = Has("steel", "metal", "aluminium", "rail", "tray", "copper", "latch");
+            // Dark window glass is drawn as a plain surface. Polished, it would show lamps as floating white balls.
+            var glass = Has("screen");
+            var soft = Has("cloth", "carpet", "rug", "blanket", "bedding", "linen", "fabric", "washing", "grass", "leaves", "crown", "bark");
+            material.SetFloat("_Metallic", metal ? 0.75f : 0f);
+            material.SetFloat("_Smoothness", glass ? 0.8f : metal ? 0.52f : soft ? 0.08f : Has("Tiles") ? 0.5f : Has("Floorboards", "locker", "shell") ? 0.42f : 0.25f);
+
+            // The retro shader drew anything brighter than white as if it shone; here those surfaces do.
+            var colour = source.GetColor("_Color");
+            var brightest = colour.maxColorComponent;
+            var shines = brightest > 1.2f || Has("terminal-screen") || name == "signal" || name == "fixture";
+            material.SetColor("_BaseColor", shines ? colour / Mathf.Max(1f, brightest) : colour);
+            material.SetTexture("_EmissiveColorMap", shines && Printed(name) ? texture : null);
+            var strength = name == "signal" ? 14f : name == "fixture" ? 70f : Has("screen") ? 22f : name == "on-air" ? 2f : 5f;
+            // Lamplight seen through a window keeps its warmth only if its colour is stronger than white's.
+            var glow = Has("window", "pane") ? new Color(colour.r, colour.g * 0.86f, colour.b * 0.62f) : colour;
+            material.SetColor("_EmissiveColor", shines ? glow * strength : Color.black);
+            material.globalIlluminationFlags = shines ? MaterialGlobalIlluminationFlags.BakedEmissive : MaterialGlobalIlluminationFlags.EmissiveIsBlack;
+
+            var cutoff = source.GetFloat("_Cutoff");
+            HDMaterial.SetAlphaClipping(material, cutoff > 0f);
+            if (cutoff > 0f) HDMaterial.SetAlphaCutoff(material, cutoff);
+            material.SetFloat("_DoubleSidedEnable", source.GetFloat("_Cull") < 0.5f ? 1f : 0f);
+            HDMaterial.ValidateMaterial(material);
+            EditorUtility.SetDirty(material);
+            return made[source] = material;
+        }
+
+        /// <summary>Small textures keep their square edges; pictures are smoothed. The retro shader ignores this setting.</summary>
+        private static void Filter(Texture texture)
+        {
+            if (!(AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(texture)) is TextureImporter importer)) return;
+            var wanted = texture.width > 256 ? FilterMode.Trilinear : FilterMode.Point;
+            if (importer.filterMode == wanted) return;
+            importer.filterMode = wanted;
+            importer.SaveAndReimport();
+        }
+
+        // ---- Light ----------------------------------------------------------------------------------
+
+        private static void Lamps(Transform root)
+        {
+            foreach (var light in root.GetComponentsInChildren<Light>(true))
+            {
+                // Stood in for light bounced off the table, which this look works out.
+                if (light.name.Contains("Bounce")) { UnityEngine.Object.DestroyImmediate(light.gameObject); continue; }
+                var data = light.GetComponent<HDAdditionalLightData>();
+                if (light.type == LightType.Directional)
+                {
+                    // Moonlight, for the street and the front of the house.
+                    light.intensity = 3f;
+                    light.color = new Color(0.55f, 0.68f, 1f);
+                }
+                else
+                {
+                    // Skin turns orange under lamps as warm as the retro look needed.
+                    light.color = Color.Lerp(light.color, Color.white, 0.4f);
+                    // Lamps near a wall or table burn it out at the strength the retro look needed.
+                    if (light.name != "Temporary Room Lamp" && light.name.EndsWith("lamp", StringComparison.OrdinalIgnoreCase) && light.name != "Street lamp") light.intensity *= 0.55f;
+                    if (light.name == "Street lamp") light.intensity *= 2.5f;
+                    if (light.name == "Porch light") { light.intensity *= 0.45f; light.transform.position += Vector3.down * 0.5f; }
+                    if (light.name == "Temporary Room Lamp" && Mathf.Abs(light.transform.position.x) < 1f)
+                    {
+                        // Inside the lamp that hangs over the kitchen table.
+                        light.transform.position = new Vector3(0f, 1.8f, 1.1f);
+                        light.intensity *= 0.33f;
+                    }
+                }
+                data.EnableShadows(true);
+                data.SetShadowResolutionOverride(true);
+                var small = light.name.EndsWith("lamp", StringComparison.Ordinal) || light.name == "Porch light";
+                data.SetShadowResolution(light.type == LightType.Directional ? 2048 : 512);
+                data.shapeRadius = 0.07f;
+                data.shadowNearPlane = 0.08f;
+                data.affectsVolumetric = true;
+                data.volumetricDimmer = 0.35f;
+                // The small lamps' shadows leave people out, so their light would come through a head and out at the mouth.
+                if (!small || light.name == "Porch light") data.lightlayersMask |= (UnityEngine.Rendering.HighDefinition.RenderingLayerMask)People;
+                if (!small) continue;
+                // Fifteen lamps drawing the house again each frame is too slow. The small ones keep one picture of
+                // what stands still around them, so people cast shadows from the room lamps only.
+                data.shadowUpdateMode = ShadowUpdateMode.OnEnable;
+                data.linkShadowLayers = false;
+                data.SetShadowLightLayer((UnityEngine.Rendering.HighDefinition.RenderingLayerMask)StillThings);
+            }
+        }
+
+        /// <summary>
+        /// A weak light beside the player's head that reaches only people. Somebody with a lamp behind them
+        /// would otherwise talk to the player with a black face.
+        /// </summary>
+        private static void FaceLight(Transform root, Camera camera)
+        {
+            var residents = root.Find("Residents");
+            if (residents == null) return;
+            foreach (var renderer in residents.GetComponentsInChildren<Renderer>(true)) renderer.renderingLayerMask = People;
+            var light = new GameObject("Face light").AddComponent<Light>();
+            light.transform.SetParent(camera.transform, false);
+            light.transform.localPosition = new Vector3(0.35f, 0.25f, 0f);
+            light.type = LightType.Point;
+            var data = light.gameObject.AddComponent<HDAdditionalLightData>();
+            light.lightUnit = LightUnit.Lumen;
+            light.intensity = 130f;
+            light.range = 4f;
+            light.color = new Color(1f, 0.95f, 0.88f);
+            data.lightlayersMask = (UnityEngine.Rendering.HighDefinition.RenderingLayerMask)People;
+            data.affectsVolumetric = false;
+        }
+
+        /// <summary>Rendering layers: whatever never moves or appears later, and the residents.</summary>
+        private const uint StillThings = 2, People = 4;
+
+        private static bool Still(Transform item)
+        {
+            for (; item != null; item = item.parent)
+                if (item.name == "Residents" || item.name == "Traces" || item.name.StartsWith("Front door ") && item.childCount > 0) return false;
+            return true;
+        }
+
+        /// <summary>
+        /// Works out how the lamps' light bounces around the rooms and stores it in light probes beside the
+        /// scene, which must be open and saved. The front of the house and the street use the sky's light.
+        /// </summary>
+        public static void Bake(Transform root)
+        {
+            var scene = root.gameObject.scene;
+            foreach (var renderer in root.GetComponentsInChildren<MeshRenderer>().Where(item => Still(item.transform)))
+            {
+                GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, StaticEditorFlags.ContributeGI);
+                renderer.receiveGI = ReceiveGI.LightProbes;
+            }
+            foreach (var light in root.GetComponentsInChildren<Light>().Where(item => item.name != "Face light")) light.lightmapBakeType = LightmapBakeType.Mixed;
+
+            var probes = new GameObject("Bounced light").AddComponent<ProbeVolume>();
+            probes.transform.SetParent(root, false);
+            probes.transform.position = new Vector3(0f, 1.5f, -6f);
+            probes.mode = ProbeVolume.Mode.Local;
+            probes.size = new Vector3(28f, 3f, 20f);
+            probes.fillEmptySpaces = true;
+            // The rooms are small enough for an even grid.
+            probes.overridesSubdivLevels = true;
+            probes.lowestSubdivLevelOverride = probes.highestSubdivLevelOverride = 0;
+
+            var settings = Kept<LightingSettings>(LightingPath);
+            settings.bakedGI = true;
+            settings.realtimeGI = false;
+            settings.mixedBakeMode = MixedLightingMode.IndirectOnly;
+            settings.lightmapper = LightingSettings.Lightmapper.ProgressiveGPU;
+            settings.maxBounces = 4;
+            // Unity describes each object's colour in a texture of this many dots a metre, and there are a thousand objects.
+            settings.lightmapResolution = 1f;
+            settings.indirectResolution = 0.1f;
+            EditorUtility.SetDirty(settings);
+            Lightmapping.lightingSettings = settings;
+
+            var set = Kept<ProbeVolumeBakingSet>(ProbesPath);
+            // Unity fills in a new set only when its own window makes one.
+            if (set.sceneGUIDs.Count == 0) typeof(ProbeVolumeBakingSet).GetMethod("SetDefaults", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(set, null);
+            set.TryAddScene(AssetDatabase.AssetPathToGUID(scene.path));
+            set.minDistanceBetweenProbes = 0.5f;
+            set.simplificationLevels = 2;
+            EditorUtility.SetDirty(set);
+            EditorSceneManager.SaveScene(scene);
+            AssetDatabase.SaveAssets();
+
+            // The render pipeline, which holds the probes, starts with the first picture.
+            var camera = root.GetComponentInChildren<Camera>();
+            camera.targetTexture = RenderTexture.GetTemporary(64, 64, 24);
+            camera.Render();
+            RenderTexture.ReleaseTemporary(camera.targetTexture);
+            camera.targetTexture = null;
+            // Only the probes: baking everything needs an OpenCL driver. UNIFIED_BAKER in the player settings
+            // makes Unity use the graphics card directly. The Editor's own loop would move this forward.
+            if (AdaptiveProbeVolumes.BakeAsync()) while (AdaptiveProbeVolumes.isRunning) EditorApplication.update();
+            if (!set.HasBakedData()) throw new InvalidOperationException("The bounced light could not be worked out.");
+            EditorSceneManager.SaveScene(scene);
+            AssetDatabase.SaveAssets();
+        }
+
+        private static T Kept<T>(string path) where T : UnityEngine.Object, new()
+        {
+            var asset = AssetDatabase.LoadAssetAtPath<T>(path);
+            if (asset != null) return asset;
+            asset = typeof(ScriptableObject).IsAssignableFrom(typeof(T)) ? (T)(UnityEngine.Object)ScriptableObject.CreateInstance(typeof(T)) : new T();
+            AssetDatabase.CreateAsset(asset, path);
+            return asset;
+        }
+
+        private static VolumeProfile Profile()
+        {
+            AssetDatabase.DeleteAsset(ProfilePath);
+            var profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            AssetDatabase.CreateAsset(profile, ProfilePath);
+            var exposure = profile.Add<Exposure>(true);
+            exposure.mode.value = ExposureMode.Fixed;
+            exposure.fixedExposure.value = 3.8f;
+            profile.Add<MotionBlur>(true).intensity.value = 0f;
+            var environment = profile.Add<VisualEnvironment>(true);
+            environment.skyType.value = (int)SkyType.Gradient;
+            environment.skyAmbientMode.value = SkyAmbientMode.Dynamic;
+            var sky = profile.Add<GradientSky>(true);
+            sky.top.value = new Color(0.24f, 0.31f, 0.58f);
+            sky.middle.value = new Color(0.34f, 0.37f, 0.53f);
+            sky.bottom.value = new Color(0.34f, 0.30f, 0.29f);
+            sky.skyIntensityMode.value = SkyIntensityMode.Exposure;
+            sky.exposure.value = 1.3f;
+            profile.Add<IndirectLightingController>(true).indirectDiffuseLightingMultiplier.value = 2.5f;
+            var occlusion = profile.Add<ScreenSpaceAmbientOcclusion>(true);
+            occlusion.intensity.value = 1.6f;
+            occlusion.radius.value = 1.2f;
+            occlusion.directLightingStrength.value = 0.2f;
+            profile.Add<ContactShadows>(true).enable.value = false;
+            // Only the moon uses these, and it only reaches the street.
+            var moon = profile.Add<HDShadowSettings>(true);
+            moon.maxShadowDistance.value = 45f;
+            moon.cascadeShadowSplitCount.value = 1;
+            var fog = profile.Add<Fog>(true);
+            fog.enabled.value = true;
+            fog.meanFreePath.value = 70f;
+            fog.baseHeight.value = 4f;
+            fog.enableVolumetricFog.value = true;
+            fog.globalLightProbeDimmer.value = 0.25f;
+            fog.albedo.value = new Color(0.86f, 0.9f, 1f);
+            var bloom = profile.Add<Bloom>(true);
+            bloom.intensity.value = 0.2f;
+            bloom.scatter.value = 0.65f;
+            // The film-like curve turns skin orange under these lamps, so its contrast is added on its own.
+            profile.Add<Tonemapping>(true).mode.value = TonemappingMode.Neutral;
+            var colours = profile.Add<ColorAdjustments>(true);
+            colours.contrast.value = 18f;
+            foreach (var component in profile.components)
+            {
+                component.name = component.GetType().Name;
+                AssetDatabase.AddObjectToAsset(component, profile);
+            }
+            EditorUtility.SetDirty(profile);
+            AssetDatabase.SaveAssets();
+            return profile;
+        }
+    }
+}

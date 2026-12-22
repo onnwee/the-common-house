@@ -70,9 +70,12 @@ maps are applied. Run it on a disposable copy and bring the results back with:
 python3 scripts/run_editor_method.py CommonHouse.Editor.CharacterAssets.PrepareAll --copy-back
 ```
 
+The season uses these detailed residents (D-44). `CharacterAssets` cools the colour of Ren's skin
+texture, which is much more saturated than the others and turned orange under the lamps.
+
 ## Retro characters
 
-The D-24 look uses low-poly characters like late-1990s console games, with face, clothes, and
+Case 01 keeps the D-24 look, which uses low-poly characters like late-1990s console games, with face, clothes, and
 hair painted into one small texture rather than modelled:
 
 ```sh

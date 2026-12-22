@@ -24,6 +24,7 @@ namespace CommonHouse.Editor
             ("face-min", new Vector3(-1.25f, 1.50f, -11.5f), new Vector3(-1.5f, 1.45f, -10.6f), new[] { "min commons" }),
             ("face-dev", new Vector3(-1.25f, 1.65f, -11.5f), new Vector3(-1.5f, 1.60f, -10.6f), new[] { "dev commons" }),
             ("face-kit", new Vector3(-1.25f, 1.70f, -11.5f), new Vector3(-1.5f, 1.65f, -10.6f), new[] { "kit commons" }),
+            ("face-backlit", new Vector3(-5.65f, 1.65f, 2.3f), new Vector3(-6.9f, 1.6f, 2.5f), new[] { "kit radio-stand 100" }),
             ("reception", new Vector3(1.0f, 1.65f, -11.4f), new Vector3(3.4f, 1.1f, -15.6f), new[] { "ivo counter" }),
             ("map", new Vector3(-2.3f, 1.65f, -12.6f), new Vector3(-4.8f, 1.55f, -12.9f), new[] { "min map-side" }),
             ("corridor", new Vector3(-3f, 1.65f, -6f), new Vector3(6f, 1.4f, -5.6f), new string[0]),
@@ -52,15 +53,14 @@ namespace CommonHouse.Editor
             Directory.CreateDirectory(output);
             var only = System.Environment.GetEnvironmentVariable("COMMON_HOUSE_VIEWS");
             bool Wanted(string name) => string.IsNullOrEmpty(only) || only.Split(',').Contains(name);
-            OutpostEvidence.renderLines = 448;
+            OutpostEvidence.renderLines = RealLook.Lines;
+            OutpostEvidence.settleFrames = 40;
             if (Wanted("title"))
             {
                 EditorSceneManager.OpenScene(HouseSceneGenerator.TitlePath);
-                Cut();
                 OutpostEvidence.Save(Camera.main, Path.Combine(output, "title.png"));
             }
             EditorSceneManager.OpenScene(HouseSceneGenerator.HousePath);
-            Cut();
             var camera = Camera.main;
             var spots = UnityEngine.Object.FindObjectsByType<HouseSpot>(FindObjectsSortMode.None).ToDictionary(spot => spot.Id);
             var residents = UnityEngine.Object.FindObjectsByType<HouseResident>(FindObjectsSortMode.None).ToDictionary(item => item.Id);
@@ -87,20 +87,13 @@ namespace CommonHouse.Editor
                     AnimationMode.SampleAnimationClip(resident.gameObject, motion, 1.2f);
                 }
                 AnimationMode.EndSampling();
-                foreach (var parts in people.Select(entry => entry.Split(' '))) residents[parts[0]].transform.SetPositionAndRotation(spots[parts[1]].transform.position, spots[parts[1]].transform.rotation);
+                foreach (var parts in people.Select(entry => entry.Split(' '))) residents[parts[0]].transform.SetPositionAndRotation(spots[parts[1]].transform.position, parts.Length > 2 ? Quaternion.Euler(0f, float.Parse(parts[2]), 0f) : spots[parts[1]].transform.rotation);
                 camera.transform.position = eye;
                 camera.transform.LookAt(target);
                 OutpostEvidence.Save(camera, Path.Combine(output, name + ".png"));
             }
             AnimationMode.StopAnimationMode();
             Debug.Log("[house] captured views to " + output);
-        }
-
-        // Scenes cut their large surfaces up when they start; pictures should show the same light.
-        private static void Cut()
-        {
-            UnityEngine.Object.FindFirstObjectByType<CommonHouse.Look.RetroSurfaces>().Apply();
-            UnityEngine.Object.FindFirstObjectByType<CommonHouse.Look.RetroLighting>().Apply();
         }
     }
 }

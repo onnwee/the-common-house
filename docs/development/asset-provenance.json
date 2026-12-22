@@ -3210,6 +3210,583 @@
       "kind": "generated",
       "sha256": "bb5658d8ab3b327cc917cf974e1c4df60692dd8e2cbddf8c81fa21302f1c5523",
       "generator": "tools/season/draw_images.py"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit01/male_casualsuit01_ao.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "9402d75d71318ef3ad90ee59f8b8688effefd13b3ec56423330e005bed5cd6c0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit01/male_casualsuit01_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "3fd0bba5dcbdea0ac427f644a6c7c298938f7369b8f96626621ce1e88989394e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit01/male_casualsuit01_normal.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "ff029fc5a3350ebc72813cdf050afcffd23064c7701d99e664572713cfa98a5f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit02/male_casualsuit02_ao.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "ef7f75de0868fdbe01c05e3c8ac3ec2a59a35247b501473b3aba79e7901dfbd9"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit02/male_casualsuit02_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "8e1e63c471a8eb6ea8be48f2d540c15c81d2e7744ff80c8fdac86a6e6fde3179"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit02/male_casualsuit02_normal.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "1c31a7a5fbbef1ee40176114295038703f370d163a3cf040f55b60c85369d12c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit03/male_casualsuit03_ao.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "b29aebd42545b874599be527c4ec8f89b851ba76613347b0475fac5188de7aea"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit03/male_casualsuit03_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "d9079ed2e52d23e1ccce53ddc3d4397e48883729f9324c97c2737f4f79af5153"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit03/male_casualsuit03_normal.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "412c4610d3b2ea1cb04aa3c0715e747a7c9f61d865133b7d69f70eaa738cf99b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit06/male_casualsuit06_ao.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "dc27b02602060a8df4c1117f55bde7dea952342d847003afe2c6e12145301147"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit06/male_casualsuit06_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "e9a581e0d4eb64c7a031886f2faf109a4703a3046a5fcc97ea9ce9112e99a344"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit06/male_casualsuit06_normal.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "ccdbf48a86eb922f5ccf38a7d3dc9de8828a6460c687eb84dacf8315d079a343"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_elegantsuit01/male_elegantsuit01_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "eba3c9b662a35f145f28c8932fe96c01db258080daf1a1c09807def5497e3420"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes01/shoes01_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "50c9a406a7f1cb6aa7b42912348e78f09d0252aa3963c8229cf18dfe8353cdbf"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes01/shoes01_normal.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "a9bfd7223e98b8f93100e89596135e3a94e6044f9db11b4d23cec625c37a4599"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes03/shoes03_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "fe8216fbd0c34ecd3ac0e1a01970a4ccf844417be5fd1d72c527c9209256db93"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes04/shoes04_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "dc3d3c294ba5bf4a47a7840172154ce7ab587ff0737ace0712c4cc310089c232"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes04/shoes04_normal.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "a9bfd7223e98b8f93100e89596135e3a94e6044f9db11b4d23cec625c37a4599"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes05/shoes05_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "7fe5ea2600f6578cdf017da3392ae13aedabea8e8cc1dd6302a8f57e8fb7e5af"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes06/shoes06_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "0be0432efcd3be47c8e6f0015acd7f685735190be6bb8533ceca60b56cc269d1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/eyebrows/eyebrow002/eyebrow002.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "1de4e4cb69b3f4324390219ffbeb17a0b2555104d3211d1ac667655b69b64038"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/eyebrows/eyebrow003/eyebrow003.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "e98837d77247f2c11a8259f8b265243b9053ba55683bd70223c668110e7dfb62"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/eyebrows/eyebrow004/eyebrow004.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "899b2ae3d6d46bef093b8da0fa2e2c21f07f7565b5e13c57139d1288a3a8e27e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/eyebrows/eyebrow006/eyebrow006.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "1f6d34d722ef18e73494e62f2c7f1a933ff58ce75d01fd34de21d178d5afe4d8"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/eyebrows/eyebrow010/eyebrow010.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "d0aca671c7d51008177a2a607dc8eba3d3e84935375c6fcac2f85841563e44f3"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/eyelashes/eyelashes02/eyelashes02.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "6375eb8934d86d49eb2a37589e179614fb557dd92a772ced11e269ad6d72d79d"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/hair/afro01/afro_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "dc0db7dd8a13802f02303ca7e49844b219e09db134471b7061538a8af8f7c7fb"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/hair/braid01/braid01_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "24c0d2a639f04704734c3e38af97d110777c1b203e5a10c66a5c89563643a018"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/hair/ponytail01/ponytail01_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "dcb364300cac06ce8bef91b2f7c0970baf310898bbdd06b0c6b884ee9306eb97"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/hair/short03/short03_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "fe6ed0bb14498a48a2e8fc07e80e2a6f62c8b67686fcd0a7a570d345faec97da"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/hair/short04/short04_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "0bef7fc0e403db5a40fabb2111ebfa6f7e8158e204c6e56b8da98e9ef527846e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/skins/cutoff3d_indian_female_enhanced/indian_skin3e.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html",
+      "authors": [
+        "CutOff3D"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "087daf46924f3997f05a4ba66849409b564baf9c706f10879a40afe68899f5c4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/skins/cutoff3d_indian_female_skin/indian_skin2e.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html",
+      "authors": [
+        "CutOff3D"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "09ec5071c5be9c3e1d36b52675eb053152796b3f75abc2e96853a277174856a8"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/skins/middleage_caucasian_female/middleage_lightskinned_female_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "bcb9c2c8ace23880bc4407602a249abbcf4608b6ba0894e423b031913012a363"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/skins/young_african_male/young_darkskinned_male_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "e3f0dbb634e4c68561338f0087f7a122444e84ec56df102212f1222aa12e4d50"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/skins/young_asian_female/young_lightskinned_female_diffuse3.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "1d82f782b7d2da732229633bd2d14754d873fff53cdb1d088977bcf67ae19dde"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/resident-dev/resident-dev.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/mpfb_build.py",
+      "sha256": "fef7d061c2bd04bbb3f15e03a5a337d6b4cd5537effff55a93b9c4062b9d4f15",
+      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-dev.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/resident-ivo/resident-ivo.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/mpfb_build.py",
+      "sha256": "c4a6183c45aa98d654814c1d3d6ce71382d58bd38b68b6a5d024ee9aa1797e8d",
+      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-ivo.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/resident-jo/resident-jo.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/mpfb_build.py",
+      "sha256": "081f6f3346719afb0fbee114c1d4edcc052d947a60fbefd523280a5291eb901b",
+      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-jo.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/resident-kit/resident-kit.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/mpfb_build.py",
+      "sha256": "174b9300266f27064e850eba40922fa51a1c17bdee4b18aea506dbb81a466cce",
+      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-kit.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/resident-min/resident-min.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/mpfb_build.py",
+      "sha256": "a54f72f9fc10c0c4d8e559b2f5dea83f4ffbfeb6cfb063c9b5cd4467a215de07",
+      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-min.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/resident-ren/resident-ren.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/mpfb_build.py",
+      "sha256": "ad3da996ae064cad244b59e56f10fc2bdb72c31a59dd5ba4f3f92c9590c41746",
+      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-ren.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/HouseProbes-Default.CellData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "b1260afa4a21f6becd4140cf09d22cbcd56a31c1fff516c943aad426fe0db6fd",
+      "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/HouseProbes-Default.CellOptionalData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "6f72129c24b78172d727c3510ed315c4ea6682ec6be7dcc59b00444b361c0064",
+      "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/HouseProbes.CellBricksData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "4f11c68e5676f70c10ce2914dce5dfea334d8d8e681b5be8a9513b7d931f8ae5",
+      "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/HouseProbes.CellSharedData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "ffee37930f18df5612ba86fa5c7e7992f028b71bce5494d3ce55c66bac1ded27",
+      "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/HouseProbes.CellSupportData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "b2f27a500d5909e9b76aff68e5e6b57f903903f230d728a5a46fa194cabe7d47",
+      "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
     }
   ]
 }

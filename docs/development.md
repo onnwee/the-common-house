@@ -270,7 +270,8 @@ regenerate the HDRP settings or the outpost scene, then review the diff. The
 [HDRP migration report](verification/hdrp-migration.md) lists the settings,
 the light setup HDRP requires, and the verification results.
 
-The outpost is drawn in the retro look chosen in D-24. Regenerate it with
+The season is drawn with real light (D-44); see [how the game is drawn](development/look.md).
+The Case 01 outpost keeps the retro look chosen in D-24. Regenerate it with
 `python3 scripts/build_outpost.py` instead of running the generator directly.
 It decimates props, applies the look, and records provenance. See
 [the retro look](development/look.md) and its

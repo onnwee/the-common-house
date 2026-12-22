@@ -4,6 +4,7 @@ Checked on 2026-12-22 (UTC) on the development laptop (RTX 3050 Ti), using Unity
 the normal local licence. The code checked is commit `59fab38` of the pull request that added this page;
 later commits in it change documents only.
 [The playable game](../development/playable-game.md) describes the game itself.
+The pictures show the retro look the season had then; [real light](real-light.md) replaced it later that day.
 
 ![Title screen](images/playable-title.jpg)
 
