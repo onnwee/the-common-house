@@ -89,7 +89,7 @@ def kept_library(version):
 
 
 def restore_library(project, version):
-    """Start from a copy of the kept imports, compiled shaders and scripts. Unity redoes what the sources changed."""
+    """Start from a copy of the kept imports and compiled shaders. Unity redoes what the sources changed."""
     with kept_library(version) as kept:
         if not kept.is_dir():
             print("No kept Unity Library yet: this run imports and compiles everything.", flush=True)
@@ -100,7 +100,10 @@ def restore_library(project, version):
 
 
 def keep_library(project, version):
-    """Keep this copy's Library for the next run. Call it only after the Editor has ended well."""
+    """Keep this copy's Library for the next run. Call it only after the Editor has ended well.
+
+    Bee holds the script builds. They name this project's folder, which is about to go, and Unity fails on that."""
+    shutil.rmtree(project / "Library/Bee", ignore_errors=True)
     with kept_library(version) as kept:
         if kept.exists():
             shutil.rmtree(kept)
