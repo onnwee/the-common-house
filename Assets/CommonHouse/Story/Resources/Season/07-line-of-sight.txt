@@ -1,5 +1,5 @@
 # Episode 6. IDs come from docs/design/episodes/line-of-sight/script.md and season-01-transition-scenes.md (ST).
-episode LS 6 Line of sight
+episode LS 7 Line of sight
   card: Two people walked along a wire and came back.
 
 cast ivo radio-seat if !LS-S01

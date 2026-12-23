@@ -1,5 +1,5 @@
 # Episode 4. IDs come from docs/design/episodes/public-address/script.md and season-01-transition-scenes.md (ST).
-episode PA 4 Public address
+episode PA 5 Public address
   card: Is this just you?
 
 cast kit radio-stand if !PA-S01

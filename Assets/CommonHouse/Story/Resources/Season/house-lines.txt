@@ -1,0 +1,86 @@
+# The cards beside the switchboard. The first card for a number whose condition holds is shown.
+episode LINES 0 The board
+
+line 1 Kitchen
+  The wall telephone in this house. Whoever is nearest.
+  wrong: Jo (line 1): Kitchen. No. This is the kitchen. You've rung downstairs, you daft thing, you're twelve feet away.
+  wrong: Kit (line 1): Good evening, you've reached the bread. — Oh. No, sorry. Wrong room.
+
+line 2 Orchard
+  Twenty-three people and a cider press. Wil is on nights. Fruit, frost, singing.
+  wrong: Wil (line 2): Orchard. No, love, that's not us. We're the one with the trees.
+  wrong: Wil (line 2): Orchard, and if it's about the singing, it's stopping at eleven.
+
+line 3 South Relay
+  The water. Mara. She will say that it's fine.
+  wrong: Mara (line 3): South Relay, it's fine, what is it? — Oh. No. That isn't us. But we're fine.
+  wrong: Mara (line 3): If this is about pressure then I'd rather it was a wrong number. It is? Lovely.
+
+line 4 The Terrace
+  Eleven houses in a row, all talking at once. Mrs Adeyemi does the telephone.
+  wrong: Mrs Adeyemi (line 4): The Terrace. No. But while I have you, have you any water?
+  wrong: Mrs Adeyemi (line 4): No, that's not here. Wait, I'll ask next door. — No. It isn't there either.
+
+line 5 Mill Lock
+  Hobb. One man and nine ducks. Hasn't got a clock.
+  wrong: Hobb (line 5): Oh. No, it's only me. You haven't got the time, have you, while you're on?
+  wrong: Hobb (line 5): Lock. No. No, just ducks here.
+
+line 6 District News
+  Bex. The bulletin, and the weather by window.
+  wrong: Bex (line 6): District News. No, that isn't one of ours. Is it news?
+  wrong: Bex (line 6): You're through to the news desk, which is an ironing board. Wrong number, I think.
+
+line 7 Upper Box
+  Edie. Signals. Don't mention 8.
+  wrong: Edie (line 7): Upper Box. No. You'll be wanting some other box.
+  wrong: Edie (line 7): Upper Box. Did he put you up to this?
+
+line 8 Lower Box
+  Arthur. Signals. Don't mention 7.
+  wrong: Arthur (line 8): Lower Box. That's not here. You might try — no. You might not.
+  wrong: Arthur (line 8): Lower Box. No trains. No. Wrong number, then.
+
+line 9 North Steps if !LS-S01
+  A school at the top of a hundred and nine steps. Eleven people. Sable, who carried messages when there was anywhere to carry them.
+  wrong: Sable (line 9): North Steps. No. I'd offer to take a message, but we both know how that would go.
+  wrong: Sable (line 9): Wrong number. Tell the man on your desk that it's still his move.
+
+line 9 North Steps if LS-S01
+  A school at the top of a hundred and nine steps. No answer.
+  wrong: > It doesn't ring. It doesn't do anything. It's like putting a plug into a wall.
+
+line 10 The Garage
+  Len and Colin. Cable, engines, opinions.
+  wrong: Len (line 10): Garage. No. Colin, is it for you? — It's not for him either.
+  wrong: Colin (line 10): Don't touch the — sorry, not you. Garage. No, wrong number, mate.
+
+line 11 Golden Sands
+  A holiday park, shut. Mr Lyle. Bingo at ten.
+  wrong: Mr Lyle (line 11): Golden Sands, where the fun never sets! No? Not to worry. Would you like a card for tonight anyway?
+  wrong: Mr Lyle (line 11): Golden Sands! Ah. Wrong number. Two fat ladies, eighty-eight. Force of habit.
+
+line 12 Hob Hill
+  The observatory. Dr Anand. Stars.
+  wrong: Dr Anand (line 12): Hob Hill. No, I'm afraid there is only me. I'm looking at something. It isn't doing anything.
+  wrong: Dr Anand (line 12): Observatory. No. But thank you for ringing.
+
+line 13 Doreen Catch
+  Any Container. Will not be interrupted.
+  wrong: Doreen (line 13): I'm in the middle of a sentence.
+  wrong: Doreen (line 13): Not now. I'm just coming to it.
+
+line 15 The Lido
+  It rings. Nobody comes. Try at weekends.
+
+line 16 Engaged
+  Engaged since October.
+  wrong: > Engaged. Under the tone, if you hold your breath, you can hear that somebody's receiver has been left off. There's a clock ticking in the room with it.
+
+line 17 40 Quarry Street
+  Out of order.
+  wrong: > It doesn't ring. The lamp over it gives one flicker, like an eyelid.
+
+line 18 The speaking clock
+  Stopped.
+  wrong: The clock (line 18): At the third stroke, it will be three, fourteen, precisely.

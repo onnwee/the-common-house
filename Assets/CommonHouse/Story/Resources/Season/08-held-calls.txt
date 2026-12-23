@@ -1,5 +1,5 @@
 # Episode 7. IDs come from docs/design/episodes/held-calls/script.md and season-01-transition-scenes.md (ST).
-episode HC 7 Held calls
+episode HC 8 Held calls
   card: All of our operators are busy.
 
 cast ren map-stand if !ST-S07

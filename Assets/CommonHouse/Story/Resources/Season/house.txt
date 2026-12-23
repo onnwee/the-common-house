@@ -1,22 +1,115 @@
-# Things that are in the house whatever the episode. Household traces appear once their outcome has been chosen.
+# What is in the building whatever the chapter: things to look at, and the doors between floors.
+# Household traces appear once their outcome has been chosen.
 episode HOUSE 0 The house
+
+# ---- Doors ----
+
+scene H-STAIRS at stairs-door "Take the stairs"
+  @chat
+  @needs NR-KEY
+  go stairs
+
+scene H-STAIRS-SHUT at stairs-door "Try the door"
+  @chat
+  > STAIRS. KEEP SHUT. Somebody has added WHY, in biro. It's locked.
+
+scene H-CELLAR at cellar-door "Go down to the cellar"
+  @chat
+  @needs DR-CELLAR
+  go cellar
+
+scene H-CELLAR-SHUT at cellar-door "Try the door"
+  @chat
+  > CABLE CHAMBER. AUTHORISED STAFF. NO NAKED LIGHTS. It's locked, and it's cold to touch, and if you put your ear against it, it hums.
+
+scene D-GROUND at stairs.ground "Go back to the house"
+  @chat
+  go house
+
+scene D-FIRST at stairs.first "Go in to the first floor"
+  @chat
+  go calls
+
+scene D-SECOND at stairs.second "Go in to the second floor"
+  @chat
+  @needs HC-KEY
+  go hall
+
+scene D-SECOND-SHUT at stairs.second "Try the door"
+  @chat
+  > SWITCH HALL. VISITORS BY APPOINTMENT. The padlock is newer than the door.
+
+scene D-THIRD at stairs.third "Go in to the third floor"
+  @chat
+  @needs NR-KEY
+  go records
+
+scene D-ROOF at stairs.roof "Go out on to the roof"
+  @chat
+  @needs LS-ROOF
+  go roof
+
+scene D-ROOF-SHUT at stairs.roof "Try the door"
+  @chat
+  > ROOF. A bolt, painted shut, and a watering can.
+
+scene D-CALLS at calls.door "Go back to the stairs"
+  @chat
+  go stairs
+
+scene D-HALL at hall.door "Go back to the stairs"
+  @chat
+  go stairs
+
+scene D-RECORDS at records.door "Go back to the stairs"
+  @chat
+  go stairs
+
+scene D-ROOFDOWN at roof.door "Go back down"
+  @chat
+  go stairs
+
+scene D-CELLARUP at cellar.door "Go back up"
+  @chat
+  go house
+
+# ---- The ground floor ----
+
+scene H-RADIO at receiver "Turn the dial"
+  @chat
+  dial
+
+scene H-BOARD at board "Look at the switchboard"
+  @chat
+  > Twenty brass holes and twenty lamps, all dark. Ivo has oiled it. One of the lamps, near the end, has a thumbprint on it.
+
+scene H-PHONEBOX at phonebox "Look at the telephone box"
+  @chat
+  @needs IN-S00
+  > From here you can see that a pane is out and that something has grown up the inside. It's a few steps past the chalk. You stay where you are.
 
 scene H-NOTICE at noticeboard "Read the noticeboard"
   @chat
-  > LOST: one glove, left, green. FOUND: one glove, left, green. The two notices are in different handwriting and have been up for weeks.
+  > LOST: ONE GLOVE, LEFT, GREEN. PLEASE RETURN TO RECEPTION. That's typed.
+  > Next to it: FOUND: one glove (left) (green). Ask Ren. That's in felt pen. They've both been up for months. The same drawing pin is holding a corner of each.
   > Below them: ANYONE CAN COOK. ANYONE CAN STOP COOKING.
+
+scene H-PHOTO at photo "Look at the photograph"
+  @chat
+  > THE NIGHT DESK, 1964. Fourteen young women in two rows, and a supervisor standing at the end. All of the young women are looking at the camera.
+  > The supervisor's looking a little to one side of it, as if somebody she knew had just come into the room.
 
 scene H-PRINT at print "Look at the print"
   @chat
-  > MAKE ROOM FOR EACH OTHER. It has been printed over an old fire-assembly notice. The arrow still points at the car park.
+  > MAKE ROOM. It has been printed over an old fire-assembly notice. The arrow still points to the car park.
 
 scene H-MAP at map "Look at the service-area map"
   @chat
-  > The company's roads, the house's handwriting. Every name on it has a question mark, including yours.
+  > The company's roads, in the company's green. The house's handwriting. Nobody has rubbed out any of the wrong guesses. They've just written the next one beside it.
 
 scene H-CLOCK at clock "Look at the clock"
   @chat
-  > It agrees with Ivo's watch to within a minute or two. Nobody will say which of them was set from the other.
+  > It agrees with Ivo's watch to within a minute. It's a quarter to something. It makes a difference to nothing you can see from the window.
 
 scene H-KETTLE at kettle "Look at the kettle"
   @chat
@@ -24,27 +117,27 @@ scene H-KETTLE at kettle "Look at the kettle"
 
 scene H-FRIDGE at rota "Read the rota"
   @chat
-  > Washing up, in pencil. Every name has been rubbed out and written in again at least once. Jo's has been underlined, by Jo.
+  > Washing up, in pencil. Every name has been rubbed out and put back at least once. Jo's has been underlined, by Jo.
 
 scene H-RACK at racks "Look at the racks"
   @chat
-  > Twelve machines from the old server room. Nine of them have been unplugged and are used as shelves. The other three are why there is hot water.
+  > Twelve machines from the old server room. Nine have been unplugged and are used as shelves. The other three make the hot water.
 
-scene H-BATTERY at battery "Look at the batteries"
+scene H-BATTERY at battery "Look at the meter"
   @chat
-  > POWER IS SHARED. Somebody has chalked today's figure on the casing, and yesterday's, and drawn a small, encouraging arrow.
+  > POWER IS SHARED. Today's figure is chalked on the casing, with yesterday's above it, and the day before's. They go down. Somebody has drawn a small, encouraging arrow pointing up.
 
 scene H-TOOLS at tools "Look at the tool board"
   @chat
-  > Every tool has its own outline, painted by hand. One outline is empty, and has been labelled YOU KNOW WHO YOU ARE.
+  > Every tool has its own outline, painted by hand. One outline is empty. YOU KNOW WHO YOU ARE.
 
 scene H-TAPES at tapes "Look along the tapes"
   @chat
-  > Answering-machine tapes, meeting tapes, one marked DO NOT TAPE OVER, which has been taped over. The writing on the newer ones is Ivo's.
+  > Answering-machine tapes. Meetings. One marked DO NOT TAPE OVER, which has been taped over.
 
 scene H-LOCKER at locker "Look at the lockers"
   @chat
-  > Four lockers, no locks. The one nearest your bed is empty, and somebody has wiped it out.
+  > Four lockers, no locks. The one nearest to your bed is empty, and somebody has wiped it out.
 
 scene H-SOFA at sofa "Look at the sofa"
   @chat
@@ -52,93 +145,114 @@ scene H-SOFA at sofa "Look at the sofa"
 
 scene H-DOOR at door "Look out"
   @chat
-  > The step, the tomato plant, the light falling a few metres and then stopping. You stay where you can see the building. You are in the building. It still seems worth checking.
+  @needs !LS-S01
+  > The step, the chalk, and then the edge. The light doesn't fade out there. It stops, like a carpet.
 
-scene H-RADIO at receiver "Listen for a while"
+scene H-DOOR2 at door "Look out"
   @chat
-  ~ tune | Static. A burst of dance music. Somebody reading out a list of names, not sadly. Static.
-  > Nobody is calling. It is company, all the same.
+  > The step, the chalk, and then the edge. The outside ring has a date on it from last week. The dark comes to a good pace this side of it.
 
 scene H-READER at reader "Look at the reading desk"
   @chat
-  > Two lamps, two stands, one chair. It is set up so that you can put any two things side by side and not have to remember one of them.
+  > Two lamps, two stands, one chair. It's set up so that you can put any two things side by side and not have to remember one of them.
 
 scene H-BENCH at bench-desk "Look at the bench"
   @chat
-  > A kettle in eleven pieces. The pieces are in order.
+  > A kettle in eleven pieces, in order. It isn't the kitchen kettle. It's another one.
 
 scene H-COT at cot "Sit on the bed"
   @chat
-  > It isn't time yet. The house is still up.
+  > You aren't tired enough yet. The house is still up.
 
-scene T-MD-O01 at trace-md-o01 "Look at the chair"
+scene H-LOG at counter-log "Look at the log"
   @chat
-  > The second chair, still beside the receiver. Jo sits in one and looks at the other as if somebody has just got up.
+  > Every arrival, every departure, and the time by two clocks. You find your own line. In the last column, where it asks for the reason for your call, he's put a dash. He's made it quite a friendly dash.
 
-scene T-MD-O02 at trace-md-o02 "Read the shift note"
+scene H-BELL at bell "Look at the bell"
   @chat
-  > FIRST HALF: MIN. SECOND HALF: JO. After that the shifts go on in alternating handwriting, one under the other.
+  > A brass counter bell with a cup over it.
 
-scene T-SW-O01 at trace-sw-o01 "Read the roster"
+scene H-MUG at mugs "Look at the mugs"
   @chat
-  > SECOND PAIR OF EARS. Mara's name is first. There are more names each time you look, and some of them have been on both sides of the page.
+  > Ten hooks and ten mugs. One of them leaks, and it's on the end by itself, with its own saucer.
 
-scene T-SW-O02 at trace-sw-o02 "Read the notice"
+scene H-CHAIR at bad-chair "Look at the chair"
   @chat
-  > REPORTED. CHECKED. UNKNOWN. People have started bringing things to it. Under UNKNOWN, someone has written "dinner".
+  > The deputy regional director. It's a perfectly ordinary folding chair. It looks at you.
 
-scene T-RR-O01 at trace-rr-o01 "Read the tool card"
+scene H-ASK at transmitter "Read the card"
   @chat
-  > INTERFACE BY DEV. RECOVERY ROUTINE BY LATCHKEY. The bulletin's receipt is taped underneath: received by eleven stations.
+  > ASK FIRST. The card has been propped on this transmitter so long that it has faded round where the switch is.
 
-scene T-RR-O02 at trace-rr-o02 "Read the manual"
+scene H-TABLE at kitchen-table "Look at the table"
   @chat
-  > INTERFACE BY DEV. RECOVERY ROUTINE BY LATCHKEY. On the facing page there is a repair sheet with a blank box, which now has two names in it.
+  > Two tables, pushed together, with a cloth over the place where they don't quite agree.
 
-scene T-PA-O01 at trace-pa-o01 "Read the card"
-  @chat
-  > PRIVATE on the left. PUBLIC on the right. The line down the middle has been gone over several times, by several people.
+# ---- The stairs ----
 
-scene T-PA-O02 at trace-pa-o02 "Read the replay list"
+scene S-BUCKET at stairs.bucket "Look at the bucket"
   @chat
-  > WITHHELD AT SOURCE'S REQUEST. The line stays on the list, so that nobody has to wonder where it went.
+  > A bucket on a long rope, tied off at the third-floor rail. There's a bell on the handle. Inside there's a clean plate, and a note: NOT THE PIE.
 
-scene T-SB-O01 at trace-sb-o01 "Read the show card"
+scene S-SCRAWL at stairs.scrawl "Read the wall"
   @chat
-  > THIS IS A NEW SHOW. MUSIC BY KIT AND SOL. There is a receipt from the music channel, on which Kit has drawn a star.
+  > Nine generations of pencil. FAULTS ARE ON STRIKE. MOIRA IS A STAR. MIND THE STEP, and an arrow. MIND THE OTHER STEP. A long way down, in neat capitals: HELLO, IVO.
 
-scene T-SB-O02 at trace-sb-o02 "Read the rehearsal card"
-  @chat
-  > REHEARSAL. ALL WELCOME. NOT ON AIR. The chair beside it is almost always warm.
+# ---- The call floor ----
 
-scene T-LS-O01 at trace-ls-o01 "Look at the gap"
+scene C-BOARD at calls.wallboard "Look at the wallboard"
   @chat
-  > A line, two circles, and a space. Nobody has written in the space.
+  @needs !CC-DONE
+  > CALLS WAITING 1. You try not to look at the other number. It clicks over.
 
-scene T-LS-O02 at trace-ls-o02 "Look at the gap"
+scene C-POSTER at calls.poster "Read the poster"
   @chat
-  > CAME THROUGH UNHARMED. COULD NOT GET BACK. Sable's words, and nothing added to them.
+  > SMILE! THEY CAN HEAR IT. There's a photograph of a woman smiling. Somebody has given her a moustache, and someone else has given the moustache a headset.
 
-scene T-HC-O01 at trace-hc-o01 "Read the history card"
+scene C-HOLD at calls.holdbox "Look at the grey box"
   @chat
-  > WHAT HAPPENED HERE, in several hands. Beside it, WHAT WE DON'T KNOW. Somebody has added a line to the second list since you last looked.
+  > MUSIC ON HOLD. DO NOT ADJUST. It has one knob. It's been adjusted.
 
-scene T-HC-O02 at trace-hc-o02 "Read the event card"
+scene C-GLASS at calls.glass "Look in the glass office"
   @chat
-  > A date, a diversion, a call that was answered. Then a ruled space, for anyone who wants to add to this. It is still empty. It is dusted.
+  > A supervisor's office, with windows on every side, so that everybody could see him seeing them. There's a pair of slippers under the desk.
 
-scene T-DR-O01 at trace-dr-o01 "Read the input card"
+scene C-COAT at calls.coat "Look at the coat"
   @chat
-  > NM-14. TEXT ONLY. MAINTENANCE AND INVENTED EXAMPLES. NO VOICES, NO ARCHIVE. And, in a different pen: ASK FIRST.
+  > A green wool coat over the back of a chair, at desk fourteen. The sleeves have been pulled straight. There's no dust on its shoulders.
 
-scene T-DR-O02 at trace-dr-o02 "Look at the loose lead"
+scene C-TRAINING at calls.training "Look at the training room"
   @chat
-  > One lead, one empty socket, and a hand's width of desk between them.
+  > Two chairs, back to back, and a cassette recorder between them. A sign says YOUR TURN TO BE THE CALLER.
 
-scene T-CC-O01 at trace-cc-o01 "Read the shared ledger"
+scene C-WINDOW at calls.window "Look out of the window"
   @chat
-  > Two links, three stations, four names. Beside the ledger there is a card for the one participant who isn't a station. It may propose a check.
+  > Washing on a line. Past that you can see the light from above, a small pale coin of it with the building standing in the middle.
 
-scene T-CC-O02 at trace-cc-o02 "Read the shared ledger"
+# ---- The third floor ----
+
+scene R-TAPES at records.tapes "Look at the shelves"
   @chat
-  > Two links, three stations, four names, and a very wide margin. Under the ledger is a closed folder with a date on it.
+  @needs !ND-S01
+  > Floor to ceiling, and back into the dark. Brown boxes with dates on their spines. QUALITY AND TRAINING, 1964. QUALITY AND TRAINING, 1965. You walk along until they turn into plastic, and then into discs, and then into one flat grey box with a light on it.
+
+scene R-TAPES2 at records.tapes "Look at the shelves"
+  @chat
+  > Sixty years of people asking to be put through.
+
+scene R-HOLES at records.pigeonholes "Look in the pigeonholes"
+  @chat
+  > Call tickets, in bundles. Date, exchange, desk, minutes. On the older ones the desk is stamped in purple: N.M. for Night, Manual, and then the number of the position. A lot of them are 14.
+
+scene R-LOCKERS at records.lockers "Look at the lockers"
+  @chat
+  @needs !ND-LOCKER
+  > Twenty tall lockers with brass numbers. Most of them are open and empty. Fourteen's shut. There's a luggage label tied to the handle, gone brown: HOLD FOR COLLECTION. NIGHT DESK. I.M.
+
+scene R-LOCKERS2 at records.lockers "Look at the lockers"
+  @chat
+  > Fourteen's door is open now. Inside there's a hook, a mirror, and sixty years of the smell of somebody's coat.
+
+scene R-WINDOW at records.window "Look out of the window"
+  @chat
+  > Nell has put a geranium on the sill, and turned it so that it can see out.

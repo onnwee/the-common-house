@@ -1,5 +1,5 @@
 # Episode 3. IDs come from docs/design/episodes/read-receipt/script.md and season-01-transition-scenes.md (ST).
-episode RR 3 Read receipt
+episode RR 4 Read receipt
   card: Delivered. That is all it says.
 
 cast dev bench

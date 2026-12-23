@@ -1,5 +1,5 @@
 # Episode 8. IDs come from docs/design/episodes/do-not-repeat/script.md and season-01-transition-scenes.md (ST).
-episode DR 8 Do not repeat
+episode DR 9 Do not repeat
   card: Something would like a word defined.
 
 cast min radio-stand if !DR-S01

@@ -1,5 +1,5 @@
 # Episode 5. IDs come from docs/design/episodes/side-b/script.md and season-01-transition-scenes.md (ST).
-episode SB 5 Side B
+episode SB 6 Side B
   card: A program with no announcements.
 
 cast kit kitchen-counter if !SB-S00

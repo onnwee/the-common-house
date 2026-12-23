@@ -1,5 +1,5 @@
 # Episode 2. IDs come from docs/design/episodes/secondhand-warning/script.md and season-01-transition-scenes.md (ST).
-episode SW 2 Secondhand warning
+episode SW 3 Secondhand warning
   card: Everybody would like it to be fine.
 
 cast jo kitchen-chair-a if !SW-S01

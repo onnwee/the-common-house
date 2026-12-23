@@ -1,0 +1,415 @@
+# Chapter 2. The night desk, the stairs, and the call that is waiting.
+episode NR 2 Night rate
+  part: Please hold
+  card: Number, please.
+
+cast ivo board-side if !NR-N1
+cast ivo counter if NR-N1 & !NR-DONE
+cast ivo board-side if NR-DONE
+cast dev bench if NR-S02 & !NR-S09
+cast dev radio-west if NR-N1 & !NR-S02
+cast dev kitchen-side if NR-S09
+cast dev repair if !NR-N1
+cast ren stairs-side if NR-S04 & !NR-S08
+cast ren kitchen-counter
+cast jo kitchen-chair-a
+cast min terminals if !NR-S08
+cast min kitchen-chair-b if NR-S08
+cast kit radio-stand if !NR-N1
+cast kit kitchen-door if NR-N1
+cast nell records.chair
+
+tone NR-TONE at stairs-door until NR-S04
+tone NR-TONE2 at stairs.box until NR-S05
+
+source NR-D01 The wallboard
+  tag: Present day | electric display on the first floor | still counting
+  image: wallboard
+  > It hangs from the ceiling over forty empty desks. Red letters, each made of dots.
+  > CALLS WAITING 1. LONGEST WAIT 124 DAYS 11 HOURS 22 MINUTES.
+  ~ relay | Something inside it clicks over. 23 MINUTES.
+  limit: It says that a call is waiting, and for how long. It doesn't say who it is.
+
+source NR-D02 Ivo's log for the first day
+  tag: Handwritten | the desk log at reception | open to anybody
+  > The page is a hundred and twenty-four days old. The first line is in Ivo's ordinary writing. 16.40. LIGHTS. LINES. SOMETHING HAS HAPPENED.
+  > Then names, and times, of people going home. There are forty of them. The writing gets smaller to fit them in.
+  > The last line before the page turns is 03.52. ONE ARRIVAL. HANDS VERY COLD. WILL ANSWER TO "REN".
+  limit: It's what Ivo wrote down. There's nothing between ten o'clock that night and eight minutes to four.
+
+compare NR-E01 NR-D01 NR-D02
+  ask: Count back along the wallboard. When did this call start waiting?
+  - When it happened. Twenty to five in the afternoon. => Close. But count the hours. It's eleven hours short.
+  + That night. About twenty to four in the morning. => Eleven hours after the lights went. The same night, in the dark.
+  - Last week. It's a fault. => It would have to be a fault that can count.
+  ask: What does Ivo's log say about twenty to four?
+  - That Ren rang the bell. => Eight minutes to four. Twelve minutes later.
+  + Nothing. There's a hole in the page there. => He wrote down forty people putting their coats on. Then six hours of nothing, and then Ren.
+  shows: Somebody rang this building the first night, at about twenty to four in the morning, and has been waiting ever since. Ivo was here, and wrote nothing down.
+  open: Who it is. Why he hasn't answered.
+
+outcome NR-O01 Ask Ivo by himself
+  act: You'll go to Ivo and tell him what you found, with nobody else there.
+  to: Ivo
+  sends: That you've seen the wallboard, and how long it says.
+  outside: Nobody else in the house is told. For now.
+
+outcome NR-O02 Say it at the table
+  act: You'll tell everyone at dinner what's on the first floor.
+  to: Ren, Jo, Min, Dev, Kit, and Ivo, who'll be sitting there
+  sends: That you've seen the wallboard, and how long it says.
+  outside: Nothing leaves the house.
+
+scene NR-S00 at ivo "Ask Ivo what that is"
+  @goal Ivo has uncovered something in the radio room.
+  > It looks like an upright piano that has been opened for an operation. Rows of brass holes, a lamp over each, a shelf of cords on weights.
+  Ivo: This is position six. There were twenty of these upstairs, in a row. Dev and I carried it down in November. It has given me a hernia and a great deal of pleasure.
+  Kit: It gave me the giggles. I was on the stairs end.
+  Ivo: I've been doing nights by myself. I wondered if you might care to try. You're free to say no. Most people say it by the second minute.
+  ?
+  + Show me.
+  + Isn't there a computer for that?
+    Ivo: There were eleven. They stopped. This has never stopped. It has no opinions about whether it is plugged in.
+  Ivo: A lamp comes on. You plug in, and you say "Number, please." They will not give you a number. Nobody knows anybody's number. They'll say "You know, her with the ducks."
+  Ivo: So there are the cards. I wrote the cards. You work out who they mean, and you put them through.
+  Ivo: And then you take your hand off the key.
+  You: What if I don't?
+  Ivo: Then you'll hear them.
+  > He straightens a cord that was straight.
+  Ivo: Everybody does it once. I would rather say so than pretend. They can't tell. That's what is wrong with it.
+
+scene NR-N1 at board "Sit down at the board"
+  @needs NR-S00
+  @goal Take a turn on the night desk.
+  stage
+  > Midnight, by the clock. The house is asleep, or being quiet. Ivo is in the chair behind you with a newspaper from last year.
+  if !NR-CALL-A
+    ring 5
+    ?
+    + Number, please.
+    + Hello? Common House?
+      Ivo (behind you): "Number, please."
+    Hobb (line 5): Ooh. Hello. You're not him.
+    You: No. I'm new.
+    Hobb (line 5): Well, I'm Hobb. I'm at the lock. I only ring for the time, really. You haven't got the time?
+    > You look at the clock, and tell him. Ten past twelve.
+    Hobb (line 5): Is it? Ten past. I'd have said later. I'll tell them.
+    You: Tell who?
+    Hobb (line 5): There's nine of them. They like to know.
+    Hobb (line 5): And would you have that lady? Her that does the windows. I've got a window, you see, and she never does mine.
+    connect 5
+    + 6
+      Bex (line 6): District News.
+      Hobb (line 5): Oh, good evening. It's about my window.
+    listen NR-CALL-A
+      Bex (line 6): I'm sorry, your what?
+      Hobb (line 5): You did South Relay's window, and the Terrace. I've got one. It looks at the lock.
+      Bex (line 6): And what's in it?
+      Hobb (line 5): Well, it's dark. But there's ducks on it. So it's not the same dark.
+      > A pause, and the scratch of a pencil.
+      Bex (line 6): How many ducks?
+    > The two lamps burn side by side. Eleven minutes later they go out together.
+    set NR-CALL-A
+  if !NR-CALL-B
+    ring 4
+    You: Number, please.
+    Mrs Adeyemi (line 4): I don't want a number, I want water. Who has got hold of the water? I've spoken to a man with ducks and a man with a bingo card. I'm not unreasonable. Put me on to whoever has got the water.
+    connect 4
+    + 3
+      Mara (line 3): South Relay, it's all fine, who's this?
+      Mrs Adeyemi (line 4): Good. Then it won't take you long.
+    - 5
+      Hobb (line 5): Hello again. No, I've plenty of water, it's the wrong sort. It's got ducks in it.
+      Mrs Adeyemi (line 4): That's the man. No.
+    listen NR-CALL-B
+      Mara (line 3): It's Saturday. I've said Saturday.
+      Mrs Adeyemi (line 4): You said Saturday on Saturday.
+      Mara (line 3): I know. I know I did.
+      Mrs Adeyemi (line 4): There are four children in this row, my love, and yesterday I boiled a radiator.
+      > Nobody speaks. You can hear a great deal of water going round and round at one end of the line, and none at the other.
+    > That one's short. The Terrace lamp goes out first. South Relay's stays on for a minute with nobody on the other end of it.
+    set NR-CALL-B
+  if !NR-CALL-C
+    ring 2
+    You: Number, please.
+    Wil (line 2): Orchard here. You're new! Is Ivo dead?
+    Ivo (behind you): Not at the moment, Wil.
+    Wil (line 2): Smashing. Listen, I need somebody who'd know if it's going to freeze. I've got blossom out. I shouldn't have blossom out. There's somebody with a telescope, isn't there? Would they know?
+    connect 2
+    + 12
+      Dr Anand (line 12): Hob Hill. Hello?
+      Wil (line 2): Evening, Doctor. It's about my trees.
+    - 6
+      Bex (line 6): I can tell you what it looks like. I can't tell you what it's going to do. I only do windows.
+      Wil (line 2): Not her, but isn't she lovely.
+    - 13
+      Doreen (line 13): Blossom? In this? What are you growing it in?
+      Wil (line 2): The ground, Doreen.
+      Doreen (line 13): Well, there's your trouble.
+      > She rings off. Wil is still there, laughing.
+    listen NR-CALL-C
+      Dr Anand (line 12): There won't be a frost.
+      Wil (line 2): Oh, that's grand. You're sure?
+      Dr Anand (line 12): There won't be any weather at all. I've been wondering who to tell.
+      Wil (line 2): Tell what?
+      Dr Anand (line 12): The stars haven't moved. Not since October. I keep checking the motor. It's not the motor.
+      > You hear Wil sit down on something.
+      Wil (line 2): D'you want to stay on a bit?
+    > Those two lamps are still on when you next look up, and the time after that.
+    set NR-CALL-C
+  > It goes quiet. Ivo has got as far as last year's crossword.
+  lamp 14 blink
+  > Then a lamp comes on at the far end of the row. It's dimmer than the others, and yellower. 14.
+  > There isn't a card for 14. There's a square of old glue where there's been one.
+  ?
+  + Plug in.
+    > You've got the cord half way there. He's out of the chair and his hand is flat over the hole before you knew he could move like that.
+  + Who's fourteen?
+    > He's already out of the chair. He puts his hand over it, flat, as you'd cover something you didn't want a child to see.
+  Ivo: That one's a fault.
+  lamp 14 off
+  > He unscrews the little glass cap, takes out the bulb, and drops it in his waistcoat pocket. It's fourteen minutes past three.
+  Ivo: It's an old board. It has a fault.
+  Ivo: You did very well. You've a nice manner. Goodnight.
+  > He's left his tea. He's left the newspaper. You hear him not go to bed.
+  clear
+
+scene NR-S02 at dev "Talk to Dev"
+  @needs NR-N1
+  @goal Dev is looking at the back of the switchboard.
+  Dev: Did fourteen do it again?
+  You: He said it was a fault.
+  Dev: Where's the bulb?
+  You: He put it in his pocket.
+  > Dev takes this in. He sits back on his heels.
+  Dev: See, that's not what you do with a fault. With a fault, you find the fault. You don't confiscate it.
+  Dev: Three things. One, there's current on that pair, I've had a meter on it. Two, it doesn't go to the junction with the others, it goes off on its own. Three, I asked him about it in December and he re-soled a pair of shoes at me.
+  > He puts two things in your hands. One's a box with a clip on it. The other looks like a fat pen.
+  Dev: Fox and hound. You clip the fox on the wire and it makes a noise you can't hear. Then you walk about with the hound, and the hound can. The nearer you get, the more it sings.
+  ?
+  + Shouldn't we ask Ivo?
+    Dev: We could ask Ivo.
+    > You both think about asking Ivo.
+    Dev: You could. I've had the shoes.
+  + Where do you think it goes?
+    Dev: I think there's four hundred metres of wire in these walls, and half of it doesn't go where it says it does. That's what I love about it.
+  Dev: I'd do it, but he'd hear me. I narrate.
+
+scene NR-S02B at ivo "Ask Ivo about fourteen"
+  @needs NR-S02 & !NR-S04
+  @optional
+  @goal You could ask Ivo before you go following his wires.
+  > He's at the counter with the ledger open. He's writing out yesterday's page again, in better handwriting.
+  You: Can I ask you about line fourteen?
+  Ivo: You may ask me about anything. It's in the leaflet.
+  Ivo: If I asked you to leave it alone, would you leave it alone?
+  ?
+  + Yes.
+    > He shuts his eyes for a second.
+    Ivo: Then I won't ask you. It wouldn't be fair to use it.
+    set NR-ASKED
+  + No.
+    Ivo: No. I wouldn't have, at your— well. At any age, as it turns out.
+    set NR-ASKED
+  + It depends why.
+    Ivo: Yes. That's the trouble with asking.
+    set NR-ASKED
+
+scene NR-S03 at board "Clip the tone to line 14"
+  @needs NR-S02
+  @goal Clip Dev's tone to line 14, at the back of the board.
+  > The back of the board is all wires, laced into bundles as neatly as a corset. One pair isn't laced to anything. It's newer than the rest, or it's been cleaned.
+  ~ tone | You clip on the fox. The hound begins to whine in your hand, like a gnat in the next room.
+  set NR-TONE
+
+scene NR-S04 at stairs-door "Hold the probe to the door"
+  @needs NR-TONE
+  @goal Follow the tone. The hound gets louder as you get closer.
+  ~ tone | It sings. It's on the other side of this.
+  > A fire door with wired glass in it. STAIRS, and under that, KEEP SHUT, and under that somebody's added, IN BIRO, WHY. It's locked.
+  Ren (behind you): You after something?
+  stage
+  > They've got a tray, with a plate on it and another plate on top. They look at the hound. It's still whining.
+  Ren: Is this about the phone?
+  You: You said it was the pipes.
+  Ren: I know what I said.
+  > They shift the tray on to one arm.
+  Ren: First month I was here, I'd lie there and wait for it. Quarter past three. I asked him, and he went grey. So I stopped asking. That's what we do here, we stop asking. It's how we get on.
+  Ren: I don't think it's very good for us, to be honest.
+  > They take a key off the string round their neck and hold it out to you, along with the tray.
+  Ren: Third floor. That's Nell's dinner. Knock, and wait. She'll do a voice at you. Don't laugh at the voice.
+  You: There's someone living up there?
+  Ren: She was here before any of us. She thinks we're customers.
+  Ren: Second floor's locked. That one isn't me.
+  set NR-KEY
+  set NR-TONE2
+
+scene NR-S05 at stairs.box "Hold the probe to the box on the wall"
+  @needs NR-TONE2
+  @goal Take the stairs, and keep following the tone.
+  ~ tone | It's so loud that you nearly drop it. You turn it down with your thumb.
+  > The second-floor landing. A grey box, a cable as thick as your thumb, and a door. The cable goes through the wall beside the door, and line 14 goes with it.
+  > SWITCH HALL. VISITORS BY APPOINTMENT. The door has an old lock and a new padlock. The padlock is the only clean thing on the whole staircase.
+  Nell (from upstairs): Is that my dinner, or is that the telephone?
+
+scene NR-S06 at nell "Take Nell her dinner"
+  @needs NR-S05
+  @goal Somebody on the third floor would like her dinner.
+  > She's in an armchair with a rug on her knees, very upright, with a brooch on. There's a kitchen behind her the size of a cupboard. She doesn't look at you. She looks at a spot beside your head.
+  Nell: Good evening. Who is calling, please?
+  > It's a voice you could cut a cake with. For a second you'd swear you'd heard it before.
+  ?
+  + It's your dinner.
+  + I'm from downstairs.
+    Nell: I'm afraid the counter is closed.
+  + I'm on the night desk.
+    > Her eyes come round to you.
+  Nell: Is it the pie?
+  > You lift the top plate. It isn't the pie.
+  Nell: It's never the pie.
+  > And that was a different voice altogether. That one came from round here.
+  Nell: So you're on nights. He's let somebody else on. Go on, then. Let's hear you.
+  You: Hear me what?
+  Nell: "Number, please."
+  :again
+  ?
+  * Number, please?
+    Nell: You're asking. Don't ask. You're not sorry to bother them.
+    -> again
+  * NUMBER, please.
+    Nell: They've not robbed you.
+    -> again
+  * Number, please.
+    > Nell puts her head on one side.
+    Nell: Down at the end. As if you're putting a cup down for somebody. That's nearly it. You want to smile. They can hear it.
+    You: Who taught you that?
+    Nell: Mrs Hallam did.
+  > She says it as you'd say the name of a town you used to live in.
+  Nell: I was sixteen. Position nine. I thought I was the cat's pyjamas.
+  Nell: You've come up about that ringing.
+  You: Ivo says it's a fault.
+  Nell: I know what a fault sounds like. A fault's got no manners. That rings the once and then it stops, because it doesn't like to be a nuisance. That's not a fault. That's a caller who's been told to wait.
+  > She picks up her fork.
+  Nell: I'd go down and answer it myself. He's put a lock on my switch hall.
+  Nell: And somebody wants to turn that sign off, on the first. With the numbers. I went in there looking for a lavatory. It's not kind, a thing like that, going up and up with nobody looking.
+
+scene NR-S07 at calls.wallboard "Read the wallboard"
+  @needs NR-S06
+  @goal Find the sign with the numbers, on the first floor.
+  > Forty desks, in fours. Forty chairs, pushed back at forty different angles. There's a cardigan on one of them. All the way down the room the telephones have their receivers on. It's very tidy, apart from everybody having gone.
+  > And there's light, and it's red, and it's coming from that.
+  source NR-D01
+
+scene NR-S08 at counter-log "Look up the first day in Ivo's log"
+  @needs NR-D01
+  @goal Ivo writes everything down. Look up the first day in the log at reception.
+  source NR-D02
+  stage
+
+scene NR-S08B at reader "Put the wallboard beside the log"
+  @needs NR-D02
+  @goal Put the two side by side at the reading desk.
+  compare NR-E01
+  > You sit there a bit longer than you need to. Then you hear plates.
+
+scene NR-S09 at kitchen-table "Decide who to tell"
+  @needs NR-E01 & !NR-DONE
+  @goal Dinner. Everybody's at the table, and Ivo isn't yet.
+  Kit: There you are. You've got dust on you. You've got interesting dust on you.
+  > You can hear Ivo in the corridor, putting a chair straight.
+  :choose
+  ?
+  + Go out and talk to Ivo first.
+    outcome NR-O01 else choose
+    > You catch him by the noticeboard. You keep your voice down.
+    You: I've been up to the first floor. I've seen the board.
+    > He doesn't pretend. It goes out of his face as if somebody had pulled a plug on it.
+    Ivo: What does it say now?
+    You: A hundred and twenty-four days.
+    Ivo: Yes. It would do.
+    You: Who is it, Ivo?
+    Ivo: I don't know. That's the truth. I've written it down a good many ways, and that is the one that's true.
+    Ivo: There has been a call waiting in this building since the first night, and I know that there is, and I haven't answered it. You may tell them. I'd only ask that you let me be the one who's late for dinner.
+    > He goes in. He eats everything on his plate. He asks Jo how the radio is.
+  + Tell everybody now.
+    outcome NR-O02 else choose
+    You: There's a sign on the first floor that says there's a call waiting. It's been waiting for a hundred and twenty-four days.
+    > Nobody says anything. Dev puts his fork down.
+    Dev: For how long?
+    > Ivo is standing in the doorway. He's heard all of it.
+    Min: That's the first night.
+    Kit: Hang on, somebody's been on hold since the first—  that's not funny. Why did I say that as if it was funny?
+    Dev: I asked you. I asked you in December.
+    Ivo: It's a fault.
+    > He says it to the bread.
+    Jo: Ivo, love. Sit down.
+    > He does. It's a terrible dinner. He passes everything that anybody asks for, and at the end he stacks the plates, and he's got as far as the sink before he says it.
+    Ivo: I don't know who it is. I'd like that to be written down somewhere.
+  + Say nothing yet.
+    You: It's just dust.
+    end undone
+
+scene NR-S10 at ivo "Sit with Ivo at the board"
+  @needs NR-DONE
+  @goal Ivo's at the night desk. The other chair's been put out.
+  > He's got the bulb in front of him on a saucer.
+  if NR-O01
+    Ivo: Thank you for the corridor.
+  else
+    Ivo: You were right to say it. I'd have been grateful for the corridor. But you were right to say it.
+  Ivo: I put my hand over it so that you wouldn't hear what I heard. I thought that was kind. I've been turning it over, and I think it was mostly quick.
+  ?
+  + What did you hear?
+    > He looks at the bulb.
+    Ivo: Not tonight. I will. I've told myself that before, but I've not told anybody else, so that's different.
+  + You don't have to tell me.
+    Ivo: I think I probably do. Not tonight.
+  > He holds the bulb up to the lamp, looks at the wire in it, and screws it back into the board. Then he moves his chair, a few inches, so that he won't be able to reach it from where he's sitting.
+  Ivo: There. Now neither of us can be quick.
+
+scene NR-END at cot "Turn in"
+  @needs NR-S10
+  @goal Get some sleep.
+  if NR-O02
+    > In the kitchen somebody has chalked 124 on the wall over the sink. By the time you've brushed your teeth, somebody else has rubbed it out and written 125.
+  else
+    > You lie there with a number in your head. It goes on changing.
+  ~ ring-once | Upstairs, a telephone rings. Once.
+  > It didn't like to be a nuisance. You wish that Nell hadn't said that.
+  next
+
+scene NR-C1 at jo "Talk to Jo"
+  @chat
+  Jo: He's got you on that board, has he? I used to be on the other end of them. You'd be surprised how nice they were.
+
+scene NR-C2 at min "Talk to Min"
+  @chat
+  Min: I don't do the desk. I'm bad at the bit where you stop listening. I had a job like that once. I'm not, it's fine. It was a job.
+
+scene NR-C3 at kit "Talk to Kit"
+  @chat
+  Kit: You know they had music up there? When you were on hold. Eleven seconds of it. Ivo hums it when he's washing up. I've asked him not to. He doesn't know why I've asked him not to.
+
+scene NR-C4 at ren "Talk to Ren"
+  @needs !NR-S04 | NR-S08
+  @chat
+  Ren: Ducks man ring you? He's all right, him. Once he just held the phone out of the window so I could hear them.
+
+scene NR-C5 at ren "Talk to Ren"
+  @needs NR-S04 & !NR-S08
+  @chat
+  Ren: I'll wait down here. My knee doesn't do stairs. It's not my knee.
+
+scene NR-C6 at dev "Talk to Dev"
+  @needs NR-S02
+  @chat
+  Dev: Wire wants to be found. People think it hides. It just goes where somebody put it, and nobody wrote it down.
+
+scene NR-C7 at nell "Talk to Nell"
+  @needs NR-S06
+  @chat
+  Nell: You can tell him downstairs that I could do with more light on that second landing. And you can tell him that I know what he's got in there. It's my old job.
+
+scene NR-C8 at ivo "Talk to Ivo"
+  @chat
+  Ivo: Hobb asks for the time every night. I once told him it was half past, when it was twenty-five to. I rang him back.

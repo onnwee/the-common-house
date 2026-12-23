@@ -7,7 +7,7 @@ namespace CommonHouse.Story
     /// <summary>What has happened: one episode at a time and a set of facts. Nothing pending is ever recorded.</summary>
     public sealed class SeasonState
     {
-        private const string Heading = "common-house-season 1";
+        private const string Heading = "common-house-season 2";
         private readonly HashSet<string> facts = new HashSet<string>(StringComparer.Ordinal);
 
         public Season Season { get; }
@@ -25,7 +25,44 @@ namespace CommonHouse.Story
             EpisodeNumber = episode;
         }
 
-        public bool Has(string fact) => facts.Contains(fact);
+        /// <summary>Where the player is. A save does not keep it: a loaded game starts beside the bed.</summary>
+        public string Place { get; private set; } = Places.House;
+        private string cameFrom = Places.House;
+        public Switchboard Board { get; } = new Switchboard();
+
+        /// <summary>Whether a fact holds. "#HEARD>2" asks how many recorded facts end in "-HEARD".</summary>
+        public bool Has(string fact)
+        {
+            if (fact[0] != '#') return facts.Contains(fact);
+            var mark = fact.IndexOfAny(new[] { '<', '>' });
+            var count = Count(fact.Substring(1, mark - 1));
+            var limit = int.Parse(fact.Substring(mark + 1));
+            return fact[mark] == '>' ? count > limit : count < limit;
+        }
+
+        public int Count(string ending) => facts.Count(fact => fact.EndsWith("-" + ending, StringComparison.Ordinal));
+
+        /// <summary>Writes counts into a line: "{HEARD:call}" becomes "three calls".</summary>
+        public string Fill(string text)
+        {
+            if (text == null || text.IndexOf('{') < 0) return text;
+            return System.Text.RegularExpressions.Regex.Replace(text, @"\{([A-Z]+)(?::([a-z ]+))?\}", match =>
+            {
+                var count = Count(match.Groups[1].Value);
+                var words = new[] { "no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty" };
+                var number = count < words.Length ? words[count] : count.ToString();
+                return !match.Groups[2].Success ? number : number + " " + match.Groups[2].Value + (count == 1 ? "" : "s");
+            });
+        }
+
+        internal void MoveTo(string place)
+        {
+            if (place == "back") { Place = cameFrom; return; }
+            if (Places.IsRecording(place) && !Places.IsRecording(Place)) cameFrom = Place;
+            Place = place;
+        }
+
+        public string PlaceOf(string target) => Places.Of(SpotOf(target) ?? target);
 
         internal void Record(string fact)
         {
@@ -45,27 +82,51 @@ namespace CommonHouse.Story
         {
             if (Episode.Outcomes.Count > 0 && !Has(Episode.DoneFact)) throw new InvalidOperationException("The episode has no outcome yet.");
             facts.Add(Episode.DoneFact);
+            Place = Places.House;
+            Board.Clear();
             if (EpisodeNumber == Season.Episodes.Count - 1) Finished = true;
             else EpisodeNumber++;
             Changed?.Invoke();
         }
 
-        /// <summary>Scenes the player can start at a target now: story first, then ordinary talk, then the house itself.</summary>
+        /// <summary>Scenes the player can start at a target now: story first, then ordinary talk, then things to ask about.</summary>
         public IReadOnlyList<Scene> ScenesAt(string target)
         {
             var here = Episode.Scenes.Where(scene => scene.Target == target && scene.Needs.Holds(Has)).ToArray();
-            var story = here.Where(scene => scene.Role != SceneRole.Chat && !Has(scene.Id)).ToArray();
+            var story = here.Where(scene => IsStory(scene) && !Has(scene.Id)).ToArray();
             if (story.Length > 0) return story;
-            var talk = here.Where(scene => scene.Role == SceneRole.Chat).Concat(
-                Season.House.Scenes.Where(scene => scene.Target == target && scene.Needs.Holds(Has))).Take(1).ToArray();
-            return talk;
+            var always = Season.House.Scenes.Where(scene => scene.Target == target && scene.Needs.Holds(Has)).ToArray();
+            // Ordinary talk goes on to something new each time, and then stays at the last thing said.
+            var chats = here.Where(scene => scene.Role == SceneRole.Chat).ToArray();
+            var talk = chats.FirstOrDefault(scene => !Has(scene.Id)) ?? chats.LastOrDefault() ?? always.FirstOrDefault(scene => scene.Role == SceneRole.Chat);
+            var things = here.Concat(always).Where(scene => scene.Role == SceneRole.Thing && !Has(scene.Id));
+            return (talk == null ? things : things.Prepend(talk)).Take(9).ToArray();
         }
+
+        private static bool IsStory(Scene scene) => scene.Role == SceneRole.Main || scene.Role == SceneRole.Optional;
+
+        /// <summary>What each station is playing: the first programme not heard yet, or the last one again.</summary>
+        public IReadOnlyList<Scene> Programs() => Season.House.Scenes.Concat(Episode.Scenes)
+            .Where(scene => scene.Role == SceneRole.Program && scene.Needs.Holds(Has)).GroupBy(scene => scene.Frequency).OrderBy(station => station.Key)
+            .Select(station => station.FirstOrDefault(scene => !Has(scene.Id)) ?? station.Last()).ToArray();
+
+        /// <summary>The tone that can be followed now, or null.</summary>
+        public Tone Tone => Episode.Tones.Concat(Season.House.Tones).FirstOrDefault(tone => Has(tone.From) && !Has(tone.Until));
+
+        /// <summary>The cards beside the switchboard, one for each line somebody has written one for.</summary>
+        public IReadOnlyList<LineCard> LineCards() => Season.House.Lines.Where(card => card.Condition.Holds(Has))
+            .GroupBy(card => card.Number).Select(cards => cards.First()).OrderBy(card => card.Number).ToArray();
+
+        public IEnumerable<Scene> KnownThings => Season.Things.Where(scene => Has(scene.Id));
 
         /// <summary>Open story scenes with a goal, the one that moves the episode on first.</summary>
         public IReadOnlyList<Scene> Goals()
         {
             if (Finished) return Array.Empty<Scene>();
-            var open = Episode.Scenes.Where(scene => scene.Role != SceneRole.Chat && !Has(scene.Id) && scene.Goal != null && scene.Needs.Holds(Has)).ToList();
+            // Inside a recording there is only the recording, and outside it none of that is in reach.
+            var inside = Places.IsRecording(Place);
+            var open = Episode.Scenes.Where(scene => IsStory(scene) && !Has(scene.Id) && scene.Goal != null && scene.Needs.Holds(Has)
+                && (inside ? Places.Of(scene.Target) == Place : !Places.IsRecording(Places.Of(scene.Target)))).ToList();
             var main = open.Where(scene => scene.Role == SceneRole.Main).ToList();
             // Once the outcome is chosen, what is left of the investigation becomes optional.
             var next = Has(Episode.DoneFact) ? main.LastOrDefault() : main.FirstOrDefault();
@@ -78,9 +139,9 @@ namespace CommonHouse.Story
         public string SpotOf(string resident) =>
             Episode.Cast.FirstOrDefault(item => item.Resident == resident && item.Condition.Holds(Has))?.Spot;
 
-        public IEnumerable<Source> KeptSources => Season.Episodes.Take(EpisodeNumber + 1).SelectMany(item => item.Sources).Where(item => Has(item.Id));
-        public IEnumerable<Comparison> SettledComparisons => Season.Episodes.Take(EpisodeNumber + 1).SelectMany(item => item.Comparisons).Where(item => Has(item.Id));
-        public IEnumerable<Step> KeptNotes => Season.Episodes.Take(EpisodeNumber + 1).SelectMany(item => item.NoteSteps).Where(item => Has(item.Id));
+        public IEnumerable<Source> KeptSources => Season.Episodes.Take(EpisodeNumber + 1).Append(Season.House).SelectMany(item => item.Sources).Where(item => Has(item.Id));
+        public IEnumerable<Comparison> SettledComparisons => Season.Episodes.Take(EpisodeNumber + 1).Append(Season.House).SelectMany(item => item.Comparisons).Where(item => Has(item.Id));
+        public IEnumerable<Step> KeptNotes => Season.Episodes.Take(EpisodeNumber + 1).Append(Season.House).SelectMany(item => item.NoteSteps).Where(item => Has(item.Id));
         public IEnumerable<Outcome> ChosenOutcomes => Season.Episodes.Take(EpisodeNumber + 1).SelectMany(item => item.Outcomes).Where(item => Has(item.Id));
 
         public string Write() => Heading + "\nepisode " + EpisodeNumber + "\nfinished " + (Finished ? "yes" : "no") + "\n"

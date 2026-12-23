@@ -4,7 +4,12 @@ using System.Linq;
 
 namespace CommonHouse.Story
 {
-    public enum SceneEnding { Running, Done, LeftOpen, NextEpisode, SeasonFinished }
+    public enum SceneEnding
+    {
+        Running, Done, LeftOpen, NextEpisode, SeasonFinished,
+        /// <summary>The player sits down at the radio and turns the dial.</summary>
+        Dial,
+    }
 
     /// <summary>
     /// Plays one scene step by step. It owns no timing or presentation. Facts are recorded only by the
@@ -18,6 +23,10 @@ namespace CommonHouse.Story
         private int index;
         private int sourceIndex;
         private int questionIndex;
+        private int wrongNumbers;
+        private Step aside;
+        private bool inAside;
+        private static readonly Step Nobody = new Step { Kind = StepKind.Narration, Text = "It rings, and goes on ringing. Nobody comes." };
 
         public Scene Scene { get; private set; }
         public Step Current { get; private set; }
@@ -64,7 +73,17 @@ namespace CommonHouse.Story
                     return;
                 case StepKind.Choice:
                 case StepKind.Outcome:
+                case StepKind.Connect:
+                case StepKind.Listen:
                     throw new InvalidOperationException("This step needs a decision.");
+                case StepKind.Go:
+                    state.MoveTo(Current.Id);
+                    Next();
+                    return;
+                case StepKind.Ring:
+                    state.Board.Set(Current.Line, LampState.On);
+                    Next();
+                    return;
                 default:
                     Next();
                     return;
@@ -78,6 +97,35 @@ namespace CommonHouse.Story
             asked.Add(chosen);
             heard.Add(new Step { Kind = StepKind.Line, Speaker = "You", Id = chosen.Id, Text = chosen.Text });
             index = chosen.JumpTo;
+            Settle();
+        }
+
+        /// <summary>Plugs the waiting caller through. False when that is not who they wanted.</summary>
+        public bool Plug(int line)
+        {
+            Expect(StepKind.Connect);
+            if (line == Current.Line) throw new InvalidOperationException("The caller is already on that line.");
+            var answer = Current.Options.FirstOrDefault(option => option.Lines.Contains(line)) ?? Current.Options.FirstOrDefault(option => option.Lines.Count == 0 && !option.Right);
+            state.Board.Plug(Current.Line, line);
+            if (answer == null)
+            {
+                // Whoever is on that line says so, and the caller waits at the board.
+                var wrong = state.LineCards().FirstOrDefault(card => card.Number == line)?.Wrong;
+                aside = wrong == null || wrong.Count == 0 ? Nobody : wrong[wrongNumbers++ % wrong.Count];
+                Settle();
+                return false;
+            }
+            index = answer.JumpTo;
+            Settle();
+            return answer.Right;
+        }
+
+        /// <summary>The call is through. Staying on it is remembered; letting go of the key is not.</summary>
+        public void Listen(bool stay)
+        {
+            Expect(StepKind.Listen);
+            if (stay) { state.Record(Current.Id); index++; }
+            else index = Current.JumpTo;
             Settle();
         }
 
@@ -128,7 +176,8 @@ namespace CommonHouse.Story
         private void Next()
         {
             if (Current.Kind == StepKind.Line || Current.Kind == StepKind.Narration || Current.Kind == StepKind.Sound) heard.Add(Current);
-            index++;
+            if (inAside) inAside = false;
+            else index++;
             Settle();
         }
 
@@ -150,6 +199,13 @@ namespace CommonHouse.Story
             Outcome = null;
             Answer = null;
             Options = Array.Empty<Option>();
+            if (aside != null)
+            {
+                Current = aside;
+                aside = null;
+                inAside = true;
+                return;
+            }
             while (true)
             {
                 if (index >= Scene.Steps.Count)
@@ -164,6 +220,9 @@ namespace CommonHouse.Story
                     case StepKind.Jump: index = step.JumpTo; continue;
                     case StepKind.Branch: index = step.Condition.Holds(state.Has) ? index + 1 : step.JumpTo; continue;
                     case StepKind.Set: state.Record(step.Id); index++; continue;
+                    case StepKind.Lamp: state.Board.Set(step.Line, step.Id == "on" ? LampState.On : step.Id == "blink" ? LampState.Blinking : LampState.Off); index++; continue;
+                    case StepKind.Clear: state.Board.Clear(); index++; continue;
+                    case StepKind.Dial: Finish(SceneEnding.Dial); return;
                     case StepKind.Run:
                         state.Record(Scene.Id);
                         Scene = state.Episode.Scenes.Single(item => item.Id == step.Id);
@@ -187,6 +246,8 @@ namespace CommonHouse.Story
                         Options = step.Options.Where(option => !(option.Once && asked.Contains(option)) && option.Condition.Holds(state.Has)).ToArray();
                         if (Options.Count == 0) { index = step.JumpTo; continue; }
                         break;
+                    case StepKind.Ring: state.Board.Set(step.Line, LampState.Blinking); break;
+                    case StepKind.Connect: state.Board.Unplug(step.Line); break;
                     case StepKind.Source: Source = state.Season.Source(step.Id); sourceIndex = 0; break;
                     case StepKind.Compare: Comparison = state.Season.Comparison(step.Id); questionIndex = 0; break;
                     case StepKind.Outcome: Outcome = state.Season.Outcome(step.Id); break;

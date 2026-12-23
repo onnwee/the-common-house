@@ -10,7 +10,7 @@ namespace CommonHouse.Story
         /// <summary>Every fact the season can record, which is also all a save may contain.</summary>
         internal static IEnumerable<string> Facts(Season season) => season.Episodes.Append(season.House).SelectMany(episode =>
             episode.Scenes.Select(item => item.Id)
-                .Concat(episode.Scenes.SelectMany(scene => scene.Steps).Where(step => step.Kind == StepKind.Set || step.Kind == StepKind.Note).Select(step => step.Id))
+                .Concat(episode.Scenes.SelectMany(scene => scene.Steps).Where(step => step.Kind == StepKind.Set || step.Kind == StepKind.Note || step.Kind == StepKind.Listen).Select(step => step.Id))
                 .Concat(episode.Sources.Select(item => item.Id))
                 .Concat(episode.Comparisons.Select(item => item.Id))
                 .Concat(episode.Outcomes.Select(item => item.Id))
@@ -26,6 +26,10 @@ namespace CommonHouse.Story
             var all = season.Episodes.Append(season.House).ToArray();
             for (var i = 0; i < season.Episodes.Count; i++)
                 if (season.Episodes[i].Number != i) problems.Add("Episode numbers must run from 0 without gaps, at " + season.Episodes[i].Code);
+            var places = new HashSet<string>(all.SelectMany(item => item.Scenes).Select(scene => Places.Of(scene.Target)).Append("back"));
+            foreach (var tone in all.SelectMany(item => item.Tones))
+                foreach (var fact in new[] { tone.From, tone.Until }.Where(fact => !Facts(season).Contains(fact))) problems.Add("A tone depends on unknown fact " + fact);
+            foreach (var number in season.House.Lines.Select(card => card.Number).Where(number => number < 1 || number > Switchboard.LineCount)) problems.Add("No line " + number + " on the board");
             Unique("scene, record or outcome", all.SelectMany(item => item.Scenes.Select(scene => scene.Id).Concat(item.Sources.Select(source => source.Id))
                 .Concat(item.Comparisons.Select(compare => compare.Id)).Concat(item.Outcomes.Select(outcome => outcome.Id)).Concat(item.NoteSteps.Select(note => note.Id))));
             var facts = new HashSet<string>(Facts(season), StringComparer.Ordinal);
@@ -33,13 +37,13 @@ namespace CommonHouse.Story
             {
                 void Known(string where, Condition condition)
                 {
-                    foreach (var fact in condition.Facts.Where(fact => !facts.Contains(fact))) problems.Add(where + " depends on unknown fact " + fact);
+                    foreach (var fact in condition.Facts.Where(fact => fact.Length == 0 || fact[0] != '#' && !facts.Contains(fact))) problems.Add(where + " depends on unknown fact " + fact);
                 }
                 foreach (var placement in episode.Cast) Known(episode.Code + " cast of " + placement.Resident, placement.Condition);
                 foreach (var compare in episode.Comparisons)
                 {
-                    if (episode.Sources.All(item => item.Id != compare.FirstSourceId) || episode.Sources.All(item => item.Id != compare.SecondSourceId))
-                        problems.Add(compare.Id + " compares a source this episode does not have");
+                    if (!season.HasRecord(compare.FirstSourceId) || !season.HasRecord(compare.SecondSourceId))
+                        problems.Add(compare.Id + " compares a record that does not exist");
                     foreach (var question in compare.Questions)
                         if (question.Statements.Count < 2 || question.Statements.Count(item => item.Supported) != 1)
                             problems.Add(compare.Id + " needs exactly one supported statement for: " + question.Text);
@@ -51,7 +55,10 @@ namespace CommonHouse.Story
                     foreach (var step in scene.Steps)
                     {
                         if (step.Condition != null) Known(scene.Id, step.Condition);
-                        foreach (var option in step.Options) Known(scene.Id, option.Condition);
+                        foreach (var option in step.Options.Where(item => item.Condition != null)) Known(scene.Id, option.Condition);
+                        if (step.Kind == StepKind.Go && !places.Contains(step.Id)) problems.Add(scene.Id + " goes to " + step.Id + ", where there is nothing");
+                        if (step.Kind == StepKind.Connect && (step.Line > Switchboard.LineCount || step.Options.SelectMany(option => option.Lines).Any(line => line < 1 || line > Switchboard.LineCount || line == step.Line)))
+                            problems.Add(scene.Id + " connects a line the board does not have");
                         var missing = step.Kind == StepKind.Source ? episode.Sources.All(item => item.Id != step.Id)
                             : step.Kind == StepKind.Compare ? episode.Comparisons.All(item => item.Id != step.Id)
                             : step.Kind == StepKind.Outcome ? episode.Outcomes.All(item => item.Id != step.Id)

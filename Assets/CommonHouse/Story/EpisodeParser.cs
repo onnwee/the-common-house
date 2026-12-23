@@ -24,6 +24,10 @@ namespace CommonHouse.Story
         private static readonly Regex SpokenLine = new Regex(@"^([A-Za-z][A-Za-z' ]*?)(?: \(([^)]+)\))?(?: \[([A-Z0-9-]+)\])?: (.+)$");
         private static readonly Regex OptionLine = new Regex(@"^([*+]) (?:\[([A-Z0-9-]+)\] )?(.+?)(?: \{([^}]+)\})?$");
         private static readonly Regex Fact = new Regex(@"^[A-Z0-9-]+$");
+        private static readonly Regex ToneLine = new Regex(@"^tone ([A-Z0-9-]+) at (\S+) until ([A-Z0-9-]+)$");
+        private static readonly Regex CardLine = new Regex(@"^line (\d+) (.+?)(?: if (.+))?$");
+        private static readonly Regex ProgramHeader = new Regex("^program (\\S+) (\\d+\\.\\d) \"(.+)\"$");
+        private static readonly Regex PlugLine = new Regex(@"^([+-]) (\*|\d+(?:, ?\d+)*)$");
 
         private readonly string name;
         private readonly List<Row> rows = new List<Row>();
@@ -54,6 +58,8 @@ namespace CommonHouse.Story
             var comparisons = new List<Comparison>();
             var outcomes = new List<Outcome>();
             var scenes = new List<Scene>();
+            var tones = new List<Tone>();
+            var lines = new List<LineCard>();
             while (cursor < rows.Count)
             {
                 var row = rows[cursor++];
@@ -70,6 +76,23 @@ namespace CommonHouse.Story
                     case "compare": comparisons.Add(ReadComparison(row)); break;
                     case "outcome": outcomes.Add(ReadOutcome(row)); break;
                     case "scene": scenes.Add(ReadScene(row)); break;
+                    case "program": scenes.Add(ReadProgram(row)); break;
+                    case "tone":
+                        var tone = ToneLine.Match(row.Text);
+                        if (!tone.Success) throw Error(row, "a tone needs a fact, a target and the fact that ends it");
+                        tones.Add(new Tone { From = tone.Groups[1].Value, Target = tone.Groups[2].Value, Until = tone.Groups[3].Value });
+                        break;
+                    case "line":
+                        var card = CardLine.Match(row.Text);
+                        if (!card.Success) throw Error(row, "a line card needs a number and a name");
+                        var words = Body(0).ToLookup(item => item.Text.StartsWith("wrong: ", StringComparison.Ordinal));
+                        lines.Add(new LineCard
+                        {
+                            Number = int.Parse(card.Groups[1].Value), Name = card.Groups[2].Value, Condition = Condition.Parse(card.Groups[3].Value),
+                            Text = string.Join(" ", words[false].Select(item => item.Text)),
+                            Wrong = words[true].Select(item => Simple(new Row { Number = item.Number, Text = item.Text.Substring(7) }) ?? throw Error(item, "a wrong number needs somebody to say something")).ToArray(),
+                        });
+                        break;
                     default: throw Error(row, "unknown block");
                 }
             }
@@ -79,6 +102,8 @@ namespace CommonHouse.Story
             episode.Comparisons = comparisons;
             episode.Outcomes = outcomes;
             episode.Scenes = scenes;
+            episode.Tones = tones;
+            episode.Lines = lines;
             return episode;
         }
 
@@ -98,7 +123,8 @@ namespace CommonHouse.Story
             episode.Title = match.Groups[3].Value;
             episode.Card = string.Empty;
             foreach (var item in Body(0))
-                if (item.Text.StartsWith("card: ", StringComparison.Ordinal)) episode.Card = item.Text.Substring(6);
+                if (Field(item, "card", out var card)) episode.Card = card;
+                else if (Field(item, "part", out var part)) episode.Part = part;
                 else throw Error(item, "unknown episode field");
         }
 
@@ -173,7 +199,22 @@ namespace CommonHouse.Story
         {
             var match = SceneHeader.Match(row.Text);
             if (!match.Success) throw Error(row, "scene needs an ID, a target and a quoted prompt");
-            var scene = new Scene { Id = match.Groups[1].Value, Target = match.Groups[2].Value, Prompt = match.Groups[3].Value };
+            return ReadScene(row, new Scene { Id = match.Groups[1].Value, Target = match.Groups[2].Value, Prompt = match.Groups[3].Value });
+        }
+
+        private Scene ReadProgram(Row row)
+        {
+            var match = ProgramHeader.Match(row.Text);
+            if (!match.Success) throw Error(row, "a programme needs an ID, a frequency and a quoted title");
+            return ReadScene(row, new Scene
+            {
+                Id = match.Groups[1].Value, Target = "receiver", Prompt = match.Groups[3].Value, Title = match.Groups[3].Value, Role = SceneRole.Program,
+                Frequency = float.Parse(match.Groups[2].Value, System.Globalization.CultureInfo.InvariantCulture),
+            });
+        }
+
+        private Scene ReadScene(Row row, Scene scene)
+        {
             var body = Body(0);
             var first = 0;
             for (; first < body.Count && body[first].Text[0] == '@'; first++)
@@ -183,6 +224,14 @@ namespace CommonHouse.Story
                 else if (text.StartsWith("@goal ", StringComparison.Ordinal)) scene.Goal = text.Substring(6);
                 else if (text == "@optional") scene.Role = SceneRole.Optional;
                 else if (text == "@chat") scene.Role = SceneRole.Chat;
+                else if (text.StartsWith("@thing ", StringComparison.Ordinal))
+                {
+                    var thing = text.Substring(7).Split(new[] { " | " }, 2, StringSplitOptions.None);
+                    if (thing.Length != 2) throw Error(body[first], "a thing needs a name and its line in the ledger");
+                    scene.Role = SceneRole.Thing;
+                    scene.Title = thing[0];
+                    scene.Entry = thing[1];
+                }
                 else throw Error(body[first], "unknown scene attribute");
             }
             var steps = new List<Step>();
@@ -250,6 +299,47 @@ namespace CommonHouse.Story
                     choice.JumpTo = steps.Count;
                     foreach (var exit in exits) exit.JumpTo = steps.Count;
                 }
+                else if (text.StartsWith("connect ", StringComparison.Ordinal))
+                {
+                    // Like a question, except that a wrong line brings the caller back to the board.
+                    var options = new List<Option>();
+                    var choice = new Step { Kind = StepKind.Connect, Line = Number(row, text.Substring(8)), Options = options, LineNumber = row.Number };
+                    var back = steps.Count;
+                    steps.Add(choice);
+                    var exits = new List<Step>();
+                    index++;
+                    while (index < to && body[index].Indent == indent && (body[index].Text[0] == '+' || body[index].Text[0] == '-') && body[index].Text[1] == ' ')
+                    {
+                        var match = PlugLine.Match(body[index].Text);
+                        if (!match.Success) throw Error(body[index], "malformed line answer");
+                        var right = match.Groups[1].Value == "+";
+                        options.Add(new Option
+                        {
+                            Right = right, JumpTo = steps.Count,
+                            Lines = match.Groups[2].Value == "*" ? new int[0] : match.Groups[2].Value.Split(',').Select(item => int.Parse(item.Trim())).ToArray(),
+                        });
+                        var end = Children(index);
+                        Compile(body, index + 1, end, steps, labels);
+                        var exit = new Step { Kind = StepKind.Jump, JumpTo = back, LineNumber = body[index].Number };
+                        steps.Add(exit);
+                        if (right) exits.Add(exit);
+                        index = end;
+                    }
+                    if (exits.Count == 0) throw Error(row, "no line is the right one");
+                    foreach (var exit in exits) exit.JumpTo = steps.Count;
+                }
+                else if (text.StartsWith("listen ", StringComparison.Ordinal))
+                {
+                    var fact = text.Substring(7);
+                    if (!Fact.IsMatch(fact)) throw Error(row, "listen needs a fact");
+                    var listen = new Step { Kind = StepKind.Listen, Id = fact + "-HEARD", LineNumber = row.Number };
+                    steps.Add(listen);
+                    var end = Children(index);
+                    if (end == index + 1) throw Error(row, "there is nothing to hear");
+                    Compile(body, index + 1, end, steps, labels);
+                    listen.JumpTo = steps.Count;
+                    index = end;
+                }
                 else if (text.StartsWith("if ", StringComparison.Ordinal))
                 {
                     var branch = new Step { Kind = StepKind.Branch, Condition = Condition.Parse(text.Substring(3)), LineNumber = row.Number };
@@ -279,6 +369,8 @@ namespace CommonHouse.Story
             }
         }
 
+        private int Number(Row row, string text) => int.TryParse(text, out var number) && number > 0 ? number : throw Error(row, "expected a line number");
+
         private Step Command(Row row)
         {
             var text = row.Text;
@@ -290,6 +382,9 @@ namespace CommonHouse.Story
                 case "source" when words.Length == 2: return new Step { Kind = StepKind.Source, Id = words[1] };
                 case "compare" when words.Length == 2: return new Step { Kind = StepKind.Compare, Id = words[1] };
                 case "outcome" when words.Length == 4 && words[2] == "else": return new Step { Kind = StepKind.Outcome, Id = words[1], Label = words[3] };
+                case "go" when words.Length == 2: return new Step { Kind = StepKind.Go, Id = words[1] };
+                case "ring" when words.Length == 2: return new Step { Kind = StepKind.Ring, Line = Number(row, words[1]) };
+                case "lamp" when words.Length == 3 && (words[2] == "on" || words[2] == "off" || words[2] == "blink"): return new Step { Kind = StepKind.Lamp, Line = Number(row, words[1]), Id = words[2] };
                 case "run" when words.Length == 2: return new Step { Kind = StepKind.Run, Id = words[1] };
                 case "note":
                     var fields = text.Split('|').Select(item => item.Trim()).ToArray();
@@ -301,6 +396,8 @@ namespace CommonHouse.Story
             {
                 case "end": return new Step { Kind = StepKind.End };
                 case "end undone": return new Step { Kind = StepKind.End, LeavesUndone = true };
+                case "clear": return new Step { Kind = StepKind.Clear };
+                case "dial": return new Step { Kind = StepKind.Dial };
                 case "stage": return new Step { Kind = StepKind.Stage };
                 case "pause": return new Step { Kind = StepKind.Beat };
                 case "next": return new Step { Kind = StepKind.Next };
@@ -309,7 +406,7 @@ namespace CommonHouse.Story
             throw Error(row, "unknown instruction");
         }
 
-        private static readonly HashSet<string> Commands = new HashSet<string> { "->", "set", "source", "compare", "outcome", "run", "note", "end", "stage", "pause", "next", "finish" };
+        private static readonly HashSet<string> Commands = new HashSet<string> { "->", "set", "source", "compare", "outcome", "run", "note", "end", "stage", "pause", "next", "finish", "go", "ring", "connect", "listen", "lamp", "clear", "dial" };
 
         private Step Simple(Row row)
         {

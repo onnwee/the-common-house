@@ -1,5 +1,5 @@
 # Season finale. IDs come from docs/design/episodes/common-channel/script.md and season-01-transition-scenes.md (ST).
-episode CC 9 Common channel
+episode CC 12 Common channel
   card: Half the chairs.
 
 cast ren kitchen-counter if !CC-S01

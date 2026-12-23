@@ -1,281 +1,338 @@
-# Episode 1. IDs come from docs/design/episodes/motion-detected/script.md and season-01-transition-scenes.md (ST).
+# Chapter 1. Jo's back door.
 episode MD 1 Motion detected
+  part: Please hold
   card: Somebody's back door. Eight seconds of rain.
 
 cast ren kitchen-counter if !MD-S01
 cast ren counter if MD-S01 & !MD-DONE
 cast ren kitchen-counter if MD-DONE
 cast ivo kitchen-chair-b if !MD-S00
-cast ivo racks if MD-S00 & !MD-DONE
-cast ivo counter if MD-DONE
+cast ivo counter if MD-S00 & !MD-S02
+cast ivo radio-west if MD-S02 & !MD-S05
+cast ivo counter if MD-S05
 cast jo kitchen-chair-a if !MD-S00
 cast jo radio-stand if MD-S00 & !MD-S01
-cast jo kitchen-chair-a if MD-S01 & !MD-S02
-cast jo kitchen-chair-a if MD-S02 & !MD-S04 & !MD-C02
-cast jo radio-stand if MD-S02 & MD-C02 & !MD-S04
-cast jo kitchen-chair-a if MD-S04
-cast min radio-seat if !MD-O02 | MD-S06
-cast min kitchen-chair-b if MD-O02 & !MD-S06
+cast jo kitchen-chair-a if MD-S01 & !MD-S05
+cast jo radio-stand if MD-S05 & !MD-S06
+cast jo kitchen-chair-a if MD-S06
+cast min radio-seat if !MD-O02 | MD-S07
+cast min kitchen-chair-b if MD-O02 & !MD-S07
 cast dev bench
 cast kit repair
 
 source MD-V01 Eight seconds of a back door
-  tag: Stored | network-camera clip | device date precedes the incident, unverified
+  tag: Stored | network-camera clip | the camera's own date is from before
   image: md-v01
-  > A camera looks down six concrete steps to a door that is only partly in frame. Rain. Leaves caught in a drain.
-  ~ scrape | A bin lid scrapes against a wall, near the edge of the frame.
-  > In the last second something pale crosses the top of the picture. There is not enough of it to be anybody.
-  > The overlay reads MOTION DETECTED. Its date is from before the incident.
-  limit: The clip shows a place and a movement. It does not show a person, and the date is only what the camera believed.
-
-source MD-T01 Min's packet report
-  tag: Local analysis | Min, at the desk
-  Min: One fixed clip. It starts and ends in exactly the same place every time, so I'm treating it as a recording and not as a call.
-  Min: I found no return path. I also found more pieces with the same device label.
-  limit: This is what Min's receiver shows. It is not a rule about the whole network, or about time.
+  > A camera looks down six concrete steps at the top half of a door. Rain. Leaves stuck in a drain.
+  ~ scrape | A bin lid scrapes against a wall, just out of the picture.
+  > In the last second something pale crosses the top. There isn't enough of it to be anybody.
+  limit: A place, and something moving. The date is only what the camera thought it was.
 
 source MD-V02 The man on the steps
-  tag: Stored | network-camera clip | same device label
+  tag: Stored | network-camera clips | the same camera, later the same night
   image: md-v02
-  > The same steps, wet. The handrail has a bright new sleeve on it and two new screws. A man in a dark coat comes down with one hand on the rail. The left sleeve has a hole burned in it.
-  > He stops at the bottom and looks straight up into the camera.
-  Man on the steps: Mum? I know I said you wouldn't have to worry. I left my charger.
-  limit: The clip shows a person and what he says. It does not name him, and the clock does not settle when this was.
+  > The same steps, wet. The handrail has a bright new sleeve on it and two new screws. A man in a dark coat comes down with one hand on the rail. There's a hole burned in the left sleeve.
+  Man on the steps: Mum? I know what I said. I left my charger.
+  ~ door | He pushes the handle down. The door opens. He hasn't used a key.
+  > He goes in. The picture is of a door, open, and rain. Then it stops.
+  limit: He was there, he said that, and the door let him in. It doesn't show the inside. It doesn't show him coming out.
 
-source MD-V03 The handle turns
-  tag: Stored | network-camera clip | overlaps the last seconds of the previous clip
-  image: md-v03
-  > The same man, the same coat, the same second of rain that ended the last clip. He puts his hand on the door handle and pushes down.
-  ~ door | The door opens. He has not used a key.
-  > He goes in. The picture stops at the threshold. It does not show the inside.
-  limit: The door let him in. The recording ends there. It does not show what happened after.
-
-compare MD-E01 MD-V02 MD-V03
-  ask: Jo remembers him repairing the handrail that afternoon, and what he said at the door. What do the clips support beside that?
-  - He came down to the basement and something happened to him. => Neither clip shows anything after the door. That would be a guess, and Jo would have to live with it.
-  - He is alive now, wherever this was sent from. => A recording arrived. That doesn't tell you when it was made, or where he is.
-  + After he left, he came back, and the door was open to him. => The rail is already mended when he comes down the steps, and he repeats what he said when he left. The two clips share the same seconds of rain, so it is one visit.
-  ask: What does the recording leave open?
-  - Whether he had a key. => He opens it without one. You can see his hand the whole time.
-  + Where he was after that night. => Nobody in the house knows, and nothing here says.
-  shows: The person Jo identifies as her son returned after the encounter she described, and went in through the basement door.
-  open: His later whereabouts remain unknown.
+compare MD-E01 MD-V02 MD-C02
+  ask: When was this? The clip has a date on it, and Jo has a memory.
+  - The date on the clip settles it. => It's what the camera believed. Min has one here that believes it's 1970.
+  + The same night. After she'd sent him away. => She said he mended the rail that afternoon. It's mended when he comes down the steps.
+  - Years before. => The rail. It was broken for four years, and in this it's mended.
+  ask: Jo went down that night and left the bolt off. She's never known if it mattered. What can you tell her?
+  - That he's all right. => You don't know that. She'll know that you don't.
+  + That the door was open, and he used it. => He pushed the handle and it opened. You can tell her that much and every word of it is true.
+  - Nothing. It's only a recording. => It's a recording of the one thing she's never been able to find out.
+  shows: Jo's son came back the same night. She had left the door unbolted, and he went in by it.
+  open: What happened after. Where he is now.
 
 outcome MD-O01 Sit with Jo
-  act: You will keep Jo company tonight.
-  to: Jo, you
-  sends: Nothing. Jo's files stay where they are, and nothing she tells you goes further.
-  outside: No external transmission.
+  act: You'll keep Jo company tonight.
+  to: Jo, and you
+  sends: Nothing. What she told you goes no further, and the clips stay where they are.
+  outside: Nothing leaves the house.
 
-outcome MD-O02 Invite Min to listen
-  act: Jo wants to tell Min about their last encounter.
+outcome MD-O02 Fetch Min
+  act: Jo wants to tell Min what happened, and she'd like you to go and get her.
   to: Min
-  sends: You will invite Min. You will not send a recording or repeat Jo's account for her.
-  outside: No external transmission.
-
-scene ST-S01 at ren "Good morning"
-  @goal Morning. Somebody is making breakfast.
-  Ren [ST-L001]: The desk is there when you want it. Breakfast is sooner.
-  Ivo [ST-L002]: Jo has the kitchen radio in pieces. That usually means she wants company.
-  ?
-  + [ST-L003] Can I help?
-    Ren [ST-L004]: Ask her. Do not let her give you the butter knife.
-  + [ST-L005] I'd rather just meet everyone.
-    Ren [ST-L006]: That counts.
+  sends: You'll ask Min to come. You won't tell her why.
+  outside: Nothing leaves the house.
 
 scene MD-S00 at jo "Sit down with Jo"
-  @needs ST-S01
-  @goal Jo is taking the kitchen radio apart. Sit with her.
-  Jo [ST-L007]: If this is the orientation, I would like the record to show that it was already broken.
-  > The radio's back is off. A butter knife is doing the work of three other tools.
-  ~ radio | The set crackles and a voice comes up through it, very sure of itself.
-  Radio presenter (radio) [MD-L001]: Any container will do, provided you make holes for drainage.
-  Jo [MD-L002]: She's been getting to drainage for twenty minutes.
-  > She slides a plate across to you without looking up. There is a second mug already poured.
-  Min (from the radio room) [ST-L008]: Jo, something came in with an address.
-  Min (from the radio room) [MD-L003]: Jo. Is this yours?
-  Jo [MD-L004]: Everything broken is apparently mine.
-  Min (from the radio room) [MD-L005]: The address, I mean.
-  > Jo puts down the knife.
+  @goal Morning, by the clock. Jo has the kitchen radio in pieces.
+  Ren: Morning.
+  > You look at the window. It's as black as it was when you went to bed. Nobody else looks.
+  Jo: If this is his idea of an orientation, I want it noted it was already broke.
+  > The back's off the radio. She's doing the work of four tools with a butter knife. A second mug is already poured, on your side.
+  ~ radio | The set coughs, and a voice comes up through it, extremely sure of itself.
+  Doreen (radio): Now, people say to me, Doreen, does it have to be a pot? And I say any container. A bath. A boot. So long as you've got your drainage, which I'll come to.
+  Jo: Twenty minutes she's been coming to it.
+  ?
+  + Can I do anything?
+    Jo: Hold that. No. By the edges.
+    > It's a circuit board the size of a playing card. You hold it by the edges. It seems to be the whole of the job.
+  + Who is she?
+    Jo: Doreen Catch. She's got a greenhouse and a transmitter. That's all anyone knows. I'd not miss it.
+  Min (calling through): Jo? Something came in overnight with an address on it.
+  Jo: Everything's broke, it's all mine, put it in the box.
+  Min (calling through): No, I mean it's got your address on it. Forty Quarry Street.
+  > Jo puts the knife down. She lines it up with the edge of the table.
 
 scene MD-S01 at receiver "See what Min has found"
   @needs MD-S00
-  @goal Something came in with an address on it. Min is at the radio desk.
-  > Min has a picture up on the monitor, stopped on its first frame. Jo stands behind her chair with a screwdriver still in her hand.
-  Jo [MD-L010]: That's the basement.
-  Min [MD-L011]: Your house?
-  Jo [MD-L012]: Can you play it with the sound?
-  Min [MD-L013]: It has sound.
-  Jo [MD-L014]: Louder, then.
+  @goal Something has come in with Jo's address on it.
+  > Min has a picture up on the monitor, stopped on its first frame. Jo's standing behind her with a screwdriver in her hand. She doesn't seem to know she's brought it.
+  Jo: That's our back steps.
+  Min: It's a security camera. It's not live. It's, okay, it could be live, but it's the same eight seconds, so no.
+  Jo: Has it got sound?
+  Min: It has sound.
+  Jo: Well, go on, then.
   source MD-V01
-  Jo [MD-L015]: The bin lid's catching on the wall. I used to put a brick on it.
-  Min [MD-L016]: The receiver got it during the overnight traffic. There's no sender on the part I can read.
-  Jo [MD-L017]: Can you ask for another?
-  Min [MD-L018]: I don't know who I'd be asking. I can check what else came in.
-  ?
-  + [MD-Q01-A] Do you recognize someone?
-    Jo [MD-L019]: There's nobody I can make out. My son used that door.
-    set MD-C01
-  + [MD-Q01-B] Would you rather look at this privately?
-    Jo [MD-L020]: Yes. Leave it here for now. I'll find you.
-  + [MD-Q01-C] I'll let you look.
-    Jo [MD-L021]: Thank you.
-  > She watches it once more. Then she goes back to the kitchen, and does not pick up the radio.
+  Jo: That bin lid. I used to put a brick on that.
+  Min: There's no sender. There's nobody I can write back to. It was just here, with the post.
+  Jo: Is there more?
+  Min: There's bits. It's the same camera. I could put the bits together. I'd need, I don't know. An hour.
+  > Jo nods for longer than it needs.
+  Jo: Might as well.
+  > She goes back to the kitchen. She doesn't pick up the radio.
+  Min: She's got a son. I probably shouldn't have said that. I don't know anything. I only know there's a son because she never says it.
 
-scene MD-S02 at min "Ask Min what the receiver can tell you"
+scene MD-S02 at jo "Ask Jo about the door"
   @needs MD-S01
-  @goal Ask Min what the receiver can actually tell you.
-  :questions
-  ? Min has the packet open as text, which seems to be how she likes it.
-  * [MD-L030] Could it be live?
-    Min [MD-L031]: This part ends and starts in exactly the same place. We have a clip. I can't tell you how old it is just from that date.
-    set MD-ASKED
-    -> questions
-  * [MD-L032] Could we speak through it?
-    Min [MD-L033]: I haven't found a way to send anything back. A speaker on the old camera doesn't mean we have a connection to it.
-    set MD-ASKED
-    -> questions
-  * [MD-L034] Is there more? {MD-ASKED}
-    Min [MD-L035]: There are other pieces with the same device label. I can put those together. The order they arrived in won't tell us the order they happened.
-  source MD-T01
-  Min: I'll put the pieces together. She can look when she wants to. Not before.
-
-scene MD-S03 at jo "Ask Jo about the door"
-  @needs MD-S01
-  @optional
-  @goal Jo is in the kitchen on her own, if you want to ask her about the door.
-  > The kitchen is empty except for Jo. The door to the radio room is shut, and the set on the table is in too many pieces to hear anything.
-  if MD-C01
-    You [MD-L040]: You said your son used that door.
-  else
-    You [MD-L039]: Do you want to tell me about the house?
-    Jo [MD-L022]: It was mine. My son stayed downstairs sometimes.
-    set MD-C01
-  Jo [MD-L041]: When he stayed. He slept on the couch downstairs. His things were in bags.
-  Jo [MD-L042]: He'd sleep for most of the first day. Then he'd come up hungry and ask what needed doing.
-  Jo [MD-L043]: The last time, he fixed the handrail. Went out and bought the right screws.
-  Jo [MD-L044]: Then money went missing. I went through his bags.
+  @goal Jo has gone back to the kitchen by herself. Min needs an hour.
+  > The radio's in too many pieces to make any noise. She's moved your mug so that it's opposite her.
+  Jo: You can ask.
   ?
-  + [MD-Q02-A] What happened when he found out?
-  + [MD-Q02-B] We can leave that for now.
-    Jo [MD-L053]: All right.
-    end undone
-  Jo [MD-L045]: He asked if I'd gone through them. I said I was looking for the money. He said he hadn't taken it.
-  Jo [MD-L046]: He kept saying he was trying. He'd been going to make a call all week. Monday, then Tuesday.
-  Jo [MD-L047]: I told him he couldn't stay there and steal from me.
-  Jo [MD-L048]: I'd washed his clothes. He was stuffing them in the bag. A sleeve caught in the zip, and I reached to help. He pulled it away.
-  Jo [MD-L049]: At the door he said, "You won't have to worry about me anymore."
-  Jo [MD-L050]: I said, "Good."
+  + Whose door is it?
+  + Is it your son's?
+    Jo: Who told you that?
+    > You don't say. She looks at the wall that Min is behind.
+    Jo: Hm.
+  + I don't need to.
+    Jo: No. That's why I said it.
+  Jo: It's the basement. He had it when he stopped with us. When he was in a bad way, mostly, he'd come and sleep. Two days, he'd sleep. Then he'd come up them steps wanting his breakfast and asking what needed doing.
+  Jo: He could do anything with his hands, when he'd slept.
+  Jo: That last time he did the handrail. Four years it'd been hanging off. He went out in the rain and he bought the right screws.
+  > She's got one of the radio's screws between her finger and thumb. She's turning it, though there's nothing for it to go into.
+  Jo: And I'd eighty pound in a tin, and it wasn't there. So I went through his bag.
+  ?
+  + What did you find?
+    Jo: Socks.
+  + You don't have to tell me this.
+    Jo: I know what I don't have to do.
+    Jo: Socks. There was socks in it.
+  Jo: He come down and found me at it. And I'm on my knees with his socks. And he says, have you been through my things. And I say, have you been in my tin.
+  Jo: He said he hadn't. He said it very quiet. I told him I'd heard that before.
+  Jo: And I said a few other things.
   pause
-  Jo [MD-L051]: I went downstairs that night. I put my hand on the bolt. I left it unlocked.
-  Jo [MD-L052]: That's the last time I saw him. I don't know where he was when it happened.
-  note MD-C02 Jo's last conversation with her son | Private. Jo told you, in the kitchen. | He mended the handrail that afternoon. Money went missing, she searched his bags, and she told him to go. He said, "You won't have to worry about me anymore." She said, "Good." That night she left the basement door unlocked.
-  > She turns the butter knife over, twice, and puts it down exactly parallel to the edge of the table.
+  Jo: At the door he says, you'll not have to worry about me any more. And do you know what I said?
+  > You wait. In the corridor, somebody walks past, and hears that it's quiet in here, and walks away again.
+  Jo: I said, "Good."
+  pause
+  Jo: I went down after, about midnight. Stood there like a lemon with my hand on the bolt. And I left it off. In case.
+  Jo: Then it was the next day. And then it was all this.
+  note MD-C02 What Jo told you about the last time | Private. Jo told you, in the kitchen. | He mended the handrail that afternoon; it had been broken for four years. Eighty pounds went missing, she searched his bag, and she sent him away. He said, "You'll not have to worry about me any more." She said, "Good." At midnight she went down and left the bolt off, in case. She has never known if it made any difference.
+  Jo: I found the money. If you're wondering. It was in the other tin.
 
-scene MD-S04 at receiver "Look at the other clips"
+scene MD-S03 at ivo "Ask what the headset is for"
   @needs MD-S02
-  @goal Min has pieced together two more clips. Jo should see them.
-  > Min turns the chair around so that Jo can have it, and goes to stand by the door with her back to the screen.
-  source MD-V02
-  You [MD-L060]: Is this him?
-  Jo [MD-L061]: Yes. That's his coat. He burned a hole in that sleeve. And that's him.
-  note MD-C03 Jo recognises her son | Jo, at the receiver | She knows the coat, and the hole he burned in its sleeve. The man on the steps is her son.
-  source MD-V03
-  Jo [MD-L062]: He got in.
-  Jo [MD-L063]: Was that before?
-  if MD-C02
-    run MD-S04B
-  else
-    You [MD-L068]: We can compare it with what you remember. I don't want to guess from the clock.
-    Jo: Not standing here. Come and find me.
+  @goal Ivo is waiting by the desk, with a headset.
+  Ivo: Min has put the pieces in order. Jo has asked if somebody would look first. Somebody who isn't Jo.
+  Ivo: I said that I thought you might. I should have asked you before I said it.
+  ?
+  + I'll look.
+  + Why me?
+    Ivo: Because you never met him. The rest of us would be looking for something.
+  Ivo: Then let me show you how it's done. It isn't watching. You'll hear people say "I listened to it" and what they mean is it was on.
+  > He puts the headset in your hands. It's heavy and old, with one earpiece, and the band has been mended with green wool.
+  Ivo: We were taught to stand in. You shut your eyes, and you stand in the room with them. Where the sound comes from, there's a wall. If you can hear rain, there's rain. You may walk about. And where you can't hear anything or see anything, there isn't anything, and you don't make it up.
+  Ivo: That last part's the skill. Everybody can imagine. It takes practice to stop.
+  You: Who taught you that?
+  Ivo: It was in the manual. There was an excellent manual.
+  set MD-TAUGHT
 
-scene MD-S04B at receiver "Compare the clips with what Jo told you"
-  @needs MD-S04 & MD-C02 & !MD-DONE
+scene MD-V at receiver "Put the headset on"
+  @needs MD-TAUGHT & !MD-VX
+  @goal Put the headset on, and stand in Jo's back yard.
+  > You shut your eyes. For a while it's only hiss. Then the hiss turns out to be rain.
+  go rec-steps
+  > Six concrete steps, going down. Above them, and to either side, where the camera wasn't pointing, there's nothing at all.
+  end undone
+
+scene MD-V1 at rec-steps.bin "Listen to the bin lid"
   @optional
-  @goal Compare the clips with what Jo remembers.
-  compare MD-E01
-  You [MD-L064]: The dates don't settle it. You said he fixed the handrail on his last visit. It's repaired in these clips.
-  Jo [MD-L065]: It was. That afternoon.
-  Jo [MD-L069]: And he says it. What he said when he left. He came back.
-  You [MD-L066]: It shows him getting through the door. It doesn't show what happened after.
-  pause
-  Jo [MD-L067]: I know. Leave it there a minute.
-  > The picture stays on the open door. Nobody turns it off.
+  @goal Something is scraping.
+  ~ scrape | The lid lifts, and drags, and drops.
+  > There's no brick on it. There's a clean dry square on top, where a brick has been.
 
-scene MD-S05 at jo "Offer to sit with Jo"
-  @needs MD-S01 & !MD-DONE
-  @goal Jo has gone quiet. You could sit with her, whenever you like.
-  You [MD-L070]: Would you like me to sit with you?
-  Jo [MD-L071]: For a bit.
+scene MD-V2 at rec-steps.rail "Look at the handrail"
+  @goal Look at the handrail.
+  > A new steel sleeve, and two new screws. They've been put in dead straight. Rain runs along the rail and hangs off the end of it.
+  > He's countersunk them, so that nobody would catch their hand.
+
+scene MD-V3 at rec-steps.man "Go up to the man on the steps"
+  @needs MD-V2
+  @goal There is somebody on the steps.
+  > He's stopped with one foot down, looking straight up into the camera. Early thirties. Wet hair. There's a hole burned in his left sleeve. He looks like someone about to be told off and hoping to get in first.
+  Man on the steps (recorded): Mum?
+  > The camera's too high up. He's talking to the top of a wall.
+  Man on the steps (recorded): I know what I said. I left my charger.
+  > The charger's in his other hand. You can see the lead hanging out of his fist.
+
+scene MD-V4 at rec-steps.door "Look at the door"
+  @needs MD-V3
+  @goal Look at the door.
+  ~ door | A handle going down. A door coming away from its frame.
+  > He hasn't got a key. He doesn't push hard, either. He tries the handle like you'd try a word you weren't sure of, and it opens.
+  > It's warm in there. You can see that much from the light on the wet step. Then the camera's edge cuts it off, and there's no room behind the door at all, only a black shape the size of one.
+
+scene MD-VX at rec-steps.exit "Take the headset off"
+  @needs MD-V4
+  @goal That's all there is. Take the headset off.
+  source MD-V02
+  go back
+  > The radio room. Your shoulders are up round your ears. Min has turned the lamp away from you, so that it wouldn't be in your eyes.
+
+scene MD-S04 at reader "Work out what you can tell Jo"
+  @needs MD-VX
+  @goal Go to the reading desk and work out what you can honestly tell her.
+  compare MD-E01
+  > You write it down in one sentence. Then you take a word out.
+
+scene MD-S05 at jo "Tell Jo what you saw"
+  @needs MD-E01
+  @goal Tell Jo.
+  > She's standing up before you've got through the door.
+  Jo: Well?
+  ?
+  + He came back. The same night.
+  + The door was open.
+    > Her hand goes out and finds the back of a chair.
+    Jo: What?
+    You: You left it off the bolt. He came back that night, and it was open.
+  Jo: You're sure it's him.
+  You: Dark coat. There's a hole burned in the left sleeve.
+  Jo: That was a firework.
+  You: The rail was mended. He put his hand on it, coming down.
+  Jo: And it opened.
+  You: He just pushed it.
+  pause
+  > She doesn't cry. She breathes out, and it goes on for a very long time, as if she'd been holding it since then.
+  Jo: Did he go in?
+  You: Yes. It stops there. I don't know what happened after.
+  Jo: No.
+  Jo: No, you wouldn't.
+  Jo: I'd like to see it. Not the—  I only want to see him on the steps.
+  stage
+  > You stand in the doorway of the radio room while she watches it. She watches it four times. On the last one she says something to the screen, under her breath, and you don't try to hear it.
+
+scene MD-S06 at jo "Go and find Jo"
+  @needs MD-S05 & !MD-DONE
+  @goal Jo's gone back to the kitchen. Dinner is happening without her.
+  > The radio is still in bits on the table. She hasn't touched it. She hasn't touched anything.
+  Jo: They'll all want to be nice, now.
   :choose
   ?
-  + We can just sit. Nobody has to say anything.
+  + We can just sit here.
     outcome MD-O01 else choose
-    Jo [MD-L082]: I don't want to explain it again tonight.
-    You [MD-L083]: We can sit.
-    Jo [MD-L084]: You'll miss dinner.
-    You [MD-L085]: I'll get something later.
+    > You sit. After ten minutes or so, she picks up the screwdriver. After half an hour she passes you something to hold by the edges.
+    Jo: You'll have missed your dinner.
+    You: I'll get something.
     pause
-    > You sit. After a while she starts putting the radio back together, and it takes a long time, and neither of you minds.
-  + [MD-L072] Do you want company when you tell someone what happened? {MD-C02}
-    Jo [MD-L073]: Min. Just Min. I don't want everyone asking about it.
+    ~ radio | The kitchen set coughs, and comes on.
+    Doreen (radio): —and that, in a nutshell, is why I say start with the drainage.
+    > Jo looks at the radio.
+    Jo: We bloody missed it.
+  + Is there anyone you'd want here?
+    Jo: Min.
+    > She seems surprised to have said it.
+    Jo: Just Min. She found it. She'll be in there thinking she's done something.
     outcome MD-O02 else choose
     stage
-    > Min comes in, looks at the two of you, and pulls out the chair that wobbles so that nobody else has to.
-    Jo [MD-L076]: I told him he had to go. The last time.
-    Min [MD-L077]: Do you want me to listen, or do you want to talk about the clip?
-    Jo [MD-L078]: Listen.
-    Jo [MD-L079]: He said I wouldn't have to worry about him anymore. I said, "Good."
-    Jo [MD-L080]: I left the door unlocked.
-    pause
-    Min [MD-L081]: I'll stay.
-  + [MD-L074] Would you rather put this away for now?
-    Jo [MD-L075]: Keep the files. Turn the screen off.
+    > Min comes in and sits on the deputy regional director. It folds. Nobody laughs, and then Jo does.
+    Min: I'm sorry. I should have checked before I shouted the address.
+    Jo: I left the door open for him, and he came back in by it.
+    Min: Okay.
+    Jo: That's all it was. That's what was on it.
+    Min: Okay. That's, is that good?
+    Jo: I don't know what it is.
+    > Min gets the rest of the chair out from under her and stays where she is, on the floor, with her back against the cupboard. She's still there an hour later.
+  + Not tonight.
+    Jo: No. All right. I'm not off anywhere.
     end undone
   stage
 
-scene MD-S06 at jo "Sit down at the table"
+scene MD-S07 at jo "Go to the kitchen"
   @needs MD-DONE
-  @goal It is late. There is a light on in the kitchen.
-  > Her mug from this morning has been washed and turned over on the rack. There is a plate with another plate on top of it.
-  Jo [MD-L090]: I saved you some.
+  @goal It's late, and the kitchen light is on.
+  > There's a plate with another plate on top of it. It's one of the nine.
+  Jo: That's yours. It was hot.
   if MD-O01
-    Jo [MD-L091]: If anything else comes in, will you find me?
+    Jo: If anything else comes in, off that camera. I want telling. I don't care what time it is.
     ?
-    + I will.
+    + I'll come and find you.
       set MD-PROMISE
-    + I'll come sit with you.
+      Jo: Right.
+    + What if it's nothing?
+      Jo: Then you come and tell me it's nothing.
+      set MD-PROMISE
   else
-    Jo [MD-L092]: Min's taking the first half tonight. I said I'd come down after.
+    Jo: Min's put a thing on it. It'll make a noise if that camera ever sends owt else. She asked what noise I wanted.
+    You: What did you say?
+    Jo: I said not a bin lid.
+  > You're nearly out of the door.
+  Jo: I'd thought about that bolt every night. Every single night. I thought I'd dreamt it.
 
 scene MD-END at cot "Turn in"
-  @needs MD-S06
+  @needs MD-S07
   @goal Get some sleep.
-  > The rain you can hear is only the recording, playing once more down the corridor. Then somebody switches it off.
+  > The clock says ten to three. You think about a man telling the top of a wall that he'd forgotten his charger.
+  > You mean to stay awake until fourteen minutes past, to hear if it rings again. You don't manage it.
   next
 
 scene MD-C1 at min "Talk to Min"
   @chat
-  Min: I do packets. People think it's like post. It's more like somebody shredded the post and mailed you the shredder.
+  Min: People think it's like post. It's more as if somebody shredded the post and sent you the shredder.
+
+scene MD-C1B at min "Talk to Min"
+  @needs MD-S05
+  @chat
+  Min: I keep a list of what comes in. Most of it's rubbish. Half a weather forecast. Somebody's shopping. This is the first one that was, you know. For somebody.
+  Min: It had her address on it. I didn't look that up. It was in the label. Something had written it on.
 
 scene MD-C2 at dev "Talk to Dev"
   @chat
-  Dev: Dev. Tools. If you borrow the good pliers I want them back before you have thought about them again.
+  Dev: If you borrow the good pliers I want them back before you've thought about it. That's not a rule, it's a, all right, it's a rule.
+
+scene MD-C2B at dev "Talk to Dev"
+  @needs MD-S05
+  @chat
+  Dev: Did he use good screws? On the rail.
+  You: They were countersunk.
+  > Dev nods slowly. It seems to settle something about somebody he's never met.
 
 scene MD-C3 at kit "Talk to Kit"
   @chat
-  Kit: Working on a new station ID. It goes, "You are listening." That's it. I think it's the threat that sells it.
+  Kit: New ident. "You are listening." That's all of it. I think what sells it is the threat.
 
 scene MD-C4 at ivo "Talk to Ivo"
   @needs MD-S00
   @chat
-  Ivo: I heard there was a recording. I have not asked whose. If she wants me to know, I'm not difficult to find.
+  Ivo: I understand there's a recording. I haven't asked whose. If she'd like me to know, I'm not a difficult man to find, I'm always behind something.
 
 scene MD-C5 at ren "Talk to Ren"
   @chat
-  Ren: You're allowed to do nothing, you know. It took me a month to work that out about this place.
+  Ren: You all right? You've got the face people get on day two. Have a carrot.
+
+scene MD-C5B at ren "Talk to Ren"
+  @needs MD-S05
+  @chat
+  Ren: You did that well, with Jo. You told her what was in it and then you stopped. I've known people paid to do that who couldn't.
 
 scene MD-C6 at jo "Talk to Jo"
-  @needs MD-S00
+  @needs MD-S01
   @chat
-  Jo: Drainage. Twenty minutes, and she never did get to it.
+  Jo: I'm all right. Pass us that. No, the other thing.
