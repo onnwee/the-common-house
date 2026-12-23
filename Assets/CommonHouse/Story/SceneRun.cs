@@ -26,6 +26,7 @@ namespace CommonHouse.Story
         private int questionIndex;
         private int wrongNumbers;
         private Step aside;
+        private Step waiting;
         private bool inAside;
         private readonly Action putBoardBack;
         private static readonly Step Nobody = new Step { Kind = StepKind.Narration, Text = "It rings, and goes on ringing. Nobody comes." };
@@ -88,9 +89,26 @@ namespace CommonHouse.Story
                     Next();
                     return;
                 default:
+                    if (waiting != null) { Current = waiting; waiting = null; return; }
                     Next();
                     return;
             }
+        }
+
+        /// <summary>Puts a change of stage before what the scene has reached.</summary>
+        public void StageFirst()
+        {
+            waiting = Current;
+            Current = new Step { Kind = StepKind.Stage };
+        }
+
+        /// <summary>Everybody who may speak here in person before the stage changes again.</summary>
+        public IEnumerable<string> SpeakersAhead()
+        {
+            if (IsOver) return Enumerable.Empty<string>();
+            var changing = waiting == null && (Current.Kind == StepKind.Stage || Current.Kind == StepKind.Go);
+            return Scene.Steps.Skip(index + (changing ? 1 : 0)).TakeWhile(step => step.Kind != StepKind.Stage && step.Kind != StepKind.Go)
+                .Where(step => step.Kind == StepKind.Line && step.Via == null).Select(step => step.Speaker).Distinct();
         }
 
         public void Choose(int option)

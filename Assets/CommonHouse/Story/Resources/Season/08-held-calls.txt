@@ -187,7 +187,7 @@ scene HC-S05 at hall.glove "Look at what's on the shelf"
   @optional
   @goal Somebody has left something on the shelf at fourteen.
   > It's a green wool glove, for the right hand. She'll have taken it off to work the cords.
-  Ivo: I've been looking for the other one. I put up a notice.
+  Ivo (by the door): I've been looking for the other one. I put up a notice.
 
 scene HC-S06 at ivo "Listen to the second half"
   @needs HC-S04

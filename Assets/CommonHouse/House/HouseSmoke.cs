@@ -21,9 +21,12 @@ namespace CommonHouse.House
         private const float SecondsAllowed = 2400f;
         private readonly HashSet<string> captured = new HashSet<string>();
         private readonly List<string> problems = new List<string>();
-        private readonly System.Random random = new System.Random(7);
+        // Another number gives other answers, and perhaps another ending.
+        private readonly System.Random random = new System.Random(int.TryParse(Environment.GetEnvironmentVariable("COMMON_HOUSE_SMOKE_SEED"), out var seed) ? seed : 7);
         private string output;
-        private int scenes;
+        private HouseDirector house;
+        private float started;
+        private int scenes, frames;
 
         public static bool Requested { get; } = string.Equals(Environment.GetEnvironmentVariable("COMMON_HOUSE_ENV"), "test", StringComparison.Ordinal)
             && Environment.GetCommandLineArgs().Contains(Argument);
@@ -44,7 +47,10 @@ namespace CommonHouse.House
             Application.runInBackground = true;
             Application.logMessageReceived += (text, trace, type) =>
             {
-                if (type == LogType.Exception || type == LogType.Assert) problems.Add(text);
+                if (type != LogType.Exception && type != LogType.Assert) return;
+                problems.Add(text);
+                // An error may have stopped this run itself, so it cannot be left to end the run.
+                Finish();
             };
             // Large text is where panels overflow, so a run can ask for it.
             if (float.TryParse(Environment.GetEnvironmentVariable("COMMON_HOUSE_SMOKE_TEXT_SCALE"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var scale)) GameSettings.TextScale = scale;
@@ -52,11 +58,11 @@ namespace CommonHouse.House
             UnityEngine.SceneManagement.SceneManager.LoadScene("House");
             yield return null;
             yield return null;
-            var director = FindFirstObjectByType<HouseDirector>();
+            var director = house = FindFirstObjectByType<HouseDirector>();
             var store = new SeasonSaveStore(SeasonLibrary.Season, Path.Combine(output, "season"));
             director.Begin(new SeasonState(SeasonLibrary.Season), store);
-            var started = Time.realtimeSinceStartup;
-            var frames = Time.frameCount;
+            started = Time.realtimeSinceStartup;
+            frames = Time.frameCount;
             while (!director.State.Finished || director.Mode == HouseMode.Scene)
             {
                 if (Time.realtimeSinceStartup - started > SecondsAllowed) { problems.Add("Ran out of time in " + director.State.Episode.Heading); break; }
@@ -65,14 +71,19 @@ namespace CommonHouse.House
             }
             if (problems.Count == 0)
             {
-                yield return Capture("ending", 9f);
+                yield return Capture("ending", 14f);
                 var saved = store.Load(out var fromBackup);
                 if (fromBackup || !saved.Finished || saved.Write() != director.State.Write()) problems.Add("The save does not match the finished season.");
             }
+            Finish();
+        }
+
+        private void Finish()
+        {
             var seconds = Time.realtimeSinceStartup - started;
             File.WriteAllText(Path.Combine(output, "season-result.txt"),
                 "status " + (problems.Count == 0 ? "passed" : "failed") + "\nscenes " + scenes + "\nseconds " + seconds.ToString("F0") + "\nframes-per-second " + ((Time.frameCount - frames) / Mathf.Max(1f, seconds)).ToString("F0")
-                + "\noutcomes " + string.Join(" ", director.State.ChosenOutcomes.Select(item => item.Id)) + "\n" + string.Concat(problems.Select(item => "problem " + item + "\n")));
+                + "\noutcomes " + string.Join(" ", house == null ? Array.Empty<string>() : house.State.ChosenOutcomes.Select(item => item.Id)) + "\n" + string.Concat(problems.Select(item => "problem " + item + "\n")));
             Application.Quit(problems.Count == 0 ? 0 : 1);
         }
 
@@ -179,6 +190,7 @@ namespace CommonHouse.House
             var step = run.Current;
             var kind = step.Kind;
             if (kind == StepKind.Beat || kind == StepKind.Stage || kind == StepKind.Go) { yield return null; yield break; }
+            if (director.SpeakerIsMissing) problems.Add(step.Speaker + " is not there to speak in " + run.Scene.Id);
             // One picture of each kind of moment in each episode.
             var name = "e" + director.State.EpisodeNumber + "-" + kind.ToString().ToLowerInvariant();
             var wanted = !captured.Contains(name);

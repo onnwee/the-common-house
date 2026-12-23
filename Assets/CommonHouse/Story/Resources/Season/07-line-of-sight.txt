@@ -230,6 +230,16 @@ scene LS-S07 at dev "Tell Dev what the tape shows"
 scene LS-S08 at board "Answer the board"
   @needs LS-S07
   @goal The switchboard's lit up. Every line, nearly.
+  lamp 2 blink
+  lamp 3 blink
+  lamp 4 blink
+  lamp 5 blink
+  lamp 6 blink
+  lamp 8 blink
+  lamp 11 blink
+  lamp 12 blink
+  lamp 13 blink
+  lamp 15 blink
   > Kit's still there. He shifts over so that you can sit down, and he doesn't let go of his cord.
   ring 10
   Len (line 10): It's right, then? North Steps? We've been ringing. Only Colin's got his boots on.

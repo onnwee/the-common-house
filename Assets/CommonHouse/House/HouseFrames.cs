@@ -27,7 +27,7 @@ namespace CommonHouse.House
             ("step", new Vector3(0.9f, 1.65f, -20f), new Vector3(-0.4f, 2.1f, -16f), new[] { "ivo doorstep" }),
             ("commons", new Vector3(3.8f, 1.65f, -9.0f), new Vector3(-3f, 1.1f, -14f), new[] { "ivo counter", "ren map-stand", "min map-side", "kit sofa-a", "dev commons", "jo reception-side" }),
             ("talk", new Vector3(-1.2f, 1.6f, -11.6f), new Vector3(-1.5f, 1.45f, -10.6f), new[] { "ren commons" }),
-            ("kitchen", new Vector3(3.4f, 1.65f, -0.6f), new Vector3(-3f, 1.0f, 1.6f), new[] { "ivo kitchen-chair-a", "jo kitchen-chair-b", "dev kitchen-side", "min kitchen-north", "kit kitchen-door" }),
+            ("kitchen", new Vector3(3.4f, 1.65f, -0.6f), new Vector3(-3f, 1.0f, 1.6f), new[] { "ivo kitchen-chair-a", "jo kitchen-chair-b", "dev kitchen-side", "min kitchen-counter-b", "kit kitchen-door" }),
             ("radio", new Vector3(-7.2f, 1.65f, -0.6f), new Vector3(-9.6f, 0.95f, 3f), new[] { "ren radio-seat", "jo radio-stand", "min radio-west" }),
             ("repair", new Vector3(-9.6f, 1.65f, -8.6f), new Vector3(-8.2f, 0.9f, -14.8f), new[] { "dev bench", "kit repair", "min terminals" }),
         };

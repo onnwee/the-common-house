@@ -64,6 +64,7 @@ namespace CommonHouse.House
         private SeasonSaveStore store;
         private Step shown;
         private float letters, waited, fade = 1f, fadeGoal, cardTime, syllableAt, settling, rungAt, typedAt = -9f;
+        private readonly Dictionary<string, HouseSpot> beside = new Dictionary<string, HouseSpot>();
         private bool staging, castChanged, dialing, toneOn;
         private int typed, lastLine = 1;
         private Vector3 leftFrom;
@@ -306,7 +307,8 @@ namespace CommonHouse.House
                 if (resident.State == HouseResident.Stance.Walking && !Visible(resident.Face)) resident.PlaceAt(resident.Spot);
             Run = new SceneRun(State, scene);
             settling = 1f;
-            foreach (var resident in Residents) resident.Engage(resident.Present && (resident.Id == scene.Target || Near(resident) && Speaks(scene, resident)));
+            EngageAgain();
+            if (Absent().Any()) Run.StageFirst();
             Show();
         }
 
@@ -316,9 +318,59 @@ namespace CommonHouse.House
         private bool Visible(Vector3 point)
         {
             var screen = view.WorldToViewportPoint(point);
-            if (screen.z < 0f || screen.x < -0.1f || screen.x > 1.1f || screen.y < -0.2f || screen.y > 1.2f) return false;
-            return !Physics.Linecast(view.transform.position, point, out var hit) || hit.collider.GetComponentInParent<HouseResident>() != null;
+            return screen.z >= 0f && screen.x >= -0.1f && screen.x <= 1.1f && screen.y >= -0.2f && screen.y <= 1.2f && InSight(point);
         }
+
+        /// <summary>Whether nothing but people stands between the player's eyes and this point.</summary>
+        private bool InSight(Vector3 point) => !Physics.Linecast(view.transform.position, point, out var hit) || hit.collider.GetComponentInParent<HouseResident>() != null;
+
+        /// <summary>Who is about to speak, but is in another room or behind a wall.</summary>
+        private IEnumerable<HouseResident> Absent() => Run.SpeakersAhead().Select(name => Residents.FirstOrDefault(item => item.DisplayName == name))
+            .Where(item => item != null && !(item.Present && Near(item) && InSight(item.Face)));
+
+        /// <summary>
+        /// Brings whoever is about to speak to the player, on a free spot in sight of what the scene is about or
+        /// else on the floor beside them. They go back to where the story has them once the scene is over.
+        /// </summary>
+        private void Gather()
+        {
+            var middle = focus != null ? focus.Centre : movement.transform.position;
+            var player = movement.transform.position;
+            foreach (var resident in Absent().ToArray())
+            {
+                // Nobody may stand on anybody, and if there is room, nobody stands in front of anybody either.
+                bool Free(Vector3 point, float apart) => Flat(point - player) > 1.1f && Residents.All(item => item == resident || !item.Present
+                    || Flat(point - item.transform.position) > 0.8f && (!Near(item) || Vector3.Angle(Level(point - player), Level(item.transform.position - player)) >= apart));
+                HouseSpot Find(float apart) => spots.Values.Where(item => Places.Of(item.Id) == State.Place && Vector3.Distance(item.transform.position, middle) < 4.5f && Flat(item.transform.position - player) < 4f && Free(item.transform.position, apart) && InSight(item.transform.position + Vector3.up * 1.4f))
+                    .OrderBy(item => Vector3.Distance(item.transform.position, middle)).FirstOrDefault() ?? Beside(resident.Id, point => Free(point, apart));
+                var spot = Find(14f) ?? Find(0f);
+                if (spot == null) continue;
+                resident.PlaceAt(spot);
+                castChanged = true;
+            }
+        }
+
+        /// <summary>Somewhere to stand near the player that is in nobody's way.</summary>
+        private HouseSpot Beside(string resident, Func<Vector3, bool> free)
+        {
+            var player = movement.transform;
+            foreach (var reach in new[] { 1.9f, 1.5f, 2.6f })
+            foreach (var turn in new[] { 35f, -35f, 65f, -65f, 95f, -95f, 130f, -130f, 180f })
+            {
+                var point = player.position + Quaternion.Euler(0f, player.eulerAngles.y + turn, 0f) * Vector3.forward * reach;
+                if (!HouseRoutes.Nearest(point, out var floor) || Flat(floor - point) > 0.4f || !free(floor) || !InSight(floor + Vector3.up * 1.4f)) continue;
+                if (!beside.TryGetValue(resident, out var spot)) beside[resident] = spot = new GameObject("Beside the player").AddComponent<HouseSpot>();
+                spot.transform.SetParent(Place.transform);
+                var back = player.position - floor;
+                spot.transform.SetPositionAndRotation(floor, Quaternion.LookRotation(Level(back)));
+                spot.Configure("beside-" + resident, false, null);
+                return spot;
+            }
+            return null;
+        }
+
+        private static Vector3 Level(Vector3 gap) => new Vector3(gap.x, 0f, gap.z);
+        private static float Flat(Vector3 gap) => Level(gap).magnitude;
 
         /// <summary>Moves everyone to where the story has them now.</summary>
         private void Recast(bool atOnce)
@@ -467,7 +519,7 @@ namespace CommonHouse.House
                 case StepKind.Stage:
                     // Black, then everyone is where they should be, then the view returns.
                     if (!staging) { staging = true; fadeGoal = 1f; }
-                    if (fade >= 1f) { Recast(true); EngageAgain(); }
+                    if (fade >= 1f) { Recast(true); Gather(); EngageAgain(); }
                     if (fade < 1f || !staging) return;
                     staging = false;
                     fadeGoal = 0f;
@@ -488,6 +540,7 @@ namespace CommonHouse.House
                     HouseSound.StopCue();
                     Run.Advance();
                     Enter(from);
+                    if (!Run.IsOver) { Gather(); EngageAgain(); }
                     fadeGoal = 0f;
                     Show();
                     return;
@@ -505,7 +558,8 @@ namespace CommonHouse.House
                     else if (input.Accept) Hold(Selected == 1);
                     return;
                 case StepKind.Choice:
-                    Select(input.Move, Run.Options.Count);
+                    var rows = Rows(Run.Options.Count);
+                    Select(input.Move + (rows < Run.Options.Count ? input.Turn * rows : 0), Run.Options.Count);
                     if (input.Number > 0 && input.Number <= Run.Options.Count) Choose(input.Number - 1);
                     else if (input.Accept) Choose(Selected);
                     return;
@@ -534,6 +588,9 @@ namespace CommonHouse.House
         }
 
         public void Point(int option) => Selected = option;
+
+        /// <summary>How many rows a list of answers takes. A long one stands in two columns.</summary>
+        public static int Rows(int options) => options > 8 ? (options + 1) / 2 : options;
 
         // ---- The night desk ------------------------------------------------------------------------
 
@@ -804,6 +861,9 @@ namespace CommonHouse.House
 
         private HouseResident Speaker(Step step) => step == null || step.Kind != StepKind.Line || step.Via != null ? null
             : Residents.FirstOrDefault(item => item.Present && item.DisplayName == step.Speaker && Near(item));
+
+        /// <summary>Whether somebody who lives here is speaking in person and cannot be found.</summary>
+        public bool SpeakerIsMissing => Run?.Current != null && Run.Current.Kind == StepKind.Line && Run.Current.Via == null && Residents.Any(item => item.DisplayName == Run.Current.Speaker) && Speaker(Run.Current) == null;
 
         private void EngageAgain()
         {

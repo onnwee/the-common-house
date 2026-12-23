@@ -77,7 +77,7 @@ scene CC-S00 at kitchen-table "Sit down at the table"
 scene CC-S01 at board "Ring everybody up"
   @needs CC-S00
   @goal Ring every place on the board, and ask them what they want.
-  > Ivo's behind you with a clean page. He's ruled it into four. YES. NO. EITHER. COULD NOT BE ASKED.
+  > Ivo's at your elbow with a clean page. He's ruled it into four. YES. NO. EITHER. COULD NOT BE ASKED.
   if TM-O01
     > They've all heard Sable. You can tell from how quickly they pick up.
   else
@@ -248,7 +248,7 @@ scene CC-S02 at ivo "Look at the list with Ivo"
     Ivo: They all went and read that page by themselves, and came back, and Jo gave me the good mug. I think about that mug.
   Nell (from the stairs): Are we going up, or aren't we?
   > She's on the first step. She's changed her shoes. She's got her brooch on, and a candle in a jam jar. They're all behind her, right back into the kitchen, and everybody's got a candle in a jar.
-  Nell: There's twenty chairs. It'll want company. It's only ever had the one of us at a time.
+  Nell (on the stairs): There's twenty chairs. It'll want company. It's only ever had the one of us at a time.
   > Ivo holds out the headset to you, the one out of the locker, with the green wool. Then he gives you the third envelope.
   Ivo: I shall be right next to you. I've brought my feet.
 
@@ -426,6 +426,18 @@ scene CC-S06 at hall.board14 "Tell it what to do"
 scene CC-S07 at hall.board14 "Look along the board"
   @needs CC-DONE
   @goal All of the lamps on the board have come on.
+  lamp 2 on
+  lamp 3 on
+  lamp 4 on
+  lamp 5 on
+  lamp 6 on
+  lamp 7 on
+  lamp 8 on
+  lamp 10 on
+  lamp 11 on
+  lamp 12 on
+  lamp 13 on
+  lamp 15 on
   > It goes all the way along, position by position, from the far end down to you: nineteen dead panels, coming up one after another, like a street at dusk. There are eight faces in the light of it.
   if CC-O01
     > Everybody's got a cord in their hand. Nobody's told them to. It's the same as it always was. They'll tell you who they want, and you find them.
@@ -458,6 +470,7 @@ scene CC-S07 at hall.board14 "Look along the board"
       Bex (line 6): No. It's got a sort of limp, the clock. I'd know it.
     > And after that you can't keep up, and you don't have to. Kit's got Orchard and the Lido. Dev's got the Garage. Ren's putting South Relay through to The Terrace, and saying, "Trying to connect you," in the worst Voice that Nell's ever heard. Cords are going across and across. It looks like knitting.
     > Sable's put a cord in the hole for nine. Dev tells her it's dead. "I know it is," she says. Then it isn't.
+    lamp 9 on
   if CC-O02
     > It holds them. You can feel it. It's like a hand closing up, very gently, round something that it was afraid of squashing.
     > And you all do what you've been told to do, and take a line each, and tell them. You tell them it's not tonight. You tell them you'll ring them again tomorrow. Kit's got Orchard. Ren's got The Terrace, and you can hear Mrs Adeyemi from here.
@@ -475,6 +488,7 @@ scene CC-S07 at hall.board14 "Look along the board"
     > It waits. It waits for as long as it takes him.
     Mr Lyle (line 11): Well. Goodbye, then. It's been very good company.
     > And the lamps go out. They don't dip. Each of them just stops, like someone who's finished what they were saying. Two. Three. Four.
+    clear
   pause
   > And then there's one that's still blinking, down at the end of the panel. It's been there all along.
   lamp 17 blink

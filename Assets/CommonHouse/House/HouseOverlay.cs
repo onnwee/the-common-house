@@ -154,6 +154,8 @@ namespace CommonHouse.House
         private void DrawNotice()
         {
             var text = director.SaveProblem ?? director.Notice;
+            // It would cover one of the two records.
+            if (director.SaveProblem == null && director.Mode == HouseMode.Scene && director.Run?.Current.Kind == StepKind.Compare) return;
             if (text == null) return;
             var problem = director.SaveProblem != null;
             var alpha = problem ? 1f : Mathf.Clamp01(Mathf.Min(director.NoticeAge * 5f, (4f - director.NoticeAge) * 2f));
@@ -202,22 +204,31 @@ namespace CommonHouse.House
             GameUi.Text(new Rect(x, y, width, GameUi.TextPx(24)), "WHAT THE HOUSE REMEMBERS", GameUi.Style(14, Face.Mono), WithAlpha(GameUi.Teal, Mathf.Clamp01(time - 0.6f)));
             y += GameUi.TextPx(26);
             var style = GameUi.Style(18);
-            var index = 0;
-            foreach (var outcome in director.State.ChosenOutcomes)
+            var outcomes = director.State.ChosenOutcomes.ToArray();
+            var last = GameUi.Style(20);
+            var small = GameUi.Style(15);
+            var farewell = Farewell(director.State);
+            var credits = "You stayed on the line for " + Calls(director.State) + ", and you know about " + director.State.KnownThings.Count() + " of the " + director.State.Season.Things.Count() + " things in the building.\n\nA SUBCULT game. Surfaces and furniture from Poly Haven. Characters built with MakeHuman. Movement from Mixamo. Lettering in Barlow and Share Tech Mono.";
+            var farewellHeight = GameUi.Height(farewell, width, last);
+            var creditsHeight = GameUi.Height(credits, width, small);
+            var end = time - 1.5f - outcomes.Length * 0.35f;
+            // What does not fit at a large text size rolls up once the list has been there for a moment.
+            var area = new Rect(0f, y, W, H - y - Px(28));
+            var needed = outcomes.Length * GameUi.TextPx(27) + Px(22) + farewellHeight + Px(20) + creditsHeight;
+            GUI.BeginGroup(area);
+            y = -Mathf.Max(0f, needed - area.height) * Mathf.SmoothStep(0f, 1f, (end - 3f) / 4f);
+            for (var index = 0; index < outcomes.Length; index++)
             {
                 var alpha = Mathf.Clamp01(time - 1f - index * 0.35f);
-                GameUi.Text(new Rect(x, y, width * 0.42f, GameUi.TextPx(26)), director.State.Season.EpisodeOf(outcome).Title, style, WithAlpha(GameUi.Dim, alpha));
-                GameUi.Text(new Rect(x + width * 0.44f, y, width * 0.56f, GameUi.TextPx(26)), outcome.Title, style, WithAlpha(GameUi.Bone, alpha));
+                GameUi.Text(new Rect(x, y, width * 0.42f, GameUi.TextPx(26)), director.State.Season.EpisodeOf(outcomes[index]).Title, style, WithAlpha(GameUi.Dim, alpha));
+                GameUi.Text(new Rect(x + width * 0.44f, y, width * 0.56f, GameUi.TextPx(26)), outcomes[index].Title, style, WithAlpha(GameUi.Bone, alpha));
                 y += GameUi.TextPx(27);
-                index++;
             }
-            var end = Mathf.Clamp01(time - 1.5f - index * 0.35f);
             y += Px(22);
-            GameUi.Text(new Rect(x, y, width, GameUi.TextPx(80)), Farewell(director.State), GameUi.Style(20), WithAlpha(GameUi.Bone, end));
-            y += GameUi.TextPx(56);
-            GameUi.Text(new Rect(x, y, width, GameUi.TextPx(140)),
-                "You stayed on the line for " + Calls(director.State) + ", and you know about " + director.State.KnownThings.Count() + " of the " + director.State.Season.Things.Count() + " things in the building.\n\nA SUBCULT game. Surfaces and furniture from Poly Haven. Characters built with MakeHuman. Movement from Mixamo. Lettering in Barlow and Share Tech Mono.",
-                GameUi.Style(15), WithAlpha(GameUi.Dim, end));
+            GameUi.Text(new Rect(x, y, width, farewellHeight), farewell, last, WithAlpha(GameUi.Bone, Mathf.Clamp01(end)));
+            y += farewellHeight + Px(20);
+            GameUi.Text(new Rect(x, y, width, creditsHeight), credits, small, WithAlpha(GameUi.Dim, Mathf.Clamp01(end)));
+            GUI.EndGroup();
             if (time > 1.5f) GameUi.Text(new Rect(x, Px(66), width, GameUi.TextPx(30)), GameUi.Hint(("E", "Back to the title")), GameUi.Style(15, Face.Mono, TextAnchor.UpperRight), GameUi.Dim);
             if (time > 1.5f && GUI.enabled && GameUi.Clicked(new Rect(0f, 0f, W, H))) director.Tick(new HouseInput { Accept = true }, 0f);
         }
@@ -357,17 +368,21 @@ namespace CommonHouse.House
             }
         }
 
-        /// <summary>A round spot, made of bars.</summary>
+        private static Texture2D disc;
+
         private static void Dot(Vector2 centre, float radius, Color color)
         {
             if (Event.current.type != EventType.Repaint) return;
-            const int bars = 7;
-            for (var i = 0; i < bars; i++)
+            if (disc == null)
             {
-                var y = ((i + 0.5f) / bars * 2f - 1f) * radius;
-                var half = Mathf.Sqrt(radius * radius - y * y);
-                GameUi.Fill(new Rect(centre.x - half, centre.y + y - radius / bars, half * 2f, radius * 2f / bars), color);
+                const int size = 64;
+                disc = new Texture2D(size, size, TextureFormat.RGBA32, false) { hideFlags = HideFlags.HideAndDontSave };
+                for (var y = 0; y < size; y++)
+                for (var x = 0; x < size; x++)
+                    disc.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(size / 2f - Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), Vector2.one * size / 2f))));
+                disc.Apply(false, true);
             }
+            GameUi.Fill(new Rect(centre.x - radius, centre.y - radius, radius * 2f, radius * 2f), color, disc);
         }
 
         private static void Cord(Vector2 from, Vector2 to, Color color)
@@ -494,11 +509,14 @@ namespace CommonHouse.House
             var limit = "What this does not show: " + source.Limit;
             // Without a picture the panel is as tall as the finished record needs.
             var needed = source.Steps.Select(HouseNotebook.Line).Append(limit).Sum(text => GameUi.Height(text, full - Px(12), style) + Px(10));
-            var rect = GamePanel(GameUi.Yellow, source.Image == null ? needed + Px(80) + GameUi.TextPx(90) : float.MaxValue);
+            var kind = (source.Tag ?? "Record").ToUpperInvariant();
+            var small = GameUi.Style(13, Face.Mono);
+            var kindHeight = Mathf.Max(GameUi.TextPx(20), GameUi.Height(kind, full, small));
+            var rect = GamePanel(GameUi.Yellow, source.Image == null ? needed + Px(80) + GameUi.TextPx(70) + kindHeight : float.MaxValue);
             var x = rect.x + Px(30);
             var y = rect.y + Px(22);
-            GameUi.Text(new Rect(x, y, full, GameUi.TextPx(20)), (source.Tag ?? "Record").ToUpperInvariant(), GameUi.Style(13, Face.Mono), GameUi.Yellow);
-            y += GameUi.TextPx(20);
+            GameUi.Text(new Rect(x, y, full, kindHeight), kind, small, GameUi.Yellow);
+            y += kindHeight;
             var head = GameUi.Style(28, Face.Bold);
             var headHeight = GameUi.Height(source.Title, full, head);
             GameUi.Text(new Rect(x, y, full, headHeight), source.Title, head, GameUi.Bone);
@@ -558,21 +576,32 @@ namespace CommonHouse.House
             }
             var recordsHeight = Mathf.Max(GameUi.TextPx(120), footer - y - lower - Px(20));
             var column = (full - Px(24)) / 2f;
-            foreach (var (id, index) in new[] { (run.Comparison.FirstSourceId, 0), (run.Comparison.SecondSourceId, 1) })
+            var records = new[] { run.Comparison.FirstSourceId, run.Comparison.SecondSourceId }.Select(id => director.State.Season.Source(id)).ToArray();
+            var titles = GameUi.Style(18, Face.Bold);
+            var titleHeight = records.Max(source => GameUi.Height(source.Title, column - Px(24), titles)) + Px(4);
+            if (scrolledFor != run.Current) { scrolledFor = run.Current; documentScroll = 0f; }
+            documentScroll += Scrolled();
+            var furthest = 0f;
+            foreach (var (source, index) in records.Select((source, index) => (source, index)))
             {
-                var source = director.State.Season.Source(id);
                 var box = new Rect(x + index * (column + Px(24)), y, column, recordsHeight);
                 GameUi.Fill(box, new Color(1f, 1f, 1f, 0.05f));
-                GameUi.Text(new Rect(box.x + Px(12), box.y + Px(8), column - Px(24), GameUi.TextPx(26)), source.Title, GameUi.Style(18, Face.Bold), GameUi.Yellow);
+                GameUi.Text(new Rect(box.x + Px(12), box.y + Px(8), column - Px(24), titleHeight), source.Title, titles, GameUi.Yellow);
                 var text = string.Join("\n\n", source.Steps.Select(HouseNotebook.Line));
-                var inner = new Rect(box.x + Px(12), box.y + Px(8) + GameUi.TextPx(28), column - Px(24), box.height - Px(16) - GameUi.TextPx(28));
-                // Long records shrink to fit, because comparing needs both in view at once.
+                var inner = new Rect(box.x + Px(12), box.y + Px(8) + titleHeight, column - Px(24), box.height - Px(16) - titleHeight);
+                // Long records shrink a little, because comparing needs both in view at once. The rest scrolls.
                 var size = 17f;
-                while (size > 11f && GameUi.Height(text, inner.width, GameUi.Style(size)) > inner.height) size -= 1f;
+                while (size > 14f && GameUi.Height(text, inner.width - Px(12), GameUi.Style(size)) > inner.height) size -= 1f;
+                var content = GameUi.Height(text, inner.width - Px(12), GameUi.Style(size));
+                var offset = Mathf.Min(documentScroll, Mathf.Max(0f, content - inner.height));
+                furthest = Mathf.Max(furthest, content - inner.height);
                 GUI.BeginGroup(inner);
-                GameUi.Text(new Rect(0f, 0f, inner.width, inner.height * 2f), text, GameUi.Style(size), GameUi.Bone);
+                GameUi.Text(new Rect(0f, -offset, inner.width - Px(12), content), text, GameUi.Style(size), GameUi.Bone);
                 GUI.EndGroup();
+                ScrollBar(inner, content, offset);
             }
+            documentScroll = Mathf.Clamp(documentScroll, 0f, furthest);
+            var more = furthest > 1f ? "   " + GameUi.Hint(("PgUp/PgDn", "Read more")) : "";
             y += recordsHeight + Px(16);
             if (question == null)
             {
@@ -580,7 +609,7 @@ namespace CommonHouse.House
                 GameUi.Text(new Rect(x, y, full, H), shows, style, GameUi.Bone);
                 y += GameUi.Height(shows, full, style) + Px(10);
                 GameUi.Text(new Rect(x, y, full, H), "Still open: " + run.Comparison.Open, style, GameUi.Teal);
-                Footer(rect, GameUi.Hint(("E", "Keep this"), ("Esc", "Menu")));
+                Footer(rect, GameUi.Hint(("E", "Keep this"), ("Esc", "Menu")) + more);
                 if (GUI.enabled && GameUi.Clicked(new Rect(0f, 0f, W, H))) director.Continue();
                 return;
             }
@@ -592,12 +621,12 @@ namespace CommonHouse.House
                 GameUi.Text(new Rect(x, y, full, H), run.Answer.Text, style, GameUi.Dim);
                 y += GameUi.Height(run.Answer.Text, full, style) + Px(10);
                 GameUi.Text(new Rect(x, y, full, H), Written(run.Answer.Response), style, run.Answer.Supported ? GameUi.Teal : GameUi.Yellow);
-                Footer(rect, GameUi.Hint(("E", run.Answer.Supported ? "Go on" : "Look again"), ("Esc", "Menu")));
+                Footer(rect, GameUi.Hint(("E", run.Answer.Supported ? "Go on" : "Look again"), ("Esc", "Menu")) + more);
                 if (GUI.enabled && GameUi.Clicked(new Rect(0f, 0f, W, H))) director.Continue();
                 return;
             }
             var picked = DrawRows(new Rect(x, y, full, H), options, GameUi.Teal);
-            Footer(rect, GameUi.Hint(("1-9", "Suggest it"), ("Esc", "Menu")));
+            Footer(rect, GameUi.Hint(("1-9", "Suggest it"), ("Esc", "Menu")) + more);
             if (picked >= 0) director.Suggest(picked);
         }
 
@@ -749,25 +778,32 @@ namespace CommonHouse.House
         }
 
         private static float OptionsHeight(IEnumerable<string> options)
-            => options.Sum(option => GameUi.RowHeight(option, PanelWidth - Px(48), GameUi.Style(19), true) + Px(4)) + Px(4);
+            => RowHeights(options.ToArray(), PanelWidth - Px(48)).Sum() + Px(4);
+
+        /// <summary>How tall each row of answers is, with the space under it. Two answers share a row when the list is long.</summary>
+        private static float[] RowHeights(string[] options, float width)
+        {
+            var rows = HouseDirector.Rows(options.Length);
+            if (rows < options.Length) width = (width - Px(8)) / 2f;
+            return Enumerable.Range(0, rows).Select(row => options.Where((_, index) => index % rows == row).Max(option => GameUi.RowHeight(option, width, GameUi.Style(19), true)) + Px(4)).ToArray();
+        }
 
         private int DrawOptions(Rect panel, float y, IEnumerable<string> options, Color? accent = null)
-            => DrawRows(new Rect(panel.x + Px(24), y, panel.width - Px(48), H), options, accent ?? GameUi.Teal);
+            => DrawRows(new Rect(panel.x + Px(24), y, panel.width - Px(48), H), options.ToArray(), accent ?? GameUi.Teal);
 
-        private int DrawRows(Rect area, IEnumerable<string> options, Color accent)
+        private int DrawRows(Rect area, string[] options, Color accent)
         {
             var picked = -1;
-            var index = 0;
             var style = GameUi.Style(19);
-            var y = area.y;
-            foreach (var option in options)
+            var heights = RowHeights(options, area.width);
+            var width = heights.Length < options.Length ? (area.width - Px(8)) / 2f : area.width;
+            for (var index = 0; index < options.Length; index++)
             {
-                var height = GameUi.RowHeight(option, area.width, style, true);
-                var clicked = GameUi.Row(new Rect(area.x, y, area.width, height), option, index == director.Selected, out var hovered, style, accent, (index + 1).ToString());
+                var row = index % heights.Length;
+                var place = new Rect(area.x + index / heights.Length * (width + Px(8)), area.y + heights.Take(row).Sum(), width, heights[row] - Px(4));
+                var clicked = GameUi.Row(place, options[index], index == director.Selected, out var hovered, style, accent, (index + 1).ToString());
                 if (GUI.enabled && hovered) director.Point(index);
                 if (GUI.enabled && clicked) picked = index;
-                y += height + Px(4);
-                index++;
             }
             return picked;
         }
@@ -822,8 +858,7 @@ namespace CommonHouse.House
             var total = lines.Sum(line => GameUi.Height(line.Text, width, style) + gap);
             var furthest = Mathf.Max(0f, total - area.height);
             if (scrolledFor != scene) { scrolledFor = scene; documentScroll = 0f; }
-            if (Event.current.type == EventType.ScrollWheel) { documentScroll = Mathf.Clamp(documentScroll - Event.current.delta.y * Px(24), 0f, furthest); Event.current.Use(); }
-            documentScroll = Mathf.Min(documentScroll, furthest);
+            documentScroll = Mathf.Clamp(documentScroll - Scrolled(), 0f, furthest);
             var y = -(furthest - documentScroll);
             GUI.BeginGroup(area);
             foreach (var (text, color) in lines)
@@ -834,6 +869,17 @@ namespace CommonHouse.House
             }
             GUI.EndGroup();
             ScrollBar(area, total, furthest - documentScroll);
+        }
+
+        /// <summary>How far down the reader has just asked to go.</summary>
+        private static float Scrolled()
+        {
+            var asked = Event.current;
+            var down = asked.type == EventType.ScrollWheel ? asked.delta.y * Px(24)
+                : asked.type == EventType.KeyDown && asked.keyCode == KeyCode.PageDown ? Px(180)
+                : asked.type == EventType.KeyDown && asked.keyCode == KeyCode.PageUp ? -Px(180) : 0f;
+            if (down != 0f) asked.Use();
+            return GUI.enabled ? down : 0f;
         }
 
         private static void ScrollBar(Rect view, float content, float offset)

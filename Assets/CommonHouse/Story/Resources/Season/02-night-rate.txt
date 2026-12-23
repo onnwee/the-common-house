@@ -83,13 +83,13 @@ scene NR-N1 at board "Sit down at the board"
   @needs NR-S00
   @goal Take a turn on the night desk.
   stage
-  > Midnight, by the clock. The house is asleep, or being quiet. Ivo is in the chair behind you with a newspaper from last year.
+  > Midnight, by the clock. The house is asleep, or being quiet. Ivo has given you his chair. He stands at the end of the board with a newspaper from last year.
   if !NR-CALL-A
     ring 5
     ?
     + Number, please.
     + Hello? Common House?
-      Ivo (behind you): "Number, please."
+      Ivo: "Number, please."
     Hobb (line 5): Ooh. Hello. You're not him.
     You: No. I'm new.
     Hobb (line 5): Well, I'm Hobb. I'm at the lock. I only ring for the time, really. You haven't got the time?
@@ -110,6 +110,7 @@ scene NR-N1 at board "Sit down at the board"
       > A pause, and the scratch of a pencil.
       Bex (line 6): How many ducks?
     > The two lamps burn side by side. Twenty minutes later they go out together.
+    clear
     set NR-CALL-A
   if !NR-CALL-B
     ring 4
@@ -129,12 +130,13 @@ scene NR-N1 at board "Sit down at the board"
       Mrs Adeyemi (line 4): There are four children in this row, my love, and yesterday I boiled a radiator.
       > Nobody speaks. You can hear a great deal of water going round and round at one end of the line, and none at the other.
     > That one's short. The Terrace lamp goes out first. South Relay's stays on for a minute with nobody on the other end of it.
+    clear
     set NR-CALL-B
   if !NR-CALL-C
     ring 2
     You: Number, please.
     Wil (line 2): Orchard here. You're new! Is Ivo dead?
-    Ivo (behind you): Not at the moment, Wil.
+    Ivo: Not at the moment, Wil.
     Wil (line 2): Smashing. Listen, I need somebody who'd know if it's going to freeze. I've got blossom out. I shouldn't have blossom out. There's somebody with a telescope, isn't there? Would they know?
     connect 2
     + 12
@@ -164,9 +166,9 @@ scene NR-N1 at board "Sit down at the board"
   > There isn't a card for 14. There's a square of old glue where there's been one.
   ?
   + Plug in.
-    > You've got the cord half way there. He's out of the chair and his hand is flat over the hole before you knew he could move like that.
+    > You've got the cord half way there. The newspaper's on the floor, and his hand is flat over the hole, before you knew he could move like that.
   + Who's fourteen?
-    > He's already out of the chair. He puts his hand over it, flat, as you'd cover something you didn't want a child to see.
+    > He's already dropped the newspaper. He puts his hand over it, flat, as you'd cover something you didn't want a child to see.
   Ivo: That one's a fault.
   lamp 14 off
   > He unscrews the little glass cap, takes out the bulb, and drops it in his waistcoat pocket. It's fourteen minutes past three.

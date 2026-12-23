@@ -63,13 +63,13 @@ namespace CommonHouse.Interface
             Text(new Rect(rect.x, rect.y + Px(4), rect.width, rect.height), text, style, new Color(color.r, color.g, color.b, color.a * opacity));
         }
 
-        public static void Fill(Rect rect, Color color)
+        public static void Fill(Rect rect, Color color, Texture shape = null)
         {
             var previous = GUI.color;
             // Unity converts the colour of text for linear rendering, but not the tint of a texture.
             var tint = color.linear;
             GUI.color = new Color(tint.r, tint.g, tint.b, color.a * previous.a);
-            GUI.DrawTexture(rect, Texture2D.whiteTexture);
+            GUI.DrawTexture(rect, shape != null ? shape : Texture2D.whiteTexture);
             GUI.color = previous;
         }
 

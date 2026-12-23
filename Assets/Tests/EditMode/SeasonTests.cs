@@ -138,6 +138,34 @@ namespace CommonHouse.Tests
             Assert.That(state.Board[line], Is.EqualTo(LampState.Off));
         }
 
+        // A scene that starts with somebody in another room goes black first, so that they can be brought here.
+        [Test]
+        public void ChangingTheStageFirstSkipsNothing()
+        {
+            var state = new SeasonState(Season);
+            foreach (var scene in Season.Episodes.SelectMany(item => item.Scenes))
+            {
+                var run = new SceneRun(state, scene);
+                var (first, speakers) = (run.Current, run.SpeakersAhead().ToArray());
+                if (run.IsOver) continue;
+                run.StageFirst();
+                Assert.That(run.Current.Kind, Is.EqualTo(StepKind.Stage), scene.Id);
+                if (first.Kind != StepKind.Stage && first.Kind != StepKind.Go) Assert.That(run.SpeakersAhead(), Is.EqualTo(speakers), scene.Id);
+                run.Advance();
+                Assert.That(run.Current, Is.SameAs(first), scene.Id);
+                run.Leave();
+            }
+        }
+
+        [Test]
+        public void SomebodyHeardFromAnotherRoomIsNotFetched()
+        {
+            var state = new SeasonState(Season);
+            var scene = Season.Episodes.SelectMany(item => item.Scenes).Single(item => item.Id == "HC-S05");
+            Assert.That(scene.Steps.Any(step => step.Speaker == "Ivo" && step.Via != null), Is.True);
+            Assert.That(new SceneRun(state, scene).SpeakersAhead(), Is.Empty);
+        }
+
         [Test]
         public void ALineWithACountInItIsWrittenOutForThisPlayer()
         {
