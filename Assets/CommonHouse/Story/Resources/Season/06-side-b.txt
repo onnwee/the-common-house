@@ -1,189 +1,353 @@
-# Episode 5. IDs come from docs/design/episodes/side-b/script.md and season-01-transition-scenes.md (ST).
+# Chapter 6. Kit, Sol, a birthday, and who rang everybody.
 episode SB 6 Side B
-  card: A program with no announcements.
+  part: Calls may be recorded
+  card: Eleven seconds, for the gas bill.
 
-cast kit kitchen-counter if !SB-S00
-cast kit radio-stand if SB-S00 & !SB-DONE
-cast kit radio-seat if SB-DONE
-cast jo radio-door if SB-E01 & !SB-DONE
-cast jo kitchen-chair-a if !SB-E01
-cast jo radio-stand if SB-DONE
-cast min radio-seat if !SB-S01
-cast min terminals if SB-S01 & !SB-DONE
-cast min radio-west if SB-DONE
-cast ren commons if !SB-DONE
-cast ren radio-door if SB-DONE
-cast ivo counter
-cast dev repair
+cast kit kitchen-door if !SB-S01
+cast kit radio-stand if SB-S01 & !SB-VX
+cast kit repair if SB-VX & !SB-PARTY
+cast kit radio-seat if SB-PARTY
+cast jo kitchen-counter if !SB-PARTY
+cast jo kitchen-chair-a if SB-PARTY
+cast min kitchen-chair-b if !SB-S01
+cast min terminals if SB-S01 & !SB-PARTY
+cast min radio-west if SB-PARTY
+cast dev kitchen-side if !SB-S01
+cast dev bench if SB-S01 & !SB-PARTY
+cast dev radio-stand if SB-PARTY
+cast ren commons if !SB-PARTY
+cast ren radio-door if SB-PARTY
+cast ivo counter if !SB-PARTY
+cast ivo board-side if SB-PARTY
+cast nell records.chair
 
-source SB-T01 The rehearsal
-  tag: Stored | studio livestream | private production link | Kit is letting you hear it
-  ~ tape | A room with egg boxes on the walls. You can hear the egg boxes.
-  Sol (recorded): Use the instrumental bed if you want. Say it is ours. Please do not use this conversation as your opening.
-  Kit (recorded): What am I supposed to say instead?
-  Sol (recorded): Something you mean now.
-  limit: An offer, with an edge around it. It does not tell you how Sol feels today.
+source SB-T01 The last night in the egg boxes
+  tag: Stored | video from a rehearsal, never broadcast | Kit is letting you see it
+  ~ tape | A cupboard with egg boxes glued to the walls. You can hear the egg boxes.
+  Sol (recorded): Is that on?
+  Kit (recorded): No. — Yes. I thought it might be good. For the show. It's quite raw.
+  Sol (recorded): You can have the tune. Say that it's ours. You can't have this, Kit. This is just us having a horrible time.
+  Kit (recorded): So what do I open with?
+  Sol (recorded): Something that you mean, on the day.
+  limit: He gave one thing, and kept one thing. It doesn't say how he feels about it now.
 
-source SB-D01 The file notice
-  tag: Stored | production-channel notice | same take identifier as the rehearsal
-  Sol (file notice): Side B, instrumental only. Credit Kit and Sol.
-  ~ song | The attached audio. There is no speech in it. It ends with four counted clicks.
-  > The envelope around it is new. Route label NM-14. It asks for a receipt. Nobody has sent one.
-  limit: It covers the music, with a credit. Asking for a receipt is not permission to send Kit's face when he heard it.
+source SB-D01 The file, and the invoice
+  tag: Stored | an audio file, with an invoice from the same folder
+  ~ song | A keyboard, playing something small and hopeful. There's nobody talking. It ends with four clicks.
+  > SIDE B. INSTRUMENTAL. BY KIT AND SOL.
+  > And an invoice. To MERIDIAN ANSWER LTD. Hold music, looped, 11 seconds. £60. "Thank you for your business!!" with a face drawn in one of the zeros.
+  limit: It's the tune, with both names on it. The other piece of paper is sixty pounds.
 
 compare SB-E01 SB-T01 SB-D01
-  ask: Kit has both of these in one folder. What has he been given permission to use?
-  - All of it. Sol sent it. => "Please do not use this conversation as your opening." It is hard to be clearer than that.
-  + The instrumental, with both names on it. => Both records say so: once out loud, and once in the notice.
-  - None of it, until Sol can be asked. => Sol has said, in both of them. The answer has a yes in it.
-  ask: What does the recording not tell you?
-  - Whether Kit may make something new with the music. => It says he can. "Something you mean now."
-  + Whether Sol would like to hear from him. => It was recorded before. Nobody knows where Sol is, or what Sol would say.
-  shows: Kit may use the music in a new show, credited to Kit and Sol. The conversation stays private.
-  open: Where Sol is, whether Sol is safe, and what Sol would want now.
+  ask: Kit's kept these two in the one folder for four years. What has he been told he can use?
+  - All of it. It's his show. => "You can't have this, Kit." It's hard to see how he could've put it better.
+  + The tune, with both their names. => He says it on the tape, and he's typed it on the file. He meant that part.
+  - Nothing, till he can ask. => He did ask. There's a yes in it. It's been in the folder the whole time.
+  ask: What can't these tell you?
+  - Whether he's allowed to make something new. => "Something that you mean, on the day." That's as near to an order as Sol gets.
+  + Whether Sol would like to hear from him. => It's four years old. The Sol in this has got his coat on.
+  shows: Kit can use the tune, and say that it's by both of them. The argument isn't material.
+  open: Whether Sol's listening.
 
-outcome SB-O01 A new show, on the air
-  act: Kit broadcasts the instrumental, with its credit, as the opening of a new show.
-  to: The regular music channel
-  sends: The music, and Kit's own opening words, beginning "Music by Kit and Sol."
-  outside: This leaves the house. The conversation with Sol is not part of it.
+outcome SB-O01 Put it out on the air
+  act: Kit opens a new show, on the music channel, with a tune by Kit and Sol.
+  to: The whole Vale, and anyone in it who might know the tune
+  sends: The tune, both names, and whatever Kit finds to say.
+  outside: This leaves the house. Kit knows who might hear it.
 
-outcome SB-O02 A house-only rehearsal
-  act: Kit plays the first show for whoever is in the room.
-  to: Kit, Jo, you, and anyone who pulls up a chair
-  sends: Nothing. The music is played here, with its credit.
-  outside: No external transmission.
+outcome SB-O02 Do it for the people in the room
+  act: Kit does the show for the house, with the transmitter off.
+  to: Everybody here
+  sends: Nothing. It's played in this room, with both names.
+  outside: Nothing leaves the house.
 
-scene ST-S05 at kit "Ask Kit what the pan is for"
-  @goal Kit is making an announcement in the kitchen.
-  Kit [ST-L040]: We are having a program with no announcements.
-  Jo [ST-L041]: You have just announced it.
-  Kit [ST-L042]: That was the last one.
-  Jo [ST-L043]: That was another.
-  Kit [ST-L044]: I have found a serious flaw in the format.
+scene SB-S00 at kit "Hear Kit's announcement"
+  @goal Kit has an announcement. He's got a saucepan.
+  ~ pan | He hits it, once. He lets it ring.
+  Kit: This evening, on the Common House, a brand-new show. With no announcements.
+  Jo: You've just announced it.
+  Kit: That was the last one.
+  Jo: That was another.
+  Kit: I've found a serious flaw in the format.
+  Dev: What's it in aid of?
+  Kit: It isn't in aid of anything. Does it have to be in aid of something? We've been in this house for a hundred and thirty-eight days, and nobody's had a birthday. There's seven of us. That's not likely. Somebody's keeping quiet.
+  Min: It's Dev's.
+  > Everyone looks at Dev.
+  Min: It's today.
+  Dev: How do you know that?
+  > Min goes the colour of the radiator.
+  Min: You've got a, it's, you've got a birthday face.
+  Dev: I haven't told anybody that in fifteen years.
+  Min: Well, it's a very old-looking face.
+  Kit: Then it's in aid of Dev! It's a birthday show! Jo, is there a cake?
+  Jo: There's a carrot.
+  > And down the corridor the tray goes. You can all tell it from the other noises by now. It's a small flat slap, like a hand on a counter.
 
-scene SB-S00 at kit "Stay for the technical test"
-  @needs ST-S05
-  @goal Kit is testing something. Loudly.
-  ~ pan | A saucepan is struck, once, with ceremony.
-  Kit [SB-L001]: This one is a technical test. All complaints count as interference.
-  Jo [SB-L002]: It is interfering with breakfast.
-  Kit [SB-L003]: The test is working.
-  > Then the receiver chimes, down the hall, and he stops with the spoon in the air. He recognises the chime. It is one of his.
-
-scene SB-S01 at receiver "Listen with Kit"
+scene SB-S01 at receiver "See what has come for Kit"
   @needs SB-S00
-  @goal Something has arrived for Kit. He would like you to be there.
-  Kit: It's from before. It's me and Sol. We did a show. I can tell from the room, listen, nobody else had a room that bad.
-  Kit: You can hear it. Just you. I'll stand over here.
-  source SB-T01
-  Kit: And there's a file with it.
-  source SB-D01
-  Kit: Four clicks. We used to get counted out as well as in. Nobody does that.
-  Kit: The envelope wants a receipt. Min says I don't owe it one.
+  @goal Something's landed in the tray. Kit isn't coming to look.
+  > He's stayed in the doorway with the saucepan.
+  Kit: Is it for me? I bet it's for me. It's my turn. Jo's had one, Dev's had one.
+  You: It's got your name on it. Yours and Sol's.
+  > He puts the pan down on a chair. It rolls off, and he lets it.
+  Kit: That's a video of a cupboard.
+  Kit: We'd a studio. It was a cupboard, we did the walls with egg boxes, it was four hundred and ten eggs. We had egg every day till May. It was me and Sol. He played and I talked. We had a show, and we had a flat, and we had one bank account, with a hole in it.
+  Kit: You look. I know what's in it. I'll be over here, with my back to it, being brave.
 
-scene SB-S02 at reader "Compare the rehearsal and the notice"
-  @needs SB-T01 & SB-D01
-  @goal Work out what Kit has actually been given.
-  compare SB-E01
-  > Kit has followed you as far as the shelves. He is reading the spines of the tapes with great attention.
-  You [SB-L004]: The instrumental file and the conversation have separate permissions.
-  Kit [SB-L005]: I kept them in the same folder.
-  You [SB-L006]: The folder does not have to decide what the show is.
-  Kit [SB-L007]: It has been doing a lot of management lately.
+scene SB-V at receiver "Put the headset on"
+  @needs SB-S01 & !SB-VX
+  @goal Stand in Kit's old studio.
+  > A picture this time, and sound. Somebody's propped a camera up on a shelf. What it can see is as sharp as a tack, and what it can't isn't there.
+  go rec-studio
+  > It's tiny. It's a cupboard with a rug in it. There are egg boxes up every wall, and a red lamp, and two people who're standing as far apart as they can get, which is about four feet.
+  end undone
 
-scene SB-S03 at kit "Ask Kit about the old show"
-  @needs SB-E01 & !SB-DONE
+scene SB-V1 at rec-studio.kit "Look at Kit"
+  @goal That's Kit, with the microphone.
+  > He's four years younger, and he's got more hair. He's got one hand on the microphone. He's looking at the camera, not at Sol.
+  Kit (recorded): I thought it might be good. For the show. It's quite raw.
+  > You know that face. It's the one he does with the saucepan.
+
+scene SB-V2 at rec-studio.sol "Look at the man at the keyboard"
+  @needs SB-V1
+  @goal That must be Sol.
+  > He's got his coat on, and he's sitting down at the keyboard in it. He's a big, tidy man, with his sleeves pushed up under his coat sleeves, so that he could still play. He's crying in quite an ordinary way, the way you'd have a cold.
+  Sol (recorded): You can have the tune. Say that it's ours. You can't have this, Kit.
+  Kit (recorded): So what do I open with?
+  Sol (recorded): Something that you mean, on the day.
+
+scene SB-V3 at rec-studio.wall "Read what's pinned to the egg boxes"
+  @needs SB-V1
+  @goal There's a piece of paper pinned to the wall.
+  > An invoice to Meridian Answer, for eleven seconds of hold music. PAID. Next to it's a gas bill for fifty-eight pounds.
+  > There's a drawing of two stick men dancing round the two pounds that were left.
+
+scene SB-V4 at rec-studio.bag "Look at the bag by the door"
+  @needs SB-V2
+  @goal There's a bag, packed, half out of the picture.
+  > It's cut off by the edge of the frame; there's half of a zip. A letter's sticking out of the side pocket. You can read what the camera could read.
+  > —PLEASED TO OFFER YOU THE POST OF MUSIC TEACHER, FROM SEPTEMBER. PLEASE NOTE THAT THE SCHOOL IS REACHED BY STEPS (109).
+
+scene SB-V5 at rec-studio.keys "Listen to the tune"
+  @needs SB-V2
   @optional
-  @goal Kit is sitting with the transmitter off.
-  > He has turned the desk microphone to face the wall.
-  ? Would you like to talk about it?
-  + Go on.
-  + Not now.
-    end undone
-  Kit [SB-C01]: We did not finish being angry. That is not the same as not finishing a song.
-  note SB-C01 Kit on not finishing | Private. Kit told you. | "We did not finish being angry. That is not the same as not finishing a song."
-  Kit: Jo's been pretending to look for a fuse outside that door for ten minutes. Do you mind if I let her in?
-  ?
-  + Let her in.
-    set SB-JO
-    > Jo comes in with a fuse. She sits down with it.
-  + I think it should just be us.
-    > He nods. Down the hall, somebody finds a fuse.
-  Kit [SB-L008]: If I make a new opening, that is admitting the old one ended.
-  if SB-JO
-    Jo [SB-L009]: You can still keep it.
-  else
-    You: It can end and still have happened.
-  Kit [SB-L010]: I know. I might have to stop living in it.
+  @goal He plays it once more.
+  ~ song | It's small and hopeful, and it goes round. It's eleven seconds long. You've heard it before. You couldn't say where. You'd say you had been waiting for something at the time.
 
-scene SB-S04 at kit "Ask Kit about tonight's show"
-  @needs SB-E01 & !SB-DONE
-  @goal Kit has a slot tonight and no opening. Ask him what he wants to do with it.
-  Kit: Ten seconds of music, four clicks, and then I have to say something. That's the bit I'd like somebody else to do.
+scene SB-VX at rec-studio.exit "Take the headset off"
+  @needs SB-V3 & SB-V4
+  @goal Leave them to it.
+  source SB-T01
+  source SB-D01
+  go back
+  > Kit's gone. The saucepan's still on the floor.
+
+scene SB-S02 at reader "Work out what Kit's been given"
+  @needs SB-VX
+  @goal Work out what Kit's allowed to use.
+  compare SB-E01
+
+scene SB-S03 at kit "Tell Kit"
+  @needs SB-E01
+  @goal Kit's in the workshop. He's asked Dev to go and stand somewhere else.
+  You: You can have the tune. With both names on it. You always could.
+  Kit: I know. I kept it in the same folder as the row, so I'd not have to look.
+  Kit: I was going to put it out, you know. The row. I'd got as far as a title. He's sat there breaking his heart, and I'm thinking, ooh, levels.
+  pause
+  You: There was a letter. A school with a hundred and nine steps.
+  > He nods. He takes his time over it. You see that he's been waiting for somebody to be the one to say it.
+  Kit: He's on line nine.
+  Kit: I've known since the second week. Sable said, "We've got a music teacher here, he's got the kids doing rounds." And I said, "Lovely!" And I went and put my head in the airing cupboard.
+  ?
+  + Have you rung him?
+    Kit: I've got as far as the plug.
+  + Does he know you're here?
+    Kit: "You're listening to the Common House, with me, Kit." Every night. He'd have to be trying quite hard not to.
+  Kit: I think if I ring him and he's fine, I'll be. I don't know. He'll be fine, and I'll be on the phone. And if I don't ring then it isn't finished.
+  Kit: And we never finished being angry. That's different from not finishing. We'd have to go back in and do the rest of it.
+  > It's the longest that you've ever heard him go without doing a voice.
+  note SB-C01 Where Sol is | Private. Kit told you. | Sol's the music teacher at North Steps, on line 9. Kit's known since the second week, and he's never rung. "I've got as far as the plug."
+
+scene SB-S04 at kit "Ask Kit about tonight"
+  @needs SB-S03 & !SB-DONE
+  @goal Kit's got a tune, and a show in three hours, and nothing to say in it.
+  Kit: So. I play the tune. I say whose it is. And then there's this bit where I open my mouth.
+  Kit: Do I do it for them, or do I do it for him?
   :choose
   ?
-  + [SB-Q01-A] Help Kit debut the new credited music bed
-    Kit [SB-Q01-A]: Music by Kit and Sol. This is a new show. I have not learned to stop touching the microphone.
+  + Put it out. If he's listening, he's listening.
+    > He goes white, and then he goes pink.
     outcome SB-O01 else choose
-    stage
-    ~ song | It goes out. Ten seconds of music, two names, four clicks.
-    Kit (on air): Music by Kit and Sol. This is a new show.
-    > He takes his hand off the microphone, and it squeaks. He did warn them.
-  + [SB-Q01-B] Make the first new show a house-only rehearsal
-    Kit [SB-Q01-B]: No transmission tonight. Pull up a chair. I need someone to tell me when I am hiding behind the levels.
+    Kit: Right. Right! I'll want every lamp in the house. I'll want the big amp. I want it to sound like we're somewhere.
+  + Do it for us. We're who's here.
+    Kit: That's worse! You'll all be looking at me!
     outcome SB-O02 else choose
-    stage
-    ~ song | The transmitter stays dark. The music plays into a room with six people and four chairs in it.
-    Kit: Hello. This is a new show. You can all stop looking at me like that.
-    > Somebody tells him he is hiding behind the levels. He is delighted.
-  + [SB-Q01-C] Leave this open for now.
-    You [SB-Q01-C]: We can come back to it.
+    Kit: Right. No transmitter. Then I want every lamp in the house, and the big amp, and I want you all to sit where I can't see your faces.
+  + You could just have a birthday party.
+    Kit: That's what I'd do if I was a well man.
     end undone
+  Dev (from the corridor): The big amp takes nine amps!
+  Kit: It's your birthday!
+  > A pause, out in the corridor, while Dev has a fight with himself.
+  Dev: It's only for an hour.
 
-scene SB-S05 at kit "Stay after the show"
+scene SB-S05 at battery "Help Dev with the power"
   @needs SB-DONE
-  @goal Everyone is in the radio room. Stay a while.
+  @goal Dev wants somebody to read him the meter while he plugs things in.
+  > Every lamp that they own is on an extension lead, and every extension lead's in another one. He's humming. He's got a paper hat on, and he's forgotten that he has.
+  Dev: What does it say?
+  You: Fifty-one.
+  Dev: That's lovely. That's what it always says. Fifty-one, fifty-two. Hang on.
+  ~ switch | He plugs in the big amplifier.
+  You: Forty-nine.
+  Dev: That's nothing. That's a sneeze.
+  You: Where does it all come from?
+  Dev: Batteries, down the cellar. They're as big as wardrobes. It's an old common-battery house, so the exchange used to feed every phone in the Vale. That's why they'd work in a power cut. We only run a few lights and a kettle off it. It hardly knows that we're here.
+  > He pats the casing. It's a thing he does. You don't think about it until afterwards.
+
+scene SB-PARTY at kit "Go to the party"
+  @needs SB-S05
+  @goal It's time for the show.
+  stage
+  > Somebody has hung a sheet over the filing cabinets. There's a carrot with a candle in it. There's a bucket on the end of a rope outside the window, with half a bottle of sherry in it, and a note: FOR THE BOY. NOT ALL OF IT. N.
+  > The lamps are every colour that Dev could find. It's the brightest you have ever seen any of them. Jo's got a cardigan on that you've never seen before, and she's put her hair up.
+  ~ song | The tune. It's small and hopeful, and it's coming out of a very large box.
   if SB-O01
-    > There is a new card on the desk where the old show's card used to be. He has not thrown the old one away. It is in his shirt pocket, and you can read half of it.
+    > The red lamp's on. You can see him decide not to look at it.
+    Kit (on air): That's by Kit and Sol. This is a new show. I haven't got an opening.
   else
-    > A handwritten card on the desk says REHEARSAL, and there is a chair beside it that nobody has taken back to the kitchen.
-  Kit [SB-L011]: Was it better?
-  Jo [SB-L012]: It was different.
-  Kit [SB-L013]: I will take different.
-  :stay
-  ? The tape is still in the machine.
-  + Play it again.
-    ~ song | He plays it again. Ren hums the wrong part, and it turns out to be a harmony.
-    -> stay
-  + Goodnight, everyone.
+    Kit: That's by Kit and Sol. This is a new show. I haven't got an opening.
+  pause
+  Kit: The last one was me being funny for about six years. So. I'm Kit. I'm in a room with some people. One of them's got a carrot. I'm all right. I hope that you are. I'm sorry it's taken me so long to say so.
+  > He takes his hand off the microphone, and it squeaks.
+  > Nobody says a word, and then everybody does. Jo dances with Dev. Dev dances like a man putting up a shelf. Min dances for exactly one song and then says that's enough of that. Ivo turns out to be rather good.
+  pause
+  Kit: Birthday request! Come on, Dev, what'll you have? No? Then you're getting the hit. This is the most-played piece of music in the history of the Vale. You've all heard it. You've none of you ever heard of it.
+  ~ hold | Eleven seconds, through a bad line. Round, and round again. It's the same tune. It's Side B, with all the hope squashed out of it.
+  Kit: Sixty quid! That paid our gas!
+  > Everybody's laughing. Except that it isn't everybody.
+  Ren: Turn it off.
+  Kit: What?
+  Ren: Turn it off, please, Kit.
+  > They've said please. Kit turns it off.
+  set SB-PARTY
+
+scene SB-S06 at ren "Go to Ren"
+  @needs SB-PARTY
+  @goal Something's wrong with Ren.
+  > They're holding on to the door frame. The lamps are still going round, red and green, over everyone's faces.
+  Ren: That was playing. When I— on the phone. The night I got here.
+  Dev: What phone?
+  Ren: I never said. It sounds mad. I was out in it, I'd been out in it for hours, and there was this phone box, and it was ringing. And I can't walk past a phone. It went to that, that music. And then a woman came on, and she said, "Don't you worry, love, I've got you. What can you see?"
+  > Nobody laughs.
+  Ren: And I told her, and she'd say, right, go towards that. And she talked me in. All the way to the gate. She said, "I'm coming down to you now, stay where you are." And there was nobody. There was just a glove.
+  Jo: Mine rang.
+  > She says it into her cup.
+  Jo: They'd cut me off in the summer. I'd not paid it. It was dead, was that phone. And it rang. And it was a woman, and she said, "There's a fault on my line, love, would you mind having a look?" I thought, oh, she sounds lonely.
+  Jo: And then I thought, that's me. That's my voice. That's me, years since. I used to ring up and say that.
+  Min: Mine asked me to rate it.
+  Kit: To what?
+  Min: "How is this caller feeling?" And then it played somebody breathing. I used to do it for a job. I said, "Frightened." And it said, "Thank you." And I looked up, and I could see the lights.
+  Dev: I got a handshake.
+  Dev: A modem. Two modems, saying hello. I haven't heard that for— well. You don't put the phone down on a handshake. It's rude. So I whistled back.
+  > He does it now, quietly, two notes. It's the saddest noise you've ever heard a man in a paper hat make.
+  Kit: I was on hold.
+  Kit: I don't know who I'd rung. I'd been on hold for ages, and I was quite cross. And I thought, I know this song.
+  pause
+  > They look at you.
+  ?
+  + A phone box. It thanked me for holding.
+  + It told me there was a building in front of me.
+  + There was a phone. I didn't tell anyone.
+    if IN-TOLD
+      Ren: You told me.
+      > They say it very low. They look at you as if they owe you something.
+  > And that's six. So now they look at Ivo.
+  Ivo: I was here. I was already here.
+  Ivo: Nobody rang me. I—
+  > He puts his glass down. It takes him two goes to find the table.
+  Ivo: No. That isn't so. I beg your pardon. I'll tell you about it. I'm going to need to do it upstairs.
+  Dev: It fetched us. We're not— I thought that we were lucky. I thought we'd found it. We've been fetched.
+  Min: What for?
+
+scene SB-S07 at board "Look at the switchboard"
+  @needs SB-S06
+  @goal A lamp has come on at the switchboard.
+  > It's the only light in the room that isn't there for the party.
+  lamp 9 on
+  if SB-O01
+    > Line 9. Kit's seen the number. He's already half way across the room, and then he can't do the other half.
+    Kit: You get it. You get it. No, I'll get it. You get it.
+    You: Common House.
+    Sable (line 9): Evening. It's a very late hour to be playing a man's own tune at him. I've somebody here who'd like to tell your friend that he's still touching the microphone.
+    > You hold out the headset. Kit takes hold of it as if it was hot.
+    Kit: Hello?
+    Sol (line 9): You said "I'm all right."
+    Kit: Yeah.
+    Sol (line 9): Did you mean it?
+    > Kit opens his mouth.
+  else
+    > Line 9. Kit's looking at it, and it isn't ringing. He's got a cord in his hand. He's got further than the plug. He's pushed it in.
+    Kit: I did it. It was easy, you just push it. It's ringing. It's ringing!
+    Sable (line 9): North Steps, and it had better be good.
+    Kit: Hi! Sable! It's Kit. Is, um. Have you got a music teacher?
+    Sable (line 9): I've got one here in his pyjamas, looking at me as if I'd grown a second head. Do you want him?
+    > Kit opens his mouth.
+  ~ power | All the lights in the room go down together, like a breath going out. Brown, and then browner. You can hear the big amp groan.
+  lamp 9 blink
+  pause
+  lamp 9 off
+  ~ power | And then up again. It's only a second, or two.
+  Kit: Hello?
+  Kit: Hello? — I've lost him. We got cut off. How do you, is it this one? Which one is it?
+  Dev: It's just a dip. It's the amp. It'll be the amp, I'll turn it off, give it a minute.
+  > Dev turns off the amp. Kit pulls the plug out and puts it in again. He does that four times. It isn't ringing. It isn't doing anything.
+  Ivo: We'll try them in the morning. It'll be a fuse. They will be looking for a torch.
+  Kit: Yeah. No, yeah. It's late.
+  clear
+  if SB-O01
+    note SB-C02 The last call from North Steps | Line 9, ten to one in the morning, the night of the party. | Sol asked Kit if he'd meant it when he said he was all right. The lights dipped, and the line went before Kit could answer.
+  else
+    note SB-C03 The last call to North Steps | Line 9, ten to one in the morning, the night of the party. | Kit rang, at last. Sable went to hand Sol the telephone. The lights dipped, and the line went.
 
 scene SB-END at cot "Turn in"
-  @needs SB-S05
+  @needs SB-S07
   @goal Get some sleep.
-  > You can hear four clicks through the wall, every so often, long after the music has stopped. He is practising the ending.
+  > Somebody's taking the lamps down. You can hear Dev singing "Happy birthday" to himself, under his breath, to see what it'd be like.
+  > And from the radio room you can hear a plug going in, and coming out again, and going in.
   next
 
-scene SB-C2 at jo "Talk to Jo"
+scene SB-C1 at jo "Talk to Jo"
+  @needs !SB-PARTY
   @chat
-  Jo: If he asks, I hate it. If he's not asking, the second verse is very good.
+  Jo: Who tells you it's their birthday by going grey? That man's never been given a thing in his life without a manual.
+
+scene SB-C2 at min "Talk to Min"
+  @needs SB-S00 & !SB-PARTY
+  @chat
+  Min: It was in his profile. On the Shed. "Sysop's birthday, do not send cake." I've known it since I was fifteen. A birthday face. A birthday FACE.
 
 scene SB-C3 at dev "Talk to Dev"
+  @needs SB-S01 & !SB-PARTY
   @chat
-  Dev: He wants a jingle for the workshop. I have told him the workshop has a noise already. It is me.
+  Dev: I'm forty-six. That's how many it is. I wasn't going to make a thing of it. Is there really going to be a carrot?
 
-scene SB-C4 at min "Talk to Min"
+scene SB-C4 at ren "Talk to Ren"
+  @needs !SB-PARTY
   @chat
-  Min: The envelope keeps asking for a receipt. It doesn't say what for. If I send one, all it learns is that somebody was home.
+  Ren: I like a party. I like the bit when I'm doing the washing-up and it's all still going on in the next room.
 
-scene SB-C5 at ren "Talk to Ren"
+scene SB-C5 at ivo "Talk to Ivo"
+  @needs !SB-PARTY
   @chat
-  Ren: I requested something cheerful once. They're still sending it back.
+  Ivo: My wife and I used to do the foxtrot. Halina led. I've never said that to anybody. It was generally known.
 
-scene SB-C6 at ivo "Talk to Ivo"
+scene SB-C6 at nell "Talk to Nell"
+  @needs !SB-PARTY
   @chat
-  Ivo: We had hold music. Eleven seconds, on a loop. I find that I miss it, and I would like that not to be repeated.
+  Nell: Is it a do? I don't come down for dos. I'll send something down. You tell that boy I was forty-six once, and it's very overrated, and so is thirty.
 
 scene SB-C7 at kit "Talk to Kit"
+  @needs SB-S07
   @chat
-  Kit: Music in, two names, clicks, me. It's the "me" that needs an arrangement.
+  Kit: It'll be a fuse. Won't it? They'll have a drawer. Everybody's got a drawer.

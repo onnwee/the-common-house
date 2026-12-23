@@ -1,174 +1,348 @@
-# Episode 2. IDs come from docs/design/episodes/secondhand-warning/script.md and season-01-transition-scenes.md (ST).
+# Chapter 3. South Relay, The Terrace, and what waiting costs.
 episode SW 3 Secondhand warning
+  part: Please hold
   card: Everybody would like it to be fine.
 
 cast jo kitchen-chair-a if !SW-S01
-cast jo sofa-a if SW-S01
-cast ivo kitchen-counter if !ST-S02
-cast ivo radio-seat if ST-S02 & !SW-S05
-cast ivo kitchen-chair-b if SW-S05
-cast ren counter
-cast min terminals
-cast dev bench
+cast jo sofa-a if SW-S01 & !SW-DONE
+cast jo kitchen-counter if SW-DONE
+cast ivo board-side if !SW-S00
+cast ivo radio-seat if SW-S00 & !SW-DONE
+cast ivo kitchen-chair-b if SW-DONE
+cast ren kitchen-counter if !SW-S01
+cast ren counter if SW-S01
+cast min terminals if !SW-S01 | SW-VX
+cast min radio-stand if SW-S01 & !SW-VX
+cast dev kitchen-side if !SW-S01
+cast dev bench if SW-S01
 cast kit repair
+cast nell records.chair
 
-source SW-T01 The bench warning
-  tag: Stored | hotline voice message | before the incident, device time unverified
-  ~ relay | A relay clicks.
-  Mara (recorded): If the bypass is still fitted, do not restart B. Call the bench first.
-  ~ tone | The end-of-message tone. The recording stops there.
-  limit: A warning with a condition in it. It says nothing about what is fitted today.
+source SW-T01 The message Mara left
+  tag: Stored | the answering machine in South Relay's control room | two years before the lights went
+  ~ relay | A relay clicks. A big room, with something big running in it.
+  Mara (recorded): It's me, it's twenty to ten. If the bypass is still fitted, do not restart B. Call the bench first. Ta. Night.
+  ~ click | She hangs up. It doesn't quite land.
+  > The receiver's crooked. The machine goes on recording for thirty-eight minutes, until the tape runs out.
+  > A door. Somebody whistling. A man, close by, to himself: "If there was owt wrong with it, she'd have said."
+  ~ pump | A motor winds up. Under it there's a knock. Three, and a gap. Three, and a gap. Then a noise that's too big for the telephone.
+  limit: Mara gave the warning. The man in the pump hall hadn't heard it. The knock is on the tape, and it's not the bypass.
 
-source SW-T02 South Relay, this morning
-  tag: Live radio check | Mara agrees to share it with you and Ivo
-  Mara (live): I can see the blanking plate where the bypass used to be. I can read the old tag. I cannot see behind the lower cover from here.
-  limit: What Mara can see from where she is standing. It is not a clean bill of health for the pump.
+source SW-T02 What Mara can see from here
+  tag: Live | by telephone | Mara agrees to you, Ivo and Min hearing it
+  Mara (live): Bypass, out. There's a blanking plate, eight bolts, and a tag with my name on it. Suction side, good. Oil, good. Lower cover, on.
+  Mara (live): I can't see behind the lower cover from here. It's four hours to get off, and then I'd want a gasket that I haven't got.
+  limit: It's what one tired person can see from where she's standing. She says so herself.
 
 compare SW-E01 SW-T01 SW-T02
-  ask: The old message says not to restart B if the bypass is still fitted. Read beside this morning's check, what does it warn about?
-  - What will happen if B is restarted today. => It was recorded before the incident. It can't know about today.
-  + A bypass that has since been taken out. => There is a blanking plate where it used to be. The warning was real, and it was about a different B.
-  - Nothing. Somebody faked it. => It is Mara's own voice. Old is not the same as false.
-  ask: So is B safe to restart?
-  - Yes. The bypass was the problem, and it is gone. => That is the sentence everybody would like. Mara can't see behind the lower cover.
-  + Neither record can say. => One is out of date and the other stops at the lower cover. Somebody still has to look.
-  shows: The warning concerns a bypass that has been removed. It is not a forecast.
-  open: How old the message is, how it got here, and whether B will restart.
+  ask: The message says not to restart B if the bypass is still fitted. Is it?
+  - Yes. That's why somebody sent it to her. => There's a blanking plate where it used to be. She took it out herself, and signed for it.
+  + No. It came out two years ago. => So the warning's true, and it's about a pump that isn't there any more.
+  - Nobody can tell. => She's standing in front of it. Eight bolts, and a tag with her name on.
+  ask: Then what's wrong with B?
+  - Nothing. The bypass was the trouble. => That is the sentence everybody would like. Listen to the last minute again.
+  - Mara's hiding something. => She told you the one thing she can't see. People who are hiding something don't do that.
+  + There's a knock, behind the lower cover. => Three, and a gap, before it went. They blamed the bypass and took it out. Nobody ever opened the cover.
+  shows: The bypass has gone. The knock wasn't the bypass. Nobody has looked behind the lower cover in two years.
+  open: Whether B would hold. Nobody can know that without looking, and looking takes time that The Terrace hasn't got.
 
-outcome SW-O01 A private check-in
-  act: Mara asks Ivo to listen while she reads out the current checklist.
-  to: Mara, Ivo, you
-  sends: The checklist, and what has not been checked yet.
-  outside: No external transmission. Nobody is told that the equipment is safe.
+outcome SW-O01 Mara tells Ivo, and Ivo writes it down
+  act: Mara reads out everything that hasn't been checked, and stops B until the cover's off.
+  to: Ivo, Min and you
+  sends: The list. The Terrace will be told that it's delayed. They won't be told why.
+  outside: Nothing goes out on the open channel.
 
-outcome SW-O02 Mara corrects her own report
-  act: Mara sends a correction, in her own voice. You do not speak for her.
-  to: Everyone listening to the South Relay district channel, where she gave the first assurance
-  sends: That her last report was premature, and that the restart is delayed until B has been inspected.
-  outside: This leaves the house. It goes out once.
+outcome SW-O02 Mara tells everybody
+  act: Mara goes on the open channel and says that what she said on Saturday wasn't true.
+  to: Everybody in the Vale with a radio on
+  sends: That B isn't safe, that she'd said it was, and that there'll be no water for two more days.
+  outside: This goes out once and can't be fetched back.
 
-scene ST-S02 at jo "Sit down for breakfast"
-  @goal Breakfast.
-  Jo [ST-L010]: There is enough for two.
-  if MD-O02
-    > Min's shift note is still on the table. "First half quiet. Second half was Jo."
-  else
-    > The second chair is still beside the receiver, where you left it. Nobody has moved it back.
-  Ivo [ST-L011]: South Relay asked for someone who understands pumps.
-  Jo [ST-L012]: Then why did you come in here?
-  Ivo [ST-L013]: They also asked for someone who listens.
-  Jo [ST-L014]: Better odds.
+scene SW-S00 at jo "Sit down for breakfast"
+  @goal The wall telephone in the kitchen has been ringing since before you were up.
+  > The telephone's on its hook. It has the look of having just been put there.
+  Jo: Her again. That's four times. She's got a voice on her like a gate.
+  Kit: Who?
+  Jo: The Terrace. Three days they've been without. There's a baby. I said, love, this is a kitchen. She said, well, have you got a tap in it?
+  > Everybody looks at the tap.
+  Dev: We can't send it. I did look. It's a hose with no other end.
+  Ren: I know we can't send it, Dev.
+  Dev: I'm only saying I looked.
+  if NR-O02
+    > Over the sink somebody has chalked 127, and nobody's rubbed it out.
+  ?
+  + When does South Relay say it'll be back?
+    Jo: Seven o'clock. She's been on the radio since Saturday telling everyone seven o'clock. It's fine, she says. Everything's fine with her. I'd worry if I was a pump.
+  + What are they doing for water?
+    Ren: Radiators. Then the tank in the loft. There's a bath somebody'd left in, and they've been very fair about that, she says.
+    > Ren washes a cup and doesn't run the tap to do it.
+  > It's six minutes to seven. It would be nice to say that the light was coming up.
+  Ivo (calling through): Could I have somebody? Now, please?
 
-scene SW-S00 at receiver "Answer South Relay"
-  @needs ST-S02
-  @goal South Relay wants someone who listens. Ivo is at the radio desk.
-  ~ tune | The channel is already open. Behind the voice there is an enormous amount of water.
-  Mara (radio) [SW-L001]: If you give me a minute, I can tell you why this is definitely fine.
-  Ivo [SW-L002]: You can also tell us why you need a minute.
-  Mara (radio) [SW-L003]: That would take longer.
-
-scene SW-S01 at receiver "Listen to what Mara has sent"
+scene SW-S01 at receiver "Go to the radio room"
   @needs SW-S00
-  @goal Listen to both of Mara's messages.
-  Mara (radio): So a recording of me turned up overnight, telling me not to do what I told everybody this morning I was about to do. I'd like it to be somebody else. It isn't.
-  source SW-T01
-  Ivo: And that is you.
-  Mara (radio): That's me. I don't know when. I sound like I'd slept.
-  Mara (radio): Right. I'm standing in front of it now. You can share this with whoever's at the desk. Just the desk.
-  source SW-T02
-  Ivo: We should put those two next to each other before anybody says "fine" again.
-
-scene SW-S02 at reader "Compare the two messages"
-  @needs SW-T01 & SW-T02
-  @goal Compare the two messages at the reading desk in the archive.
-  compare SW-E01
-  > You bring the comparison back over the house line. Mara is still there. So is the water.
-  You [SW-L004]: The warning says "if the bypass is still fitted." Is it?
-  Mara (radio) [SW-L005]: No. We took it out. I should have started with that.
-  You [SW-L006]: What has someone checked today?
-  Mara (radio) [SW-L007]: Not enough for me to say what I just said.
-
-scene SW-C1 at ivo "Ask Ivo what he makes of it"
-  @needs SW-S01 & !SW-DONE
-  @optional
-  Ivo [SW-C01]: Two clips can both be true and still describe different machines. Ask what changed between them.
-  note SW-C01 Ivo on two true clips | Ivo, to you | Two clips can both be true and still describe different machines. Ask what changed between them.
-
-scene SW-S03 at receiver "Offer Mara a private check-in"
-  @needs SW-E01 & !SW-DONE
-  @optional
-  @goal Mara has stayed on the line. You could ask how she is.
-  > A side channel, agreed with Mara. Ivo and you on this end. Nobody else is listening.
-  ? Would you like to talk about it?
-  + We've got time, if you have.
-  + Not now.
-    end undone
-  Mara (private channel) [SW-L008]: I used to tell people there was no stupid question.
-  Ivo [SW-L009]: Did you mean it?
-  Mara (private channel) [SW-L010]: For them. Apparently I had terms and conditions.
+  @goal Ivo wants somebody in the radio room, now.
+  stage
+  ~ water | The channel's open. Behind the voice there's a great deal of water going round and round.
+  Mara (radio): So I had my hand on the switch. I'd actually got hold of it. And the telephone rang, and it was me.
+  Ivo: I'm sorry. It was who?
+  Mara (radio): It was me, Ivo. It was my voice, telling me not to.
+  Mara (radio): I thought, well, that's it, I've gone. I've been up since Thursday. And then I thought, no, I remember that. I left that. That's from years ago.
+  Min: It came here too. At the same second. Only hers was nine seconds long, and ours is thirty-eight minutes.
+  > Ivo turns round to look at her.
+  Min: I don't know. I've only just seen it.
+  Mara (radio): I've got the whole of the Vale sitting by a tap. I told them seven. Tell me it's nothing. It's nothing, isn't it? It's an old message. The bypass isn't even in.
+  ?
+  + Don't touch the switch.
+    Mara (radio): I've let go of it. I'm not daft.
+  + Can you tell us what you see?
+  Ivo: Mara, would you do something for me? Would you stand where you're standing, and read me what is in front of you? Only what you can see.
+  Mara (radio): Like a kid.
+  Ivo: Like a pilot.
   pause
-  ~ water | Water, and a long breath that is almost a laugh.
+  Mara (radio): Just you, though. You and Min and whoever's on the desk. Not the channel.
+  source SW-T02
+  Mara (radio): See? It's all fine.
+  Ivo: It did sound very nearly fine.
+  Min: I think someone should stand in the long one. I would, but I'd count it.
 
-scene SW-S04 at receiver "Talk to Mara about what happens next"
-  @needs SW-E01 & !SW-DONE
-  @goal Mara has already told people it was fine. Ask her what she wants to do.
-  Mara (radio): So. I said it was fine, on the big channel, with my big voice. What do I do about that?
+scene SW-V at receiver "Put the headset on"
+  @needs SW-S01 & !SW-VX
+  @goal Put the headset on, and stand in the pump hall.
+  > No picture this time. It's only what a telephone heard, with its receiver hanging crooked on a wall. So the floor's good near the telephone, and gets worse the further you go.
+  go rec-pumps
+  > Tiles. Green paint to shoulder height. A noise you could lean on.
+  end undone
+
+scene SW-V1 at rec-pumps.phone "Go up to the woman on the telephone"
+  @goal There's a woman at the telephone.
+  > She's got a coat on and a sandwich in her other hand. She's all there, down to a hole in her glove. She was the nearest thing to it.
+  Mara (recorded): It's me, it's twenty to ten. If the bypass is still fitted, do not restart B. Call the bench first. Ta. Night.
+  > She's ringing the machine in the control room, one floor up, because whoever's on next will walk past it. She says "Ta" as if somebody had already thanked her.
+  > The receiver goes back on its hook at an angle. She's looking at the sandwich.
+
+scene SW-V2 at rec-pumps.man "Go up to the man with the torch"
+  @needs SW-V1
+  @goal Ten minutes later, somebody comes in by the other door.
+  ~ door | A door, on the far side. Not the one by the control room.
+  > You only get him from the waist up, and then only when he whistles. He's sixty or so. He's got a pencil behind each ear.
+  Pat (recorded): Right, you big daft lump. The Terrace says they've no pressure.
+  > He stops. He's looking at something you can't see, because it doesn't make any noise.
+  Pat (recorded): Bypass is still on. Hm.
+  pause
+  Pat (recorded): Well. If there was owt wrong with it, she'd have said.
+  > One floor above his head, on a machine in an empty room, she has.
+
+scene SW-V3 at rec-pumps.tag "Look at the bypass"
+  @needs SW-V1
+  @optional
+  @goal There's a loop of pipe with a tag on it.
+  > It hisses, so it's here. A fat loop of pipe that somebody has added to get round a problem. It's got a paper tag on it, but paper doesn't make a sound, and the tag's blank.
+
+scene SW-V4 at rec-pumps.cover "Put your ear to the pump"
+  @needs SW-V2
+  @goal He's started it. Listen to the pump.
+  ~ pump | It winds up from nothing to more than you want.
+  > You crouch down. There's a plate low on the side, with a rim of bolts. Under the roar, behind the plate, there's a knock.
+  > Three, and a gap. Three, and a gap.
+  > Pat's stopped whistling. He's heard it as well. He's turned round with his hand out.
+  > The rest of it's just loud. When something is loud enough a telephone doesn't record it. It leaves a hole.
+
+scene SW-VX at rec-pumps.exit "Take the headset off"
+  @needs SW-V4
+  @goal You've heard what there is.
+  source SW-T01
+  go back
+  > You find that you're holding your right hand in your left. Ivo's put a glass of water by you, and you look at that for a while too.
+
+scene SW-S02 at min "Ask who the man was"
+  @needs SW-VX
+  @optional
+  @goal Somebody might know what happened to the man on the tape.
+  Min: Pat Noonan. I looked in the back papers. Two fingers and most of the hearing on one side. He retired. There was a do.
+  Min: There was an inquiry too, sort of. It's a page and a half. "Mr Noonan states that he had heard Ms Kaye's message and chose to use his own judgement."
+  You: He hadn't heard it.
+  Min: No.
+  > She looks at the page and a half.
+  Min: So he said he had. So that it'd be, okay. So that it wasn't on her. That's either very kind or it's the worst thing I've read this week.
+  note SW-C01 What Pat Noonan told the inquiry | Min found it in the back papers. | He said that he'd heard Mara's message and used his own judgement. The tape says he hadn't heard it. He thought that if anything was wrong, she would have said.
+
+scene SW-S03 at reader "Put the tape beside what Mara can see"
+  @needs SW-VX
+  @goal Put the two of them side by side at the reading desk.
+  compare SW-E01
+
+scene SW-S04 at receiver "Tell Mara about the knock"
+  @needs SW-E01
+  @goal Tell Mara what you heard.
+  Mara (radio): Go on. It's five to eight. I've got people looking at taps.
+  You: Can you turn B over by hand? Without starting it?
+  Mara (radio): I can put a bar on it. Why?
+  You: Put the telephone against the lower cover, and turn it.
+  > A long scraping. A grunt. Then she's further away, and what you've got is the inside of a very large machine.
+  ~ knock | Three. And a gap.
+  pause
+  ~ knock | Three. And a gap.
+  > You hear her put the bar down on the tiles, extremely carefully.
+  Mara (radio): Right.
+  Mara (radio): Well. That's not fine.
+  pause
+  Mara (radio): We took the bypass out, and we had a cup of tea, and I signed for it. I've walked past that plate every day for two years.
+  Mara (radio): Is there anything else on there? On the long one?
+  ?
+  + Pat never heard your message.
+    set SW-PAT
+    > Water, going round.
+    Mara (radio): He told me he did. In the hospital. He made a joke about it.
+    You: He came in by the other door. He said, if there was anything wrong with it, you'd have said.
+    > It's quite a while before she speaks.
+    Mara (radio): I did say. I said it to a machine. And then every day since, I've said "it's fine" to him, and to them, and to a bloody pump. So why would he have gone upstairs and checked?
+    Mara (radio): He should have told me. I'd have been horrible about it for a week, and then I'd have been better at this.
+  + Not that you need today.
+    set SW-KEPT
+    Mara (radio): That's a yes, then.
+    You: It's a yes. It'll keep.
+    Mara (radio): All right. I've only got the one pair of hands. Ask me when it's Thursday.
+  Mara (radio): Two days, to get the cover off and cut a gasket. If I start it now it might run for a year. It might run till breakfast. I don't know. I don't know, Ivo! I hate it!
+  Ivo: You said that beautifully.
+
+scene SW-S05 at board "Answer The Terrace"
+  @needs SW-S04
+  @goal Line 4 is lit, and it's been lit for some time.
+  ring 4
+  Mrs Adeyemi (line 4): It's past eight. It's nearly half past. I've got eleven kitchens in one kitchen, and I'm looking at a dry tap. So somebody's going to tell me something.
+  ?
+  + It isn't safe to start it. It'll be two more days.
+    > She doesn't shout. It would have been easier.
+    Mrs Adeyemi (line 4): Who says?
+    You: Mara. And us. We heard something wrong with it.
+    Mrs Adeyemi (line 4): You heard something. And have you got water there?
+    You: Yes.
+    Mrs Adeyemi (line 4): Yes. I thought that you might have.
+    set SW-TOLD
+  + Mara will tell you herself.
+    Mrs Adeyemi (line 4): She's told me herself since Saturday. What I'm asking is what you'd tell me.
+    ?
+    + It isn't safe. Two more days.
+      Mrs Adeyemi (line 4): Thank you. That's a horrible thing to say and I'm obliged to you.
+      set SW-TOLD
+    + I can't. I'm sorry.
+      Mrs Adeyemi (line 4): No. Well, you've a nice voice for it.
+  pause
+  Mrs Adeyemi (line 4): Mr Penhale at number nine has gone out with two buckets. He's seventy-one. He said, there's always been a stream. I told him, Desmond, there's always been a lot of things.
+  You: When did he go?
+  Mrs Adeyemi (line 4): Six. He wasn't going to wait for seven. He said he'd believe it when he saw it.
+  > You can hear the kitchen behind her. Somebody small is asking somebody something, over and over.
+  Mrs Adeyemi (line 4): I'm keeping his light on. I've to go now. I've to tell them.
+  clear
+
+scene SW-S06 at receiver "Ask Mara what she wants to do"
+  @needs SW-S05 & !SW-DONE
+  @goal Mara told the whole Vale it was fine. Ask her what she wants to do about that.
+  Mara (radio): I heard that. You'd left the key down.
+  Mara (radio): So. I said it was fine, on the big channel, in my big voice, for four days. What do I do about that?
   :choose
   ?
-  + [SW-Q01-A] Offer a private check-in with Ivo
-    Mara (radio) [SW-Q01-A]: Stay on this channel. I want to read the uncertainties aloud before I make another announcement.
+  + Read Ivo the list. Everything you haven't checked.
+    Mara (radio): Everything? You'll want to sit down.
     outcome SW-O01 else choose
-    ~ paper | Paper, a good deal of it. Mara reads. Ivo says "go on" eleven times and nothing else.
-  + [SW-Q01-B] Help Mara correct her own public statement
-    Mara (radio) [SW-Q01-B]: I will say the last report was premature. I want that to be my voice.
+    ~ paper | Paper, a lot of it. It takes an hour and ten minutes. Ivo says "go on" twenty-three times and doesn't say anything else.
+    Mara (radio): That's not a list, is it. That's a personality.
+    Ivo: I'll tell The Terrace that it is delayed.
+    Mara (radio): Will you say why?
+    Ivo: I'll say that it's delayed.
+  + Tell them what you just told us.
+    Mara (radio): On the channel? With people listening?
+    Mara (radio): Don't write it for me. If you write it, it'll sound like somebody wrote it.
     outcome SW-O02 else choose
-    ~ transmit | The district channel opens. A hundred kitchens go quiet, or one does. There is no way to hear which.
-  + [SW-Q01-C] Leave this open for now.
-    You [SW-Q01-C]: We can come back to it.
+    ~ transmit | The open channel. Everybody's there; you can hear them being quiet.
+    Mara (radio): This is Mara Kaye at South Relay. I've told you all since Saturday that B was fine. I hadn't looked. I wanted it to be fine, and I'd told you, and then I'd have had to un-tell you. It isn't fine. It's two more days. I'm sorry. That's the report.
+    pause
+    > Nobody answers. Then somebody at Orchard says that they've cider they could be drinking instead of water, and somebody at the Garage says they always have done, and it's all right. It isn't all right at The Terrace. But it's all right to say so.
+  + Leave it a minute.
+    Mara (radio): I've had four days of leaving it a minute.
     end undone
   stage
 
-scene SW-S05 at ivo "Check in with Ivo"
+scene SW-S07 at ivo "Hear how it went"
   @needs SW-DONE
-  @goal Evening. See how it went with South Relay.
-  > The set is on low. Somebody at South Relay has left the channel open on purpose.
-  Mara (radio) [SW-L011]: We are delaying the restart. That is the report.
-  Mara (radio) [SW-L012]: And whoever wrote "no biscuit left behind" on your request sheet, I have questions.
+  @goal The day after tomorrow, by the clock. Ivo has news of South Relay.
+  > He's written it out so that he'd get it right.
+  Ivo: The cover came off at four this morning. There was one bolt. It had worked loose, and it was lying in the bottom, going round. It's about so big.
+  You: Would it have gone?
+  Ivo: I asked her that. She said, "I don't know. Next year. Or at breakfast." She said she will never know, and that she would like to be paid extra for that.
+  Ivo: The Terrace had water at ten past seven. Mrs Adeyemi says that it was brown, and then it was orange, and that they stood and clapped it.
+  ?
+  + What about Mr Penhale?
+  + And everybody's all right?
+  > He turns the piece of paper over, though there's nothing on the back.
+  Ivo: Mr Penhale isn't back. She has kept the light on.
+  pause
+  Ivo: He'd have gone at six whatever anybody said. I've thought about it from several sides. We were right to stop her, I'd do it again. And it was two more days, and he's seventy-one, with two buckets. I don't find that either of those makes the other one go away.
+  Jo: No. Well, they don't.
   if SW-O01
-    > There is a new sheet of paper in the kitchen. SECOND PAIR OF EARS, it says, and under it one name in Ivo's careful capitals: MARA. The rest of the lines are empty, for now.
+    Ivo: She rings me at nine now, and reads me her list. It's got shorter. Last night she did it all in one breath, and then she said, "And how are you?" I was quite unprepared.
   else
-    > There is a new notice beside the receiver. Three columns: REPORTED, CHECKED, UNKNOWN. The third column is the longest. Mara follows her report with four minutes on the ranking of biscuits.
-  Ivo: People are kinder about "I don't know yet" than you would think. I wish somebody had told me sooner. I wish I had asked.
+    Ivo: There's a new way of doing it on the channel. You say what you've checked, and then what you haven't. The Garage took four minutes over what they hadn't. It was a kind of poem.
+  if SW-KEPT
+    Ivo: And she said to say that it's Thursday.
+    > You tell her about Pat that night, over the telephone, with Ivo's chair creaking behind you. She's quiet, and then she says, "He made a joke about it. In the hospital." And then: "I'd have been horrible for a week, and then I'd have been better at this."
+
+scene SW-S08 at dev "See what's bothering Dev"
+  @needs SW-S07
+  @goal Dev's gone quiet at the bench. That isn't like him.
+  > He's drawn a line on a piece of paper, and written times along it.
+  Dev: Four minutes to seven. That's when it rang her. And she was going to do it at seven.
+  Dev: Not in the week. Not that morning. Four minutes. It's a two-year-old message on a cassette in a drawer. Somebody had to go and get it.
+  ?
+  + Somebody at South Relay?
+    Dev: There's her and a cat.
+  + So somebody knew when.
+  Dev: She'd told everybody seven. That's it, though. How had she told them?
+  You: On the radio. And on the telephone.
+  Dev: On the telephone.
+  > He puts the pencil down exactly along the line.
+  Dev: So something's listening. And it knew that was the one that'd stop her. And it was right. That's what's getting on my nerves. It was nice of it. I don't like it when I can't find who to thank.
 
 scene SW-END at cot "Turn in"
-  @needs SW-S05
+  @needs SW-S08
   @goal Get some sleep.
-  > Somewhere a pump is switched off, and the people beside it know why. That seems to be the good version.
+  > Somewhere a pump is running, and somewhere a man's walking about with two buckets.
+  ~ ring-once | It rings, once. You were listening for it this time. So was everybody else; you can tell from how quiet it is.
   next
 
-scene SW-C2 at jo "Talk to Jo"
+scene SW-C1 at jo "Talk to Jo"
   @chat
-  Jo: I fixed the kitchen set. It gets three stations now. Two of them are the same station.
+  Jo: I nearly said "I know how you feel." To a woman with a baby and no water. I'd my hand in the sink at the time.
 
-scene SW-C3 at ren "Talk to Ren"
+scene SW-C1B at jo "Talk to Jo"
+  @needs SW-DONE
   @chat
-  Ren: If anybody asks you to decide something for them, you can give it back. It's allowed. I practise on Ivo.
+  Jo: Two buckets. He'd have gone for the sake of having something in his hands. I know the sort.
+
+scene SW-C2 at ren "Talk to Ren"
+  @chat
+  Ren: I used to ring round. When we were full. Have you got one, have you got one, no, no, no. And then you go back out to the step and there's a lad stood there looking at your face. So I don't like days like this.
+
+scene SW-C3 at kit "Talk to Kit"
+  @chat
+  Kit: Did you know you can do a tap with your cheek? Listen. — No, it's not the day for it, is it.
 
 scene SW-C4 at min "Talk to Min"
+  @needs SW-VX
   @chat
-  Min: Funny thing. The relay cabinets that are wired together all hear each other fine. The little portable one on the shelf hears nobody. Same house. I'm not saying it means anything. I'm writing it down.
+  Min: I timed the gap. Between the knocks. It's the same as it was two years ago, to a hundredth. That bolt's been in there going round like somebody with something to say.
 
 scene SW-C5 at dev "Talk to Dev"
+  @needs SW-S01
   @chat
-  Dev: Pumps are honest. A pump has never once told me it was fine.
+  Dev: People always want to know if a thing's safe. That's not a yes or a no, that's a list. I've lost friends over it.
 
-scene SW-C6 at kit "Talk to Kit"
+scene SW-C6 at ivo "Talk to Ivo"
+  @needs SW-S01
   @chat
-  if SW-S05
-    Kit: "No biscuit left behind" was me. If South Relay asks again, it was policy.
-  else
-    Kit: I added a line to the request sheet for South Relay. "No biscuit left behind." If anybody asks, it was policy.
+  Ivo: I was a "yes, of course" man, for years. "Yes, of course, I'll see to that." I saw to about half. I used to lie awake doing the other half.
 
-scene SW-C7 at ivo "Talk to Ivo"
+scene SW-C7 at nell "Talk to Nell"
   @chat
-  Ivo: I like Mara. She says the wrong thing at such a speed that she has time to come back for it.
+  Nell: There was a girl at South Relay in my day used to say "All fine here" before you'd asked. She had a lodger who'd died in the bath. No, that was somebody else. She was very cheerful, though.

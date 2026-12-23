@@ -1,181 +1,333 @@
-# Episode 6. IDs come from docs/design/episodes/line-of-sight/script.md and season-01-transition-scenes.md (ST).
+# Chapter 7. North Steps has gone, and Dev wants to walk the wire.
 episode LS 7 Line of sight
-  card: Two people walked along a wire and came back.
+  part: Calls may be recorded
+  card: Wrong number. Tell him it's still his move.
 
-cast ivo radio-seat if !LS-S01
-cast ivo counter if LS-S01
-cast ren radio-stand if !LS-S01
-cast ren map-stand if LS-S01
-cast min radio-west if !LS-S02
-cast min terminals if LS-S02
-cast jo sofa-a
-cast dev bench
-cast kit repair
+cast ivo radio-west if !LS-S04
+cast ivo archive if LS-S04 & !LS-DONE
+cast ivo radio-west if LS-DONE
+cast kit board-side
+cast ren doorstep if !LS-S02
+cast ren roof.bench if LS-S02 & !LS-S03
+cast ren kitchen-counter if LS-S03 & !LS-DONE
+cast ren map-side if LS-DONE
+cast dev kitchen-side if !LS-S04
+cast dev bench if LS-S04 & !LS-DONE
+cast dev map-side-b if LS-DONE
+cast jo kitchen-chair-a
+cast min terminals
+cast nell records.chair
 
-source LS-T01 The crew's report
-  tag: Recorded radio report | from the trial crew | they allow a technical summary, not anyone's travel history
-  Crew operator (recorded): Both crossings used the same marked service run. We kept contact at the two staffed endpoints. We have not tried the broken junction or anything beyond it.
-  limit: Two crossings of one run. Not a way of travelling.
+source LS-T01 Sable's walk
+  tag: The house's own tape | the eleventh day | she had a telephone clipped to the wire, and Ivo was on this end
+  Sable (recorded): Pole one, somebody's nailed a horseshoe on it upside down. Two, all ivy. Three leans, it's chained to a gatepost. I'm coming back, I've left my gloves.
+  Sable (recorded): Right. Gloves. You were still eating the same toast. Four's a bird box with a curtain up. Five, there's a stile, and I've got the wire over my left shoulder. Six splits. White cup's for those two in the signal boxes, blue's for North Steps.
+  Sable (recorded): Seven's burnt. The wire's down past seven. I can see eight. It's no further than you to the kettle. I'm going to step over.
+  > Twelve minutes with nothing on them.
+  Sable (recorded): Ivo? I've clipped on again. I turned round and it wasn't burnt. The pole behind me. It wasn't my pole. — You can tell people that I came through without a scratch, and couldn't get back. That bit's for sharing. The rest's for you.
+  limit: One person, one walk. She says herself which part of it is for other people.
 
-source LS-D01 The crew's survey
-  tag: Encoded diagram, with description | made by the same crew
+source LS-D01 Ivo's list of the poles
+  tag: Document | pinned behind the map | Ivo wrote it down as she went
   image: survey
-  > One unbroken service run between two staffed endpoints.
-  > A physical gap, marked separately.
-  > Beyond the gap, the line is dotted, and then it is not drawn.
-  limit: The distances are local estimates. They are not coordinates between refuges.
+  > Seven poles, drawn like matchsticks, with a line running from one to the next. Beside each of them there's what she said was on it, and the time.
+  > Between three and four it says: CAME BACK FOR GLOVES. LEFT AGAIN 14.10.
+  > After seven there's a space, with nothing in it. On the other side of the space he's drawn an eighth, and he's rubbed it out so hard that he's gone through the paper.
+  limit: They're not directions. They're what one person saw while she'd got hold of a wire.
 
 compare LS-E01 LS-T01 LS-D01
-  ask: Two crossings along the wire, both safe. What have the crew shown?
-  - That following a cable gets you home. => Nobody went home. They went between two places with people standing at both of them.
-  + That one unbroken run held, twice, with someone at each end. => It is in the report and in the diagram. It is a small thing, and it is true.
-  - That the paths have stopped changing. => They have not tested the paths. They tested a run.
-  ask: What belongs in the first sentence?
-  - The number of crossings. => Two. People will read "two" and hear "always".
-  + The gap. => It is where the crew stopped. It is also where anybody would stop checking and start hoping.
-  shows: One continuous run was followed twice between staffed ends. There is a known break, and nobody has crossed it.
-  open: Whether it holds anywhere else, how to trace what is underground, and whether anyone's old home can be reached.
+  ask: She went out to pole three, and she came back. How?
+  - She was lucky. => So was everybody that went for a cigarette. None of them came back for their gloves.
+  + She'd got hold of the wire, all the way. => Three poles out, three poles back, and Ivo was still on the same piece of toast.
+  - It was in the early days. It hadn't got bad yet. => It was the eleventh day. A boy with a jar of plums had gone by then.
+  ask: Then what happened at seven?
+  - She let go. => She didn't let go. There wasn't anything to hold.
+  + The wire was broken, and so was the ground. => It was no further than from you to the kettle. She stepped over a gap in a wire, and it was a gap in everything.
+  - She went mad. => She went to a school. She's been running their timetable.
+  shows: While you've got hold of an unbroken wire, the way back stays where you left it. Where the wire's broken, there isn't one.
+  open: Whether that would hold for anybody else. What's happened to North Steps.
 
-outcome LS-O01 Publish the technical summary
-  act: The crew's summary goes to the repair bulletin channel, with the gap in the first sentence.
-  to: Everyone connected to the repair bulletin
-  sends: The two trials, the two staffed ends, and the break. Approved by the crew.
-  outside: This leaves the house. Sable's own account is not part of it, and nobody is being asked to make a trip.
+outcome LS-O01 Tell them what's known, with the gap first
+  act: Ivo reads out what the house knows about North Steps and the wire.
+  to: Every place on the board
+  sends: That line 9 is dead, and nobody knows why. That a wire will hold you as far as the wire goes, and that this one's broken past the seventh pole.
+  outside: This leaves the house. Sable isn't mentioned.
 
-outcome LS-O02 Publish it with Sable's warning
-  act: The crew's summary goes to the repair bulletin channel, together with a warning in Sable's words.
-  to: Everyone connected to the repair bulletin
-  sends: The two trials and the break, approved by the crew. And, approved by Sable: "I came through unharmed and could not get back."
-  outside: This leaves the house. No old address, and no invitation to find her a route.
+outcome LS-O02 Tell them in Sable's words
+  act: Ivo reads out what's known, and then he plays the one part that Sable said was for sharing.
+  to: Every place on the board
+  sends: The same, and then her voice: "I came through without a scratch, and couldn't get back."
+  outside: This leaves the house. It's ten words of her. She's not here to be asked again.
 
-scene ST-S06 at ivo "Watch the chess"
-  @goal Ivo is playing chess with somebody who isn't here.
-  > A real board, and a voice.
-  Sable (radio) [ST-L050]: Describe the square.
-  Ivo [ST-L051]: White bishop, black square.
-  Sable (radio) [ST-L052]: It cannot have got there.
-  Ivo [ST-L053]: I think we are on different boards.
-  Sable (radio) [ST-L054]: Everyone is. Start again from the corner.
-  if SB-O01
-    Sable (radio) [ST-L055]: Your new opening reached us. Tell Kit we heard the credit line.
-
-scene LS-S00 at receiver "Say hello to Sable"
-  @needs ST-S06
-  @goal Say hello to Sable. She carries messages, when there is anywhere to carry them.
-  Sable (radio) [LS-L001]: I have lost a bishop and possibly my entire kitchen.
-  Ren [LS-L002]: In the game?
-  Sable (radio) [LS-L003]: The bishop, yes.
-  > Ren looks at the set for a moment longer than the joke needs.
-
-scene LS-S01 at receiver "Open the crew's report"
-  @needs LS-S00
-  @goal A crew has walked along a wire and come back. Read what they sent.
-  Sable (radio): There's a crew over here who followed a service run. Two crossings. They want it checked before it goes in the bulletin.
-  if SW-O02
-    Sable (radio): They asked for your table because you keep three columns on everything.
-  else
-    Sable (radio): They asked for your table because you say so when you don't know.
-  source LS-T01
-  source LS-D01
-  Ren: People are going to want this to be more than it is.
-  Sable (radio): People already do. I've had four calls.
-
-scene LS-S02 at reader "Compare the report and the survey"
-  @needs LS-T01 & LS-D01
-  @goal Check the crew's report against their survey.
-  compare LS-E01
-  > You take the house line back to Sable.
-  You [LS-L004]: The crew stopped at the break. Your line ended at a break too.
-  Sable (radio) [LS-L005]: Do not turn that into directions.
-  You [LS-L006]: It is a limit we should put on their report.
-  Sable (radio) [LS-L007]: Then put it in the first sentence.
-
-scene LS-S03 at receiver "Ask Sable if she would like to talk"
-  @needs LS-E01 & !LS-DONE
-  @optional
-  @goal Sable has moved to a private channel. She has not asked for anything.
-  > The desk is empty. You close the door, and tell her that you have.
-  ? Would you like to talk about it?
-  + I've got a while.
-  + Not now.
-    end undone
-  Sable (private channel) [LS-C01]: I turned around at the gap. The building behind me was not mine. I could still walk. Everyone keeps telling me how lucky I was.
-  note LS-C01 Sable at the gap | Private. Sable told you, on her own channel. | "I turned around at the gap. The building behind me was not mine. I could still walk. Everyone keeps telling me how lucky I was."
-  Sable (private channel): Is Ren there? I don't mind if it's Ren.
+scene LS-S00 at ivo "Ask Ivo about line nine"
+  @goal Nobody has been to bed. Ivo's in the radio room.
+  > Kit's on the floor with his back against the switchboard. He's asleep. He's got a cord in his hand.
+  > Ivo's sitting at a chessboard. You'd taken it for an ornament. There are five weeks of dust on the table, and there isn't any on the pieces.
+  Ivo: I've rung at every quarter. It doesn't ring out. It isn't engaged. I've been doing this for thirty-one years, and I don't know what to call it. It's as though there had never been a hole there.
   ?
-  + I'll ask them in.
-    set LS-REN
-    > Ren comes in, sits on the floor with their back to the cabinet, and says hello so that she knows.
-  + Would you rather it was just us?
-    Sable (private channel): Yes, all right. That's easier.
-  Sable (private channel) [LS-L008]: Nothing happened to me, they say. As if where you are is nothing.
-  if LS-REN
-    Ren [LS-L009]: What would you like the report to say?
-  else
-    You: What would you like the report to say?
-  Sable (private channel) [LS-L010]: That a person can arrive safely and still lose the way back.
+  + Is that Sable's game?
+    Ivo: She has me in four. She thinks that I haven't noticed. I thought that if I took a long time over it, she would keep on ringing up to complain.
+  + It could still be a fuse.
+    Ivo: It could. I've been thinking about that fuse since one o'clock. I've got very fond of it.
+  > He moves a bishop. He moves it back.
+  Ivo: There were eleven people. There was a girl who did the weather in a silly voice. Ren wants you. Outside.
 
-scene LS-S04 at receiver "Settle what goes in the bulletin"
-  @needs LS-E01 & !LS-DONE
-  @goal The bulletin wants the crew's report. Ask Sable and the crew what goes in it.
-  Crew operator (radio): We're happy with "two crossings, one break". Put the break first.
+scene LS-S01 at ren "Go out to Ren on the step"
+  @needs LS-S00
+  @goal Ren's on the front step, and wants somebody else to look at something.
+  > They're squatting down with a piece of chalk, with their back to you. They don't get up.
+  Ren: How many paces do you make it? From the door.
+  > You walk it. You stop when you can't see your feet.
+  You: Eight.
+  Ren: Yeah.
+  > There are nine rings of chalk on the ground, with a date by each. The last one's got no light on it. You can only see it because you know that it's there.
+  Ren: I do it every morning. It comes in by about a hand a week. I've been telling Dev it's my feet. That's a whole pace since yesterday tea time.
+  Ren: I'll have to move the tomato.
+  > They pick up the pot, and hold it. They don't put it down anywhere.
+  Ren: I want to show you something. I don't show people. You'll have to not mind the ladder.
+  set LS-ROOF
+
+scene LS-S02 at roof.edge "Look where Ren's pointing"
+  @needs LS-S01
+  @goal Ren has gone up on to the roof. It's all the way up the stairs.
+  > There's a mast with one red lamp on it. There are lettuces in filing drawers. There's a deckchair, and no sky.
+  > And there are lights. You hadn't expected that. You go to the rail and there are lights out there, a long way down or a long way off, small and round and pale, like coins on the bottom of a swimming bath.
+  Ren: That's them. That's everyone. You can't walk to them. I tried drawing them, but they're not in the same place two nights running. But there's always the same number. I count them. It's what I do instead of sleeping.
+  Ren: There was fifteen.
+  > You count. You get fourteen. You do it again, and you get fourteen.
+  pause
+  You: What's that?
+  > It's low down, over to one side. It isn't a light. It's a place where the dark isn't quite so black. It's grey, like a room when somebody's opened the curtains and it's still too early.
+  Ren: I don't know. It's what you get when you've looked at a lamp and shut your eyes. Isn't it?
+  > You both shut your eyes. You both open them. It's still there.
+
+scene LS-S03 at ren "Sit with Ren for a minute"
+  @needs LS-S02
+  @goal Ren's sat down among the lettuces.
+  Ren: I did nights at a shelter. Eleven years. We'd forty-two beds. So the forty-third knocks, and it's you that opens the door. It's not the council, is it? It's not the, whatever, the policy. It's you, and you've got your slippers on.
+  Ren: And you say, "I'm really sorry, mate." You get good at it. You get so you can say it and they thank you.
+  Ren: There was one who did. He said, "No, you're all right, thanks anyway." And it was minus six.
+  > They pull up a weed. They look at it, and plant it again.
+  Ren: You're forty-two. In Ivo's book. You were number forty-two and I heard you knock, and I thought, that's it, that's full. And then I thought, no. We're not doing that. I'll sleep in the bath.
+  ?
+  + What happened to the one who thanked you?
+    Ren: I don't know. That's what I'm telling you.
+  + Did you? Sleep in the bath?
+    Ren: Three nights. It's not bad. You want a towel under your neck.
+  Ren: And now Dev's going to come down to breakfast, and he's going to have a drum of cable with him. And he'll want me to open the door the other way.
+
+scene LS-S04 at kitchen-table "Go down to breakfast"
+  @needs LS-S03
+  @goal Go down. You can hear Dev from the third floor.
+  > There's a drum of cable on the kitchen table, where the bread ought to be.
+  Dev: Four hundred metres. I tie one end to the building and the other end to me. I walk along the wire to North Steps. I knock on the door. I say have you got a fuse. That's it, that's the whole plan.
+  Ren: No.
+  Dev: It's tied to the building!
+  Ren: No.
+  Dev: There's eleven people sat there in the dark, Ren, and there's nobody—
+  Ren: I know how many people there are.
+  > It's gone very quiet and very polite.
+  Ren: I've stood on that step and I've said "mind how you go" to nine people. I can tell you what every one of them had on. I'd like to not do it with you, please.
+  Dev: You don't get to decide who goes out of a door.
+  Ren: No. I just have to shut it after them.
+  > Jo's moved the bread. She's put it on the draining board, and she's cutting it, much too thick.
+  Jo: Didn't Sable go out that way? When she was here?
+  > It's as if she'd dropped a plate.
+  You: Sable lived here?
+  Jo: Eleven days. She had your bed.
+  Ivo (from the doorway): There's a tape. We made it ourselves. I would rather that somebody heard it before anyone ties anything to anything.
+
+scene LS-V at tapes "Put on the house's own tape"
+  @needs LS-S04 & !LS-VX
+  @goal There's a tape in the archive that didn't come from upstairs. SABLE, WALK. DAY 11.
+  > It's in Ivo's writing. You put it in the machine, and shut your eyes.
+  > It's only her voice, on a wire. So there's only what she says there is.
+  go rec-poles
+  > A gate. A pole. A lamp about as big as a cup of tea. She's carrying it, somewhere up ahead of you.
+  end undone
+
+scene LS-V1 at rec-poles.one "Go to the first pole"
+  @goal Start at the gate. The poles have numbers on.
+  > A tarred pole, with a tin number: 1. There's a horseshoe nailed on to it, points down.
+  Sable (recorded): Somebody's put that on upside down. All their luck'll have run out on the floor.
+  > Pole two's only ivy. She said "all ivy", so there isn't any pole in it.
+
+scene LS-V2 at rec-poles.three "Go to the third pole"
+  @needs LS-V1
+  @goal Go on to the pole that leans.
+  > 3. It's leaning at an angle, and somebody's chained it to a gatepost, like a bike.
+  Sable (recorded): I'm coming back. I've left my gloves.
+  > You hear her boots go away past you. You hear a door, a long way off. "You're not still on that toast." And the boots come back.
+  > It's the only time that anybody's ever done that. She did it for a pair of gloves.
+
+scene LS-V3 at rec-poles.four "Go to the fourth pole"
+  @needs LS-V2
+  @goal Go on to the bird box.
+  > 4. A bird box, with a little curtain in the hole. Gingham.
+  Sable (recorded): I'm not knocking. It's gone nine.
+
+scene LS-V4 at rec-poles.five "Go to the stile"
+  @needs LS-V3
+  @goal Go on to the stile.
+  > 5. A stile, with one step missing. You can hear the wire humming to itself, up over your left shoulder.
+  Sable (recorded): If it's on your left shoulder then you're going away. If anybody's asking.
+
+scene LS-V5 at rec-poles.six "Go to where it splits"
+  @needs LS-V4
+  @goal Go on to where the wire splits.
+  > 6. It's got two arms, and a china cup on each of them. One's white, and one's blue. They go off into the dark in different directions.
+  Sable (recorded): White's for those two in the signal boxes. Blue's for the school. I like the blue.
+
+scene LS-V6 at rec-poles.seven "Go to where Sable's standing"
+  @needs LS-V5
+  @goal Go on to the last one.
+  > 7. It's burnt black, from the top down. The wire hangs off it to the ground, and it stops.
+  > She's standing right next to it. She's small, with a big bag, and a lamp held up over her head. She's got one foot in the air.
+  Sable (recorded): I can see eight. It's no further than you to the kettle.
+  > You look where she's looking. She said that there was a pole there, so there is. She never said that there was any ground.
+
+scene LS-VX at rec-poles.exit "Take the headset off"
+  @needs LS-V6
+  @goal That's as far as the wire goes.
+  > You stay for the twelve minutes. It seems rude not to.
+  source LS-T01
+  go back
+  > The archive. Ivo is there. He's holding a piece of toast. You don't think that he knows.
+
+scene LS-S05 at map "Look behind the map"
+  @needs LS-VX
+  @goal Ivo wrote down what she said. It's behind the map in the archive.
+  source LS-D01
+
+scene LS-S06 at reader "Work out what the wire does"
+  @needs LS-D01
+  @goal Put the tape beside Ivo's list.
+  compare LS-E01
+
+scene LS-S07 at dev "Tell Dev what the tape shows"
+  @needs LS-E01
+  @goal Dev's in the workshop. He's stopped arguing.
+  > He isn't doing anything with the cable. He's got his birthday hat folded up in front of him, and he's written on it.
+  Dev: Go on.
+  You: The wire holds, as long as it's not broken. She came back for her gloves.
+  Dev: Yeah?
+  You: And it's broken past seven.
+  Dev: Yeah. Well, that's what wire's for. You mend it.
+  > He turns the paper hat round. It's got numbers on it. 51. 49. 46. 41. 51.
+  Dev: That's the meter. Last night. I'd got a thing on it that writes it down. It went to forty-one, for about a second and a half. At ten to one.
+  > You wait.
+  Dev: It's a forty-eight-volt exchange. A relay holds in at forty-eight. If you let it drop to about forty-two, it lets go. That's all. It just lets go. It isn't a fault, it's how you'd design it.
+  Dev: I plugged in the amp.
+  ?
+  + You couldn't have known.
+    Dev: I did know. I said, "it takes nine amps." I said it out loud. And then somebody told me that it was my birthday.
+  + It was all of us.
+    Dev: It was all of us dancing. It was me with the plug.
+  Dev: I don't know that that's what did it. I'm only saying that the numbers are the same shape. Don't tell Kit. He's lying on the floor in there. He thinks it's a fuse.
+  Dev: So I'm not being brave, all right? I'm going to go and see who I've unplugged.
+  note LS-C01 What Dev thinks he's done | Private. Dev told you, in the workshop. Kit doesn't know. | When the lights dipped at the party, the battery fell to 41 volts, at ten to one. A relay lets go at about 42. North Steps went at the same moment. "I'm going to go and see who I've unplugged."
+
+scene LS-S08 at board "Answer the board"
+  @needs LS-S07
+  @goal The switchboard's lit up. Every line, nearly.
+  > Kit's still there. He shifts over so that you can sit down, and he doesn't let go of his cord.
+  ring 10
+  Len (line 10): It's right, then? North Steps? We've been ringing. Only Colin's got his boots on.
+  You: What for?
+  Len (line 10): Well, somebody's got to go and look. We've got cable. We've got nothing but cable. Is it far?
+  if !LS-CALL-A
+    ring 2
+    You: Number, please.
+    Wil (line 2): Is it true? Because we've had a meeting, and there's four of the lads want to walk over there with blankets. Can you put me on to somebody who's got a big lamp? Him with the towel.
+    connect 2
+    + 11
+      Mr Lyle (line 11): Golden Sands, where the— no. No, not today. How can I help?
+      Wil (line 2): Have you got a big lamp, Mr Lyle?
+      Mr Lyle (line 11): I've got a lighthouse, son. It's fibreglass.
+    listen LS-CALL-A
+      Mr Lyle (line 11): You're not going to walk there, are you?
+      Wil (line 2): There's kids there.
+      Mr Lyle (line 11): I know. I know there are. I've a gentleman here with two buckets who only went out for water. He's a nice chap. He does the washing-up. He cries when he does it.
+      > The line goes on for some time with nobody saying anything on it.
+      Wil (line 2): I'll tell the lads.
+    set LS-CALL-A
+  clear
+  Ivo (behind you): They'll go. If we don't say something, they'll go out of sheer niceness. That is how we lost the boy with the plums.
+
+scene LS-S09 at ivo "Decide what to tell everybody"
+  @needs LS-S08 & !LS-DONE
+  @goal Decide what the house is going to tell everyone.
+  Ivo: If I tell them that a wire will hold you, there are people who'll be out of the door before I've got to the end. If I don't tell them, they will go without a wire.
+  Ivo: And I'd have liked to ask her. She did say, "that bit's for sharing." She said it four months ago, though, to me. She didn't know that it might be the last thing we'd have.
   :choose
   ?
-  + [LS-Q01-A] Publish only the bounded technical summary
-    Sable (radio) [LS-Q01-A]: Use the crew's trials. My story stays here. Mark the gap.
+  + Say what's known. Put the gap first.
+    Ivo: "Past the seventh pole there is nothing." Yes. If they only hear one sentence, let it be that one.
     outcome LS-O01 else choose
-    ~ transmit | The bulletin channel opens. The first word you send is "Gap".
-  + [LS-Q01-B] Add Sable's approved warning to the summary
-    Sable (radio) [LS-Q01-B]: You can say I came through unharmed and could not get back. No old address. No invitation to find me a route.
+    ~ transmit | All lines. He reads it like the times of trains.
+    > The first word that he says is "Nothing."
+  + Play them her bit.
+    Ivo: Ten words. I counted. I'll play the ten, and I won't play the breath before them.
     outcome LS-O02 else choose
-    ~ transmit | The bulletin channel opens. You read the crew's part. Then you read her sentence, and leave the key down one second too long.
-  + [LS-Q01-C] Leave this open for now.
-    You [LS-Q01-C]: We can come back to it.
+    ~ transmit | All lines. He reads the facts. Then there's a click, and it's her.
+    Sable (recorded): I came through without a scratch, and couldn't get back.
+    > Kit puts his head down on his knees. All over the board, one at a time, the lamps go out. Nobody hangs up hard.
+  + I need to think.
+    Ivo: So does Colin. He's got his boots on.
     end undone
   stage
 
-scene LS-S05 at ren "Look at the map with Ren"
+scene LS-S10 at ren "Go and see Ren at the map"
   @needs LS-DONE
-  @goal Ren is changing something on the map in the archive.
-  > One of the guessed distances has been rubbed out. In its place there is a solid line, two small circles, and a space.
-  if LS-O02
-    > Under the space, in Ren's handwriting: CAME THROUGH UNHARMED. COULD NOT GET BACK. Ren has crossed SAFE ARRIVALS off the top of the page, and has not decided what to call it instead.
-  else
-    > Nothing is written in the space. Ren has drawn its edges very carefully, so that it cannot be mistaken for paper.
-  > The set on the shelf is on. Sable has been listening to the pencil.
-  Sable (radio) [LS-L011]: I will help mark what people actually saw.
-  You [LS-L012]: Are you volunteering for another crossing?
-  Sable (radio) [LS-L013]: No. I am volunteering for a pencil.
+  @goal Ren and Dev are both in the archive. Nobody's shouting.
+  > Ren's drawn the seven poles on to the map in the good pen. They've left the space.
+  Ren: Len rang. Colin's taken his boots off.
+  > Dev's got the end of the cable in his hand. He's been tying a knot in it, and undoing it.
+  Dev: If I mend it, I need three more days. I'd want to do it right. I'd want somebody on the line the whole time, talking to me. I don't mean "are you all right." I mean "what can you see."
+  Ren: I haven't said yes.
+  Dev: No, I know. I'm just saying what'd have to be true.
+  pause
+  Ren: You'll tell me. Before. You don't leave a note. You don't do it at four in the morning to be considerate.
+  Dev: I'll tell you before.
+  Ren: To my face.
+  Dev: To your face. I'll come and find you. I'll be wearing a coat.
+  > Ren goes back to the map. There's a list down the side of it, that you haven't seen before. It's nine lines long. RED ANORAK. GREEN HAT, BOBBLE. SLIPPERS. You stop reading it.
 
 scene LS-END at cot "Turn in"
-  @needs LS-S05
+  @needs LS-S10
   @goal Get some sleep.
-  > The bed is exactly where you left it. You had not thought of that as something a bed could fail to be.
+  > It used to be Sable's bed. You never knew. You find that you're lying a bit over to one side.
+  > From the radio room comes a small sound, every quarter of an hour. A plug goes in. A plug comes out. Somebody's brought him a blanket; you can hear them telling him to lift his feet.
+  ~ ring-once | And at fourteen minutes past three, it rings.
   next
 
-scene LS-C2 at jo "Talk to Jo"
+scene LS-C1 at kit "Talk to Kit"
   @chat
-  Jo: You can come in unhurt and still be hurt. Ask anyone in this kitchen. Don't, though.
+  Kit: Dev says a fuse can take days. If it's a big one.
 
-scene LS-C3 at dev "Talk to Dev"
+scene LS-C2 at kit "Talk to Kit"
+  @needs LS-DONE
   @chat
-  Dev: A cable is two ends and a promise. I have seen what people do to the middle.
+  Kit: He said, "Did you mean it?" I keep going back and answering. I've got it really good now.
 
-scene LS-C4 at kit "Talk to Kit"
+scene LS-C3 at jo "Talk to Jo"
   @chat
-  if SB-O01
-    Kit: She heard the credit line. All that way, and she heard the credit line.
-  else
-    Kit: I might ask Sable to listen to something. Not yet. I'm just saying the word "might" in a room.
+  Jo: She'd eat standing up, would Sable. I said, sit down, nobody's going to take it off you. She said, it's not that, I'm just always about to go.
 
-scene LS-C5 at min "Talk to Min"
+scene LS-C4 at min "Talk to Min"
   @chat
-  Min: The wired cabinets, the wired crossing. I've got two dots and I'm not allowed to draw a line through them. I made that rule. I hate that rule.
+  Min: Eleven people. I had them on the list. I haven't got a column for it. I'm not making a column for it.
 
-scene LS-C6 at ren "Talk to Ren"
+scene LS-C5 at ren "Talk to Ren"
+  @needs LS-ROOF
   @chat
-  Ren: I tell everybody to stay where they can see the building. One good wire doesn't change that. I'd like it to.
+  Ren: I took the bolt off the roof door. You can go up when you like. Water the end ones if they're flopping.
 
-scene LS-C7 at ivo "Talk to Ivo"
+scene LS-C6 at nell "Talk to Nell"
   @chat
-  Ivo: She has taken my queen from a different board. I am fairly sure that isn't allowed. I'm enjoying it a great deal.
+  Nell: In my day if a line went, you sent a man up a pole. He'd ring you from the top of it. "I can see your house from here." They all said it. Every one of them thought he was the first.
+
+scene LS-C7 at dev "Talk to Dev"
+  @needs LS-S07
+  @chat
+  Dev: I've turned the hot water off. If anybody asks, it's descaling.

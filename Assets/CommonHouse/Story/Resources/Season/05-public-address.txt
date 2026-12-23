@@ -1,175 +1,382 @@
-# Episode 4. IDs come from docs/design/episodes/public-address/script.md and season-01-transition-scenes.md (ST).
+# Chapter 5. Bex, Nessa, and a tape that nobody asked for.
 episode PA 5 Public address
+  part: Calls may be recorded
   card: Is this just you?
 
-cast kit radio-stand if !PA-S01
+cast jo kitchen-chair-a if !PA-S01
+cast jo archive if PA-S01
+cast kit kitchen-door if !PA-S01
 cast kit repair if PA-S01
-cast min radio-seat
-cast ren kitchen-counter if !PA-S05
-cast ren kitchen-chair-b if PA-S05
-cast ivo counter
-cast jo archive
+cast min radio-seat if !PA-DONE
+cast min kitchen-chair-b if PA-DONE
+cast ren kitchen-counter
+cast ivo board-side if !PA-S01
+cast ivo counter if PA-S01 & !PA-DONE
+cast ivo sofa-a if PA-DONE
 cast dev bench
+cast nell records.chair
 
-source PA-T01 The private channel log
-  tag: Stored | local radio logger | Nessa allows you the routing excerpt only
+source PA-T01 Eleven seconds of a private call
+  tag: Stored | Bex's own logger | Nessa has agreed to you having this much and no more
   Nessa (recorded): Is this just you?
-  Bex (recorded): Just me. The news line is closed.
-  > The logger's header names the private channel. The rest of the call has been withheld at Nessa's request. There is a block of grey where it would be.
-  limit: It shows which channel the call was on, and what Bex promised. What Nessa said after that is hers.
+  Bex (recorded): Just me. The news line's closed.
+  Nessa (recorded): I've done something.
+  > Then there's a grey block, where the rest of it would be. It's a long one.
+  limit: It's a promise, and then somebody taking her up on it. What she said next belongs to her.
 
-source PA-D01 The news rundown
-  tag: Document and event log | held by Bex, shown to you with her permission
-  > THE EVENING RUNDOWN. Weather by window. Water. Lost property. The third item is a copied segment. Its file identifier is the same as the private recording's.
-  > THE LOGGER. The segment played once, on the district news channel, at the usual time.
-  Bex (radio): I copied it into my list. I did not check which channel it came from.
-  limit: It shows how the call reached the news channel. It cannot show who heard it, or who kept a copy.
+source PA-D01 The running order
+  tag: Document | Bex's own handwriting | she read it out to you herself
+  > EVENING. 1, weather by window. 2, water. 3, lost property. 4, The Terrace, tap (happy!). 5, close.
+  > The clip that went out as number three has the same number on it as the private call. The tapes are kept in a shoebox, in the order they were made. Lost property was the one behind it.
+  Bex (radio): I put my hand in the box and I took the one in front. I didn't look. I was thinking about my hair.
+  limit: How it got on the air. Not who heard it, and not how to get it out of their heads.
 
 compare PA-E01 PA-T01 PA-D01
-  ask: Bex says the network has been repeating a private call. What do the two records show?
-  - The network copied it by itself. => Nothing here is unusual enough to need that. There is a rundown, and a line on it.
-  + A segment of the call was put into the news by hand. => Same file identifier, third item, played at the usual time. It is an ordinary mistake with an ordinary route.
-  - Somebody broke into the private channel. => Nobody had to. The recording was already on Bex's desk.
-  ask: What don't the records tell you?
-  - Which channel it played on. => The logger names it: the district news channel.
-  + How many people heard it, or kept it. => A log records what was sent. It doesn't record who was in the room at the other end.
-  shows: Bex copied a private recording into her own rundown and played it. Nothing supernatural was needed.
-  open: Who heard it, who kept it, and whether a correction would reach them. Why Nessa called is private, and you do not need it.
+  ask: Bex says that something put a private call on the news. What did?
+  - Whatever's upstairs. NM-14. => There's no stamp on it. It would've been nice if there were.
+  + Bex did, by hand, out of a shoebox. => One tape along. It's about the most ordinary thing that's happened since October.
+  - Somebody who's got it in for Nessa. => Nobody had to have anything in for anybody. That's what is awful about it.
+  ask: "Just me," she said, "the news line's closed." What was wrong with that?
+  - She was lying. The news line was open. => It was closed. She'd checked. She's careful about that.
+  + It was true, and she didn't mention the tape. => It was just her. It was just her and a recorder that she'd forgotten to say was there.
+  - Nothing. It was an accident. => The shoebox was an accident. There being a tape to put in it wasn't.
+  shows: Bex recorded a private call without saying that she was recording, and then played eleven seconds of it to the whole Vale by mistake.
+  open: Who heard. Who kept it. What Nessa had done, which isn't yours to ask.
 
-outcome PA-O01 Bex corrects it on the news channel
-  act: Bex sends a correction in the words Nessa has agreed to.
-  to: The district news channel. Whoever is listening.
-  sends: "I played a private recording on the news channel. That was my error. Please do not forward it. I will not repeat its contents here."
-  outside: This leaves the house. It goes out once, and some people who heard the call will not hear this.
+outcome PA-O01 Bex says so on the news
+  act: Bex reads a correction, in the words that Nessa's agreed to.
+  to: Everybody who listens to the news, which is everybody
+  sends: "I recorded somebody without telling them, and then I played it by mistake. Please don't pass it on, and please don't ask who."
+  outside: This leaves the house. It'll remind people who'd forgotten.
 
-outcome PA-O02 Stop it here, and wait for Nessa
-  act: Bex takes the segment out of replay. The written correction stays in her tray until Nessa decides.
-  to: Nobody new
+outcome PA-O02 Say nothing, and let it sink
+  act: Bex burns the tape. Nothing's said on the air unless Nessa asks for it.
+  to: Nobody
   sends: Nothing.
-  outside: No external transmission.
+  outside: Nothing goes out. People who heard it will go on wondering, and some of them are Nessa's neighbours.
 
-scene ST-S04 at kit "Ask Kit about the microphone"
-  @goal Kit is standing very still in the radio room.
-  Kit [ST-L030]: Is this microphone off?
-  Min [ST-L031]: That one is.
-  Kit [ST-L032]: I would like the record to show that I asked.
-  if RR-O01
-    > There is a clipping pinned over the desk: last night's bulletin, with Dev's correction ringed in pencil. Two names. No reasons.
-  else
-    > The house manual is on the desk, open at Dev's new credit card. Two names. Somebody has already spilled something on it.
-  ~ tune | The set comes up by itself. Somebody is already talking, and then stops, and starts again.
-  Bex (radio) [ST-L033]: Can you check something before the evening bulletin?
-  Min [ST-L034]: We can inspect it. Is it for this room or the bulletin?
-  Bex (radio) [ST-L035]: That is the problem.
+scene PA-S00 at jo "Listen to the evening news"
+  @goal The kitchen radio's mended, and it's nearly time for the news.
+  > Everybody has stopped what they were doing, and nobody would admit it. It's the windows. People like the windows.
+  ~ radio | The set warms up.
+  Bex (radio): Good evening. North window, dark. East window, dark, and there's a moth. South window, dark, but warmer about it. That's the weather.
+  Kit: "Warmer about it."
+  Jo: Shush.
+  Bex (radio): Lost property.
+  ~ click | A clunk. A different sort of quiet.
+  Woman (radio): Is this just you?
+  Bex (radio): Just me. The news line's closed.
+  Woman (radio): I've done something.
+  > Jo's arm goes out over the table and turns the radio off. She does it before you've understood what you're hearing.
+  pause
+  Jo: That wasn't for us.
+  Kit: What had she done?
+  Jo: That wasn't for us, Kit.
+  Kit: No. No, I know. I only— it stopped just when—
+  > He sits down on his hands.
+  ?
+  + Who was that?
+    Ren: I don't know. And there's about three hundred people asking that right now, so let's not be some of them.
+  + Turn it back on. She might be explaining.
+    > Jo turns it on. There's nothing there. Just the hum of a microphone in a room, and someone in it saying "oh no, oh no, oh no" quite quietly, as if she was looking for her keys.
+    > Jo turns it off again.
+  Min (calling through): Bex is on line six. She says, "Is this microphone off?" I said it's a telephone.
 
-scene PA-S00 at receiver "Talk to Bex"
-  @needs ST-S04
-  @goal Bex, from the district news, is waiting on the line.
-  > You know this voice. It does the weather, one window at a time. It is not doing that now.
-  Bex (radio) [PA-L001]: The network has been repeating something it should not have.
-  Min [PA-L002]: Repeating, or receiving a copy?
-  Bex (radio) [PA-L003]: I would prefer the first one.
-
-scene PA-S01 at receiver "Open the two records"
+scene PA-S01 at receiver "Talk to Bex"
   @needs PA-S00
-  @goal Look at what Bex and Nessa have let you see.
-  Min: Nessa's sent the header and the first two lines. That's what she's agreed to. If the rest turned up I would close it.
+  @goal Bex is on the line in the radio room.
+  stage
+  > You know her voice. It's the one that does the windows. It isn't doing them now.
+  Bex (radio): Something's gone out that shouldn't have gone out. I think the network did it. I think it's that thing, it's been sending people things, hasn't it? I think it got into my—
+  Bex (radio): I'd prefer it if it was that.
+  Min: There's no stamp on it.
+  Bex (radio): No.
+  Bex (radio): I read the news off an ironing board. I've got a shoebox. I put my hand in it, and I was thinking about my hair. There's nobody can even see my hair!
+  ?
+  + Why was there a tape?
+    > It takes her a moment.
+    Bex (radio): I tape everybody. There was a man in October. He'd rung up to say where he was, and I said hang on, and I wrote it down on a bit of paper. And I lost the bit of paper.
+    Bex (radio): So I tape everybody. I should tell them. It's just that it's always such a bad time to say it.
+  + Is she all right? The woman?
+    Bex (radio): I don't know. I've not dared ring her. She's going to have eleven kitchens looking at her.
+    Bex (radio): I tape everybody. I lost a man in October by writing him down on a bit of paper. So now I tape everybody. I should tell them that I do.
+  Min: She rang us. The woman. She's called Nessa, she says you can know that, and she's sent me the first eleven seconds and she says that is what you can have.
   source PA-T01
-  Bex (radio): And this is mine. I've got it in front of me. I've had it in front of me for a while.
+  Bex (radio): And this is mine. I'll read it out to you. I'll do it in my own voice, I don't deserve the other one.
   source PA-D01
 
-scene PA-S02 at reader "Compare the log and the rundown"
-  @needs PA-T01 & PA-D01
-  @goal Compare the two records at the reading desk.
-  compare PA-E01
-  > You take the house line. Bex picks up before it rings.
-  You [PA-L004]: The file identifier matches your rundown.
-  Bex (radio) [PA-L005]: I know.
-  You [PA-L006]: Then we can explain the route without playing the call again.
-  Bex (radio) [PA-L007]: I was going to include it so people knew what I meant.
-  > Neither of you says anything. Then she says "oh", very quietly, off the microphone.
+scene PA-S02 at min "See what's in the tray"
+  @needs PA-S01
+  @goal Min is standing a long way back from the tray.
+  Min: So. That came just now. I haven't touched it.
+  > It's a cassette, in one of the brown boxes from upstairs. It's stamped across the corner, in purple. On the label it says THE REST OF IT.
+  You: It's sent us the rest of the call.
+  Min: We didn't ask. Did we? Did anyone say anything on a telephone?
+  ?
+  + Kit asked what she'd done.
+    Min: In the kitchen.
+    > You both look at the wall telephone, through two open doors. It's on its hook. You both think about how far a voice carries.
+  + It's trying to help.
+    Min: Yes. That's what I'm afraid of.
+  Min: It's as if you'd said "I wonder what's in there" about someone's house, and a really, really kind person went and kicked the door in.
 
-scene PA-S03 at receiver "Answer Nessa on the private channel"
-  @needs PA-E01 & !PA-DONE
+scene PA-S03 at kitchen-table "Decide what to do with the tape"
+  @needs PA-S02
+  @goal Put the tape on the kitchen table, and see what the others think.
+  > You put it down in the middle. Everyone leans back from it slightly.
+  Dev: We ought to know. If she's done something. If it's a, say it's a safety thing. I'm only being devil's advocate.
+  Ren: He's got enough on.
+  Kit: I'd like it noted that I haven't asked again.
+  Dev: Three hundred people have all heard "I've done something." They're each of them making something up. Whatever it is, it can't be as bad as what they've got by now.
+  Jo: That's hers to say, though.
+  Dev: Yes. All right. Yes.
+  > Nobody picks it up. After a time Jo reaches behind her for the colander, and puts it over the tape, upside down, as you would with a wasp.
+  Ren: You have it. You're the only one that nobody's cross with.
+  > They all look at you. They all look as though they've had some weight taken off them, and you can feel exactly how much.
+
+scene PA-TAPE at tapes "Decide what to do with the tape"
+  @needs PA-S03 & !PA-NESSA
   @optional
-  @goal A lamp is lit on the private channel. It is Nessa, and it is up to you both.
-  > Min unplugs her own headset, puts it on the desk where you can see it, and leaves the room.
-  > Nessa asked for this channel. Bex is not on it.
-  ? Would you like to talk about it?
-  + I'm here. It's just me.
-  + Not now.
+  @goal The tape's in your pocket. Nobody would know, either way.
+  > The archive. There's a machine in here, and a pair of headphones, and a door that shuts.
+  ?
+  + Put it in the machine.
+    > You turn it down very low, as though that made it better.
+    Nessa (recorded): I told him there was a stream.
+    Bex (recorded): Told who?
+    Nessa (recorded): Desmond. Mr Penhale. He was going on and on about water, and the baby was screaming, and I said there's a stream, past the garages, my dad used to take us. I made it up. I only wanted him to stop talking. There isn't any stream.
+    Nessa (recorded): And he said, "Is there? Well, then." And he got his buckets.
+    pause
+    Nessa (recorded): He was so pleased.
+    > There's more. It goes on for a while, but there aren't any more words in it.
+    set PA-NESSA-HEARD
+    set PA-NESSA
+    > You put it back in its box. The box looks just the same.
+  + Wipe it.
+    > It takes eleven minutes to wipe a tape. You sit there and watch it go round. You think of nine different things she might have done.
+    set PA-NESSA
+    set PA-WIPED
+  + Leave it for now.
     end undone
-  Nessa (private channel) [PA-C01]: Tell them you played something you had promised to keep private. Do not tell them what it was. I do not need an apology with a trailer.
-  note PA-C01 What Nessa wants said | Private. Nessa told you, on her own channel. | "Tell them you played something you had promised to keep private. Do not tell them what it was." Those are the words she wants said. She has not said why she called, and you did not ask.
-  Nessa (private channel) [PA-L008]: I do not want to be the reason everyone has a meeting.
-  You [PA-L009]: What would you like us to do now?
-  Nessa (private channel) [PA-L010]: Leave my part out. You can tell them what happened to it.
 
-scene PA-S04 at receiver "Settle what happens to the recording"
-  @needs PA-E01 & !PA-DONE
-  @goal The evening bulletin is coming. Ask Bex and Nessa what should happen.
-  > Two lamps. Bex on one line and Nessa on the other, and both of them know it.
+scene PA-S04 at reader "Work out how it got on the news"
+  @needs PA-S03
+  @goal Put the eleven seconds beside Bex's running order.
+  compare PA-E01
+
+scene PA-S05 at receiver "Tell Bex what you've found"
+  @needs PA-E01
+  @goal Tell Bex.
+  You: It was the next one along in the shoebox.
+  Bex (radio): I know. I knew. I've got the box here.
+  Bex (radio): I'll put it right. I'll go on tonight, and I'll say what happened. I'll play a bit of it so that people know which one I mean, and—
+  > Neither of you says anything. You hear her hear it.
+  Bex (radio): Oh.
+  Bex (radio): I was going to do it again, wasn't I?
+
+scene PA-S06 at receiver "Talk to Nessa"
+  @needs PA-S05
+  @goal A lamp is lit on the private line. It's Nessa.
+  > Min takes her own headset off, puts it on the desk where you can see it, and goes out of the room. She shuts the door. You've never seen that door shut.
+  Nessa (private line): Is this just you?
+  You: It's just me. There's no tape running.
+  Nessa (private line): You checked.
+  You: I checked.
+  pause
+  Nessa (private line): I went for a wash, and there were four people on the landing. Nobody said a word. Somebody gave me a biscuit.
+  Nessa (private line): I don't need an apology with a trailer. I'd like it to stop. If there's something to be said then it's to say what was done to me, and not what I did. And I'm not having my name in it.
+  ?
+  + What would you like to happen?
+    Nessa (private line): I don't know. If she says something, it'll be all fresh again. If she doesn't, I'm the woman who did something until I die. You tell me. You've got the big switchboard.
+  + I'm sorry.
+    Nessa (private line): You didn't do it. I know that you mean it. It's just that I've got a lot of sorry here already.
+  note PA-C01 What Nessa wants | Private. Nessa told you, on her own line, with nobody recording. | It's to be about what was done to her, and not what she did. No name. No clip. She'll go along with a correction or with silence. She isn't sure which is worse.
+
+scene PA-S07 at receiver "Settle it with both of them"
+  @needs PA-S06 & !PA-DONE
+  @goal The late news is in ten minutes. Settle it with Bex and Nessa.
+  > Two lamps. Bex is on one line and Nessa's on the other, and they each know that the other one's there.
+  Bex (radio): I can say it, or I can not say it. I'll do whichever you want. I'm good at both.
   :choose
   ?
-  + [PA-Q01-A] Help Bex send the scoped public correction
-    Bex (radio) [PA-Q01-A]: I played a private recording on the news channel. That was my error. Please do not forward it. I will not repeat its contents here.
-    Nessa (radio): Those words. No others.
+  + Say what was done, and nothing about who.
+    Nessa (radio): Read it to me first.
+    Bex (radio): "I recorded somebody without telling them, and then I played it by mistake. Please don't pass it on. Please don't ask who."
+    Nessa (radio): Take out "somebody". Say "a caller."
     outcome PA-O01 else choose
-    ~ transmit | The news channel opens. She reads it at the speed she reads the weather. Then she reads the weather.
-  + [PA-Q01-B] Keep the correction ready while Bex stops local replay
-    Nessa (radio) [PA-Q01-B]: Stop playing it here. I can decide about another announcement tomorrow.
-    Bex (radio): Then I'll take it out of the list. The correction is written. It can wait, face down.
+    ~ transmit | The late news.
+    > She reads it at the same speed as the windows. Then there's a gap, which isn't like her.
+    Bex (radio): If you've ever rung me, I taped you. I should have said. You can have it back, or I'll burn it. There's a queue already. That's the news.
+  + Burn it, and say nothing.
+    Nessa (radio): Can I hear it go?
     outcome PA-O02 else choose
-    ~ click | A key is pressed, a long way away. Something that was going to play again does not.
-  + [PA-Q01-C] Leave this open for now.
-    You [PA-Q01-C]: We can come back to it.
+    > You hear a door, and then wind, and then Bex swearing at a match.
+    ~ fire | It doesn't sound like much. It sounds like someone opening a bag of crisps.
+    Nessa (radio): Is that it?
+    Bex (radio): That's it. It stinks.
+    > And then neither of them hangs up. You take yourself off the line. You can tell that they're still there; the lamps are on for an hour.
+  + Leave it till morning.
+    Nessa (radio): It's all right for you.
     end undone
   stage
 
-scene PA-S05 at receiver "Listen in on the evening"
+scene PA-N1 at board "Take the night desk"
   @needs PA-DONE
-  @goal The bulletin is over. See how things are at the radio desk.
-  if PA-O01
-    > Min has drawn a line down the middle of a sheet of card. PRIVATE on one side, PUBLIC on the other. The old segment is gone from the replay list. Its log entry is still there.
-  else
-    > The replay list has a grey line in it: WITHHELD AT SOURCE'S REQUEST. Bex says there is a sheet of paper face down in her tray, and that she keeps not looking at it.
-  Bex (radio) [PA-L011]: I cannot tell whether this reaches everyone who heard it.
-  Nessa (radio) [PA-L012]: Then do not say it does.
-  Bex (radio) [PA-L013]: I will not.
-  Min: House rule, then. Keeping a thing so we know what happened is one list. Things we're allowed to play is another list.
+  @goal It's your night on the switchboard. Ivo's put a cushion on the chair.
+  > He's gone to lie down. That's a compliment. You hear him not sleeping, all the way from the lounge.
+  if !PA-CALL-A
+    ring 7
+    You: Number, please.
+    Edie (line 7): Upper Box. I've a lever sticking. Number twenty-three. I want somebody who knows about metal. Not him.
+    You: Not who?
+    Edie (line 7): If you don't know, I'm not telling you.
+    connect 7
+    + 10
+      Len (line 10): Garage.
+      Edie (line 7): I've a lever sticking. I want advice, and I don't want conversation.
+    - 8
+      Arthur (line 8): Lower Box.
+      > There's a silence like a dropped tray. Two people breathe in at the same moment, in the same way.
+      ~ click | Edie hangs up. A second later her lamp's back on.
+      Edie (line 7): I said, not him.
+    listen PA-CALL-A
+      Len (line 10): Twenty-three. It'll be the lug. You want a bit of candle on it.
+      Edie (line 7): Candle.
+      Len (line 10): Your brother rang yesterday with the same thing. We told him candle.
+      Edie (line 7): I haven't got a brother.
+      Len (line 10): He said you'd say that. He said to tell you, mind the lug, it bites.
+      > It's a long time before anybody says anything.
+      Edie (line 7): It does, and all.
+    set PA-CALL-A
+  if !PA-CALL-B
+    ring 5
+    You: Number, please.
+    Hobb (line 5): Hello. It's only the time I want.
+    > You tell him. Twenty to two.
+    Hobb (line 5): Is it. That lady on the wireless. Did they find out what she'd done?
+    You: No.
+    Hobb (line 5): Oh, good. I didn't like to think of them finding out.
+    Hobb (line 5): I've got nine ducks and there's one of them has done something. They all know. They don't go on about it.
+    You: Goodnight, Hobb.
+    Hobb (line 5): Goodnight. Is it night? No, you've said.
+    clear
+    set PA-CALL-B
+  if !PA-CALL-C
+    ring 11
+    You: Number, please.
+    Mr Lyle (line 11): Golden Sands, where the fun never sets! Now, I've a bit of a facer for you. I've a gentleman here. He's come up the beach. He's wet to the knees, and he's got a bucket in each hand.
+    > You sit up.
+    Mr Lyle (line 11): He says would I ring his street. He says you can't miss it, they're all talking at once.
+    connect 11
+    + 4
+      Mrs Adeyemi (line 4): The Terrace.
+      Mr Lyle (line 11): Good evening, madam! Have you by any chance lost a Desmond?
+      > There's a crash. She's dropped the telephone. You can hear it swinging, and hitting the wall, and you can hear her shouting it up the stairs, and then you hear somebody else shouting it, and doors.
+    listen PA-CALL-C
+      Mr Penhale (line 11): Is that Grace? Tell them I found some.
+      Mrs Adeyemi (line 4): You found some what, you stupid man?
+      Mr Penhale (line 11): Water. There's any amount of it. It's no good, it's the sea.
+      > Somebody's come to the telephone at the other end. They don't say who they are. They're having trouble with their breathing.
+      Nessa (line 4): Mr Penhale?
+      Mr Penhale (line 11): Is that young Nessa? I never found your stream, love. I went right past the garages. I shall have to have another look.
+      pause
+      Nessa (line 4): No. No, don't. Don't have another look. Stay there.
+      if PA-NESSA-HEARD
+        > You're the only person in the Vale, apart from the two of them and Bex, who knows what you've just listened to. There isn't anybody you can tell. You find that your hand's over your mouth.
+    > They stay on for an hour and ten minutes. He can't get home. No one says so. At one point there's singing.
+    set PA-CALL-C
+  pause
+  > Twelve minutes past three. The paper's rustling in the draught. You don't look at the far end of the row.
+  lamp 14 blink
+  > You do look.
+  > It's lit, dim and yellow. Ivo's chair is empty. There's a cord right there.
+  ?
+  + Plug in.
+    > You push it home. There isn't a click. There isn't anything. It's a brass hole in a piece of wood.
+    > You look round the back. There's a wire to the lamp. There isn't one to the hole. You can see it ringing from here. You can't answer it from here.
+    > You'd have to be sitting upstairs.
+  + Say good evening to it.
+    You: Good evening.
+    > Nothing happens. You feel a fool. Then the lamp dips, once, like a head, and comes up again.
+    > You look round the back later on. There's no wire to the hole. It couldn't have heard you.
+  + Leave it alone.
+    > You fold your hands and look at it. It looks at you. It's very patient. It's got so much practice.
+  lamp 14 off
+  clear
+
+scene PA-S08 at receiver "Say goodnight to Nessa"
+  @needs PA-N1
+  @goal There's one more lamp. It's the private line.
+  Nessa (private line): Is this just you?
+  You: Just me.
+  Nessa (private line): He's playing bingo. He's won a towel.
+  > It's the first time that you've heard her voice with any air in it.
+  Nessa (private line): I wanted to ask you something. She says a copy went to your house. The whole of it. Did anybody listen to it?
+  ?
+  + I did. {PA-NESSA-HEARD}
+    set PA-HONEST
+    > You can hear The Terrace going to bed, door by door.
+    Nessa (private line): Right.
+    Nessa (private line): Well. Then you know. I'd have rather you didn't. But I've been walking about today with nobody knowing and everyone wondering, and it's quite— it's quieter, one person knowing.
+    Nessa (private line): Don't do it again, though.
+    You: No.
+    Nessa (private line): I mean to anybody.
+  + No. {PA-NESSA-HEARD}
+    set PA-LIED
+    Nessa (private line): Oh, good. That's good. You're the only people who didn't, then.
+    > She's so relieved that she tells you about the towel all over again. You say that it sounds like a nice towel.
+  + No. Nobody did. {!PA-NESSA-HEARD}
+    set PA-CLEAN
+    if PA-WIPED
+      You: I wiped it.
+    else
+      You: It's in a box. I'll wipe it now, if you want to hear it go.
+    Nessa (private line): Didn't you want to know?
+    You: Yes.
+    > She laughs. It's a very short one, and it surprises her.
+    Nessa (private line): Well, ta. I'll tell you one day. It's not that good.
+  Nessa (private line): Night, then. Is it night?
+
+scene PA-S09 at min "Find Min"
+  @needs PA-S08
+  @goal Min's still up. She's got a felt pen.
+  > She's ruled a line down the middle of a piece of card. On one side it says THINGS WE KEEP SO WE KNOW WHAT HAPPENED. On the other side it says THINGS WE'RE ALLOWED TO PLAY. The second side's empty.
+  Min: In my old job there was a message, at the start. "Calls may be recorded for training and quality." I used to hear it four hundred times a day. I stopped hearing it.
+  Min: I've been trying to think who was being trained.
+  > She writes ASK at the top of the second column, in capitals, and then she looks at it, and goes over it again.
 
 scene PA-END at cot "Turn in"
-  @needs PA-S05
+  @needs PA-S09
   @goal Get some sleep.
-  > On your way past the radio room you check that the microphone is off. Everybody has been doing it all evening.
+  > On your way past the radio room you check that the microphone's off. Kit's just coming away from checking it. You nod to each other like two people outside a doctor's.
   next
 
-scene PA-C2 at jo "Talk to Jo"
-  @needs PA-S00
+scene PA-C1 at jo "Talk to Jo"
   @chat
-  Jo: I used to listen to Bex do the windows. "North window, grey. East window, grey with ambitions." I'd like her to be able to do that again.
+  Jo: "Warmer about it." I'd like her to be able to do that again.
 
-scene PA-C3 at dev "Talk to Dev"
+scene PA-C2 at kit "Talk to Kit"
   @chat
-  if RR-O01
-    Dev: One line, the right people named, no life story. I am available as a consultant.
-  else
-    Dev: Say what you did, fix the copy in front of you, and do not decorate it. I read that in a manual. I wrote it in the manual.
+  Kit: I'm not a nosy person. I'm a completist.
 
-scene PA-C4 at ren "Talk to Ren"
-  @needs PA-S00
+scene PA-C3 at ren "Talk to Ren"
   @chat
-  Ren: It's the promise that gets broken. The recording is only how.
+  Ren: You used to get it at the shelter. "What's he in for?" He's in for a bed, mate. Same as you.
 
-scene PA-C5 at ivo "Talk to Ivo"
+scene PA-C4 at ivo "Talk to Ivo"
   @chat
-  Ivo: We used to say calls may be recorded for quality. I never met the quality.
+  Ivo: We were recorded for thirty years. One forgets. I once told a customer that I loved her. I'd meant to say "lovely." It's in there somewhere.
 
-scene PA-C6 at kit "Talk to Kit"
+scene PA-C5 at dev "Talk to Dev"
+  @needs PA-S03
   @chat
-  Kit: I've said some things near that microphone. Musical things. Unfinished things. I'd rather they stayed in the room.
+  Dev: I did say devil's advocate. I always say it, and then I go and lie down and think, why's he need me?
+
+scene PA-C6 at nell "Talk to Nell"
+  @chat
+  Nell: Mrs Hallam was very hot on that. "You'll hear things. You'll put them down where you found them." I've still got some of them. I've got a bishop.
 
 scene PA-C7 at min "Talk to Min"
-  @needs PA-S00
+  @needs PA-S02
   @chat
-  Min: People always ask what the computer did. Mostly somebody copied a line.
+  Min: I keep wanting to write it a note. "Thank you, please stop." I don't know where I'd put it.

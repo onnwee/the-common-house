@@ -1,171 +1,354 @@
-# Episode 3. IDs come from docs/design/episodes/read-receipt/script.md and season-01-transition-scenes.md (ST).
+# Chapter 4. Dev, latchkey, and where the letters come from.
 episode RR 4 Read receipt
-  card: Delivered. That is all it says.
+  part: Please hold
+  card: Delivered. That's all it says.
 
 cast dev bench
 cast min terminals if !RR-S00
-cast min radio-seat if RR-S00
+cast min radio-seat if RR-S00 & !RR-VX
+cast min archive if RR-VX & !RR-DONE
+cast min radio-seat if RR-DONE
 cast ren kitchen-counter
 cast ivo counter
 cast jo archive if !RR-S01
 cast jo kitchen-chair-a if RR-S01
 cast kit sofa-a
+cast nell records.chair
 
-source RR-D01 The old project chat
-  tag: Stored | chat export | order comes from the message identifiers
-  latchkey (typed): Use the routine. Put latchkey on the credit line. Keep my name out of it.
-  Dev (typed): Of course. I am not putting your name anywhere.
-  limit: A request, and an answer to it. It does not say what was finally published.
+source RR-D01 The Shed, private messages
+  tag: Stored | printed log of a dial-up bulletin board | fifteen years old
+  devnull (typed): your routine works. how does it work
+  latchkey (typed): if somebody drops off it doesnt hang up. it keeps their place and waits. doesnt matter how long. they might be coming back
+  latchkey (typed): i got sick of losing people in the middle of a sentence
+  devnull (typed): can i put it in holdfast
+  latchkey (typed): use it. put latchkey on the credits. dont say anything about me
+  devnull (typed): course. there's nothing about you i know
+  limit: She offered, she asked for one thing, and he said yes. It doesn't say what he did.
 
 source RR-T01 The receipt and the release note
-  tag: Stored | mail-server receipt with a file attached
-  > DELIVERY RECEIPT. The credit request was accepted into Dev's mailbox. The time on it is earlier than the release note's.
-  > RELEASE NOTE, by Dev. "Recovery routine and interface by Dev."
-  > There is no read event on the receipt.
-  > The outer envelope is modern. It carries a route label, NM-14, that the old mail server never had.
-  limit: Delivered is not the same as opened. The label belongs to whatever carried this here, not to whoever wrote it.
+  tag: Stored | mail-server receipt, with a file stapled to it
+  > DELIVERED. The reminder went into devnull's mailbox on a Tuesday, at ten in the morning. "hi its latchkey. just checking im on the credits. sorry to be a pain."
+  > HOLDFAST 1.0. Keeps you connected on a bad line. Interface and recovery routine by Dev. Released on the Friday.
+  > There's nothing on the receipt to say that it was opened.
+  > The envelope is another matter. It's new. Across the corner somebody has stamped NM-14.
+  limit: Delivered isn't opened. The stamp belongs to whatever carried this, not to anyone who wrote it.
+
+source RR-D02 A call ticket from 1964
+  tag: Paper | from the pigeonholes on the third floor
+  image: ticket
+  > VALE TELEPHONE COMPANY. A slip the size of a bus ticket. Date, exchange, minutes, all in the same quick pencil.
+  > In the box for the desk there's a rubber stamp in purple. NM-14.
+  limit: It says where a call was answered. The ink's sixty years old. The stamp on Dev's envelope hasn't finished drying.
 
 compare RR-E01 RR-D01 RR-T01
-  ask: latchkey asked for a credit, and the release note names only Dev. What do these two records show about the request?
-  - He read the request and ignored it. => There is no read event. The receipt can't tell you what he did, only where the message was.
-  + The request reached his mailbox before he published. => Accepted, then released. In that order, on the original server's own clock.
-  - latchkey sent this to the house last night. => NM-14 is on the envelope, not in the letter. Something carried it here. That is all the label says.
-  ask: And the recovery routine?
-  - Dev's, as the release note says. => He had already agreed, in writing, to put latchkey on the credit line.
-  + latchkey gave it to him to use, and the release note says it is his. => "Use the routine." Then, later, "by Dev." The note has claimed one thing too many.
-  - It shows that latchkey made the whole tool. => The chat is about one routine. Nothing here says who built the rest.
-  shows: latchkey offered a routine and asked for a credit. Dev agreed. The request reached his mailbox before a release that left latchkey out.
-  open: Whether Dev opened it. Who latchkey was, where they are, and what they would want now.
+  ask: She asked for a credit, and the release says "by Dev". What do these two show about her asking?
+  - He read it and ignored it. => Delivered isn't opened. The receipt can't tell you what he did.
+  + It was in his mailbox before he put the thing out. => Tuesday, and then Friday. Whatever he did, he did it with that in his mailbox.
+  - She never really asked. => She asked twice. The second time she said sorry for asking.
+  ask: And the routine?
+  - It was Dev's idea. => "how does it work", he says, in the first line.
+  + It was hers. Hold the line, and wait. => "They might be coming back." He built the thing that it went in. She built the bit that waits.
+  - It was his by then. She'd given it away. => She'd given him the use of it. There was one condition, and it was eight letters long.
+  shows: Somebody called latchkey wrote the part of Holdfast that keeps a dropped call open, however long it takes. She asked for her name on it, and it came out with his.
+  open: Whether he'd read it. Who she was. Where she is now.
 
-outcome RR-O01 Correct the credit in public
-  act: Dev sends a corrected credit line to the repair bulletin channel.
-  to: Everyone connected to the repair bulletin. That is wider than this room.
-  sends: "Interface by Dev. Recovery routine by latchkey." The handle only. No real name, and no explanation of why they are absent.
-  outside: This leaves the house. It goes out once.
+compare RR-E02 RR-T01 RR-D02
+  ask: The same stamp, sixty years apart. What does NM-14 mean?
+  - It's a coincidence. => N, M, and the number, in the same purple.
+  - It's somebody's initials. => There's a drawer of these, and they go up to twenty.
+  + Night, Manual, and the number of the desk. => It says which operator took the call. It's been stamped by a position on the manual board.
+  ask: So where's the post being sent from?
+  - From outside. From the exchange that all this comes through. => This is the exchange that all this comes through.
+  + From the second floor. From behind the padlock. => Position fourteen, manual board, nights. It's thirty feet over the kitchen.
+  shows: Everything that's been arriving has been stamped at position 14, in the locked switch hall on the second floor of this building.
+  open: What's sitting there.
 
-outcome RR-O02 Correct the house copy
-  act: Dev changes the credit in the house's own manual.
-  to: Residents of the house
+outcome RR-O01 Say it to the whole Vale
+  act: Dev reads a correction on the repair channel.
+  to: Everybody who listens to the repair channel, which is everybody who's ever owned a kettle
+  sends: "Interface by Dev. Recovery routine by latchkey." Only the handle, and no guesses about who she was.
+  outside: This leaves the house, and it goes out once.
+
+outcome RR-O02 Put it right in this house
+  act: Dev changes the credit in the house's own copy of the manual.
+  to: Anybody in this building who opens it
   sends: "Interface by Dev. Recovery routine by latchkey."
-  outside: No external transmission. The bulletin still says what it said.
+  outside: Nothing leaves the house. Every other copy still says what it said.
 
-scene ST-S03 at dev "See what Dev is printing"
-  @goal Something in the workshop is printing, repeatedly.
+scene RR-S00 at dev "See what Dev is printing"
+  @goal Something in the workshop has been printing since six o'clock.
   ~ printer | A label printer, going like a very small train.
-  Dev [ST-L020]: I made labels. Before anyone says we did not need labels, I made one for that.
-  You [ST-L021]: "Unsolicited labels."
-  Dev [ST-L022]: Exactly.
-  Min (across the room) [ST-L023]: Your old handle is on something in the receiver.
-  Dev [ST-L024]: That is what handles are for. They keep the person out of it.
-
-scene RR-S00 at dev "Take a label"
-  @needs ST-S03
-  @goal Dev is holding out a label.
-  Dev [RR-L001]: The printer can smell fear. Take the label before it changes its mind.
-  > It says VISITOR. Underneath, smaller, it says (PERMANENT).
-  Min [RR-L002]: Something came in with your old handle.
-  Dev [RR-L003]: Then it is probably someone being wrong about me.
-  > He says it to the printer. Min goes ahead to the radio room.
+  Dev: I made labels. Before anybody says that we didn't need labels, I've made one for that.
+  You: "Unsolicited labels."
+  Dev: Exactly. It's gone on the box of labels.
+  > He tears one off and holds it out to you. VISITOR. Then, smaller, in brackets: PERMANENT.
+  ?
+  + Put it on.
+    > It's crooked. Dev looks at it for as long as he can stand to, and then he leans over and straightens it.
+  + Put it in your pocket.
+    Dev: No, fair enough. It's an offer. It's an adhesive offer.
+  Min (from the doorway): Dev. Did you use to be called devnull?
+  > The printer stops. It's at the end of the roll, but it doesn't feel like that.
+  Dev: Who's asking?
+  Min: Nobody. It's on an envelope.
+  Dev: It's just a handle. It was a joke. It's a place where you put things so that they go away.
+  > He starts to change the roll. He's doing it wrong, and he's the only person here who knows how to do it right.
 
 scene RR-S01 at receiver "Open what came in"
   @needs RR-S00
-  @goal Min is at the radio desk with something that has Dev's old handle on it.
-  Min: Two things in one envelope. I've opened the envelope. I haven't opened an opinion about it.
+  @goal Min has an envelope with Dev's old name on it.
+  Min: It was in the tray. It's, look, it's an actual envelope. We don't have a tray for actual envelopes. I had to get a tray.
+  Min: It's a printout. It's from a bulletin board, that's a, you'd ring up a computer in somebody's shed, one person at a time. In the Vale they were still doing it when everybody else had broadband. Read it from the bottom. The Shed numbered them backwards.
+  > You turn it round, and it makes sense.
   source RR-D01
-  Min: That's a real chat. The message numbers run in order, even though it arrived here in pieces.
   source RR-T01
-  Min: The wrapper's new. The letter's old. People mix those up. I have mixed those up.
+  Min: So that's a real log. And that's a real receipt. And the envelope's from this week.
+  You: There's something else in here.
+  > It's a second sheet, covered in the same grey type. It isn't messages. It's all the other things latchkey ever typed, in order, with everybody else taken out.
+  > brb cat. mum's on nights. cant, ironing. bus went past so its 1140. no im fine. brb. brb. brb.
+  Min: That's a horrible thing to have done to someone.
+  > She means the sheet of paper. She doesn't offer to stand in it. You notice that.
 
-scene RR-S02 at reader "Compare the chat and the receipt"
-  @needs RR-D01 & RR-T01
-  @goal Compare the two records at the reading desk before anyone asks Dev.
-  compare RR-E01
-  > Dev is in the archive doorway. He has a label in his hand and has not stuck it to anything.
-  You [RR-L004]: The receipt proves delivery. It does not prove you opened it.
-  Dev [RR-L005]: Thank you.
-  You [RR-L006]: What would the complete credit line say?
-  Dev [RR-L007]: Interface by Dev. Recovery routine by latchkey.
-  > It takes him no time at all. He has had it ready.
+scene RR-V at receiver "Stand in what she typed"
+  @needs RR-S01 & !RR-VX
+  @goal There's no picture and no sound. See if you can stand in it anyway.
+  > It takes longer than the others. There's nothing to hear. Then there's a bus.
+  go rec-bedroom
+  > It's a room made out of typing. If she mentioned something, it's here. If she didn't, there's a gap where it ought to be, and the wallpaper stops.
+  end undone
 
-scene RR-S03 at dev "Ask Dev if he wants to talk"
-  @needs RR-E01 & !RR-DONE
+scene RR-V1 at rec-bedroom.screen "Look at the screen"
+  @goal There's a screen on.
+  > It's the only light. The keyboard goes down by itself, a few keys at a time, and stops, and goes down again.
+  > There's nobody in the chair. She never said anything about herself. The chair's got a cushion on it, to make it higher.
+  latchkey (typed): it keeps their place and waits
+
+scene RR-V2 at rec-bedroom.blazer "Look at what's on the ironing board"
+  @needs RR-V1
+  @goal There's an ironing board up.
+  > A blazer, with a badge on the pocket. The badge is a smudge. She only ever said "blazer".
+  > It's a small blazer.
+
+scene RR-V3 at rec-bedroom.cat "Look at the cat"
+  @needs RR-V1
   @optional
-  @goal Dev is at his bench, not repairing anything.
-  > The workshop. The printer is off. Dev closes the door to the corridor himself.
-  ? Would you like to talk about it?
-  + If you want to.
-  + Not now.
-    end undone
-  Dev [RR-C01]: I read it. The interface was mine. I kept rehearsing that sentence until it sounded like the answer to a different question.
-  note RR-C01 Dev read the message | Private. Dev told you, in the workshop. | He read latchkey's request before he published. "The interface was mine. I kept rehearsing that sentence until it sounded like the answer to a different question."
-  Dev [RR-L008]: I wanted them to think I could do it again.
-  You [RR-L009]: Can you?
-  Dev [RR-L010]: Not alone. That was the useful part I kept leaving out.
+  @goal Something's asleep on the modem.
+  > It's grey, or she never said what colour it was. It's lying on the modem because the modem's warm. When the line drops it puts its ears back.
+  latchkey (typed): modem is asleep on the modem
 
-scene RR-S04 at dev "Ask what he wants to do about the credit"
-  @needs RR-E01 & !RR-DONE
-  @goal The credit line is still wrong. Ask Dev what he wants to do.
-  Dev: Say it, then. You've got the face of somebody with a form.
+scene RR-V4 at rec-bedroom.window "Look out of the window"
+  @needs RR-V1
+  @optional
+  @goal There's a window.
+  > A road with a bus on it. The bus is always just going past. It's the last one, and it's got one person on it, and you can't see who.
+
+scene RR-V5 at rec-bedroom.door "Look at the door"
+  @needs RR-V2
+  @goal Look at the bedroom door.
+  > It's open. There's a hook on the back, with no coat on it, because mum's on nights. The hall light is off. There's a door key on a long loop of string.
+  > She'd be home from four until seven the next morning. There's a telephone. If you got cut off, there was nobody in the house to say so to.
+  latchkey (typed): no im fine
+
+scene RR-VX at rec-bedroom.exit "Take the headset off"
+  @needs RR-V5
+  @goal That's all she said.
+  go back
+  > Nobody's in the radio room. There's a cup of tea by your hand, still hot, with a label on it that says TEA.
+
+scene RR-S02 at reader "Work out what's wrong with the credit"
+  @needs RR-VX
+  @goal Put the log beside the release note at the reading desk.
+  compare RR-E01
+  > When you look up, Min's on the other side of the desk. She's straightening a pile of paper that was straight.
+
+scene RR-S03 at min "Talk to Min"
+  @needs RR-E01
+  @goal Min has been in the archive the whole time.
+  Min: How was it?
+  You: She's a kid. She had to iron her blazer. She was on her own every night.
+  Min: She was sixteen.
+  pause
+  You: It didn't say sixteen.
+  Min: No.
+  > She squares off the paper. She does all four sides.
+  Min: The cat was called Modem. That's, okay, that is in the log. I was going to say that the cat was called Modem as if it, no. You've got it. I can see you've got it.
+  Min: It was a good routine. It's still a good routine. I was sixteen, and I'd never shown anybody anything.
+  ?
+  + Does he know?
+    Min: He knows there was a latchkey. He told me about her in my second week. He said, "There was this kid who was better than me." He said it to a kettle.
+    Min: I waited for the rest. He didn't have the rest.
+  + Did it matter? The credit?
+    Min: I said that it didn't. I got quite good at saying it. I got a job after that where you listened to people's phone calls and wrote down what they were feeling. Four pence each. I wasn't, I'm not saying that was him. But I didn't send anybody anything I'd made again.
+  Min: Three months I've been sat ten feet from him. I came here because I thought, it's a telephone exchange, someone will know how to find people. And there he was, being wrong about a fuse.
+  Min: You're not going to say anything.
+  ?
+  + No. It's yours to say.
+    Min: Okay. Okay, good.
+    set RR-SECRET
+  + You should tell him.
+    Min: I know what I should. I've got a list.
+    You: I won't say anything.
+    set RR-SECRET
+  + What do you want him to do?
+    Min: I want to see what he does when he thinks that nobody's looking.
+    > She thinks about it.
+    Min: That's a rotten thing to want. I still want it.
+    set RR-SECRET
+  note RR-C01 Min was latchkey | Private. Min told you, in the archive. Dev doesn't know. | She was sixteen, and at home by herself every night. She wrote the part of Holdfast that keeps a dropped call open. She's sat ten feet away from Dev for three months. "I want to see what he does when he thinks that nobody's looking."
+
+scene RR-S04 at dev "Go and see Dev"
+  @needs RR-S03
+  @goal Dev is at his bench, and he isn't mending anything.
+  > He's shut the printer in a drawer.
+  Dev: Go on, then. You've got a face like a form.
+  You: It was delivered on the Tuesday.
+  Dev: That doesn't prove I opened it.
+  You: No.
+  > He looks quite relieved. Then he looks as if he'd rather have been hit.
+  Dev: I read it on the Tuesday. I read it twice. "Sorry to be a pain."
+  Dev: So here's what happened. I'd been out of work for a year. I was thirty-one and I was living over my brother's garage. And I'd made a thing, and it was good, and there was one clever bit in it. And when people wrote to me about it, that's what they wrote about. They never once said "nice buttons."
+  Dev: And I thought, I'll put her in the next version. It didn't feel like taking. It felt like being a bit behind with my post.
+  ?
+  + What did you get for it?
+    Dev: A job. Six years. They put it in a phone system.
+  + Did you ever try and find her?
+    Dev: I wrote to the handle. In about March. It bounced. I was that relieved, I had to go and sit on the stairs.
+  Dev: I did the interface. I want to say that. I did the bloody interface, and it was a good one. I've been saying it for fifteen years, and it's true, and you'll notice it's never once been the answer to the question.
+  note RR-C02 Dev had read it | Dev told you, in the workshop. | He read latchkey's message on the Tuesday, twice, and left her off. He'd been a year out of work. He wrote to the handle in the spring and it bounced. "I did the interface. It's never once been the answer to the question."
+
+scene RR-S05 at dev "Ask Dev what he wants to do"
+  @needs RR-S04 & !RR-DONE
+  @goal The credit's still wrong. Dev wants to put it right.
+  Dev: She could be anybody. She could be dead. She could be sat in the dark at North Steps, thinking "that's nice, I invented being on hold, and that prat's got the badge."
+  > Through the wall you can hear somebody straightening a chair.
+  Dev: What do I do?
   :choose
   ?
-  + [RR-Q01-A] Help write a correction under the old handle
-    Dev [RR-Q01-A]: Both contributions. No real name. And no explanation about why they are absent.
+  + Say it on the repair channel.
+    Dev: To all of them? They look up to me. They ring me about toasters.
     outcome RR-O01 else choose
-    ~ transmit | The bulletin channel opens. He reads one line, exactly as written, and lets go of the key.
-    Dev: Shortest thing I've ever published.
-  + [RR-Q01-B] Correct the house copy first
-    Dev [RR-Q01-B]: I can change this one today. I am not asking you to call that the whole repair.
+    > You need two people for the transmitter, one to talk and one to hold the key down. Min's already in the seat. She doesn't look at you.
+    ~ transmit | The red lamp.
+    Dev (live): It's Dev. This is a correction. Holdfast, version one. It says "by Dev". It should say, interface by Dev, recovery routine by latchkey. All small letters. She asked me and I didn't. That's all.
+    > He's finished. The lamp's still on. Min hasn't let go of the key.
+    Dev: You can let go now.
+    Min: Sorry. Yes. I was, sorry.
+    pause
+    > Eleven people ring in the next hour. Nine of them want to know about toasters. One says that latchkey's routine got her through her finals. Dev writes that down, and he doesn't know who to give it to.
+  + Put it right here first.
+    Dev: Our copy? That's one copy.
+    You: It's one.
     outcome RR-O02 else choose
-    ~ printer | The printer runs once.
-    Dev: That's one copy. There are others, and I know where they are.
-  + [RR-Q01-C] Leave this open for now.
-    You [RR-Q01-C]: We can come back to it.
+    ~ printer | He gets the printer out of the drawer. It runs once.
+    > He peels it off, and puts it on the title page, and it's straight the first time. RECOVERY ROUTINE BY LATCHKEY. Then he prints a blank one, and sticks that underneath.
+    You: What's that for?
+    Dev: In case she wants to add anything.
+    > The manual lives on the shelf in the archive. You put it back yourself. An hour later it's gone, and it's gone all evening.
+  + You don't have to decide tonight.
+    Dev: That's what I said in about March.
     end undone
   stage
 
-scene RR-S05 at dev "Look in on the workshop"
+scene RR-S06 at min "See Min in the radio room"
   @needs RR-DONE
-  @goal Look in on the workshop before the end of the day.
+  @goal Min has got the envelope out again.
   if RR-O01
-    > There is a card on the tool shelf now, two lines long, with two names on it. Next to it is a sheet headed REPAIR: KETTLE, and before anything else on it, in Dev's writing: WHO ELSE?
+    Min: He said "all small letters".
+    > She says it to the desk.
+    Min: It is. It is all small letters. People always put a capital.
   else
-    > The manual is open on the bench with a new card taped inside the cover. On the next repair sheet he has left a space beside his own name, and drawn a box around it so that nobody can miss it.
-  Dev [RR-L011]: Do not put "anonymous genius" on it. They gave us a handle.
-  Dev [RR-L012]: And leave the interface credit. I did make the bloody interface.
+    > She's got the manual on her knee, under the edge of the desk, open at the first page. She shuts it when she sees that it's you, and then she opens it again.
+    Min: He left a blank one. I've not, I don't know what I'd put.
+  Min: That's not what I wanted you for. It's this. NM-14. It's on this and it was on Jo's camera and it was on that long one of Mara's. I went back and looked. It's on everything that's ever come in.
+  Min: It's a stamp. It's an actual stamp. It comes off on your thumb.
+  ?
+  + Have you asked Ivo?
+    Min: I showed it to him. He said "I should have to look that up," and he went out for a walk. In a corridor.
+  + It looks like something off a parcel.
+    Min: It looks like something you'd stamp four hundred times a night.
+  Min: Would Nell know? She's got sixty years of this place in shoeboxes.
+
+scene RR-S07 at nell "Show Nell the stamp"
+  @needs RR-S06
+  @goal Nell might know what NM-14 means.
+  > She holds it a long way off, and then very close.
+  Nell: Well, that's one of ours. Where did you get purple? You can't get purple.
+  Nell: Have a look in them pigeonholes. The sixties are at the bottom, mind your back.
+
+scene RR-S08 at records.pigeonholes "Look through the call tickets"
+  @needs RR-S07
+  @goal Look in the pigeonholes for the same stamp.
+  > Bundles and bundles, tied with tape. The purple's faded to the colour of a vein.
+  source RR-D02
+  compare RR-E02
+  Nell (from her chair): Fourteen was Mrs Hallam's.
+
+scene RR-S09 at nell "Ask Nell about position fourteen"
+  @needs RR-E02
+  @goal Nell has gone very quiet over there.
+  Nell: She always took fourteen. It was the end of the row, so she could see all of us. You'd hear her over your shoulder. "With you in a minute, love."
+  You: What happened to her?
+  Nell: She retired. Then she died. Ninety-three. I'd a card from her the Christmas before.
+  > She smooths the rug across her knees. She does it twice.
+  Nell: If I tell you something, will you tell Ren that I've gone funny? Only they'd have me downstairs, with a blanket on.
+  ?
+  + I won't tell Ren.
+  + Is it something Ren ought to know?
+    Nell: No, love. It's not that sort.
+  Nell: No. I won't say it. I'll think about how to say it, and then I will.
+  > She gives you back the envelope. There's purple on her thumb, and she sits looking at it.
+
+scene RR-S10 at kitchen-table "Tell them where the post is coming from"
+  @needs RR-S09
+  @goal Tell the others where the post is coming from.
+  > You put the envelope and the ticket side by side in the middle of the table, next to the salt.
+  Dev: That's upstairs. That's this upstairs.
+  Kit: The call is coming from inside the—
+  Jo: Don't.
+  Kit: No, but it is, though. When else am I going to get to say it?
+  Dev: So who's got the key?
+  > Everybody's very careful not to turn round. Ivo's in the doorway with the plates.
+  Ivo: I have the key.
+  Ivo: I'd like to be able to tell you that I've lost it.
+  Dev: Ivo, it's posting us things. It's got ink.
+  Ivo: I'm not refusing. I'm asking for time. I'm aware that I've had a hundred and thirty days.
+  > It isn't a good silence. Then Ren gets up and takes the plates out of his hands, because he's been holding them all this while.
+  Ren: He'll do it when he's ready.
+  Dev: And what if it's ready first?
 
 scene RR-END at cot "Turn in"
-  @needs RR-S05
+  @needs RR-S10
   @goal Get some sleep.
-  > There is a label on your bed. It says BED. You leave it on.
+  > There's a label on your bed. BED. You leave it on.
+  > You lie there and count floors. It's thirty feet above the kitchen, behind a padlock. It's got purple ink. It keeps their place, and waits.
   next
 
-scene RR-X1 at min "Ask Min about the envelope"
-  @needs RR-S01
-  @optional
-  Min: NM-14. It's a route label. Something in between picked this up, put it in a new envelope, and sent it on.
-  You: So who sent it?
-  Min: That's two questions, sorry. Who wrote it is in the letter. What forwarded it is on the envelope, and I don't have a "who" for that one.
-  if SW-O02
-    > She writes NM-14 under UNKNOWN on the notice by the receiver.
-  else
-    > She writes NM-14 on the back of her hand, and then, after a moment, on paper.
-
-scene RR-C2 at jo "Talk to Jo"
+scene RR-C1 at jo "Talk to Jo"
   @chat
   Jo: He's labelled my tea. It says TEA. I can't fault the work.
 
-scene RR-C3 at kit "Talk to Kit"
+scene RR-C2 at kit "Talk to Kit"
   @chat
-  Kit: I used to have a band. Well. Half a band. I'm told the other half was the good half, mostly by the other half.
+  Kit: I used to be half of a band. I was told the other half was the good half. I was mostly told that by the other half.
 
-scene RR-C4 at ren "Talk to Ren"
+scene RR-C3 at ren "Talk to Ren"
   @chat
-  Ren: Dev will argue with you about everything except the thing. If he goes quiet, that's the thing.
+  Ren: Dev'll argue with you about anything except the thing. If he's stopped arguing, you've found the thing.
 
-scene RR-C5 at ivo "Talk to Ivo"
+scene RR-C4 at ivo "Talk to Ivo"
   @chat
-  Ivo: In my old job a read receipt meant somebody could be blamed. I turned mine off. I was thought to be difficult.
+  Ivo: In my last years here you could see on a screen who had read your messages. I turned mine off. I was thought to be difficult.
+
+scene RR-C5 at min "Talk to Min"
+  @needs RR-SECRET & !RR-DONE
+  @chat
+  Min: It's fine. I'm being normal. Am I being normal? Don't tell me.
 
 scene RR-C6 at dev "Talk to Dev"
+  @needs RR-DONE
   @chat
-  Dev: That kettle is not broken. It is making a point.
+  Dev: Min said "good". That's all she said. She came in, she said "good," and she took my best stapler. What does that mean?
+
+scene RR-C7 at nell "Talk to Nell"
+  @chat
+  Nell: We used to get ever so told off if that stamp was crooked. Now there's nobody to tell you off you'd think it'd be a relief.

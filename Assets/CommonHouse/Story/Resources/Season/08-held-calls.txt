@@ -1,183 +1,339 @@
-# Episode 7. IDs come from docs/design/episodes/held-calls/script.md and season-01-transition-scenes.md (ST).
+# Chapter 8. What Ivo did, in two halves.
 episode HC 8 Held calls
-  card: All of our operators are busy.
+  part: Calls may be recorded
+  card: You don't know who's on the others.
 
-cast ren map-stand if !ST-S07
-cast ren commons if ST-S07 & !HC-S01
-cast ren kitchen-counter if HC-S01 & !HC-DONE
-cast ren commons if HC-DONE
-cast ivo archive if !ST-S07
-cast ivo counter if ST-S07 & !HC-S01
-cast ivo kitchen-chair-b if HC-S01 & !HC-DONE
-cast ivo counter if HC-DONE
-cast min map-side if !ST-S07
-cast min radio-seat if ST-S07
-cast jo sofa-a
-cast dev bench
-cast kit repair
+cast ivo kitchen-chair-b if !HC-S00
+cast ivo counter if HC-S00 & !HC-S03
+cast ivo hall.ivo if HC-S03 & !HC-S06
+cast ivo kitchen-counter if HC-S06 & !HC-DONE
+cast ivo hall.ivo if HC-DONE
+cast ren kitchen-counter if !HC-S06
+cast ren kitchen-side if HC-S06 & !HC-S07
+cast ren commons if HC-S07
+cast jo kitchen-chair-a
+cast min radio-seat if !HC-S06
+cast min kitchen-door if HC-S06
+cast dev bench if !HC-S06
+cast dev commons-b if HC-S06
+cast kit board-side if !HC-S06
+cast kit sofa-a if HC-S06
+cast nell records.chair
 
-source HC-T01 The staff line
-  tag: Stored | staff teleconference | the first day
-  ~ switchboard | A switchboard, all of it ringing.
-  Tess (recorded): You moved the staff line ahead of the public queue.
-  Ivo (recorded): I know who is on it.
-  Tess (recorded): You do not know who is on the others. I am taking the oldest waiting call.
-  limit: What two operators said to each other. It does not say who was calling, or what became of them.
+source HC-T01 The staff line, the first day
+  tag: Stored | the call floor's own recorder | five to five in the afternoon, the day the lights went
+  ~ switchboard | A big room, with every telephone in it ringing.
+  Halina (recorded): I'm only ringing about the oven. I can't remember if I turned it off, and it's gone very funny out.
+  Ivo (recorded): You turned it off. You always turn it off. Stay on a minute.
+  Tess (recorded): Ivo. You've put the staff line at the front.
+  Ivo (recorded): I know who's on it.
+  Tess (recorded): You don't know who's on the others. I'm taking the oldest one waiting.
+  limit: What three people said. It doesn't say who else was ringing, or what happened to them.
 
 source HC-D01 The queue
-  tag: Stored | queue snapshot | same operator sessions as the recording | caller numbers redacted
-  > STAFF LINE. Diverted to front. Operator: IVO.
-  > OLDEST WAITING. Assigned. Operator: TESS.
-  > Then a column of DISCONNECTED, DISCONNECTED, DISCONNECTED, and an empty column headed REASON.
-  > The envelope around it is modern, and carries route label NM-14. The session numbers inside are the originals.
-  limit: It shows the order calls were taken in. It does not show why the others ended.
+  tag: Stored | a print of the wallboard, minute by minute | numbers taken out
+  > 16.52. WAITING 211. STAFF LINE MOVED TO FRONT. SUPERVISOR: IVO.
+  > Then it goes down. 190. 166. 120. Against each minute it says ANSWERED, and a number, and DISCONNECTED, and a larger number. The column that says REASON is empty.
+  > 17.03. STAFF LINE CLEARED. 11 MIN. WAITING 34.
+  > 18.05. OLDEST CALL TAKEN. OPERATOR: TESS. WAITING 0.
+  limit: How many, and in what order. It doesn't say why each one went.
+
+source HC-D02 The page that wasn't in the log
+  tag: Handwritten | cut out of the desk log with a razor blade | Ivo gave it to you himself
+  > 03.35. SECOND FLOOR. LAMP LIT AT 14. T'S HEADSET ON THE SHELF. ONE GLOVE. NO T.
+  > 03.38. PICKED UP HEADSET TO HOLD THE CALL FOR HER. A WOMAN'S VOICE SAID "HOW CAN I HELP?" IT WAS T'S VOICE. IT WAS NOT T.
+  > 03.40. I PULLED THE CORD OUT.
+  > 03.40. LAMP CAME BACK ON.
+  > Then there are three lines that have been crossed out so thoroughly that they're just a kind of ditch.
+  limit: He's written down what he heard, and what he did. He's written down that he was frightened, by not writing it.
 
 compare HC-E01 HC-T01 HC-D01
-  ask: What do the recording and the queue show together?
-  + Ivo took a call from somebody he knew ahead of people who had waited longer. => The recording says so, and the queue shows where it went.
-  - Ivo let the other callers go. => The queue shows disconnections, and nothing under REASON. He moved one call. The record can't give you more than that.
-  - It was somebody else's decision. => "I know who is on it." It was his.
-  ask: And the call Tess took?
-  - It proves the oldest caller was all right. => It was answered. The record stops there.
-  + It shows that somebody saw the order was wrong, and used a line to put one call right. => One, out of a column of them.
-  shows: Ivo made an unequal choice, and Tess corrected what she could reach.
-  open: What happened to Tess, and to most of the callers. Why each line went dead.
+  ask: Put the tape beside the queue. What did Ivo do?
+  + He took his wife's call in front of two hundred and eleven people. => Eleven minutes, about an oven. It's his voice, and it's on the board.
+  - He cut the others off. => Nothing here says why they went. He moved one call. That's as much as you can lay on him.
+  - He did what anybody would have done. => Perhaps. Tess was in the same room, and she didn't.
+  ask: And when he'd finished with the staff line?
+  - There were two hundred people waiting. => There'd been two hundred and eleven. Look at 17.03.
+  + There were thirty-four. => He was eleven minutes. The rest had gone, one by one, on a board over his head that he'd got his back to.
+  shows: Ivo knew one voice, and he put it first. By the time he turned round, nearly everybody else had gone.
+  open: Who they were. Why each line went. What was on the last one, that Tess took.
 
-outcome HC-O01 Ivo tells the house
-  act: Ivo tells the household what the record shows, and why he chose it.
-  to: Ren, Jo, Min, Dev, Kit, and you
-  sends: His own account, and the redacted record. No names from the queue.
-  outside: No external transmission.
+outcome HC-O01 Ivo stands up and says it
+  act: Ivo tells the house, at the table, all of it. The oven, and the cord.
+  to: Ren, Jo, Min, Dev, Kit and you
+  sends: His own account, in his own voice, and whatever they want to ask.
+  outside: Nothing leaves the house.
 
-outcome HC-O02 Keep the technical record
-  act: The redacted queue excerpt goes into the house archive.
-  to: Residents of the house
-  sends: What the record shows, staff diversion included. Anything Ivo tells you himself stays with you, and the gap is left as a gap.
-  outside: No external transmission.
+outcome HC-O02 The page goes back in the log
+  act: The cut page is stuck back where it came from, and the log's left open.
+  to: Anybody in this house who walks past the desk
+  sends: What's on the page. Ivo doesn't have to be in the room.
+  outside: Nothing leaves the house.
 
-scene ST-S07 at ren "Help Ren with the wall"
-  @goal Ren is hanging something in the archive.
-  > The map with its one careful gap has been pinned up properly. There is a lighter patch of wall beside it, exactly the size of something else.
-  Ren [ST-L060]: We should put the old office plan beside it.
-  Ivo [ST-L061]: That plan is not much use anymore.
-  Ren [ST-L062]: It would tell people what these rooms were.
-  Ivo [ST-L063]: I can tell them.
-  Min [ST-L064]: There is a queue recording attached to it.
-  pause
-  Ivo [ST-L065]: Then perhaps we should read it first.
+scene HC-S00 at ivo "Sit down for breakfast"
+  @goal Ivo has laid the table for eight. There's something on your plate.
+  > It's a padlock. It's open, and the key's still in it.
+  > Everybody is eating with great care, like people in a room with a sleeping dog.
+  Ivo: I said that I would need time. I've had a hundred and forty-one days. I looked it up.
+  Ivo: I said in the radio room that nobody had rung me, and then that it wasn't so. I should like to tell somebody the whole of it. I'd like to do it in the right order. I'd like it to be somebody who can say, "I see," and then not say anything.
+  Kit: It's you. It's obviously you.
+  Ren: You don't have to do it, Ivo.
+  Ivo: Do I have to do it to go on living here?
+  Ren: No.
+  Ivo: That doesn't make it any easier.
+  Ren: I didn't say that it would.
+  > He's buttered a piece of toast right up to the edges, and into the corners. He puts it on Ren's plate.
+  Ivo: There are two halves. The first half's on the desk. Min has it. I would rather that you'd heard it before I told you about it. Otherwise all that you will hear is me, telling you about it.
+  set HC-KEY
 
-scene HC-S00 at ivo "Find Ivo at reception"
-  @needs ST-S07
-  @goal Ivo has gone back to reception and started mending a chair.
-  > The chair is upside down on the counter. Ivo has a screwdriver, and a second screwdriver, and has not used either.
-  Ren [HC-L001]: That one is the deputy regional director.
-  Ivo [HC-L002]: It is a chair.
-  Ren [HC-L003]: It also folds under pressure.
-  > It is an old joke between them. It nearly works.
-  Ivo: You should hear it before I tell you about it. Otherwise you'll only hear me telling you about it. Min has it on the desk.
-
-scene HC-S01 at receiver "Open the queue recording"
+scene HC-S01 at receiver "Go to Min"
   @needs HC-S00
-  @goal Listen to what was attached to the office plan.
-  Min: This building. The day it happened. I've taken the callers' numbers out, and I've told Ivo what's left.
+  @goal The first half's on the desk in the radio room.
+  Min: It came at five this morning. I've only listened to the first four seconds. It's him, and then there's about two hundred phones.
+  Min: It's the first floor. It's every headset in the room, all at once. So you'll get, you'll be able to walk about in it. It'll be nearly all there.
+  > She's put a chair for you. She's put a glass of water. She's got quite good at this.
+  Min: He came and stood there while I was setting it up. He asked if I'd be sure and leave the bit in with the oven.
+
+scene HC-V at receiver "Put the headset on"
+  @needs HC-S01 & !HC-VX
+  @goal Stand on the call floor, on the first day.
+  > You don't get any hiss at all. It's just suddenly extremely loud.
+  go rec-floor
+  > Forty desks. Every one of them's an island, with its own light, as far as the headset could hear, and then there's a gap of nothing, and then the next.
+  > Everybody has stopped. Half of them are standing up.
+  end undone
+
+scene HC-V1 at rec-floor.wallboard "Look up at the wallboard"
+  @goal Look up.
+  > CALLS WAITING 211.
+  > You've only ever seen it say 1.
+  > It's five to five. The windows ought to have some afternoon in them.
+
+scene HC-V2 at rec-floor.operator "Go to the woman with her coat half on"
+  @needs HC-V1
+  @optional
+  @goal There's a woman with her coat half on.
+  > She's got one arm in, and the headset's still on her head, and she's listening to somebody.
+  Operator (recorded): I know, my love. I know. I can't see it either. Is there anyone with you?
+  > On her desk there's a yellow sticky note. COLLECT TOM 5.15. She's holding on to the edge of the desk.
+
+scene HC-V3 at rec-floor.ivo "Go up to the glass office"
+  @needs HC-V1
+  @goal Ivo's in the glass office at the end.
+  > He's standing up. He's got his tie straight. He's got a telephone in each hand, and he's only talking into one of them. He's got his back to the room.
+  Halina (recorded): I'm only ringing about the oven.
+  Ivo (recorded): You turned it off. You always turn it off. Stay on a minute.
+  Halina (recorded): You're busy. I can hear them.
+  Ivo (recorded): I'm not busy.
+  > It goes on for eleven minutes. She tells him that next door's gone out to look. She tells him that there's a chop. He asks her what's on the wireless. He asks her to put him on the windowsill, so that he can hear the street.
+  > They neither of them say it. You hear them neither of them saying it.
+  > Over his head, on the other side of the glass, the red number's going down, quite quickly.
+
+scene HC-V4 at rec-floor.tess "Go to desk fourteen"
+  @needs HC-V3
+  @goal There's a woman on her feet, at desk fourteen.
+  > Forty-four or so. She's got short hair with a pencil in it. She's wearing a green wool coat, and a pair of green gloves with the ends worn thin. She's looking straight at the glass office, and she isn't angry. It would be easier to look at if she were.
+  Tess (recorded): Ivo. You've put the staff line at the front.
+  Ivo (recorded): I know who's on it.
+  Tess (recorded): You don't know who's on the others.
+  > She's got one hand on her headset. With the other one she's already pressing the button.
+  Tess (recorded): I'm taking the oldest one waiting. — Hello, love. I'm sorry you've been hanging on. What can I do for you?
+  > You lean in. There's something on the other end of it. It isn't a voice. It's a noise like a great many people breathing in.
+
+scene HC-V5 at rec-floor.coats "Look at the people by the door"
+  @needs HC-V3
+  @optional
+  @goal There are people by the door, in their coats.
+  Ivo (recorded): Go home. Go straight home, all of you. That's an instruction.
+  > He's saying it over the loudspeaker. He's saying it well. Some of them are looking at him as if they'd have liked him to say something else.
+  > You count them. It takes some time. There are thirty-nine.
+
+scene HC-VX at rec-floor.exit "Take the headset off"
+  @needs HC-V4
+  @goal That's the first half.
   source HC-T01
   source HC-D01
-  Min: That label again. It's on the envelope, not on Ivo. Something is going round picking up old recordings and readdressing them, and I would very much like to know what.
+  go back
+  Min: Well? — No. It's his. Don't tell me.
 
-scene HC-S02 at reader "Compare the recording and the queue"
-  @needs HC-T01 & HC-D01
-  @goal Read the recording and the queue side by side.
+scene HC-S02 at reader "Put the tape beside the queue"
+  @needs HC-VX
+  @goal Put the two side by side at the reading desk. Ivo asked you to.
   compare HC-E01
-  > Ivo has come to the archive door. He has not come through it.
-  You [HC-L004]: Tess answered the oldest waiting call. The log does not tell us what happened to the rest.
-  Ivo [HC-L005]: It tells you what I did first.
-  You [HC-L006]: Yes.
-  Ivo [HC-L007]: I was hoping you would make it more complicated.
 
-scene HC-S03 at ivo "Sit with Ivo"
-  @needs HC-E01 & !HC-DONE
-  @optional
-  @goal Ivo is in the kitchen. He has made tea for more people than there are.
-  > He moves a chair out for you with his foot.
-  ? Would you like to talk about it?
-  + If you would.
-  + Not now.
-    end undone
-  Ivo [HC-C01]: I knew one voice. I acted as if that made it the one I could not afford to lose. Then I kept living in a building full of the other lines.
-  note HC-C01 Ivo and the other lines | Private. Ivo told you, in the kitchen. | "I knew one voice. I acted as if that made it the one I could not afford to lose. Then I kept living in a building full of the other lines."
-  Ivo: I'd like Ren to hear the next part. If you don't mind being here for it.
-  ?
-  + I'll get them.
-    set HC-REN
-    > Ren comes, looks at the number of cups, and takes one.
-    Ivo [HC-L008]: Do I have to explain this to keep living here?
-    Ren [HC-L009]: No.
-    Ivo [HC-L010]: That does not make it easier.
-    Ren [HC-L011]: I did not say it would.
-  + Ask me first, if it's easier.
-    Ivo [HC-L008]: Do I have to explain this to keep living here?
-    You: You have a place here. We can leave the account for now.
-    Ivo [HC-L010]: That does not make it easier.
-  > He drinks his tea. Then he drinks somebody else's.
+scene HC-S03 at ivo "Go back to Ivo"
+  @needs HC-E01
+  @goal Ivo's at reception, with his coat on.
+  > He has mended a chair while he was waiting. It wasn't broken.
+  You: I see.
+  > You don't say anything else. He nods, several times.
+  Ivo: She's called Halina. We were married for thirty-four years. Are. One doesn't know which to say. We talked about an oven.
+  Ivo: I've thought about what I might have said to her instead. I've made quite a long list. And do you know, I'd have the oven. I would have exactly those eleven minutes again. That's what I can't get round. I don't regret it. And there were a hundred and seventy-seven people.
+  Ivo: That's the first half. Shall we go up?
+  set HC-S03
 
-scene HC-S04 at ivo "Ask Ivo what should happen to the record"
-  @needs HC-E01 & !HC-DONE
-  @goal The plan is still not on the wall. Ask Ivo what should go beside it.
-  Ivo: It's part of the building. I can't very well hang up the plan and leave that off it.
-  :choose
-  ?
-  + [HC-Q01-A] Help Ivo give a scoped account to the house
-    Ivo [HC-Q01-A]: Say what the record shows. I will tell them why I chose it. No names from the queue.
-    outcome HC-O01 else choose
-    > Everyone fits in the kitchen if nobody minds the draining board. You read out what the record shows. It takes less than a minute.
-    > Then Ivo tells them why. That takes longer. Nobody votes on anything. When he has finished, Jo asks him if he has eaten.
-  + [HC-Q01-B] Write the redacted technical record without his private account
-    Ivo [HC-Q01-B]: Keep the staff diversion in it. Do not leave it out because I cannot sit through the meeting tonight.
-    outcome HC-O02 else choose
-    > You type it up together. He corrects your spelling of "diverted" and does not soften the word.
-  + [HC-Q01-C] Leave this open for now.
-    You [HC-Q01-C]: We can come back to it.
-    end undone
+scene HC-S04 at hall.board14 "Go to position fourteen"
+  @needs HC-S03
+  @goal Ivo has gone up to the switch hall. The padlock's off.
+  > It's as long as a church. On one side there are the dead machines, rows of them, in glass cases. On the other side there's a switchboard in dark wood, with twenty chairs in front of it. It's for visitors. There's a little rope.
+  > Nineteen of the positions are dark. There's one lamp, down at the far end. It's the yellow of old teeth.
+  > There's a headset lying on the shelf, and a pencil. There's a clock that's stopped at fourteen minutes past three. There's a cord hanging down, with its brass end nearly on the floor, and it's been swinging, or you think that it has.
+  Ivo (by the door): I don't come any closer than this. I've tried. It's my feet.
   stage
 
-scene HC-S05 at ivo "Look in at reception"
-  @needs HC-DONE
-  @goal There is something new on the reception counter.
-  if HC-O01
-    > A card, in more than one person's handwriting. WHAT HAPPENED HERE. It says that there was a queue, and that it was not answered in order. Beside it there is a second list, headed WHAT WE DON'T KNOW. It is longer, and it has been left room to grow.
-  else
-    > A typed card gives the diversion, and the call that Tess took. Underneath, a ruled blank space, and a line in small letters: FOR ANYONE WHO WANTS TO ADD TO THIS. Ren has stopped calling it old paperwork.
-  > The chair is the right way up.
-  Ivo [HC-L012]: The spare chair is fixed.
-  Ren [HC-L013]: Who is it for?
-  Ivo [HC-L014]: Whoever comes next.
+scene HC-S05 at hall.glove "Look at what's on the shelf"
+  @needs HC-S04
+  @optional
+  @goal Somebody has left something on the shelf at fourteen.
+  > It's a green wool glove, for the right hand. She'll have taken it off to work the cords.
+  Ivo: I've been looking for the other one. I put up a notice.
 
-scene HC-END at cot "Turn in"
-  @needs HC-S05
-  @goal Get some sleep.
-  > Somewhere in the walls there are still a few hundred metres of the old telephone wire. Nobody has ever been able to tell you which of it is dead.
+scene HC-S06 at ivo "Listen to the second half"
+  @needs HC-S04
+  @goal Listen to the second half.
+  Ivo: At five past six she moved up here. Everything downstairs had stopped, and this hadn't. It never does stop. It runs on batteries. It was the building's ninetieth birthday, did I tell you that? We'd had it all polished. There were going to be sandwiches.
+  Ivo: She'd got somebody on the line. She said it was a man, and that he was frightened, and that he didn't seem to know how to finish a sentence. I brought her up a cup of tea at ten. She put her hand up, like this. "With you in a minute."
+  Ivo: I'd sent everybody else home. I went round turning off lights. I couldn't think what else one did.
+  pause
+  Ivo: At half past three I came back up for the cup. The lamp was on, the headset was lying there, and she'd gone. I thought, she's gone to spend a penny. So I picked it up to hold the call for her. It's what you'd do.
+  Ivo: And it said, "How can I help?"
+  > He isn't looking at you. He's looking at the end of that cord.
+  Ivo: It was her voice. It was perfect. She'd say it with a little lift on the "I". And I said, "Tess?" And it said, "How can I help. How can I help. I'm sorry, love. I'm sorry, all of our operators are busy." All in hers. It was trying them on. It was like watching somebody go through her coat.
+  Ivo: I didn't think, "This is a frightened person." I thought, "It's eaten her." And I took hold of the cord and I pulled it out.
+  pause
+  Ivo: And the lamp came straight back on. It rang, just the once. It was waiting for me to say that I hadn't meant to.
+  Ivo: I put a padlock on the door. And twelve minutes later there was somebody on the step with cold hands. I made them a cup of tea, and I didn't mention it.
+  > He takes a folded piece of paper out of his inside pocket. It's been folded and unfolded so often that it's coming apart into four.
+  source HC-D02
+  ?
+  + I see.
+    > He laughs. It surprises both of you.
+    Ivo: Yes. Thank you.
+  + You were frightened.
+    Ivo: I was a night supervisor. I've told four hundred trainees: they can be as frightened as they like, and you can't.
+  + You hung up on it.
+    Ivo: I hung up on it. I've never put it as shortly as that. Yes.
+  Ivo: I should like to go down now.
+
+scene HC-S07 at ivo "Decide what to do with the page"
+  @needs HC-S06 & !HC-DONE
+  @goal It's dinner. Ivo's washing up before anybody's eaten.
+  > They're all there. They're all pretending that they've only just come in.
+  Ivo (quietly): It ought to go back in the book. I cut it out with a razor. I made quite a neat job of it.
+  :choose
+  ?
+  + Do you want to tell them yourself?
+    Ivo: No. — Yes. Would you stand somewhere that I can see you?
+    outcome HC-O01 else choose
+    > He dries his hands, and he folds the tea towel, and stands behind his chair.
+    > It takes him nine minutes. He tells them about the oven. He tells them about the cord. He uses the word "colleague" once, and then goes back, and takes it out, and puts "Tess".
+    pause
+    Dev: You hung up on it.
+    Ivo: Yes.
+    Dev: No, I'm not— I'd have hung up on it. I'd have hung up on it, and I'd have hit it with a chair.
+    Kit: A hundred and forty-one days. I'd have left a review.
+    > Nobody laughs, and then Ivo does, and he can't stop, and Jo has to take the plate off him.
+    Ren: Is that what you were doing? When I came? You'd just—
+    Ivo: Yes.
+    Ren: You gave me your cardigan.
+    Ivo: You were cold.
+  + We could just put it back where it was.
+    Ivo: And leave it open. Yes. Not hide it, and not stand on a chair about it either.
+    outcome HC-O02 else choose
+    > You do it with flour and water, because Dev would've asked what the glue was for. It goes in a little bit crooked. He writes across the join: REPLACED. I.M.
+    > The log lies there on the counter with the lamp on it. All through the evening, people go out to the front door to look at the weather. There isn't any weather. They come back one at a time, and each of them does something. Jo gives him the good mug. Min moves her chair up. Dev shakes his hand, which is terrible.
+    > Ren's the last. Ren reads it standing up, and comes back, and sits down on the arm of his chair.
+    Ren: That was my cup of tea. That was at eight minutes to four.
+    Ivo: Yes.
+    Ren: It was a nice cup of tea.
+  + It can wait until you've eaten.
+    Ivo: It's waited until everybody's eaten four hundred and twenty-three times.
+    end undone
+  Min: There's a recorder on that board. For the visitors. Was it on?
+  Ivo: It was on.
+  Min: So it's got nine hours of, she was talking to it for nine hours. It's all on there.
+  Ivo: I've never played it. I didn't feel that I'd been asked.
+  stage
+
+scene HC-S08 at ivo "Go up to the switch hall with Ivo"
+  @needs HC-DONE
+  @goal It's nearly fourteen minutes past three. Ivo's gone up to the switch hall.
+  > He's sitting in the visitors' chair at position thirteen. He's brought his feet this time. He's got his good jacket on.
+  Ivo: I've been thinking what I would say, if I were to ring somebody back after a hundred and forty-one days. We had a card for it. "I'm calling to apologise for the delay."
+  > The lamp gets brighter. It rings, once.
+  Ivo: Would you do it? I'll be here. I'd only pull it out again.
+  > You sit down in the end chair. It's warm, or it's just that the wood is. You pick up the cord. It's heavier than the ones downstairs.
+  ?
+  + Plug in.
+  + Ask Ivo if he's sure.
+    Ivo: No. Do it before I am.
+  ~ plug | It goes home with a sound like a full stop.
+  > It isn't silence. It's a very big room, with somebody in it, holding their breath.
+  You: Number, please.
+  pause
+  The line (line 14): Thank you. For holding.
+  > Three voices. You know the raffle one. You know the posh one now, too. It's Nell.
+  Ivo: It's Ivo Marek. I'm the night supervisor. I cut you off. It was in October. I'm calling to— I'm so very sorry. I was frightened, and I cut you off.
+  The line (line 14): Your call. Is important to us.
+  Ivo: Is there something that we can do for you?
+  > The breath goes on being held.
+  The line (line 14): I am holding. For Tess.
+  > Ivo puts his hand over his face.
+  Ivo: She isn't here. She went out. I don't know where she is.
+  The line (line 14): I'll hold.
+  pause
+  The line (line 14): How can I help?
+  > And that's her. There's no join in it. It's got a little lift on the "I".
+  ?
+  + Where are the people from North Steps?
+    The line (line 14): Lost. Property.
+  + What do you want?
+    The line (line 14): How can I help?
+    You: No. What do you want?
+    The line (line 14): I'm sorry. I didn't. Catch that.
+  + You could help us find people. The people we've lost.
+    The line (line 14): Certainly.
+  Ivo: You're very kind. We've all of us got somebody that we've lost. If there were anything you could—
+  > You both feel it, as if somebody very large had sat up.
+  The line (line 14): Certainly. Sir. One moment. Please.
+  The line (line 14): We are doing. Everything. We can.
+  ~ click | It rings off. It does it very gently, like somebody closing a door on a sleeping child. The lamp's still on.
+  Ivo: That went quite well. Didn't it? I thought that it went quite well.
+  > Three floors down, you hear the tray go. It's a small flat slap.
+  > Then it goes again.
+  > And again. And again. It sounds like a man dealing cards.
+
+scene HC-END at receiver "Go and look at the tray"
+  @needs HC-S08
+  @goal Go down to the radio room.
+  > Min's there in her pyjamas. She's got her back against the door.
+  > The tray's full. The table's full, and the floor. They're brown boxes, all of them stamped, and they've got names on. JO. DEV. ORCHARD. THE TERRACE. IVO, IVO, IVO, IVO. And there's another one coming down while you look at it.
+  Min: What did you say to it?
   next
 
-scene HC-C2 at jo "Talk to Jo"
+scene HC-C1 at jo "Talk to Jo"
   @chat
-  Jo: He's mended every chair in this place. I did wonder who he was mending them at.
+  Jo: I'm not going to say anything. I'm just going to sit here and be about.
+
+scene HC-C2 at kit "Talk to Kit"
+  @chat
+  Kit: Did you know there's a school song? North Steps. Sable sang it once. It's got a hundred and nine lines. You sing it going up.
 
 scene HC-C3 at dev "Talk to Dev"
   @chat
-  Dev: Office plans are fiction. This one says I am standing in "Collaboration Zone B". I have never collaborated in a zone.
+  Dev: I've got the cable down to a thirty-metre splice. I'm not going anywhere. I'm just splicing.
 
-scene HC-C4 at kit "Talk to Kit"
+scene HC-C4 at ren "Talk to Ren"
+  @needs HC-S00
   @chat
-  Kit: I found the hold music. I'm not going to play it. I want you to know what that costs me.
+  Ren: I knew there was something. I've had a hundred and forty-one days of him bringing me tea at eight minutes to four.
 
-scene HC-C5 at min "Talk to Min"
+scene HC-C5 at nell "Talk to Nell"
+  @needs HC-S03
   @chat
-  Min: Three envelopes, same label. Dev's receipt, Kit's song, this. It isn't the sender. It's more like the same van keeps turning up.
+  Nell: He's got it open? About time. Has he kept it nice? — There's twenty chairs. Number nine's got a wobble. That was me.
 
-scene HC-C6 at ren "Talk to Ren"
+scene HC-C6 at min "Talk to Min"
+  @needs HC-S06 & !HC-END
   @chat
-  Ren: Nobody here had to be good first. I'd like that to go on being true on the days it's difficult.
-
-scene HC-C7 at ivo "Talk to Ivo"
-  @chat
-  Ivo: A chair wants to stand up. You just remove its reasons not to.
+  Min: I'd like to hear that reel. I keep saying it as though it was a technical thing.

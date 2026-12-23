@@ -21,7 +21,7 @@ namespace CommonHouse.Story
         private static readonly Regex Header = new Regex(@"^(\S+) (\S+) (.+)$");
         private static readonly Regex SceneHeader = new Regex("^scene (\\S+) at (\\S+) \"(.+)\"$");
         private static readonly Regex CastLine = new Regex(@"^cast (\S+) (\S+)(?: if (.+))?$");
-        private static readonly Regex SpokenLine = new Regex(@"^([A-Za-z][A-Za-z' ]*?)(?: \(([^)]+)\))?(?: \[([A-Z0-9-]+)\])?: (.+)$");
+        private static readonly Regex SpokenLine = new Regex(@"^([A-Za-z][A-Za-z0-9' -]*?)(?: \(([^)]+)\))?(?: \[([A-Z0-9-]+)\])?: (.+)$");
         private static readonly Regex OptionLine = new Regex(@"^([*+]) (?:\[([A-Z0-9-]+)\] )?(.+?)(?: \{([^}]+)\})?$");
         private static readonly Regex Fact = new Regex(@"^[A-Z0-9-]+$");
         private static readonly Regex ToneLine = new Regex(@"^tone ([A-Z0-9-]+) at (\S+) until ([A-Z0-9-]+)$");

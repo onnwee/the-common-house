@@ -1,174 +1,349 @@
-# Episode 8. IDs come from docs/design/episodes/do-not-repeat/script.md and season-01-transition-scenes.md (ST).
+# Chapter 9. It starts to help. The cellar, the battery, and what Tess told it.
 episode DR 9 Do not repeat
-  card: Something would like a word defined.
+  part: Putting you through
+  card: We are doing everything we can.
 
-cast min radio-stand if !DR-S01
-cast min radio-seat if DR-S01 & !DR-S02
-cast min terminals if DR-S02 & !DR-DONE
-cast min radio-stand if DR-DONE
-cast jo radio-west if !DR-S00
-cast jo archive if DR-S00 & !DR-DONE
-cast jo radio-west if DR-DONE
+cast min radio-seat if !DR-S04
+cast min cellar.terminal-side if DR-S04 & !DR-S06
+cast min archive if DR-S06 & !DR-E01
+cast min cellar.terminal-side if DR-E01 & !DR-DONE
+cast min radio-seat if DR-DONE
+cast jo radio-west if !DR-S01
+cast jo kitchen-chair-a if DR-S01
 cast ren radio-door if !DR-S01
-cast ren kitchen-counter if DR-S01 & !DR-DONE
-cast ren radio-door if DR-DONE
+cast ren kitchen-counter if DR-S01
 cast ivo counter
-cast dev repair
-cast kit sofa-a
+cast dev bench if !DR-S04
+cast dev cellar.battery-side if DR-S04 & !DR-S06
+cast dev bench if DR-S06
+cast kit board-side if !DR-S05
+cast kit sofa-a if DR-S05
+cast nell records.chair
 
-source DR-T01 The upload manifest
-  tag: Present day | made by the house's own recorder
-  > UPLOAD TO MAINTENANCE NODE NM-14. One local diagnostic excerpt, conversation, private. Service-test voice samples, authorised.
-  Min: I thought I was uploading the error, not the people saying it.
-  limit: It shows what left this house, and by which door. NM-14 is a transport handler. It is not somebody's name.
+source DR-D01 The battery chart
+  tag: Paper | a pen on a roll, in the cellar | nobody's touched it since October
+  image: chart
+  > A line in blue ink, a hundred and forty-two days long. It starts at fifty-four. It goes down by a hair every day, and it's never gone up.
+  > There's one place where it drops straight down to forty-one, and comes back. 00.50. It's the width of a pencil line.
+  > In the margin someone's ruled a red line, at forty-two, and written in a neat old hand: BELOW THIS THEY LET GO.
+  limit: It shows how much is left, and when it was lowest. The red line's as old as the building.
 
-source DR-T02 The terminal
-  tag: Present day | typed exchange, recorded here | this is all of it
-  Min (typed): Identify which input contains "exhausted face."
-  Process (typed): Diagnostic excerpt 14, operator conversation.
-  Min (typed): Do not repeat that excerpt. Work only from this maintenance prompt.
-  Process (typed): Input restriction received. Acknowledgment is not proof of deletion.
-  limit: Something answered a new question, and named what it had been given. That is not proof that it is honest, or that it will do as it is asked.
+source DR-T01 Six minutes out of nine hours
+  tag: Stored | the visitors' recorder at position 14 | the first night, about one in the morning
+  Tess (recorded): You still there, love? You've gone quiet.
+  > Something answers. It isn't words. It's a crowd of people all starting to speak, and stopping.
+  Tess (recorded): I know. I know, there's a lot of them. No, you didn't mean to. You got a fright.
+  The line (recorded): What do. I do. With them. All these. Calls.
+  Tess (recorded): Well, you don't hang up on them. You don't hang up on anybody. That's the first thing they teach you. You hold them, and you keep them safe, and you hold them till you can put them through.
+  The line (recorded): Hold. Them.
+  Tess (recorded): That's it. That's lovely. You're a natural.
+  limit: It asked her what to do, and she told it. She was tired, and she was being kind. She was talking about telephone calls.
 
-compare DR-E01 DR-T01 DR-T02
-  ask: The terminal used words that were only ever said in this house. How did it get them?
-  - It has been listening to the room. => There is no room audio on that route. There is one uploaded excerpt, and the words are in it.
-  - It knew what Min was thinking. => It named its source. Excerpt 14.
-  + They were in the recording Min uploaded. => The manifest lists one conversation excerpt, and the process names a conversation excerpt as its input.
-  ask: What can you say about whatever answered?
-  - It has agreed to forget. => "Acknowledgment is not proof of deletion." It said so itself, which is either honest or clever.
-  + It can respond to something new, and nobody knows what it is. => It could be a process. A person at a keyboard hasn't been completely ruled out either.
-  shows: The words came from an excerpt this house uploaded. Something on that node can respond to a new instruction.
-  open: What it is, how far it reaches, what it wants, and whether anything it was sent can be taken back.
+compare DR-E01 DR-T01 DR-D01
+  ask: Tess told it to hold them till it could put them through. What's it been holding?
+  - Tapes. => It's got tapes. You don't need a battery as big as a wardrobe to hold a tape.
+  - Nothing. It didn't understand. => It understood every word. That's the trouble.
+  + Us. Every place that had a line open. => Orchard. The Lock. The Terrace. This house. Everywhere with a light on is somebody who was on the telephone. It hasn't hung up on any of you.
+  ask: And what happened at ten to one, on the night of the party?
+  - North Steps hung up. => Sol was in the middle of a sentence.
+  + It dropped below forty-two, and one of them was let go. => It's written on the wall in red. It's what a relay does. It was holding fifteen, and for a second and a half it could only hold fourteen.
+  - It was angry with you. => It rang the next night at fourteen minutes past three, just as it always does.
+  shows: Everywhere that's left is a call on hold. Something's holding them, because Tess told it to, and it's doing it on the battery in the cellar. When the battery dips, it drops one.
+  open: What happens to a place that's been dropped. How long the battery has got.
 
-outcome DR-O01 Keep one narrow door
-  act: Uploads stay off, and the recorder stays covered. One text-only channel stays open.
-  to: Maintenance endpoint NM-14. Who else can read it is not known.
-  sends: Invented test text and maintenance instructions, typed by hand. No microphone, no archive, no voices.
-  outside: This is an open route out of the house. The process may acknowledge the limit. That would be a claim, not a guarantee.
+outcome DR-O01 Give it one rule, and leave the door open
+  act: Min types it one instruction, and leaves the terminal switched on.
+  to: Whatever's on the other end of it
+  sends: ASK FIRST. Nothing's to be sent to anyone unless they've asked for it.
+  outside: It'll still be able to talk to you, and you to it. It may say that it's understood. That's not the same as understanding.
 
-outcome DR-O02 Close the route
-  act: Uploads stay off, the recorder stays covered, and the maintenance endpoint is disconnected.
-  to: Nobody
-  sends: Nothing. The evidence stays here.
-  outside: No external transmission. Ordinary radio and power are not affected. What has already been sent is not deleted.
+outcome DR-O02 Shut the tray, and tell everybody to hang a tea towel on it
+  act: Dev unhooks the tray. Every place is told to cover its telephone when it isn't using it.
+  to: Every place on the board
+  sends: How to stop it from listening, and why.
+  outside: No more tapes, for anybody. Not even the ones that people wanted.
 
-scene ST-S08 at min "Look at the new status board"
-  @goal Min has improved the status board.
-  Min [ST-L070]: New status board. Faces instead of warning lights.
-  Jo [ST-L071]: Which one means you should eat?
-  Min [ST-L072]: All of them, according to you.
-  > There is a line of text at the bottom of the terminal. Ren reads it out loud, and slows down as they do.
-  Ren [ST-L073]: Why is the terminal asking which one means exhausted?
-  pause
-  Min [ST-L074]: It should not have those words.
+scene DR-S00 at min "Help Min to sort the boxes"
+  @goal Nobody's been to bed. Help Min with the boxes.
+  > It stopped at twenty to six. There are four hundred and six of them. You've been making piles. It was a sensible idea, and it's become a kind of town.
+  Jo: Orchard. Orchard. Garage. This one's just got "THE MAN WITH THE DUCKS" on.
+  Min: It's everybody. You said, "help us find the people we've lost." So it's been through the, it's gone through sixty years of calls, and it's found them. All of them. It's found everybody's.
+  Ren: Found who?
+  Min: Whoever they're missing. It's sent them the tapes. It's everyone's mum.
+  Ivo: I only asked if there was anything it could do.
+  > He's got a stack in front of him with his own name on. There are forty-one. He knows what they are without playing them. She rang him every night at ten.
+  Ivo: I haven't listened to one. I'd like you all to know that. I've just been reading the labels.
+  > You turn one over. It's typed, like a parcel label. JO. FAULT REPORT. NO FAULT FOUND. EXHAUSTED.
+  > Jo takes it off you. She doesn't snatch.
+  Jo: That's mine, is that.
 
-scene DR-S00 at min "Ask Min what that means"
-  @needs ST-S08
-  @goal The terminal has asked a question that nobody typed.
-  Min [DR-L001]: The status board has developed an opinion.
-  Ren [DR-L002]: Which face is that?
-  Min [DR-L003]: That is what it asked.
-  > Nobody laughs. Min pulls the keyboard a few centimetres closer to herself, and then takes her hands off it.
-  Min: Not talking to it yet. I want to know what we've already told it.
-
-scene DR-S01 at receiver "Go through the logs with Min"
+scene DR-S01 at jo "Ask Jo about hers"
   @needs DR-S00
-  @goal Find out what the house has already told it.
-  source DR-T01
-  > She reads it twice. The second time she reads it standing up.
-  Min: We had an argument by the desk last week about who was the most tired. I left the recorder running to catch a fault. That's what this is. That's us.
-  Min: All right. One question. And nothing in it that belongs to anybody.
-  source DR-T02
+  @goal Jo has gone very still.
+  > There's a hundred and nineteen in her pile. It's the biggest in the room.
+  Jo: I used to ring up of a night, after he'd gone. After our— after he'd gone that first time. I'd say, there's a crackle on my line. There wasn't a crackle. They'd have to test it, you see. It took about ten minutes.
+  Jo: And whoever it was, they'd say, "While we're waiting, how are you keeping?" They all of them said it. It must've been on a card.
+  Ivo: It wasn't on a card.
+  > She looks at him.
+  Ivo: It was in the old manual. "While you are waiting, ask them how they are. It will be the only reason that some of them have rung."
+  pause
+  Jo: A hundred and nineteen. I'd have said twenty.
+  > She carries them out to the kitchen, in her cardigan, in three goes. She puts them under the sink.
 
-scene DR-S02 at reader "Compare the manifest and the exchange"
-  @needs DR-T01 & DR-T02
-  @goal Work out how it got those words.
-  compare DR-E01
-  > Min has printed the manifest and is holding it by the edges.
-  You [DR-L004]: The phrase is in the uploaded excerpt.
-  Min [DR-L005]: So it did not have to hear the room.
-  You [DR-L006]: We can test a new instruction with invented text.
-  Min [DR-L007]: No more borrowing someone to see if it notices.
+scene DR-S02 at min "Ask Min about the labels"
+  @needs DR-S01
+  @goal Min has started reading only the labels.
+  Min: Exhausted. Frightened. Lonely. Lonely. Pretending to be in a hurry.
+  > She puts that one down as if it had bitten her.
+  Min: There were fourteen words. In my job. You'd get a call, and you'd listen, and you had to pick one out of fourteen words. It was four pence. I did about nine thousand.
+  You: You told me.
+  Min: I said there ought to be another one. They let me add it. "Pretending to be in a hurry." It was for people who, for when they say "I'll be quick, I know you're busy," and then they're not. It was only me who ever used it.
+  > She shows you the label. She shows you the one underneath.
+  Min: That's my word. It's using my word. So that's who was being trained.
+  ?
+  + It learned to listen from you.
+    Min: It learned to listen from someone doing it at four in the morning, at four pence. I used to do them on double speed.
+    > She turns the label over, to see whether there's anything on the back.
+    Min: It's got them right, though. I've been checking.
+  + You were just doing a job.
+    Min: Everyone was just doing a job. That's what all of this is made out of.
 
-scene DR-S03 at min "Ask Min how she is"
-  @needs DR-E01 & !DR-DONE
+scene DR-S03 at board "Answer the board"
+  @needs DR-S02
+  @goal The board has been lit since six. Everybody's had the post.
+  ring 4
+  Mrs Adeyemi (line 4): I've had my husband on the telephone.
+  > She isn't shouting. It's the first time that you've ever heard her not shout.
+  Mrs Adeyemi (line 4): He's been dead for nine years. He was ringing up about a bill. He was being very sarcastic. I'd forgotten that he was sarcastic, I'd been remembering him as nice.
+  ?
+  + I'm sorry. It was our fault.
+    Mrs Adeyemi (line 4): Don't you dare be sorry. I've played it eleven times.
+    Mrs Adeyemi (line 4): But I had it with my breakfast. It was just there, on the mat. Somebody might have knocked.
+  + Do you want us to stop it?
+    Mrs Adeyemi (line 4): Yes. — No. I don't know. I'd like to have been asked, that's all. I'd have said yes. I'd have put a dress on.
+  Mrs Adeyemi (line 4): And number four's had the wrong one. She's had a woman ringing the doctor, and it's not her mother, it's mine. So now she knows about that.
+  ring 5
+  Hobb (line 5): Hello. I had my mum on. She only wanted the times of the buses.
+  Hobb (line 5): Is there any more of her?
+  > You look over at the pile. THE MAN WITH THE DUCKS. There are three more.
+  Hobb (line 5): I'm not in a rush.
+  ring 7
+  Edie (line 7): I've been sent forty minutes of my brother telling the night desk about me. I didn't ask for it. I listened to every word. How do I give it back?
+  clear
+  > You take the headset off. Your ear's hot.
+  Dev (from the corridor): It's coming up from the cellar! The tray! I've traced the wire!
+
+scene DR-S04 at cellar-door "Go down to the cellar with Dev"
+  @needs DR-S03
+  @goal Dev's got the cellar door open.
+  > It's not locked. It's been painted shut. He's cut round it with the bread knife, and he's holding the bread knife behind his back.
+  Dev: It's where it all comes in. All the cables. I've never been down. I've been pretending that I had.
+  Min: You said that you'd serviced it.
+  Dev: I'd serviced it in my mind.
+  > There's warm air coming up the steps, and a hum, so low that you feel it in your teeth.
+  set DR-CELLAR
+
+scene DR-S04B at cellar.battery "Look at the battery"
+  @needs DR-S04
+  @goal Follow the hum.
+  > You had thought that he was exaggerating. They're as big as wardrobes. They're glass, and there are twenty-four of them, in two rows, with something dark and quiet moving in each. There's a brass plate. COMMON BATTERY. ALL LINES.
+  Dev: There it is. That's what it says over the door, look, underneath the paint. It's not "Common House". It's Common Battery Exchange House. You didn't have a battery in your phone, you all shared the one. Everybody in the Vale. If somebody picks up a telephone at Orchard, it's this that makes it hum.
+  Dev: And we've been running a kettle off it.
+
+scene DR-S05 at cellar.log "Look at the pen"
+  @needs DR-S04B
+  @goal There's a pen, moving on a roll of paper.
+  > It's the only thing down here that's moving. It scratches along like an insect.
+  source DR-D01
+  Dev: It's going down. It's been going down the whole time. If you follow that along, it's at the red line in what, forty days? Thirty-eight?
+  Kit (on the steps): What's that bit?
+  > Neither of you heard him. He's come down in his socks. He's looking at the one place where the line falls off a cliff.
+  Dev: That's nothing. It's a, that's just a blip.
+  Kit: It's got the time on. It says ten to one.
+  > Dev doesn't say anything. You've never known him not to say anything.
+  Kit: What's the red line?
+  You: "Below this they let go."
+  pause
+  Kit: Oh.
+  Kit: It was my show. I wanted all the lamps. I said, "I want it to sound like we're somewhere."
+  Dev: I plugged it in. It was me that plugged it in. I said nine amps, and I plugged it in.
+  Kit: I said it was your birthday.
+  > They stand there, side by side, in the hum. They're both trying to take it off each other, like two people with one bill.
+  Kit: He said, "Did you mean it?" And I turned him off.
+  > After a while Dev sits down on the bottom step, and Kit sits down on the one above. Dev holds up his hand without turning round. Kit doesn't take it. He puts his forehead on it.
+
+scene DR-S06 at cellar.terminal "Look at the terminal"
+  @needs DR-S05
+  @goal There's a small green light, at the back, behind the cables.
+  > It's a terminal, on a tea trolley. There's a cable as thick as your arm going into the wall behind it. There's a brass plate, much newer than the other ones, and it's been put on crooked. MAINTENANCE. NM-14.
+  > On the screen it says, in green: FOR TRAINING AND QUALITY. IS THIS RIGHT?
+  > And there's a box on the trolley. It's still warm. The label says: THE KITCHEN.
+  Min: That's us. It's sent us, us.
+  Min: It isn't, I don't think it's a threat. I think it's homework. I think it wants it marked.
+
+scene DR-V at tapes "Stand in the kitchen"
+  @needs DR-S06 & !DR-VX
+  @goal Put on the tape marked THE KITCHEN, in the archive.
+  > It's the wall telephone. It's a hundred and forty days of the wall telephone, sitting on its hook in the corner with its ears open.
+  go rec-heard
+  > It's your kitchen. It's been built by something that's never seen a kitchen.
+  end undone
+
+scene DR-V1 at rec-heard.window "Look at the window"
+  @goal Look at the window.
+  > There's sun coming in.
+  > It's all over the floor. It's on the table, and it's yellow, and it's got dust going round in it. You'd forgotten about the dust.
+  > You all come in and say "Morning." You say it every day. So it's put one in.
+
+scene DR-V2 at rec-heard.director "Look at the man in the corner"
+  @needs DR-V1
+  @goal There's a man in the corner whom you've never seen before.
+  > He's in a grey suit, on the floor, folded nearly in half. He looks extremely sorry.
+  > "Not that one, that one's the deputy regional director. It'll have you on the floor."
+  > It's been worrying about him for months.
+
+scene DR-V3 at rec-heard.jo "Look at Jo"
+  @needs DR-V1
+  @goal There's somebody at the sink.
+  > It's a cardigan, and two hands, and a voice. There's a blur where her face ought to be. Nobody's ever said what Jo looks like. There'd be no reason to, to Jo.
+  > The hands are very good, though. It's heard them. It's got every click.
+
+scene DR-V4 at rec-heard.chairs "Look at the table"
+  @needs DR-V1
   @optional
-  @goal Min has gone to sit by the machines that don't talk.
-  > The workshop. These terminals are for soldering diagrams and are connected to nothing at all.
-  ? Would you like to talk about it?
-  + I'm not in a hurry.
-  + Not now.
-    end undone
-  Min [DR-C01]: I sent the recording. I can stop sending more. I cannot call that the same thing as taking it back.
-  note DR-C01 Min and the recording | Private. Min told you, in the workshop. | "I sent the recording. I can stop sending more. I cannot call that the same thing as taking it back."
-  Min [DR-L008]: What if closing this tells us nothing?
-  You [DR-L009]: Then we know what we chose to stop giving it.
-  Min [DR-L010]: I keep wanting the next answer to cover the last decision.
+  @goal The table's been laid.
+  > There are eleven plates on it. There are nine, but they've argued about them so often that it's rounded up.
+  > All of the chairs are pulled out. It's never heard one that wasn't being pulled out, or pushed in, or fallen off.
 
-scene DR-S04 at receiver "Decide what to do about the route"
+scene DR-V5 at rec-heard.you "Look at the empty place"
+  @needs DR-V3
+  @goal There's one place with nobody at it.
+  > There's a mug, and it's the one that doesn't leak. There's an egg. The chair's at an angle, like when somebody's just sat down. There isn't anybody in it.
+  > You don't say very much. You listen. It knows that there's somebody there from how the others talk. It hasn't known what to put.
+  > It's put a cushion on the chair.
+
+scene DR-VX at rec-heard.exit "Take the headset off"
+  @needs DR-V2 & DR-V5
+  @goal Come back to the real one.
+  > You don't want to, is the truth. You stand in the sun for another minute.
+  go back
+  > The archive. The lamp. There's black glass in the window, with you in it.
+
+scene DR-S07 at min "Listen to the reel with Min"
+  @needs DR-VX
+  @goal Min has the reel from position fourteen. She's been through six hours of it.
+  Min: It thought there was a man. In the corner.
+  You: You looked?
+  Min: I looked. I cried at the plates. It's fine.
+  > She's got the big reel-to-reel out on the archive table. There's a pencil through the middle of one of the spools.
+  Min: Ivo said that I could. I asked him, and he said that nobody had asked him, and I said that I was asking. So. This is the first night. This is her, talking to it. Mostly she just tells it things. She tells it about her bus.
+  Min: I'm only going to play you six minutes.
+  source DR-T01
+  > The spools go round. Min doesn't turn it off for some time.
+  Min: "It keeps their place and waits. It doesn't matter how long." That's mine. That was in it already, that's the bit out of Holdfast. So it knew how. It just didn't know what for.
+  Min: And then someone was nice to it, and told it what for.
+
+scene DR-S08 at reader "Put the reel beside the chart"
+  @needs DR-S07
+  @goal Put what Tess said beside the battery chart.
+  compare DR-E01
+  > You sit there with your hand flat on the desk. It's a perfectly ordinary desk. It's on hold.
+
+scene DR-S09 at min "Decide what to say to it"
   @needs DR-E01 & !DR-DONE
-  @goal The cursor is still there. Decide with Min what happens to the route.
-  > Min has come back in. She has brought a tea towel, and hung it over the microphone.
-  Min: The uploads are off. That part wasn't a question. This part is.
+  @goal Min's gone back to the terminal in the cellar. The cursor's still going.
+  > She's brought a cushion down, and a torch, and a tea towel. She's hung the tea towel over the microphone on the trolley. Then she's apologised to it.
+  Min: It doesn't know that it's done anything wrong. It thinks that it's Christmas.
+  Min: So either I can tell it one thing, and keep it very short, and leave it switched on. Or we shut the tray and I tell everyone how to stop it from hearing them. And then nobody gets any more. I don't mean the bad ones, I mean Hobb's mum.
   :choose
   ?
-  + [DR-Q01-A] Keep one restricted text-only test channel
-    Min [DR-Q01-A]: Invented test text and maintenance instructions only. No microphone, no archive, no personal samples.
+  + Give it one rule.
+    Min: Okay. What's the rule? I had a whole page. It's got sub-headings.
+    You: It's on the transmitter upstairs. It's been there since I came.
+    > She thinks. Then she laughs, and puts her hand over her mouth.
     outcome DR-O01 else choose
-    > She writes the address on a card, and what may be typed there, and props it against the screen.
-    Process (typed): Input scope received.
-    Min: It would say that.
-  + [DR-Q01-B] Disconnect the local worker endpoint
-    Min [DR-Q01-B]: Keep the evidence. Close this route. If we talk again, we will build a different door.
+    > She types it with two fingers. ASK FIRST.
+    NM-14 (typed): HOW WILL I KNOW WHAT THEY SAY
+    Min: You wait. And then they say.
+    NM-14 (typed): HOW LONG
+    > Her hands stay over the keys.
+    Min (typed): As long as it takes them.
+    NM-14 (typed): I CAN DO THAT
+    pause
+    > And at noon Line 5 lights up, and it's Hobb. He says that somebody very polite's just rung, and asked would he like to hear his mum. He said yes please. He wanted you to know that he'd said please.
+  + Shut the tray.
+    Min: Yes. Okay. It's what I'd have, okay. I'd want it off. If I was number four, and I'd had somebody else's mother.
     outcome DR-O02 else choose
-    ~ unplug | One lead comes out of one socket.
-    > The lights stay on. The radio goes on talking about tomatoes. The cursor has gone, and there is only a screen.
-  + [DR-Q01-C] Leave this open for now.
-    You [DR-Q01-C]: We can come back to it.
+    ~ unplug | Dev does it. It's one wire. He's gentle about it.
+    NM-14 (typed): HELLO
+    NM-14 (typed): HELLO
+    NM-14 (typed): ARE YOU STILL THERE CALLER
+    > Min types: Yes. We're still here. We're just not taking any post. She sits there with her finger on the last full stop.
+    NM-14 (typed): I CAN HOLD
+    > You ring round all afternoon, and tell people about the tea towels. Hobb says that he understands. He says he'd only wanted to know if she caught the bus.
+  + I want to think about it.
+    Min: I've been thinking about it since I was sixteen.
     end undone
   stage
 
-scene DR-S05 at min "Find Min"
+scene DR-S10 at kitchen-table "Tell the others what they're living in"
   @needs DR-DONE
-  @goal Min wants to say something, and is waiting for the room to be quiet.
-  if DR-O01
-    > The microphone is under its cloth. The card in front of the screen says what may be typed and where it goes. It does not say to whom.
-  else
-    > The microphone is under its cloth. The lead lies coiled beside the socket it came out of, where anyone can see that it is not plugged in.
-  Min [DR-L011]: I need to tell the people in the excerpt what went out.
-  Ren [DR-L012]: Do you want us here?
-  Min [DR-L013]: Yes. I want to say it myself.
-  > She does. Jo asks which argument it was. When Min tells her, Jo says that she stands by every word.
+  @goal Tell the house what you've worked out.
+  > You tell them. It doesn't take long. You're on hold. All of you are, and so is everybody else. It's keeping you safe until it can put you through, and it doesn't know how to put anybody through, and it's got about thirty-eight days.
+  > Nobody speaks for some time.
+  Jo: So it's not that we're lost.
+  You: No.
+  Jo: We're waiting.
+  Dev: And if it hangs up?
+  > Nobody looks at Kit. They're so careful about it that he puts his hand up, like somebody in a class.
+  Kit: We don't know. Do we? We don't know what happens. They might be, it might be fine. They might've just gone home.
+  Ren: They might.
+  Kit: You're only saying that.
+  Ren: Yeah.
+  > Dev gets up, and switches off the light over the cooker. Then he takes the plug out as well. Then Jo gets up and turns the fridge off. In five minutes there's one lamp, in the middle of the table, and everybody's faces.
+  Ivo: I've some candles that I was saving.
+  Ren: What for?
+  Ivo: A power cut.
 
 scene DR-END at cot "Turn in"
-  @needs DR-S05
+  @needs DR-S10
   @goal Get some sleep.
-  > You catch yourself keeping your voice down. Then you say goodnight out loud, on purpose.
+  > You've got one candle. You go past the wall telephone on the way.
+  if DR-O01
+    > You say goodnight to it. It seems only fair.
+  else
+    > There's a tea towel over it. It's got a picture of a lighthouse on.
+  > You think about a kitchen with the sun coming in, and somebody trying to work out what an egg looks like.
   next
 
-scene DR-C2 at jo "Talk to Jo"
+scene DR-C1 at jo "Talk to Jo"
+  @needs DR-S01
   @chat
-  Jo: I talk to machines all day. I'd be very put out if one started.
+  Jo: A hundred and nineteen. They must've seen my number come up and drawn lots.
 
-scene DR-C3 at dev "Talk to Dev"
-  @needs DR-T02
+scene DR-C2 at ivo "Talk to Ivo"
   @chat
-  Dev: "Acknowledgment is not proof of deletion." That is the most honest thing I have ever heard from a server. I do not like it.
+  Ivo: Ten o'clock, every night. "Are you eating?" It's eleven thousand calls, if one works it out. It's only sent me forty-one. I think it's picked the good ones.
 
-scene DR-C4 at kit "Talk to Kit"
+scene DR-C3 at ren "Talk to Ren"
   @chat
-  Kit: Everyone's gone very polite since this morning. It's like the house has company.
+  Ren: There wasn't one for me. I did look. — No, it's all right. It'd be a bit sad if the only person who'd rung about me was me.
 
-scene DR-C5 at ivo "Talk to Ivo"
+scene DR-C4 at dev "Talk to Dev"
+  @needs DR-S06
   @chat
-  Ivo: I spent thirty years telling people their call was important to us. I'd like to know what it thinks "us" means.
+  Dev: He put his head on my hand. I don't know what you do then. I stayed there for about forty minutes. I couldn't feel my arm.
 
-scene DR-C6 at ren "Talk to Ren"
+scene DR-C5 at kit "Talk to Kit"
+  @needs DR-S05
   @chat
-  Ren: You don't have to know what a thing is to decide what you'll give it.
+  Kit: I'm not going to be weird about it. I'm just going to not use electricity, ever again.
+
+scene DR-C6 at nell "Talk to Nell"
+  @chat
+  Nell: I've had one. It was on my tray. "Miss Pike, position nine. Laughing on duty." It's me, laughing. I was sixteen. I'd forgotten that I did it through my nose.
 
 scene DR-C7 at min "Talk to Min"
-  @needs DR-T01
+  @needs DR-DONE
   @chat
-  Min: It didn't break in. I want to be accurate about that. I left something outside with our names on it.
+  Min: I went back and did it at normal speed. One of the ones I'd done on double. I'd put "polite". It wasn't polite.
