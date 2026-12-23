@@ -25,7 +25,7 @@ change, and it has not been playtested.
   three endings. A playthrough shows about 28,000 words of its main story. Before
   anything is sent to anyone, the game names who will receive it and asks you to
   confirm; you can always say not yet, and no ending is marked as the right one.
-- **The whole building**: seven levels, from the cable chamber in the cellar to a
+- **The whole building**: six levels, from the cable chamber in the cellar to a
   garden on the roof, which open as the story reaches them. Nearly everything in
   them came from somewhere, and somebody can tell you about it.
 - **The night desk**: a 1934 switchboard. A lamp lights, someone asks for a person

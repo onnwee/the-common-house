@@ -1,7 +1,7 @@
 # The playable game
 
 The game opens on a title screen and plays one story in fourteen chapters, from Arrival to Morning, in one
-building with seven levels. Case 01 is a separate case file on the same title screen. Decision
+building with six levels. Case 01 is a separate case file on the same title screen. Decision
 [D-45](../design/decisions-and-open-questions.md) records why there is a whole game now, and
 [the whole game](../design/whole-game.md) is its plan, with spoilers.
 [Verification](../verification/whole-game.md) records what was checked and what was not.

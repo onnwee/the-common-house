@@ -15,7 +15,7 @@ tags:
 [Project home](README.md) · Author-only spoilers. Decision [D-45](decisions-and-open-questions.md).
 
 This is the plan of record for the complete game: one story in fourteen chapters, a building with
-seven levels, and the things a player does in it. It replaces the season as a set of separate cases.
+six levels, and the things a player does in it. It replaces the season as a set of separate cases.
 The cases survive, rewritten, as chapters of one story. Where this page and an older design page
 disagree about the story, this page wins. The words themselves are in the
 [text files that the game reads](../development/season-content.md), and those win over this page.
@@ -136,7 +136,7 @@ and never gets to drainage.
 
 ## The building
 
-Seven levels, joined by a staircase the player climbs. Lines on the board have numbers; every place in
+Six levels and the front step, joined by a staircase the player climbs. Lines on the board have numbers; every place in
 the Vale is a line.
 
 | Level | What it was | What it is |
