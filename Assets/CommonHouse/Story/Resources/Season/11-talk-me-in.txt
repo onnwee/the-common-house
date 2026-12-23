@@ -1,0 +1,382 @@
+# Chapter 11. Dev on the wire.
+episode TM 11 Talk me in
+  part: Putting you through
+  card: What can you see?
+
+cast dev kitchen-side if !TM-S01
+cast dev doorstep if TM-S01 & !TM-S02
+cast dev bench if TM-S06 & !TM-DONE
+cast dev sofa-a if TM-DONE
+cast ren kitchen-counter if !TM-S00
+cast ren doorstep-b if TM-S00 & !TM-S06
+cast ren kitchen-counter if TM-S06
+cast min kitchen-door if !TM-S01
+cast min radio-west if TM-S01 & !TM-S06
+cast min bench-b if TM-S06 & !TM-DONE
+cast min lounge-chair if TM-DONE
+cast nell kitchen-chair-b if !TM-S01
+cast nell board-side if TM-S01 & !TM-S06
+cast nell kitchen-chair-b if TM-S06
+cast jo kitchen-chair-a if !TM-S01
+cast jo reception-side if TM-S01 & !TM-S06
+cast jo kitchen-counter-b if TM-S06
+cast ivo kitchen-chair-c if !TM-S01
+cast ivo counter if TM-S01 & !TM-S06
+cast ivo radio-west if TM-S06
+cast kit commons if TM-S01 & !TM-S06
+cast kit board-side if !TM-S01
+cast kit radio-stand if TM-S06
+cast sable radio-seat if TM-S06 & !TM-S08
+cast sable roof.bench if TM-S08 & !TM-DONE
+cast sable kitchen-side if TM-DONE
+
+outcome TM-O01 Tell everyone tonight
+  act: Sable goes on the open channel, and says what happened to North Steps.
+  to: Every place on the board, all at once
+  sends: That there was a morning, and a road. That there's nobody else on it. That they couldn't be heard, and couldn't hear.
+  outside: This leaves the house. Some people will want to go tonight, and some of them will never sleep again.
+
+outcome TM-O02 Tell them one at a time
+  act: Nothing goes out tonight. You'll tell each place yourself, when you ring to ask them what they want.
+  to: Nobody, yet
+  sends: Nothing tonight.
+  outside: They'll find out that you knew, and that you waited.
+
+scene TM-S00 at kitchen-table "Come in to breakfast"
+  @goal Dev's in the kitchen. He's got his coat on.
+  > He's standing on the mat. He's got the belt on over the coat, and the hooks clink when he breathes. He's holding his hat in both hands. He's looking straight at Ren.
+  Dev: I said I'd come and find you.
+  > Ren's got a tea towel. They fold it in half, and then in half again.
+  Ren: You did.
+  Dev: I've got four hundred metres of cable. It's bolted on to the building. I've got a telephone, and I'll clip on at every pole. I'll be on the wire the whole time, one way or the other. I go to seven, I put a new piece across to eight, and I come back.
+  Ren: And if it breaks?
+  Dev: Then I'll be the other side of a break.
+  > You can hear the candles.
+  Ren: I'm not going to say "mind how you go."
+  Dev: No.
+  Ren: I'm going to say what I want. I want somebody talking to you, every step. I want it to be somebody who knows the way. And if you say "I'm fine", I'm going to come out there, and I'm going to kill you.
+  > They're all looking at you.
+  Min: You're the only one who's been. On the tape. You've been right up to seven. You know what's on them.
+  ?
+  + I'll talk to him.
+  + I've only heard it.
+    Nell: That's all that any of us ever did, love.
+  Ren: Okay.
+  > It's the smallest word that you've ever heard anybody pick up and carry.
+  Ren: Okay. Eat something first.
+
+scene TM-S01 at dev "See Dev off"
+  @needs TM-S00
+  @goal Dev's going. Go and say something to him.
+  > You're all in the corridor. It's like waiting for a taxi.
+  Kit: If you see him. If there's a, if he's there. Tell him yes.
+  Dev: Yes what?
+  Kit: He'll know. No, he won't. Tell him, "Kit says yes, he did mean it."
+  > Dev writes it on his hand.
+  > Min's by the door. She's been there for some time.
+  Min: Dev. I'm—
+  Dev: What?
+  > You see it come right up to her teeth.
+  Min: Mind the stile. It's got a step missing.
+  Dev: Right. Ta.
+  > He hooks the cable on to his belt. He gives it a tug, and the whole building gives him a tug back. Then he puts his hat on, and goes down the path, and over the chalk, one ring after another. At the last one he doesn't slow down. He's there, and then there's only the cable, paying out over the step.
+  > Nell's already in the radio room. She's wiping down the headset with her handkerchief.
+
+scene TM-S02 at board "Take the line"
+  @needs TM-S01
+  @goal Get to the switchboard. He'll be at the first pole.
+  stage
+  > Nell's in Ivo's chair. Min's on the floor with her back to the wall. The drum's in the corridor, turning by itself.
+  lamp 9 blink
+  > It's the old line to North Steps. He's clipped his telephone on to it.
+  lamp 9 on
+  Dev (on the wire): Hello? It's me. I'm at pole one. I'm f—
+  Dev (on the wire): It's dark. I'm frightened. I've got wet socks. Is that better?
+  Nell: That's very nice, dear.
+  You: What can you see?
+  Dev (on the wire): A horseshoe. It's on upside down. I'm not touching it.
+  > He goes on. The drum turns. You sit and listen to a man breathing, four hundred metres of him.
+  Dev (on the wire): Two. It's all ivy. There's something in it.
+  Dev (on the wire): Three. It's got a chain on, it's like a dog. It's like my nan's dog.
+  Dev (on the wire): There's a bird box. It's got CURTAINS! Who does that? Who's got the time?
+  Dev (on the wire): Stile. I minded it.
+  Dev (on the wire): Six. Two cups. It's blue for the school, right?
+  You: Blue for the school.
+  pause
+  Dev (on the wire): Seven.
+  > He doesn't say anything else for a bit. The drum's stopped.
+  Dev (on the wire): I can see eight. It's no distance. I could spit on it. I'm going to put a hook across, and pull the new piece after me. I'm still on the cable. I'm still tied on to you. I'm going to step over now.
+  pause
+  Dev (on the wire): Um.
+  Nell: What can you see, love?
+  Dev (on the wire): I can see my feet.
+  > Min's got up off the floor.
+  Dev (on the wire): I can see my feet. I can see a hedge. Have you lot put a light on? It's all gone, it's sort of grey. There's a bird. There's a BIRD, there's a bird going, listen—
+  > He's holding the telephone up. You can hear his sleeve. And behind that, tiny and very bad-tempered, there's a blackbird.
+  > It's getting light.
+  Dev (on the wire): It's morning. It's just, it's morning. It's just here. There's somebody coming. There's somebody coming up the road with a bag. Hello! HELLO!
+  Sable (a long way off): Who the hell are you?
+  ~ power | All the candles lean over. There isn't any wind.
+  > The lamps on the switchboard go down to brown, and come back. And in the corridor the drum gives a jerk, and spins, much too fast, and stops.
+  > The cable's lying on the floor. There's nothing pulling on it.
+
+scene TM-S03 at board "Stay on the line"
+  @needs TM-S02
+  @goal The cable's gone slack. Stay on the line.
+  Dev (on the wire): Hello? It's gone. It's gone dark again. I've got the— my cable's just come away in my hand. It's the splice. I've got the end of it. It was a good splice!
+  Dev (on the wire): I'm on the wrong side. No. I'm on the right side. I'm on your side. I'm at a pole, and it's burnt. She came over after me. She's here. She just stepped over, like off a bus.
+  Sable (on the wire): Good evening. I can't see a thing. Is there a plan?
+  Dev (on the wire): I dropped the torch. I've not got a light. I haven't got a cable. I can't, if I can't see I can't—
+  > His breath's coming short. You can hear him turning round and round on the spot. That's how you do it. That's how everybody's done it.
+  You: Stand still.
+  > He stands still.
+  Nell (beside you): That's right. Now give him something to do.
+  You: You're still on the line. You're clipped on. So the wire's still whole, from there to here. You can't reach it, but it's right over your head. Listen for it. It hums.
+  pause
+  Dev (on the wire): Yeah. Yeah, I've got it. It's sort of a G.
+  You: Walk under it. If it goes quiet, you stop, and you go back. I'll tell you what's next.
+
+scene TM-S04 at board "Talk them in"
+  @needs TM-S03
+  @goal You've been there. Talk them in.
+  > You shut your eyes. You're at the seventh pole, with your back to the gap. You walk.
+  Sable (on the wire): We've got to a pole with arms on. There's three wires come together over my head. He says follow the blue, it's always the blue.
+  :six
+  ? There's a white cup, and a blue cup, and one wire that's got neither.
+  + Follow the blue one.
+    > Boots. Six, seven, eight of them.
+    Dev (on the wire): It's got quieter. There's a burnt smell.
+    Sable (on the wire): It's the school. Blue goes to the school. We've just come from the school, you berk. Back.
+    -> six
+  + Follow the white one.
+    > Boots.
+    Sable (on the wire): There's somebody talking, a long way off. It's a man, and he's reading out a timetable. I don't think that that's you.
+    You: It's the signal boxes. Go back to the pole.
+    -> six
+  + The one with no cup. That's the one that comes home.
+    > Boots, for a long time. The hum stays where it is.
+  Sable (on the wire): It's a bird box next. I remember the bird box.
+  Dev (on the wire): It's not. It's the stile next. It was stile and then the bird box. No. Was it?
+  :five
+  ? They both stop walking.
+  + It's the bird box.
+    > You hear them feeling about for it. You hear somebody walk into something wooden, at shin height.
+    Dev (on the wire): That's a stile! That's a STILE!
+    You: Sorry. Sorry. It's the stile, and then the bird box.
+    -> stile
+  + It's the stile. It's got a step missing.
+  -> stile
+  :stile
+  Sable (on the wire): Right. We're over it. I've got the wire on one side of me now, and I'm all turned round. Which side do I want it?
+  :side
+  ? You think of her on the tape, holding up her lamp. "If it's on your left shoulder then you're going away."
+  + Your left.
+    > Four steps, five.
+    Dev (on the wire): It's a stile. We're at the stile again. We're going the wrong way over the stile.
+    -> side
+  + Your right.
+    > It's a while before anybody speaks.
+  Dev (on the wire): Bird box. It's the bird box! I've got hold of the curtain! I'm, it's ever so soft. It's gingham.
+  > Then he doesn't say any more. You wait. Nell's got her hand up: not yet.
+  Sable (on the wire): He's sat down.
+  set TM-S04A
+
+scene TM-S05 at board "Get Dev on his feet"
+  @needs TM-S04A
+  @goal Dev's sat down, at the bird box, and he won't get up.
+  Dev (on the wire): I just need a minute. You go. You take her. I'm just, my legs have stopped. It's all right. I'm fine.
+  > In the doorway behind you somebody breathes in. He said that he was fine.
+  Dev (on the wire): I'll drop off, in a minute. You'll only lose the line. It doesn't matter. I'd only, I was only going to say sorry to them. I didn't even get to the gate.
+  > There's a hand on your shoulder. Min's holding out the other one for the headset.
+  ?
+  + Give it to her.
+  + Ask her if she's sure.
+    Min: No.
+    > You give it to her.
+  Min: Dev. It's Min. You won't drop off.
+  Dev (on the wire): I might.
+  Min: You can't. It doesn't hang up. If you drop off then it keeps your place, and waits. It doesn't matter how long. It's a really good routine. I got sick of losing people in the middle of a sentence.
+  > You can hear the wire. It's sort of a G.
+  Dev (on the wire): What did you say?
+  Min: You heard.
+  Dev (on the wire): That's—
+  Min: All small letters. You read it out, and I was holding the button down. I've been sat ten feet away from you for five months, you absolute prat. I knew that it was your birthday. I'm not doing this over the telephone. Get up.
+  pause
+  Sable (on the wire): I don't know what you've said, but he's up.
+  > Min gives you back the headset. Her hands are shaking so much that it rattles. She sits down on the floor again, and puts her head between her knees.
+  Min: Keep going. Don't stop. Three's got a gatepost.
+  Dev (on the wire): I'm at a gate! It's a gate! It's got a post, and a chain, it's the gate, we're home!
+  :gate
+  ? A gatepost, and a chain.
+  + You're home. Come on through.
+    Sable (on the wire): There's no lights on.
+    > Sable's quicker than you are.
+    Sable (on the wire): It isn't your gate. Is it? He's about to go through a gate.
+    You: Stop! It's pole three. There are two more.
+    -> two
+  + It isn't ours. That's pole three. Don't go through it.
+    > You hear him take his hand off the latch, one finger at a time.
+    -> two
+  :two
+  Dev (on the wire): It's leaves. It's all just leaves. I can't hear it.
+  Dev (on the wire): I can't hear it. It's gone in the ivy. It doesn't hum. There's nothing here. There's nothing in any direction.
+  > You haven't got anything to give him. "Two's all ivy." She never said what came after it. You look round, for Ren.
+  > There isn't anybody in the doorway.
+  Nell: Go on, love. Go and help them. I've got him. — Hello, Dev, dear. It's Eleanor. Who is calling, please?
+  set TM-S05A
+
+scene TM-S06 at door "Go out to the others"
+  @needs TM-S05A
+  @goal They're all outside. Go on.
+  > The front door's wide open. Every lamp in the house is dark, and every one of them's out here.
+  > Jo's got one hand round the door frame. She's got the other hand round Ivo's wrist. Ivo's got a candle, and he's got hold of the back of Kit's jumper. Kit's right out on the last ring of chalk, with the telephone cord wound round his arm. He's leaning out as far as he'll go.
+  > And past Kit there's Ren. You can only see their hand. It's holding Kit's, and it's got a green glove on.
+  Jo: Get hold of him. He's slipping.
+  > So you take hold. You've got Ivo's coat in one hand, and Kit's belt in the other one. You all move out by one more person. It's as far as you go. It's exactly as many as there are of you.
+  > It's completely dark. You can't see your own feet. You can feel five people's worth of holding on, all the way back to a brass door handle.
+  Ren (in the dark): DEV!
+  > Nothing.
+  Ren (in the dark): Dev! Stay where you are! I'm coming to you!
+  > You feel it come down the line: one step. Everybody gives. Two steps. Kit's arm is out straight. Three. Somebody's shoulder makes a noise. Jo says a word.
+  > And four.
+  pause
+  > And then there's a weight on the end of it. You all go over backwards, on to the path, and on to one another. There's an elbow, and a bag, and a smell of wet wool. And there's somebody laughing, and it might be crying. It's Dev, and he's saying, "It was gingham."
+  > Ren's flat on their back on the chalk. They've got one hand round Dev's belt. The other one's round a small woman with a very large bag.
+  Sable: Evening. I believe that it's my move.
+  set TM-S06
+
+scene TM-S07 at sable "Hear what Sable has to say"
+  @needs TM-S06
+  @goal Sable's in the radio room, with a towel round her head.
+  > She won't sit down. Then Jo looks at her, and she sits down.
+  Sable: I'll tell it the once. I'm better at other people's messages.
+  Sable: The lights went. It was the middle of the night, I was holding out the telephone to a man in his pyjamas. We lit some candles. We thought, well, that's it. That's us. We put all the kids in one room, and we sang the school song.
+  Sable: And then one of the kids said, "What's that?" And it was the window. It had gone grey.
+  > Nobody moves.
+  Sable: There was a morning. It was just an ordinary one. It was a bit drizzly. We went down all of the hundred and nine steps, and there's a road at the bottom. I walked along it, and I turned round, and the school was still there. I did that about forty times. I'd have done it all day.
+  Kit: So they're all right.
+  Sable: They're all right. They've got a hill, and a road. They've got sheep.
+  pause
+  Sable: And there's nobody on it. I walked for three days. There's no cars. There's no smoke. You turn the wireless on, and it's only hiss. We'd had you lot in the corner of the room every night for five months, going on about tomatoes. And now there's nobody at the other end of anything.
+  Sable: I don't mean that they're dead. I mean I don't know. I mean that it's morning, and it's lovely, and it's so quiet that you could scream.
+  Ren: Why did you come back?
+  Sable: Somebody had to tell you. I walked the wire from our end, till I ran out of it. I'd been standing at that pole for two days, shouting. And then that came out of a hole in the air, and said hello.
+  ?
+  + Can you get back?
+    > She shrugs. The towel falls off.
+    Sable: I shouldn't think so. I didn't the last time. I'd got a message.
+  + You gave up a morning.
+    Sable: I've seen it now. It's not as if there's only the one.
+  Sable: Which of you is Kit?
+
+scene TM-S08 at kit "Stand near Kit"
+  @needs TM-S07
+  @goal Sable's got something for Kit.
+  > He's by the transmitter. He's got both of his hands in his armpits.
+  Sable: I'm to say this in the right order. He made me practise it.
+  Sable: He says that he's all right. He says, "And I did mean it." He says that the little ones can do "Side B" on the recorder, and it's horrible. And he says that you still touch the microphone.
+  Kit: Is that it?
+  Sable: That's the message. Then I'd got as far as the bottom of the steps, and he came running down after me, all hundred and nine, in his slippers. He said, "Tell him I waited up."
+  > Kit nods. He nods quite a lot of times.
+  Kit: Dev was going to tell him yes.
+  Sable: Dev did. Dev shouted it at the first person he saw. It was me. So I've said, "Yes," and I didn't know what I was saying it to. I'll put it in the post.
+  > And Kit laughs, and it isn't any of his voices.
+  Ivo (from the chessboard): You had me in four.
+  Sable: I've still got you in four. You've moved the bishop.
+  Ivo: I moved it back.
+
+scene TM-S09 at dev "See how Dev is"
+  @needs TM-S08
+  @goal Dev and Min are in the workshop. The door's open, a bit.
+  > He's at the bench in a blanket. She's at the other end of the bench. There's a soldering iron between them, and neither of them's using it.
+  Dev: You held the button down.
+  Min: Yes.
+  Dev: You let me stand there like a, and you held the button down.
+  Min: I wanted to see what you'd do when you thought that nobody was looking.
+  Dev: And?
+  Min: You did it all right.
+  pause
+  Dev: I'm sorry. I said it to the whole Vale. I said it to a kettle. I've been saying it for fifteen years to everything that wasn't you.
+  Dev: I'm sorry, Min.
+  > She's got a bit of solder, and she's winding it round her finger.
+  Min: Okay.
+  Min: It was a good interface.
+  > He makes a noise like someone who's put down a piano.
+  Dev: Was the cat really called Modem?
+  Min: You read that? That was private messages, that was in the, you kept all the logs?
+  Dev: I kept them all. I just never told anybody what was in them.
+
+scene TM-S10 at sable "Talk to Sable on the roof"
+  @needs TM-S09 & !TM-DONE
+  @goal Sable's gone up on the roof, to look at the lights.
+  > She's in the deckchair with her bag on her knee, like somebody waiting for a train. Low down on one side there's the grey place. It isn't grey now. It's got a bit of yellow in it.
+  Sable: That's us. That's Thursday.
+  Sable: So you're all on hold. He told me, on the way up. He told me the whole thing in one breath. And if it lets go of you then you get a morning. And you don't get each other.
+  You: For about four minutes there was a wire across. Dev was in the light, and we could hear him.
+  Sable: Yes. I've been thinking about that as well.
+  > She counts the lights. You see her do it. Everybody does.
+  Sable: There's fourteen places out there who don't know that there's any such thing as Thursday. That's not my message. I'm only asking whose it is.
+  :choose
+  ?
+  + Tell them tonight. All of them.
+    Sable: They won't sleep.
+    You: They'd want to know.
+    outcome TM-O01 else choose
+    ~ transmit | The open channel. She does it standing up. It takes her a minute and a half, and she doesn't leave anything out, and she doesn't put anything in.
+    > When she's finished there's such a long silence that Ivo checks the fuse. Then Hobb comes on.
+    Hobb (radio): What did it look like?
+    Sable (live): Grey. Then a sort of dirty yellow. Then blue.
+    Hobb (radio): Blue. Oh, yes. I'd forgotten that it did that.
+  + Tell them one at a time, when we can ask what they want.
+    Sable: You'd be sitting on it.
+    You: For a day. I don't want them to hear it by themselves.
+    outcome TM-O02 else choose
+    > She thinks it over, and does up the buckle on her bag.
+    Sable: I carried a telegram once to a man who was up a ladder. I waited till he'd come down. All right.
+  + I don't know yet.
+    Sable: Nor me. Budge up.
+    end undone
+  stage
+
+scene TM-END at cot "Turn in"
+  @needs TM-DONE
+  @goal Get some sleep.
+  > You've given Sable her bed back. She's asleep on top of the covers, with her boots on. So you've got the bath.
+  > It's not bad. You want a towel under your neck.
+  > You lie there, with your arm aching from the shoulder down. You can still feel exactly where everybody was.
+  next
+
+scene TM-C1 at jo "Talk to Jo"
+  @needs TM-S06
+  @chat
+  Jo: I've put my back out. I'm not complaining. It's the best thing I've done with it in years.
+
+scene TM-C2 at ivo "Talk to Ivo"
+  @needs TM-S06
+  @chat
+  Ivo: I held a candle, and a jumper. I thought, if anybody asks me what I did in all this, I shall say that.
+
+scene TM-C3 at ren "Talk to Ren"
+  @needs TM-S06
+  @chat
+  Ren: It was four steps. I counted. It's not that many, is it?
+
+scene TM-C4 at nell "Talk to Nell"
+  @needs TM-S06
+  @chat
+  Nell: He told me his National Insurance number. I'd asked him to say something that he knew by heart. I've written it down for him, he'll want it.
+
+scene TM-C5 at min "Talk to Min"
+  @needs TM-S09
+  @chat
+  Min: He's asked if I want to do version two. I said I'd think about it. I've thought about it. I'm making him wait.
+
+scene TM-C6 at kit "Talk to Kit"
+  @needs TM-S08
+  @chat
+  Kit: In his slippers. A hundred and nine steps. He hates stairs!
+
+scene TM-C7 at sable "Talk to Sable"
+  @needs TM-S08
+  @chat
+  Sable: You kept the bed warm. I used to lie on the left.

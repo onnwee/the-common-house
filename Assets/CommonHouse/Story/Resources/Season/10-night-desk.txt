@@ -242,7 +242,7 @@ scene ND-S07 at nell "Decide about the letters"
   @goal There are three letters. Ask Nell what she thinks.
   > She's laid them out on the kitchen table, in a row, like patience. IVO. WHOEVER WAS ON THE STEP. And on the third it says, FOR THE ONE ON THE LINE.
   Nell: That one's not ours. That one'll keep.
-  Nell: The other two have had their post held up for sixty years. How d'you want to do it?
+  Nell: The other two have had their post held up for thirty-three years. How d'you want to do it?
   :choose
   ?
   + Take them their own, and leave them to it.
@@ -251,7 +251,7 @@ scene ND-S07 at nell "Decide about the letters"
     > You give Ivo his at the counter. He reads it standing up. He reads it again. Then he puts his hand on his head, as though there might be a hat there.
     Ivo: At my wedding. There was a woman at the back, in a green hat. Halina's mother thought that she was one of ours. We thought that she was one of theirs. She danced with my uncle.
     pause
-    Ivo: She says that she'd have pulled the cord too. If she'd heard herself. She says, "It's all right, love. You gave them a cup of tea."
+    Ivo: She says that it had started doing her voice by about two o'clock. She'd let it. She'd thought that it might need one. So she knew that I'd come up for the cup, and what I'd hear. "It's all right, love. I'd have pulled it out myself."
     > You find Ren on the front step, sitting next to the tomato. They hold it out to you.
     Ren: My eyes aren't working. Can you do it?
     > So you read it to them. You read it quite quietly, though there's no one there.
@@ -260,7 +260,8 @@ scene ND-S07 at nell "Decide about the letters"
     > She looks at you, hard. Then she goes and asks them, one after the other. You hear both of them say yes. Neither of them says it straight away.
     outcome ND-O02 else choose
     > She stands up to do it. She does it in the Voice. It lasts for about a line and a half.
-    Nell: "Dear Ivo. You will have pulled the cord. I know because nobody came. It's all right, love, I'd have done it myself, if I'd heard me. You're the best I ever trained, only it was you that trained me, out of my own book, so I don't know which of us to thank."
+    Nell: "Dear Ivo. You'll have gone back up for the cup. You'll have heard me, and it wasn't me, and you'll have pulled the cord out. It's all right, love, I'd have done the same. It had been trying my voice on since two o'clock. I'd let it. I thought that it might need one."
+    Nell: "You're the best I ever trained, only it was you that trained me, out of my own book, so I don't know which of us to thank."
     Nell: "I was at your wedding. I was at the back, in a green hat. I danced with your uncle. She led."
     > Ivo makes a small noise.
     Nell: "To whoever was on the step. I never got your name. I said, stay where you are and I'll come to you. And I didn't come. I took about four more steps than I should have. I've thought about you every day."

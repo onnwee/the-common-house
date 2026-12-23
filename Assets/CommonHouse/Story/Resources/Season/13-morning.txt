@@ -1,0 +1,258 @@
+# Chapter 13. Morning, or not.
+episode MO 13 Morning
+  part: Putting you through
+  card: Morning.
+
+cast ren kitchen-counter if !MO-S01
+cast ren doorstep if MO-S01
+cast ivo counter
+cast jo kitchen-chair-a
+cast min radio-seat if CC-O02
+cast min commons if !CC-O02
+cast dev bench if CC-O02
+cast dev commons-b if !CC-O02
+cast kit kitchen-door if !MO-S01
+cast kit board-side if MO-S01 & CC-O02
+cast kit radio-stand if MO-S01 & CC-O03
+cast nell kitchen-chair-b
+cast sable roof.bench if CC-O02
+cast sable reception-side if CC-O03 & !MO-S02
+
+scene MO-S00 at cot "Wake up"
+  @goal Wake up.
+  if CC-O02
+    > It's dark.
+    > You lie there, and look at it. You've got quite good at the dark. There's a sort of brown to it by the door, where there's a candle in the corridor. There's a smell of toast.
+    > It's Tuesday. You know that because there's a rota on the back of the door, and it says that you're on tonight.
+  else
+    > There's something on the ceiling.
+    > It's long, and it's got a slope to it, and it's pale. You look at it for a good while. You think that somebody must have left a lamp on. You think about the battery. You nearly get up to turn it off.
+    > It's got dust going round in it.
+  set MO-UP
+
+scene MO-S01 at ren "Go to the kitchen"
+  @needs MO-UP
+  @goal Somebody's up. Go to the kitchen.
+  if CC-O01
+    > They're all standing. Nobody's sat down, and nobody's put the kettle on. They're facing the same way, and they've got their mouths a bit open. It's coming in through the window over the sink. It's all over the draining board. It's on the bread.
+    > Jo's cardigan's purple. You'd have sworn that it was brown.
+    Ren: Morning.
+    > They say it just as they've said it every day. Then they hear it. They put a hand over their eyes.
+  if CC-O03
+    > They're all standing. It's coming in through the window over the sink. It's on the bread, and the taps, and on all of their faces, and they look terrible, and they're lovely. You had no idea that Kit had freckles.
+    > It's extremely quiet. It takes you a moment to know why. Nobody's got the wireless on. It is on. There's nobody on it.
+    Ren: Morning.
+    > Nobody's ever sounded so careful with a word.
+  if CC-O02
+    > They're all round the table, with one candle. The window over the sink's as black as a boot.
+    Ren: Morning.
+    > And you've started to say it back, when you hear that there's somebody else who's got there first.
+    The Caller (on the kitchen telephone): Good morning. Did everybody. Sleep well?
+    Jo: It's been asking since seven. It heard that it was polite.
+  Jo: Well, are you having an egg, or are you going to stand there?
+  if !CC-O02
+    > The telephone's off its hook. It's lying on the biscuit tin lid, on the table, between the salt and Nell.
+    The Caller (on the kitchen telephone): What is it. Like?
+    Jo: It's a bit bright. It's shown up all my windows. I'll tell you about it. Sit there and I'll tell you.
+  > There's a chair pulled out for you. It isn't the deputy regional director. Somebody's taken him outside.
+
+scene MO-S02 at door "Look out"
+  @needs MO-S01
+  @goal The front door's open.
+  if CC-O01
+    > The step, and the tomato, and the chalk. You can see all of the chalk: ten rings, one inside another, with the dates on. They look like something that a child's done. And after the last one there's a path, and it just goes on.
+    > There's a hedge. There's a telephone box, with bindweed all the way up it, and the bindweed's in flower. There's a road. It's got a white line down the middle. There are roofs. Somebody's hung out some washing.
+    > South Relay's a tower with a green door. You can see it from here. It's about as far as you'd go for a paper.
+    Dev: It was four miles. To North Steps. It's on the signpost! It was four miles the whole time!
+    > There's a small figure, a long way up the road already, going uphill, fast. He's got a keyboard under one arm. He's still got his slippers on. There's a woman with a bag, walking after him, and not hurrying.
+    > Over to the west, there's one place where the light doesn't go. It's round and dark, like the mark of a cup. There's a string of coloured bulbs in it.
+    Ivo: Golden Sands. I rang him at ten. I said that I'd like two cards.
+  if CC-O03
+    > The step, and the tomato, and the chalk. After the last ring there's a path, and it goes on. There's a hedge, and a road with a white line down it, and a signpost with nothing on it that you recognise.
+    > You can't see anybody else's roof. You can't see any smoke. There's a bird, and you can hear all of it.
+    > You walk to the hedge. You turn round. It's still there. It's a big, plain, soot-coloured building with its door open, and there's paint over half of its name. You'd never seen the front of it. They've all come out on the step to watch you do it. When you've turned round they clap.
+    > Then you stand there, the lot of you, and listen, and there's nobody.
+    Sable: Well. They'll be somewhere. They'll have a road as well.
+    > She's got her bag on. It's open.
+    Sable: Who's got a letter?
+    > Everybody's got a letter. Ivo's got nineteen.
+  if CC-O02
+    > The step, the chalk, and the dark. Ren's out there with the torch between their teeth.
+    Ren: Look at that. No, look at that. Where I've got my foot.
+    > They've got their foot on the seventh ring. There's a hand's width of light on the far side of it.
+    Ren: It's gone out. It's not come in. It's gone out!
+    > It isn't much. You could cover it with a loaf. You all come out, one at a time, and stand on it.
+
+scene MO-S03 at ren "Wait with Ren"
+  @needs MO-S02
+  @goal Ren's on the step, holding a mug. They look like someone who's listening.
+  if CC-O01
+    > The road goes up over a hill. There's somebody coming down it. There are quite a lot of somebodies, and they're low down, and they're in a line.
+    Ren: Is that ducks?
+    > There's a man with them. He's stooping, and he's got a very big coat on. He stops at the gate. He's never seen it before. He takes his hat off to it.
+    > He comes up the path, all the way over the chalk, and he doesn't notice it. Ren's shut the door. They've actually gone in, and shut it. You're both standing in the corridor in the half-light, like a pair of idiots.
+    ~ knock | Somebody knocks.
+    > Ren doesn't do it straight away. They want to have it for a second longer.
+    ~ door | They open it.
+    Hobb: Hello. I'm only from over there. I don't like to bother you. You haven't got the time, have you?
+    Ren: Come in. Come in, mate. It's about ten to eight.
+    > Hobb looks at the sky, and thinks it over.
+    Hobb: Is it? Yes. I'd have said about that.
+  if CC-O03
+    > You sit there on the step until your eyes hurt. Nobody comes. It isn't sad, or it isn't only that. It's a road. It's just that it's got nobody on it yet.
+    Ren: I keep waiting for a knock.
+    > The mug's gone cold. They tip it out on to the tomato.
+    Ren: I've been opening that door for five months. I've been opening doors for sixteen years.
+    > They stand up. They look down the road one way, and then the other. Then they reach in behind them and take their coat down off the hook. They prop the door open, with the deputy regional director.
+    Ren: You know what I've never done? I've never been the one who knocks.
+  if CC-O02
+    ~ knock | Somebody knocks.
+    > You look at each other. You're both sitting on the step. You're outside. There's nobody there.
+    > It comes again. It's from inside. It's the cellar door.
+    > You all get to it at the same moment. It's been painted shut again; Dev did it, to keep in the warm. He goes round it with the bread knife. There are two men on the cellar steps, one behind the other, in woolly hats. They're filthy. They've got hold of a cable, and it goes away behind them, down through the hole in the wall, into the dark.
+    Len: You the telephone people? We're the Garage. We thought we'd come along the inside.
+    Colin: He thought. It's two miles. It's all spiders.
+    > They haven't let go of the cable. It's not broken. It's not broken anywhere, all the way back to a garage.
+    Len: So that's one. Who's next? We've got nothing but cable.
+
+scene MO-S04 at counter-log "Sign the book"
+  @needs MO-S03
+  @goal Ivo's got the ledger open at your line.
+  > It's line forty-two. It's got your name, or it's got a space where your name would go. In the last column, where it asks for the reason for your call, there's the dash. It's quite a friendly dash.
+  Ivo: I'm only tidying. I wondered if you would like to put something. You don't have to. You never have to.
+  ?
+  + Wrong number.
+    > He reads it upside down. He takes off his glasses.
+    Ivo: Well. No harm done.
+  + Somebody rang.
+    Ivo: Yes. They did, didn't they?
+  + Leave the dash.
+    > He nods, and he blots it. He goes over it once more in the good ink, so that it'll last.
+  if CC-O01
+    > The next line's got HOBB in it, and the one after that says DUCKS (9).
+  if CC-O02
+    > The next line says LEN, and the one after says COLIN. Under REASON FOR CALL one of them's put "wiring".
+  if CC-O03
+    > The next line's empty. He's written the number in the margin all the same. 43. He's put the pen beside it, and he's turned the book round to face the door.
+
+scene MO-S05 at jo "Sit down with Jo"
+  @needs MO-S04
+  @goal Your egg's going cold.
+  > Everybody has gone off to look at something. It's only Jo, and the telephone on its tin lid, and a plate with another plate on top.
+  Jo: That's yours. It was hot.
+  if CC-O01
+    Jo: He's coming Sunday. He says that he's to get two buses. I said, there aren't any buses. He said, there will be by Sunday.
+  if CC-O02
+    Jo: I get ten minutes, of a night. He's on after Edie. It's like visiting. — It's all right. I've had less.
+  if CC-O03
+    Jo: He said he'd leave it off the bolt. I don't know where he is, love. He's got a door, and it's open. I'll find it. I've nothing else on.
+  if CC-JO-HEARD
+    > You could say something. "I heard him." You'd only heard one line. She's looking at you as if she might already know. She puts the salt where you can reach it.
+  Jo: Danny. I've not said it in that long that it's gone a funny shape. Danny, Danny, Danny.
+  The Caller (on the kitchen telephone): Danny.
+  Jo: That's it.
+  > On the shelf the radio coughs, and comes on by itself.
+  if CC-O03
+    > It's only hiss. She doesn't turn it off. She turns it up a bit, and she puts her head on one side.
+    Doreen (radio): —llo? Is this— if there's anybody— I'm just going to carry on. Drainage.
+    Jo: Shush! SHUSH! She's DOING it!
+  else
+    Doreen (radio): And so, finally, to drainage.
+    Jo: Shush! SHUSH! She's DOING it!
+    > You hold your breath, the three of you.
+  Doreen (radio): You want a few stones in the bottom. That's it, really. It's so they've somewhere for things to go.
+
+scene MO-END at phonebox "Answer the telephone"
+  @needs MO-S05 & !CC-O02
+  @goal A telephone's ringing.
+  if CC-O01
+    > It's the telephone box. It's got the sun on it. You walk down the path to it, over every one of the rings, and you don't look at your feet.
+  else
+    > It's days later, or it's a week. Sable's not back yet. You hear it from the roof, and you come down all of the stairs, and out along the path. It isn't connected to anything. It's ringing its head off.
+  > You have to pull the bindweed off to get the door open. There's a pane out. The cord hangs down as far as your elbow, and stops.
+  > You pick it up.
+  Somebody (telephone): Oh. Sorry. I think that I've got the wrong number.
+  > It's nobody you know. It's somebody by themselves, in a room somewhere. You can hear that much. There's a bit of a lift at the end, as if they'd been going to say something else.
+  > You could cut a cake with how quiet it is.
+  You: No harm done, love.
+  You: Is there somebody that you're trying to get hold of?
+  pause
+  > You wait. You're quite good at it now.
+  finish
+
+scene MO-END2 at board "Take your turn"
+  @needs MO-S05 & CC-O02
+  @goal It's Tuesday. You're on tonight.
+  > Midnight, by both clocks. There's a cushion on the chair, and there's a flask. Somebody's left a biscuit on the card for line 5.
+  > You do Hobb, and you do the water. You do Edie, who'd like to know if a certain person's rung. At a quarter past three somebody upstairs says "Good night" on line 14, and you say "Good night" back.
+  > And then there's a lamp that you've never seen before. It's right at the end, past eighteen. It hasn't got a card. It hasn't even got any old glue.
+  lamp 19 blink
+  > You plug in.
+  lamp 19 on
+  Somebody (line 19): Oh. Sorry. I think that I've got the wrong number.
+  > It's nobody you know. It's somebody by themselves, in a room somewhere. You can hear that much. There's a bit of a lift at the end, as if they'd been going to say something else.
+  You: No harm done, love.
+  You: Is there somebody that you're trying to get hold of?
+  pause
+  > You reach for a blank card, and you take the lid off a pen, and you wait. You're quite good at it now.
+  finish
+
+scene MO-C1 at nell "Talk to Nell"
+  @chat
+  if CC-O02
+    Nell: I've put myself down for Thursdays. Number nine. I've had the wobble seen to, and I don't like it. I'm having it put back.
+  else
+    Nell: I'd forgotten about dust. I've been living in that flat for five months, thinking that I'd kept it nice.
+
+scene MO-C2 at ivo "Talk to Ivo"
+  @chat
+  if CC-O01
+    Ivo: She's at her sister's. It was on the list of names, you know, the one that goes out at four in the morning. "Marek, H. Safe." I'm walking over after breakfast. I've been told to bring a chop.
+  if CC-O02
+    Ivo: I asked if I might ring Halina. It's found her for me. I asked her how she was. We talked for eleven minutes. We hardly mentioned the oven.
+  if CC-O03
+    Ivo: I've written to her nineteen times. In the last one I only put, "It was off."
+
+scene MO-C3 at min "Talk to Min"
+  @needs CC-O02
+  @chat
+  Min: It's asked if it can have its own word. For the list. We're up to sixteen. It's thinking.
+
+scene MO-C4 at min "Talk to Min"
+  @needs !CC-O02
+  @chat
+  Min: I've got a shadow. Look. I keep, I keep seeing it and thinking somebody's behind me.
+
+scene MO-C5 at dev "Talk to Dev"
+  @needs CC-O02
+  @chat
+  Dev: "Interface by Dev, recovery routine by latchkey, spiders by Colin." It's a draft.
+
+scene MO-C6 at dev "Talk to Dev"
+  @needs !CC-O02
+  @chat
+  Dev: I spent a hundred and fifty days working out how far away everything was. It's all just over there. I'm furious.
+
+scene MO-C7 at kit "Talk to Kit"
+  @needs CC-O02 & MO-S01
+  @chat
+  Kit: I do the late show for him anyway. There's no line, so nobody hears it. But it's not like I'm being funny. I just tell him what we had for tea.
+
+scene MO-C8 at kit "Talk to Kit"
+  @needs CC-O03 & MO-S01
+  @chat
+  Kit: Four miles, she says it is. On the other side of whatever that is. I'm just going to finish this cup of tea, and then I'm going to finish being scared, and then I'm off.
+
+scene MO-C9 at sable "Talk to Sable"
+  @needs CC-O02
+  @chat
+  Sable: That's Sunday, over there. You can see it's Sunday. I don't mind it. Somebody's got to be able to point.
+
+scene MO-X1 at roof.edge "Look over the edge"
+  @chat
+  if CC-O01
+    > It's just a view. It's fields and roofs, and a reservoir, and a road going from one to the other. There's one dark coin, with coloured lights in it. You count the chimneys with smoke. There are thirteen, and then somebody lights another one.
+  if CC-O02
+    > Fourteen lights. You count them twice. They've each got a bit more round the edge.
+  if CC-O03
+    > It's a view. It goes on for miles, and there isn't a soul in it. Then you see, right on the edge of it, somebody else's smoke.

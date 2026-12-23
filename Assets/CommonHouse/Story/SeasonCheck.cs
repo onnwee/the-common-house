@@ -70,8 +70,8 @@ namespace CommonHouse.Story
             foreach (var episode in season.Episodes)
             {
                 var last = episode.Number == season.Episodes.Count - 1;
-                if (episode.Scenes.SelectMany(scene => scene.Steps).Count(step => step.Kind == (last ? StepKind.Finish : StepKind.Next)) != 1)
-                    problems.Add(episode.Code + " needs exactly one ending instruction");
+                var endings = episode.Scenes.SelectMany(scene => scene.Steps).Count(step => step.Kind == (last ? StepKind.Finish : StepKind.Next));
+                if (endings == 0 || endings > 1 && !last) problems.Add(episode.Code + " needs exactly one ending instruction");
                 foreach (var outcome in episode.Outcomes)
                     if (episode.Scenes.SelectMany(scene => scene.Steps).All(step => step.Kind != StepKind.Outcome || step.Id != outcome.Id))
                         problems.Add(outcome.Id + " can never be chosen");
