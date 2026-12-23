@@ -127,6 +127,10 @@ namespace CommonHouse.Audio
                 case "Min": return (247f, 0.4f);
                 case "Dev": return (147f, 0.55f);
                 case "Kit": return (175f, 0.8f);
+                case "Nell": return (220f, 0.6f);
+                case "Sable": return (165f, 0.65f);
+                case "Mara": return (185f, 0.5f);
+                case "Colin": return (131f, 0.35f);
                 case "You": return (208f, 0.3f);
             }
             var hash = 17;
