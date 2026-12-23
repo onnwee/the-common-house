@@ -17,8 +17,10 @@ namespace CommonHouse.Editor
         public const string Folder = RealLook.Root + "/Rooms";
         private const float Near = 9f;
         private static readonly string[] Shapes = { "Cube", "Cylinder", "Sphere" };
-        /// <summary>The story switches these one at a time.</summary>
-        private static readonly string[] Single = { "On-air lamp", "Board lamp" };
+        /// <summary>What somebody in a recording has in their hand.</summary>
+        public const string Held = "Held";
+        /// <summary>The story switches these one at a time, or they move with a person.</summary>
+        private static readonly string[] Single = { "On-air lamp", "Board lamp", Held };
 
         public static void Merge(Transform root, string scene)
         {

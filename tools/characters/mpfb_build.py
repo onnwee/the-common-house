@@ -372,7 +372,7 @@ def main():
     materials = {}
     for material, entry in sorted(material_table(rig).items()):
         maps = {}
-        if faceless and entry["kind"] == "basemesh":
+        if faceless and entry["kind"] == "basemesh" and material not in made:
             materials[material] = {"name": material, "kind": "basemesh", "tint": faceless}
             continue
         for role, path in entry["maps"].items():

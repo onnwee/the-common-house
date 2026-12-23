@@ -298,6 +298,56 @@ namespace CommonHouse.Editor
                 last.Configure(clip, moment);
             });
 
+        /// <summary>Gives the figure before this a coat of another colour.</summary>
+        public void Coat(string name, Color colour) => later.Add(() =>
+        {
+            foreach (var renderer in last.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                var materials = renderer.sharedMaterials;
+                for (var i = 0; i < materials.Length; i++) if (materials[i].name == "coat") materials[i] = RealLook.Dyed(materials[i], "Coat-" + name, colour);
+                renderer.sharedMaterials = materials;
+            }
+        });
+
+        /// <summary>A telephone receiver for <see cref="InHand"/>.</summary>
+        public Transform Receiver(Material material)
+        {
+            var receiver = Group(Root, "Receiver", Vector3.zero);
+            Box(receiver, RoomMerger.Held, 0f, 0f, 0f, 0.028f, 0.20f, 0.024f, material);
+            foreach (var end in new[] { -0.085f, 0.085f }) Box(receiver, RoomMerger.Held, 0f, end, 0.022f, 0.052f, 0.05f, 0.03f, material);
+            return receiver;
+        }
+
+        /// <summary>Puts something upright into a hand of the figure before this, so that it follows the pose.</summary>
+        public void InHand(Transform item, bool right) => later.Add(() => Grip(last.GetComponent<Animator>(), item, right));
+
+        internal static void Grip(Animator person, Transform item, bool right)
+        {
+            Vector3 At(HumanBodyBones ofRight, HumanBodyBones ofLeft) => person.GetBoneTransform(right ? ofRight : ofLeft).position;
+            var hand = person.GetBoneTransform(right ? HumanBodyBones.RightHand : HumanBodyBones.LeftHand);
+            var index = At(HumanBodyBones.RightIndexProximal, HumanBodyBones.LeftIndexProximal);
+            var little = At(HumanBodyBones.RightLittleProximal, HumanBodyBones.LeftLittleProximal);
+            var across = (index - little).normalized;
+            var knuckles = (index + little) / 2f;
+            // The model stands with its arms out and its palms down.
+            var palm = Vector3.Cross(across, knuckles - hand.position).normalized;
+            if (palm.y > 0f) palm = -palm;
+            item.SetPositionAndRotation(knuckles + palm * 0.035f, Quaternion.LookRotation(-palm, across));
+            item.SetParent(hand, true);
+        }
+
+        /// <summary>Hangs a coat on the figure before this, with one arm in it.</summary>
+        public void CoatHalfOn(Material cloth)
+        {
+            var coat = Box("Coat half on", 0f, 0f, 0f, 1f, 1f, 1f, cloth);
+            later.Add(() =>
+            {
+                coat.transform.SetParent(last.transform, false);
+                coat.transform.localScale = Vector3.one;
+                coat.GetComponent<MeshFilter>().sharedMesh = LooseCoat.Cut(last);
+            });
+        }
+
         /// <summary>Turns the head of the figure before this towards a point in the place.</summary>
         public void LookAt(Vector3 point) => later.Add(() => last.LookAt(Root.TransformPoint(point)));
 

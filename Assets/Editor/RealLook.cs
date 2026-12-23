@@ -163,6 +163,17 @@ namespace CommonHouse.Editor
             return made[source] = material;
         }
 
+        /// <summary>The same cloth in another colour.</summary>
+        internal static Material Dyed(Material source, string name, Color colour)
+        {
+            var path = MaterialRoot + "/" + name + ".mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null) AssetDatabase.CreateAsset(material = new Material(source), path);
+            material.SetColor("_BaseColor", colour);
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
         /// <summary>Glass to look through. It takes no part in the retro conversion, which only knows solid surfaces.</summary>
         internal static Material ClearGlass(Color tint)
         {

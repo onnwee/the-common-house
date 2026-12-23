@@ -2569,14 +2569,14 @@
       "path": "Assets/CommonHouse/Art/RealLight/HouseProbes-Default.CellData.bytes",
       "kind": "generated",
       "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "cea65f680a30496eeda50d4da60ed85e4bd5e1223d7fef4fc83e85f174ba87dd",
+      "sha256": "a50804272d3fe529bc2ce7cff36f67bf89940eb7778578bc18727ddff7544f41",
       "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
     },
     {
       "path": "Assets/CommonHouse/Art/RealLight/HouseProbes-Default.CellOptionalData.bytes",
       "kind": "generated",
       "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "915c25c9570a685f43ed7a5622b33bf8d05ad123664b67ec2bdf804feacdbe03",
+      "sha256": "a43821904227a57314f022b3ab6962ac13a2343a77ae5edc3cdb001aa4b9207e",
       "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
     },
     {
@@ -2597,7 +2597,7 @@
       "path": "Assets/CommonHouse/Art/RealLight/HouseProbes.CellSupportData.bytes",
       "kind": "generated",
       "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "573152a72cbfc12b126ffa7d5fe32c95f7ea7b13409bebd1a4a30dc7f1347293",
+      "sha256": "016d92929c10abc1d7b7ba707977c9ab0dd4c6a671939e33d57a76d072455e5e",
       "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
     },
     {
@@ -7669,14 +7669,14 @@
       "kind": "generated",
       "generator": "Assets/Editor/RoomMerger.cs",
       "changes": "Simple shapes of the scene joined by place and material when HouseSceneGenerator builds it.",
-      "sha256": "40b4aba232dc7b9850a262452e67ceab9798fa7c59e72e44da7cac6f4883909c"
+      "sha256": "c5b6715f43eb1296d65f33f16dada82138c1293f348ea61d105707c2411ad6da"
     },
     {
       "path": "Assets/CommonHouse/Art/RealLight/Rooms/Title.asset",
       "kind": "generated",
       "generator": "Assets/Editor/RoomMerger.cs",
       "changes": "Simple shapes of the scene joined by place and material when HouseSceneGenerator builds it.",
-      "sha256": "87c5b4f251c8039bc9382cb6f4d406c3cd0d80173fca4beca90a8f462a0d626c"
+      "sha256": "a683012a60a85706e7ff93c21971d234c4b85760e24a0f60b13bfe6fb8988ebc"
     },
     {
       "path": "Assets/CommonHouse/Art/Retro/Textures/Armchair_01_diff_1k_64.png",

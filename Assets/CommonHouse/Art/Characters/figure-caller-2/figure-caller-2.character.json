@@ -16,12 +16,12 @@
       ]
     },
     {
-      "kind": "basemesh",
+      "kind": "cloth",
       "name": "Human.coat",
       "tint": [
-        0.42,
-        0.29,
-        0.22
+        0.09,
+        0.03,
+        0.035
       ]
     },
     {

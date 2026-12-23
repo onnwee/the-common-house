@@ -272,6 +272,8 @@ namespace CommonHouse.Editor
                 var pushed = awake ? 0.68f : 0.75f + random.Next(70) / 100f;
                 if (number == 14 && !awake) pushed = 0.72f;
                 var at = desk.localPosition + island.localPosition + Quaternion.Euler(0f, yaw, 0f) * new Vector3(random.Next(-20, 21) / 100f, 0f, pushed);
+                // Somebody has just got up from this one, and is standing where it was.
+                if (awake && Vector3.Distance(at, new Vector3(-4.85f, 0f, -3.75f)) < 0.6f) at += new Vector3(-0.35f, 0f, 0.5f);
                 p.OfficeChair(at.x, at.z, yaw + 180f + (number == 14 ? 12f : random.Next(awake ? -20 : -110, awake ? 21 : 111)), Surface("calls-seat-cloth", new Color(0.20f, 0.23f, 0.29f), true));
                 if (awake) continue;
                 if (number == 14)
@@ -557,9 +559,11 @@ namespace CommonHouse.Editor
                 var z = PositionZ(number) + 0.42f;
                 Round(candles, "Candle", new Vector3(3.40f, 0.84f, z), 0.045f, 0.09f, wax, Quaternion.identity);
                 Ball(candles, "Flame", new Vector3(3.40f, 0.915f, z), new Vector3(0.018f, 0.045f, 0.018f), flame);
-                if (number % 3 == 1) p.Lamp("Candlelight", 3.15f, 1.12f, z, 210f, 6.5f, new Color(1f, 0.66f, 0.34f), number % 6 == 1, true, candles);
+                if (number % 3 == 1) p.Lamp("Candlelight", 3.15f, 1.12f, z, 170f, 6.5f, new Color(1f, 0.66f, 0.34f), number % 6 == 1, true, candles);
             }
             p.When("CC-S02", candles);
+            // Eyes close a little: whoever sits down at fourteen is an arm's length from two of them.
+            p.AirIn("HallCandleAir", new Vector3(0f, 2.6f, 0f), new Vector3(9.4f, 5.6f, 28.4f), 0f, profile => RealLook.Override<Exposure>(profile, item => { item.mode.Override(ExposureMode.Fixed); item.fixedExposure.Override(3.6f); }), candles);
 
             p.Lamp("Lamp fourteen glow", 3.35f, 1.15f, at, 150f, 5.5f, new Color(1f, 0.70f, 0.30f), true);
             p.Lamp("Window light", 0f, 2.9f, 12.6f, 520f, 13f, Cold);

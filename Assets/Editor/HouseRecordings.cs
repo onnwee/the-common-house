@@ -113,13 +113,14 @@ namespace CommonHouse.Editor
                 drop.transform.localRotation = Quaternion.Euler(4f, 0f, 5f);
             }
             p.Box("Dry square", 1.18f, up + 0.668f, 0.25f, 0.2f, 0.006f, 0.1f, Surface("dry-lid", new Color(0.50f, 0.54f, 0.52f)));
-            p.Figure("figure-son", 0.12f, 1.42f, 188f, "looking-down", 0.3f, 0.2f);
+            // To one side, so that there is room to go past him to the door.
+            p.Figure("figure-son", 0.3f, 1.42f, 188f, "looking-down", 0.3f, 0.2f);
             p.LookAt(new Vector3(-1.15f, 3.0f, -0.85f));
             p.Box("Camera housing", -1.42f, 3.05f, -1.0f, 0.14f, 0.12f, 0.24f, Surface("calls-frame-metal", new Color(0.46f, 0.48f, 0.48f)), false, 45f);
             p.Way("house", 0.75f, -1.75f, -8f, up);
             p.Target("bin", 1.18f, up + 0.45f, 0.35f, 0.5f, 0.9f, 0.5f, 180f);
             p.Target("rail", -0.69f, up + 0.25f, 0.75f, 0.3f, 0.5f, 0.5f, 90f);
-            p.Target("man", 0.12f, 1.35f, 1.42f, 0.55f, 1.2f, 0.5f, 180f);
+            p.Target("man", 0.3f, 1.35f, 1.42f, 0.5f, 1.2f, 0.5f, 180f);
             p.Target("door", 0f, 1.0f, 3.0f, 1.1f, 2.0f, 0.16f, 180f);
             Exit(p, -1.2f, up + 1.35f, -1.7f, 20f);
             p.Lamp("Door light", 0.35f, 1.7f, 2.7f, 420f, 4f, Warm, true);
@@ -152,8 +153,10 @@ namespace CommonHouse.Editor
             Round(set, "Dial", new Vector3(0f, -0.03f, 0.12f), 0.15f, 0.02f, Surface("telephone-buttons", new Color(0.62f, 0.62f, 0.58f)), Quaternion.Euler(90f, 0f, 0f));
             p.Box(set, "Hook", 0f, 0.16f, 0.12f, 0.2f, 0.03f, 0.05f, Steel);
             Plate(p.Root, "pump-numbers", new[] { "CONTROL 1", "PUMP HALL 2", "STORES 3" }, new Vector3(-3.68f, 1.95f, -1.5f), 0.22f, Ink, Bone, 90f);
-            Hang(p.Root, "Receiver cord", 0.012f, Surface("cable-rubber", new Color(0.06f, 0.06f, 0.065f)), new Vector3(-3.55f, 1.3f, -1.5f), new Vector3(-2.95f, 1.45f, -1.2f), 0.25f);
-            p.Figure("figure-mara", -2.85f, -1.25f, 262f, "talking", 0.35f);
+            // The only movement with a hand at the ear is somebody drinking.
+            p.Figure("figure-mara", -2.85f, -1.25f, 262f, "drinking", 0.48f);
+            p.InHand(p.Receiver(Surface("telephone-shell", new Color(0.16f, 0.17f, 0.18f))), false);
+            Hang(p.Root, "Receiver cord", 0.009f, Surface("cable-rubber", new Color(0.06f, 0.06f, 0.065f)), new Vector3(-3.55f, 1.3f, -1.5f), new Vector3(-2.90f, 1.45f, -1.29f), 0.35f, 14);
 
             // The pump: as much of it as could be heard.
             var iron = Surface("pump-metal", new Color(0.18f, 0.30f, 0.28f));
@@ -454,18 +457,23 @@ namespace CommonHouse.Editor
             for (var i = 0; i < 7; i++) p.Box("Nothing outside", -9.9f + i * 3.3f, 1.7f, 8.16f, 2.6f, 1.5f, 0.02f, Surface("blank-window", new Color(0.35f, 0.36f, 0.36f)));
             p.Door("Stairs door", -10.4f, 0f, -7.97f, 0f, Surface("fire-door-shell", new Color(0.29f, 0.33f, 0.30f)), Steel, true);
             // A woman with one arm in her coat, holding on to the desk.
-            p.Figure("figure-operator", -4.85f, -3.75f, 180f, "talking", 0.2f);
-            p.Box("Coat half on", -4.68f, 1.05f, -3.63f, 0.16f, 0.95f, 0.4f, Surface("operator-coat-cloth", new Color(0.34f, 0.22f, 0.17f), true), false, 10f);
+            p.Figure("figure-operator", -4.85f, -3.75f, 180f, "arm-stretching", 0.05f);
+            p.CoatHalfOn(Surface("operator-coat-cloth", new Color(0.30f, 0.13f, 0.14f), true));
             Plate(p.Root, "collect-tom", new[] { "COLLECT TOM", "5.15" }, new Vector3(-4.35f, 0.79f, -4.42f), 0.09f, Ink, Yellow, 0f);
             // Ivo, in the glass office, with his back to the room and a telephone in each hand.
-            p.Figure("resident-ivo", 9.3f, -1.4f, 78f, "talking", 0.5f);
+            p.Figure("resident-ivo", 9.3f, -1.4f, 78f, "drinking", 0.5f);
             var receiver = Surface("telephone-shell", new Color(0.16f, 0.17f, 0.18f));
-            foreach (var (x, y, z) in new[] { (9.42f, 1.50f, -1.6f), (9.62f, 1.05f, -1.15f) }) p.Box("Receiver", x, y, z, 0.05f, 0.2f, 0.05f, receiver);
-            // Tess, at fourteen, looking at him.
+            foreach (var right in new[] { false, true }) p.InHand(p.Receiver(receiver), right);
+            // Tess, at fourteen, looking at him, with a hand on her headset.
             var fourteen = new Vector2(-0.6f, 1.5f);
-            p.Figure("figure-tess", fourteen.x, fourteen.y, 97f, "standing-idle", 0.4f);
+            p.Figure("figure-tess", fourteen.x, fourteen.y, 97f, "drinking", 0.44f);
             // Forty people, less one.
             var random = new System.Random(39);
+            var coats = new[]
+            {
+                ("charcoal", new Color(0.20f, 0.20f, 0.22f)), ("navy", new Color(0.15f, 0.19f, 0.29f)), ("brown", new Color(0.30f, 0.22f, 0.17f)),
+                ("wine", new Color(0.31f, 0.15f, 0.17f)), ("olive", new Color(0.27f, 0.28f, 0.19f)), ("camel", new Color(0.52f, 0.41f, 0.29f)),
+            };
             var poses = new[] { "idle", "standing-idle", "sad-idle", "weight-shift", "looking-down", "neutral-idle" };
             for (var i = 0; i < 39; i++)
             {
@@ -473,7 +481,10 @@ namespace CommonHouse.Editor
                 var z = -7.35f + i / 8 * 0.72f + random.Next(-12, 13) / 100f;
                 // They leave a way through, and look at the glass office.
                 if (x > -11.1f && x < -9.6f && z < -6.2f) { x = -5.6f + i % 3 * 0.7f; z = -7.3f + i % 4 * 0.6f; }
+                // A coat each.
                 p.Figure(i % 3 == 0 ? "figure-caller-2" : "figure-caller", x, z, 70f + random.Next(-28, 29), poses[i % poses.Length], i % 5 * 0.2f, 0f, 0.93f + random.Next(12) / 100f);
+                var (dye, colour) = coats[random.Next(coats.Length)];
+                p.Coat(dye, colour);
             }
             Bound(p, -11.8f, 11.8f, -7.8f, 7.8f);
             p.Way("house", -4.2f, 5.9f, 150f);
