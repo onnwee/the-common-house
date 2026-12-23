@@ -5,21 +5,21 @@ using UnityEngine.AI;
 
 namespace CommonHouse.House
 {
-    /// <summary>Walkable floor worked out from the house's own colliders when the scene starts.</summary>
+    /// <summary>Walkable floor of each place, worked out from its own colliders the first time the player goes there.</summary>
     public sealed class HouseRoutes : MonoBehaviour
     {
-        [SerializeField] private Bounds area = new Bounds(new Vector3(0f, 1f, -8f), new Vector3(30f, 4f, 28f));
-        private NavMeshDataInstance floor;
+        private readonly Dictionary<HousePlace, NavMeshDataInstance> floors = new Dictionary<HousePlace, NavMeshDataInstance>();
         private static Vector3 middle;
 
-        public void Configure(Bounds walkable) => area = walkable;
-
         /// <summary>
-        /// People and things that come and go are not part of the floor, so they are left out. Only floor
-        /// joined to <paramref name="known"/> counts: a table top is flat too, and so is the floor under it.
+        /// The place must be switched on. People and things that come and go are not part of the floor, so
+        /// they are left out. Only floor joined to the place's entrance counts: a table top is flat too, and
+        /// so is the floor under it.
         /// </summary>
-        public void Build(IEnumerable<Transform> passing, Vector3 known)
+        public void Enter(HousePlace place, IEnumerable<Transform> passing)
         {
+            middle = place.Entrances[0].position;
+            if (floors.ContainsKey(place)) return;
             var settings = NavMesh.GetSettingsByIndex(0);
             settings.agentRadius = 0.26f;
             settings.agentHeight = 1.7f;
@@ -27,13 +27,14 @@ namespace CommonHouse.House
             settings.agentSlope = 20f;
             var ignored = passing.Select(item => new NavMeshBuildMarkup { root = item, ignoreFromBuild = true }).ToList();
             var sources = new List<NavMeshBuildSource>();
-            NavMeshBuilder.CollectSources(area, Physics.DefaultRaycastLayers, NavMeshCollectGeometry.PhysicsColliders, 0, ignored, sources);
-            floor.Remove();
-            floor = NavMesh.AddNavMeshData(NavMeshBuilder.BuildNavMeshData(settings, sources, area, Vector3.zero, Quaternion.identity));
-            middle = known;
+            NavMeshBuilder.CollectSources(place.Area, Physics.DefaultRaycastLayers, NavMeshCollectGeometry.PhysicsColliders, 0, ignored, sources);
+            floors.Add(place, NavMesh.AddNavMeshData(NavMeshBuilder.BuildNavMeshData(settings, sources, place.Area, Vector3.zero, Quaternion.identity)));
         }
 
-        private void OnDestroy() => floor.Remove();
+        private void OnDestroy()
+        {
+            foreach (var floor in floors.Values) floor.Remove();
+        }
 
         /// <summary>A walkable point close to this one, or false when there is none within a metre and a half.</summary>
         public static bool Nearest(Vector3 point, out Vector3 found)

@@ -21,7 +21,7 @@ namespace CommonHouse.House
         // Camera clips are sheets of frames: columns, rows, frames per second.
         private static readonly Dictionary<string, (int Columns, int Rows, float Rate)> Clips = new Dictionary<string, (int, int, float)>
         {
-            ["md-v01"] = (8, 6, 6f), ["md-v02"] = (8, 6, 6f), ["md-v03"] = (8, 6, 6f),
+            ["md-v01"] = (8, 6, 6f), ["md-v02"] = (8, 6, 6f),
         };
 
         public void Configure(InspectionController source) => inspection = source;
@@ -39,7 +39,7 @@ namespace CommonHouse.House
             // The pause menu owns the pointer while it is open.
             GUI.enabled = !director.Pause.IsOpen;
             var bare = director.Mode == HouseMode.Exploring && !director.Pause.IsOpen;
-            if (bare) { DrawMarkers(); DrawPrompt(); }
+            if (bare) { DrawMarkers(); DrawTone(); DrawPrompt(); }
             if (director.Mode == HouseMode.Exploring || director.Mode == HouseMode.Scene) DrawGoals(bare ? 1f : 0f);
             if (director.Fade > 0f) GameUi.Fill(new Rect(0f, 0f, W, H), new Color(0f, 0f, 0f, director.Fade));
             switch (director.Mode)
@@ -47,6 +47,7 @@ namespace CommonHouse.House
                 case HouseMode.Card: DrawCard(); break;
                 case HouseMode.Picking: DrawPicking(); break;
                 case HouseMode.Scene: DrawScene(); break;
+                case HouseMode.Dial: DrawDial(); break;
                 case HouseMode.Notebook: DrawNotebook(); break;
                 case HouseMode.Ending: DrawEnding(); break;
             }
@@ -102,14 +103,16 @@ namespace CommonHouse.House
             var first = true;
             foreach (var goal in director.State.Goals())
             {
-                var target = director.Targets.FirstOrDefault(item => item.Id == goal.Target);
+                var target = director.WayTo(goal.Target);
                 if (target == null) continue;
-                DrawMarker(target.MarkerPoint, first && goal.Role == SceneRole.Main ? GameUi.Teal : GameUi.Yellow, strength);
+                // Something on another floor is marked at the door that leads there.
+                var elsewhere = target.Id == goal.Target ? null : director.AllPlaces.First(item => item.Id == director.State.PlaceOf(goal.Target)).Title;
+                DrawMarker(target.MarkerPoint, first && goal.Role == SceneRole.Main ? GameUi.Teal : GameUi.Yellow, strength, elsewhere);
                 first = false;
             }
         }
 
-        private void DrawMarker(Vector3 point, Color color, float strength)
+        private void DrawMarker(Vector3 point, Color color, float strength, string elsewhere)
         {
             var screen = director.View.WorldToScreenPoint(point);
             var position = new Vector2(screen.x, H - screen.y);
@@ -129,7 +132,23 @@ namespace CommonHouse.House
             GameUi.Fill(new Rect(position.x - size, position.y - size, size * 2f, size * 2f), WithAlpha(color, strength));
             GUI.matrix = matrix;
             var distance = Vector3.Distance(director.View.transform.position, point);
-            GameUi.Tag(new Vector2(position.x, position.y + Px(18)), Mathf.RoundToInt(distance) + " m", GameUi.Style(14, Face.Mono, TextAnchor.UpperCenter), color, strength);
+            GameUi.Tag(new Vector2(position.x, position.y + Px(18)), Mathf.RoundToInt(distance) + " m" + (elsewhere == null ? "" : ", for the " + char.ToLowerInvariant(elsewhere[0]) + elsewhere.Substring(1)), GameUi.Style(14, Face.Mono, TextAnchor.UpperCenter), color, strength);
+        }
+
+        /// <summary>The tone on the line as a row of bars, for anyone who cannot hear it get louder.</summary>
+        private void DrawTone()
+        {
+            if (director.Tone < 0f) return;
+            const int bars = 14;
+            var rect = new Rect(W / 2f - Px(150), H - Px(84), Px(300), Px(56));
+            GameUi.Panel(rect, GameUi.Yellow, 0.8f);
+            GameUi.Text(new Rect(rect.x + Px(16), rect.y + Px(6), rect.width, GameUi.TextPx(18)), "TONE ON THE LINE", GameUi.Style(12, Face.Mono), GameUi.Yellow);
+            for (var i = 0; i < bars; i++)
+            {
+                var lit = i < Mathf.CeilToInt(director.Tone * bars) && (i < Mathf.CeilToInt(director.Tone * bars) - 1 || Mathf.Repeat(Time.unscaledTime * 3f, 1f) < 0.7f);
+                var height = Px(6 + i);
+                GameUi.Fill(new Rect(rect.x + Px(16) + i * Px(19), rect.yMax - Px(8) - height, Px(13), height), lit ? GameUi.Yellow : new Color(1f, 1f, 1f, 0.10f));
+            }
         }
 
         private void DrawNotice()
@@ -158,7 +177,7 @@ namespace CommonHouse.House
             var width = Mathf.Min(Px(760), W - Px(80));
             var x = (W - width) / 2f;
             var y = H * 0.36f;
-            GameUi.Text(new Rect(x, y - GameUi.TextPx(26), width, GameUi.TextPx(24)), "THE COMMON HOUSE", GameUi.Style(15, Face.Mono), WithAlpha(GameUi.Teal, alpha));
+            GameUi.Text(new Rect(x, y - GameUi.TextPx(26), width, GameUi.TextPx(24)), (episode.Part ?? "The Common House").ToUpperInvariant(), GameUi.Style(15, Face.Mono), WithAlpha(GameUi.Teal, alpha));
             var title = GameUi.Style(44, Face.Bold);
             var height = GameUi.Height(episode.Heading, width, title);
             GameUi.Text(new Rect(x, y, width, height), episode.Heading, title, WithAlpha(GameUi.Bone, alpha));
@@ -193,13 +212,22 @@ namespace CommonHouse.House
             }
             var end = Mathf.Clamp01(time - 1.5f - index * 0.35f);
             y += Px(22);
-            GameUi.Text(new Rect(x, y, width, GameUi.TextPx(80)), "The set is still on. There are nine chairs, and somebody is finding another one.", GameUi.Style(20), WithAlpha(GameUi.Bone, end));
+            GameUi.Text(new Rect(x, y, width, GameUi.TextPx(80)), Farewell(director.State), GameUi.Style(20), WithAlpha(GameUi.Bone, end));
             y += GameUi.TextPx(56);
-            GameUi.Text(new Rect(x, y, width, GameUi.TextPx(90)),
-                "A SUBCULT game. Surfaces and furniture from Poly Haven. Characters built with MakeHuman. Movement from Mixamo. Lettering in Barlow and Share Tech Mono.",
+            GameUi.Text(new Rect(x, y, width, GameUi.TextPx(140)),
+                "You stayed on the line for " + Calls(director.State) + ", and you know about " + director.State.KnownThings.Count() + " of the " + director.State.Season.Things.Count() + " things in the building.\n\nA SUBCULT game. Surfaces and furniture from Poly Haven. Characters built with MakeHuman. Movement from Mixamo. Lettering in Barlow and Share Tech Mono.",
                 GameUi.Style(15), WithAlpha(GameUi.Dim, end));
             if (time > 1.5f) GameUi.Text(new Rect(x, Px(66), width, GameUi.TextPx(30)), GameUi.Hint(("E", "Back to the title")), GameUi.Style(15, Face.Mono, TextAnchor.UpperRight), GameUi.Dim);
             if (time > 1.5f && GUI.enabled && GameUi.Clicked(new Rect(0f, 0f, W, H))) director.Tick(new HouseInput { Accept = true }, 0f);
+        }
+
+        private static string Calls(SeasonState state) => state.Count("HEARD") == 0 ? "none of the calls" : state.Fill("{HEARD:call}");
+
+        private static string Farewell(SeasonState state)
+        {
+            if (state.Has("CC-O01")) return "The board is dark. Everybody on it is out in the daylight, finding out how near they were.";
+            return state.Has("CC-O02") ? "It is still dark, and there is somebody on every line. You are on again on Tuesday."
+                : "The lines are open, and nobody is on them. There is a pen beside the book, and the book is turned to face the door.";
         }
 
         // ---- Scenes -------------------------------------------------------------------------------
@@ -219,10 +247,15 @@ namespace CommonHouse.House
             var run = director.Run;
             if (run == null || run.IsOver || director.Fade > 0.95f) return;
             if (director.ShowsLog) { DrawLog(); return; }
+            if (director.ShowsBoard) DrawBoard();
             switch (run.Current.Kind)
             {
                 case StepKind.Beat:
+                case StepKind.Go:
                 case StepKind.Stage: return;
+                case StepKind.Ring: DrawRing(); return;
+                case StepKind.Connect: DrawConnect(); return;
+                case StepKind.Listen: DrawListen(); return;
                 case StepKind.Choice: DrawChoice(); return;
                 case StepKind.Source: DrawSource(); return;
                 case StepKind.Compare: DrawCompare(); return;
@@ -272,6 +305,163 @@ namespace CommonHouse.House
             Footer(rect, GameUi.Hint(("1-9", "Say it"), ("L", "What was said"), ("Esc", "Menu")));
             if (picked >= 0) director.Choose(picked);
         }
+
+        // ---- The night desk ------------------------------------------------------------------------
+
+        private static Rect Board => new Rect((W - Px(1060)) / 2f, Px(20), Px(1060), Px(206));
+
+        /// <summary>Where a line's hole is on the drawn board.</summary>
+        private static Vector2 Hole(int line) => new Vector2(Board.x + Px(63) + (line - 1) % 10 * Px(104), Board.y + Px(52) + (line - 1) / 10 * Px(94));
+
+        private void DrawBoard()
+        {
+            GameUi.Shade(Board, 0.94f);
+            GameUi.Fill(new Rect(Board.x, Board.y, Board.width, Px(4)), new Color(0.62f, 0.46f, 0.24f));
+            var choosing = director.Run.Current.Kind == StepKind.Connect;
+            var cards = director.State.LineCards();
+            for (var line = 1; line <= Switchboard.LineCount; line++)
+            {
+                var hole = Hole(line);
+                var cell = new Rect(hole.x - Px(50), hole.y - Px(42), Px(100), Px(90));
+                var chosen = choosing && director.Selected == line;
+                if (chosen) GameUi.Fill(cell, WithAlpha(GameUi.Teal, 0.22f));
+                var state = director.State.Board[line];
+                var lit = state == LampState.On || state == LampState.Blinking && HouseBoard.BlinkOn;
+                var lamp = line == 14 ? new Color(1f, 0.72f, 0.24f) : new Color(1f, 0.93f, 0.72f);
+                if (lit) Dot(hole + new Vector2(0f, -Px(26)), Px(13), WithAlpha(lamp, 0.28f));
+                Dot(hole + new Vector2(0f, -Px(26)), Px(7), lit ? lamp : new Color(0.20f, 0.19f, 0.16f));
+                Dot(hole, Px(10), new Color(0.70f, 0.56f, 0.30f));
+                Dot(hole, Px(5.5f), Color.black);
+                GameUi.Text(new Rect(cell.x + Px(5), cell.y + Px(2), Px(40), GameUi.TextPx(16)), line.ToString(), GameUi.Style(12, Face.Mono), chosen ? GameUi.Teal : GameUi.Dim);
+                var card = cards.FirstOrDefault(item => item.Number == line);
+                if (card != null) GameUi.Text(new Rect(cell.x, hole.y + Px(14), cell.width, Px(34)), card.Name, Fitted(card.Name, cell.width), chosen ? Color.white : GameUi.Bone);
+                if (choosing && GUI.enabled && GameUi.Clicked(cell)) { if (chosen) director.Plug(line); else director.Point(line); }
+            }
+            if (Event.current.type != EventType.Repaint) return;
+            foreach (var (from, to) in director.State.Board.Cords) Cord(Hole(from), Hole(to), new Color(0.72f, 0.24f, 0.22f));
+            // The caller's cord follows the player's choice.
+            if (choosing && director.Selected != director.Run.Current.Line) Cord(Hole(director.Run.Current.Line), Hole(director.Selected) + new Vector2(0f, Px(5)), WithAlpha(GameUi.Teal, 0.65f));
+        }
+
+        private static GUIStyle Fitted(string text, float width)
+        {
+            var size = 12f;
+            GUIStyle style;
+            // The text size setting must not push names out of their cells.
+            while (true)
+            {
+                style = GameUi.Style(size / GameSettings.TextScale, Face.Body, TextAnchor.UpperCenter);
+                if (size <= 9f || GameUi.Height(text, width, style) <= Px(34)) return style;
+                size -= 1f;
+            }
+        }
+
+        /// <summary>A round spot, made of bars.</summary>
+        private static void Dot(Vector2 centre, float radius, Color color)
+        {
+            if (Event.current.type != EventType.Repaint) return;
+            const int bars = 7;
+            for (var i = 0; i < bars; i++)
+            {
+                var y = ((i + 0.5f) / bars * 2f - 1f) * radius;
+                var half = Mathf.Sqrt(radius * radius - y * y);
+                GameUi.Fill(new Rect(centre.x - half, centre.y + y - radius / bars, half * 2f, radius * 2f / bars), color);
+            }
+        }
+
+        private static void Cord(Vector2 from, Vector2 to, Color color)
+        {
+            var sag = (from + to) / 2f + new Vector2(0f, Px(40) + Vector2.Distance(from, to) * 0.12f);
+            var last = from;
+            const int parts = 16;
+            for (var i = 1; i <= parts; i++)
+            {
+                var t = i / (float)parts;
+                var next = (1f - t) * (1f - t) * from + 2f * t * (1f - t) * sag + t * t * to;
+                var matrix = GUI.matrix;
+                GUIUtility.RotateAroundPivot(Mathf.Atan2(next.y - last.y, next.x - last.x) * Mathf.Rad2Deg, last);
+                GameUi.Fill(new Rect(last.x, last.y - Px(2), Vector2.Distance(last, next) + 1f, Px(4)), color);
+                GUI.matrix = matrix;
+                last = next;
+            }
+        }
+
+        private void DrawRing()
+        {
+            var line = director.Run.Current.Line;
+            var card = director.State.LineCards().FirstOrDefault(item => item.Number == line);
+            Said("LINE " + line + " IS RINGING", card == null ? "There is no card for it." : card.Name + ". " + card.Text, GameUi.Yellow, GameUi.Hint(("E", "Plug in and answer")));
+            if (GUI.enabled && GameUi.Clicked(new Rect(0f, 0f, W, H))) director.Answer();
+        }
+
+        private void DrawConnect()
+        {
+            var card = director.State.LineCards().FirstOrDefault(item => item.Number == director.Selected);
+            Said("LINE " + director.Selected + (card == null ? "" : ", " + card.Name.ToUpperInvariant()), card == null ? "There is no card for it." : card.Text, GameUi.Teal,
+                GameUi.Hint(("Arrows or 1-20", "Choose a line"), ("E", "Put them through"), ("L", "What was said")));
+        }
+
+        /// <summary>What the caller last said, above a heading and a line about it.</summary>
+        private void Said(string heading, string text, Color accent, string hints)
+        {
+            var width = PanelWidth - Px(48);
+            var said = director.Run.Heard.LastOrDefault(step => step.Kind == StepKind.Line);
+            var words = director.Run.Current.Kind == StepKind.Ring || said == null ? null : HouseNotebook.Line(said);
+            var body = GameUi.Style(20);
+            var first = words == null ? 0f : GameUi.Height(words, width, body) + Px(12);
+            var rect = LowerPanel(first + GameUi.TextPx(24) + GameUi.Height(text, width, body), accent);
+            var y = rect.y + Px(14);
+            if (words != null) GameUi.Text(new Rect(rect.x + Px(24), y, width, first), words, body, GameUi.Bone);
+            y += first;
+            GameUi.Text(new Rect(rect.x + Px(24), y, width, GameUi.TextPx(20)), heading, GameUi.Style(14, Face.Mono), accent);
+            y += GameUi.TextPx(22);
+            GameUi.Text(new Rect(rect.x + Px(24), y, width, rect.height), text, body, GameUi.Dim);
+            Footer(rect, hints);
+        }
+
+        private void DrawListen()
+        {
+            var options = new[] { "Take your hand off the key.", "Stay on the line." };
+            var rect = LowerPanel(OptionsHeight(options) + GameUi.TextPx(30), GameUi.Pink);
+            var y = rect.y + Px(16);
+            GameUi.Text(new Rect(rect.x + Px(24), y, rect.width, GameUi.TextPx(26)), "They are through. They cannot tell if you are still there.", GameUi.Style(17), GameUi.Dim);
+            var picked = DrawOptions(rect, y + GameUi.TextPx(28), options, GameUi.Pink);
+            Footer(rect, GameUi.Hint(("1-2", "Choose"), ("L", "What was said"), ("Esc", "Menu")));
+            if (picked >= 0) director.Hold(picked == 1);
+        }
+
+        // ---- The radio dial ------------------------------------------------------------------------
+
+        private void DrawDial()
+        {
+            var tuned = director.Reception > 0.5f ? director.Tuned : null;
+            var rect = LowerPanel(GameUi.TextPx(56) + Px(96), GameUi.Yellow);
+            var x = rect.x + Px(40);
+            var width = rect.width - Px(80);
+            var y = rect.y + Px(16);
+            GameUi.Text(new Rect(x, y, width, GameUi.TextPx(34)), tuned != null ? tuned.Title : director.Reception > 0f ? "Somebody, under the hiss" : "Hiss", GameUi.Style(24, Face.Bold), WithAlpha(tuned != null ? GameUi.Bone : GameUi.Dim, 0.55f + 0.45f * director.Reception));
+            GameUi.Text(new Rect(x, y, width, GameUi.TextPx(34)), director.Frequency.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture), GameUi.Style(24, Face.Mono, TextAnchor.UpperRight), GameUi.Yellow);
+            y += GameUi.TextPx(44);
+            float At(float frequency) => x + width * Mathf.InverseLerp(HouseDirector.LowestFrequency, HouseDirector.HighestFrequency, frequency);
+            for (var step = 0; step <= 41; step++)
+            {
+                var frequency = HouseDirector.LowestFrequency + step * 0.5f;
+                var whole = step % 2 == 1;
+                GameUi.Fill(new Rect(At(frequency), y, Px(1.5f), Px(whole ? 18 : 10)), WithAlpha(GameUi.Bone, whole ? 0.6f : 0.3f));
+                if (whole && Mathf.RoundToInt(frequency) % 4 == 0) GameUi.Text(new Rect(At(frequency) - Px(30), y + Px(20), Px(60), GameUi.TextPx(18)), Mathf.RoundToInt(frequency).ToString(), GameUi.Style(12, Face.Mono, TextAnchor.UpperCenter), GameUi.Dim);
+            }
+            // A station somebody has listened to is marked in pencil.
+            foreach (var station in director.State.Season.House.Scenes.Where(scene => scene.Role == SceneRole.Program && director.State.Has(scene.Id)).GroupBy(scene => scene.Frequency))
+                Dot(new Vector2(At(station.Key), y - Px(7)), Px(3.5f), GameUi.Teal);
+            GameUi.Fill(new Rect(At(director.Frequency) - Px(1.5f), y - Px(4), Px(3), Px(44)), GameUi.Pink);
+            Footer(rect, GameUi.Hint(("A/D", "Turn the dial"), ("W/S", "Next station"), ("E", tuned != null ? "Listen" : "-"), ("Esc", "Leave it")));
+            var band = new Rect(x, y - Px(14), width, Px(60));
+            if (GUI.enabled && Event.current.type == EventType.MouseDrag && band.Contains(Event.current.mousePosition) || GameUi.Clicked(band))
+                director.SetFrequency(Mathf.Lerp(HouseDirector.LowestFrequency, HouseDirector.HighestFrequency, (Event.current.mousePosition.x - x) / width));
+            else if (tuned != null && GameUi.Clicked(new Rect(rect.x, rect.y, rect.width, y - Px(16) - rect.y))) director.Tick(new HouseInput { Accept = true }, 0f);
+        }
+
+        // ---- Records -------------------------------------------------------------------------------
 
         private void DrawNote(Step step)
         {
@@ -601,6 +791,12 @@ namespace CommonHouse.House
                 case "Min": return new Color(0.86f, 0.88f, 0.92f);
                 case "Dev": return new Color(0.47f, 0.66f, 0.98f);
                 case "Kit": return new Color(0.68f, 0.60f, 0.98f);
+                case "Nell": return new Color(0.90f, 0.66f, 0.80f);
+                case "Sable": return new Color(0.62f, 0.82f, 0.50f);
+                case "Tess": return new Color(0.95f, 0.66f, 0.40f);
+                case "Recorded voice":
+                case "The line":
+                case "The Caller": return new Color(1f, 0.80f, 0.42f);
                 default: return GameUi.Teal;
             }
         }

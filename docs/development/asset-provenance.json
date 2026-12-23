@@ -650,6 +650,188 @@
       "changes": "Colour of the detailed character from tools/characters/recipes/test-resident-02.json with MakeHuman CC0 assets (makehuman_system_assets), MPFB 2.0.17 proxy741 body baked onto the proxy's UVs with Cycles, shrunk to 128 px."
     },
     {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit01/male_casualsuit01_ao.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "9402d75d71318ef3ad90ee59f8b8688effefd13b3ec56423330e005bed5cd6c0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit01/male_casualsuit01_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "3fd0bba5dcbdea0ac427f644a6c7c298938f7369b8f96626621ce1e88989394e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit01/male_casualsuit01_normal.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "ff029fc5a3350ebc72813cdf050afcffd23064c7701d99e664572713cfa98a5f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit02/male_casualsuit02_ao.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "ef7f75de0868fdbe01c05e3c8ac3ec2a59a35247b501473b3aba79e7901dfbd9"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit02/male_casualsuit02_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "8e1e63c471a8eb6ea8be48f2d540c15c81d2e7744ff80c8fdac86a6e6fde3179"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit02/male_casualsuit02_normal.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "1c31a7a5fbbef1ee40176114295038703f370d163a3cf040f55b60c85369d12c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit03/male_casualsuit03_ao.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "b29aebd42545b874599be527c4ec8f89b851ba76613347b0475fac5188de7aea"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit03/male_casualsuit03_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "d9079ed2e52d23e1ccce53ddc3d4397e48883729f9324c97c2737f4f79af5153"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit03/male_casualsuit03_normal.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "412c4610d3b2ea1cb04aa3c0715e747a7c9f61d865133b7d69f70eaa738cf99b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit06/male_casualsuit06_ao.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "dc27b02602060a8df4c1117f55bde7dea952342d847003afe2c6e12145301147"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit06/male_casualsuit06_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "e9a581e0d4eb64c7a031886f2faf109a4703a3046a5fcc97ea9ce9112e99a344"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit06/male_casualsuit06_normal.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "ccdbf48a86eb922f5ccf38a7d3dc9de8828a6460c687eb84dacf8315d079a343"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_elegantsuit01/male_elegantsuit01_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "eba3c9b662a35f145f28c8932fe96c01db258080daf1a1c09807def5497e3420"
+    },
+    {
       "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_worksuit01/male_worksuit01_ao.png",
       "kind": "cc0",
       "source": "MakeHuman",
@@ -692,6 +874,34 @@
       "sha256": "53f51fd31ec6760c26d377b250bfcdde84be46953f4c72821892b76d13055073"
     },
     {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes01/shoes01_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "50c9a406a7f1cb6aa7b42912348e78f09d0252aa3963c8229cf18dfe8353cdbf"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes01/shoes01_normal.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "a9bfd7223e98b8f93100e89596135e3a94e6044f9db11b4d23cec625c37a4599"
+    },
+    {
       "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes02/shoes02_diffuse.png",
       "kind": "cc0",
       "source": "MakeHuman",
@@ -704,6 +914,76 @@
       "license": "CC0-1.0",
       "retrieved": "2026-09-28",
       "sha256": "efef94ea34b0e0c2283095cb47a9e0389b55449c61a4f4972d0ad4d2bf06b4f0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes03/shoes03_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "fe8216fbd0c34ecd3ac0e1a01970a4ccf844417be5fd1d72c527c9209256db93"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes04/shoes04_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "dc3d3c294ba5bf4a47a7840172154ce7ab587ff0737ace0712c4cc310089c232"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes04/shoes04_normal.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "a9bfd7223e98b8f93100e89596135e3a94e6044f9db11b4d23cec625c37a4599"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes05/shoes05_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "7fe5ea2600f6578cdf017da3392ae13aedabea8e8cc1dd6302a8f57e8fb7e5af"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes06/shoes06_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "0be0432efcd3be47c8e6f0015acd7f685735190be6bb8533ceca60b56cc269d1"
     },
     {
       "path": "Assets/CommonHouse/Art/Characters/Textures/eyebrows/eyebrow001/eyebrow001.png",
@@ -720,6 +1000,76 @@
       "sha256": "9940f7d0b1b223709a19b05156ba6f6e9e4dbdbced02d7574f4d51d72c58967b"
     },
     {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/eyebrows/eyebrow002/eyebrow002.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "1de4e4cb69b3f4324390219ffbeb17a0b2555104d3211d1ac667655b69b64038"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/eyebrows/eyebrow003/eyebrow003.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "e98837d77247f2c11a8259f8b265243b9053ba55683bd70223c668110e7dfb62"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/eyebrows/eyebrow004/eyebrow004.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "899b2ae3d6d46bef093b8da0fa2e2c21f07f7565b5e13c57139d1288a3a8e27e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/eyebrows/eyebrow006/eyebrow006.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "1f6d34d722ef18e73494e62f2c7f1a933ff58ce75d01fd34de21d178d5afe4d8"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/eyebrows/eyebrow010/eyebrow010.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "d0aca671c7d51008177a2a607dc8eba3d3e84935375c6fcac2f85841563e44f3"
+    },
+    {
       "path": "Assets/CommonHouse/Art/Characters/Textures/eyelashes/eyelashes01/eyelashes01.png",
       "kind": "cc0",
       "source": "MakeHuman",
@@ -732,6 +1082,20 @@
       "license": "CC0-1.0",
       "retrieved": "2026-09-28",
       "sha256": "4b69c0fff2648874460e9caf80c31413c444218a5c50afebc425aeaa65484a35"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/eyelashes/eyelashes02/eyelashes02.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "6375eb8934d86d49eb2a37589e179614fb557dd92a772ced11e269ad6d72d79d"
     },
     {
       "path": "Assets/CommonHouse/Art/Characters/Textures/eyes/materials/brown_eye.png",
@@ -748,6 +1112,48 @@
       "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
     },
     {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/hair/afro01/afro_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "dc0db7dd8a13802f02303ca7e49844b219e09db134471b7061538a8af8f7c7fb"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/hair/braid01/braid01_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "24c0d2a639f04704734c3e38af97d110777c1b203e5a10c66a5c89563643a018"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/hair/ponytail01/ponytail01_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "dcb364300cac06ce8bef91b2f7c0970baf310898bbdd06b0c6b884ee9306eb97"
+    },
+    {
       "path": "Assets/CommonHouse/Art/Characters/Textures/hair/short02/short02_diffuse.png",
       "kind": "cc0",
       "source": "MakeHuman",
@@ -762,6 +1168,72 @@
       "sha256": "47fe33831a3929567c733356dd66243116e05df2ace1f884ddca0080b728229f"
     },
     {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/hair/short03/short03_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "fe6ed0bb14498a48a2e8fc07e80e2a6f62c8b67686fcd0a7a570d345faec97da"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/hair/short04/short04_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "0bef7fc0e403db5a40fabb2111ebfa6f7e8158e204c6e56b8da98e9ef527846e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/skins/cutoff3d_indian_female_enhanced/indian_skin3e.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html",
+      "authors": [
+        "CutOff3D"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "087daf46924f3997f05a4ba66849409b564baf9c706f10879a40afe68899f5c4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/skins/cutoff3d_indian_female_skin/indian_skin2e.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html",
+      "authors": [
+        "CutOff3D"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "09ec5071c5be9c3e1d36b52675eb053152796b3f75abc2e96853a277174856a8"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/skins/middleage_caucasian_female/middleage_lightskinned_female_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "bcb9c2c8ace23880bc4407602a249abbcf4608b6ba0894e423b031913012a363"
+    },
+    {
       "path": "Assets/CommonHouse/Art/Characters/Textures/skins/middleage_caucasian_male/middleage_lightskinned_male_diffuse.png",
       "kind": "cc0",
       "source": "MakeHuman",
@@ -774,6 +1246,34 @@
       "license": "CC0-1.0",
       "retrieved": "2026-09-28",
       "sha256": "3f94f3f6a5cab92dedf5cce392a87332312fc435f1cb44c6e7b897daef9a5fbb"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/skins/young_african_male/young_darkskinned_male_diffuse.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "e3f0dbb634e4c68561338f0087f7a122444e84ec56df102212f1222aa12e4d50"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/Textures/skins/young_asian_female/young_lightskinned_female_diffuse3.png",
+      "kind": "cc0",
+      "source": "MakeHuman",
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-09-28",
+      "sha256": "1d82f782b7d2da732229633bd2d14754d873fff53cdb1d088977bcf67ae19dde"
     },
     {
       "path": "Assets/CommonHouse/Art/Characters/Textures/teeth/teeth_base/teeth.png",
@@ -802,6 +1302,48 @@
       "license": "CC0-1.0",
       "retrieved": "2026-09-28",
       "sha256": "3150be398e48e8ba1feac164c3143c16c0b2e959d9ffb6155f0171f59cfb4ea9"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/resident-dev/resident-dev.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/mpfb_build.py",
+      "sha256": "fef7d061c2bd04bbb3f15e03a5a337d6b4cd5537effff55a93b9c4062b9d4f15",
+      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-dev.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/resident-ivo/resident-ivo.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/mpfb_build.py",
+      "sha256": "c4a6183c45aa98d654814c1d3d6ce71382d58bd38b68b6a5d024ee9aa1797e8d",
+      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-ivo.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/resident-jo/resident-jo.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/mpfb_build.py",
+      "sha256": "081f6f3346719afb0fbee114c1d4edcc052d947a60fbefd523280a5291eb901b",
+      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-jo.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/resident-kit/resident-kit.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/mpfb_build.py",
+      "sha256": "174b9300266f27064e850eba40922fa51a1c17bdee4b18aea506dbb81a466cce",
+      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-kit.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/resident-min/resident-min.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/mpfb_build.py",
+      "sha256": "a54f72f9fc10c0c4d8e559b2f5dea83f4ffbfeb6cfb063c9b5cd4467a215de07",
+      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-min.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Characters/resident-ren/resident-ren.fbx",
+      "kind": "generated",
+      "generator": "tools/characters/mpfb_build.py",
+      "sha256": "ad3da996ae064cad244b59e56f10fc2bdb72c31a59dd5ba4f3f92c9590c41746",
+      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-ren.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
     },
     {
       "path": "Assets/CommonHouse/Art/Characters/test-resident-01/test-resident-01.fbx",
@@ -1653,6 +2195,76 @@
       "changes": "Original procedural office surface or bitmap graphic for the converted-office home base."
     },
     {
+      "path": "Assets/CommonHouse/Art/RealLight/HouseProbes-Default.CellData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "64b22c7e79fe6f81d08419545b175106589499cd6bf5a394913bc6d7bb0c2aa6",
+      "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/HouseProbes-Default.CellOptionalData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "9c3b373c06c15ccbfdc0f358455e3f4972f48606a73f8787d714b2f082c9276e",
+      "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/HouseProbes.CellBricksData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "4f11c68e5676f70c10ce2914dce5dfea334d8d8e681b5be8a9513b7d931f8ae5",
+      "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/HouseProbes.CellSharedData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "23176558752154765f77a54e7260414629ea77795b418f387c5ad915acdcdd4e",
+      "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/HouseProbes.CellSupportData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "f030cb7c058e5d0aa21170f948a21ac67b1508bf764906ab51a4bd4b37070e92",
+      "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/OutpostProbes-Default.CellData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "01a321625d3f93b4496d06b7b758d046737b98e624e6e2f2462c0e5c9ec19ef4",
+      "changes": "Bounced light of Case 01, baked into light probes by Unity 6000.4.10f1 when OutpostSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/OutpostProbes-Default.CellOptionalData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "1513bb89b6bb00c628f6639337caca15c8fa5990034cb1cb93e9e043f093577c",
+      "changes": "Bounced light of Case 01, baked into light probes by Unity 6000.4.10f1 when OutpostSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/OutpostProbes.CellBricksData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "4f11c68e5676f70c10ce2914dce5dfea334d8d8e681b5be8a9513b7d931f8ae5",
+      "changes": "Bounced light of Case 01, baked into light probes by Unity 6000.4.10f1 when OutpostSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/OutpostProbes.CellSharedData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "5b89178b8276c6a567fea34ecf68d6a785d840b56b72538004921ccf4a5d6284",
+      "changes": "Bounced light of Case 01, baked into light probes by Unity 6000.4.10f1 when OutpostSceneGenerator builds the scene."
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/OutpostProbes.CellSupportData.bytes",
+      "kind": "generated",
+      "generator": "Assets/Editor/RealLook.cs",
+      "sha256": "47cc0b4eac09e830fda6ee0f1e2d066db32f29f1396412f78beaac8a9c5b052e",
+      "changes": "Bounced light of Case 01, baked into light probes by Unity 6000.4.10f1 when OutpostSceneGenerator builds the scene."
+    },
+    {
       "path": "Assets/CommonHouse/Art/Retro/Models/binder_notebook.fbx",
       "kind": "generated",
       "generator": "tools/look/decimate.py",
@@ -2024,6 +2636,298 @@
       "changes": "Original deterministic 64px season prop surface or generic operating label. No private account text."
     },
     {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/ArmChair_01/ArmChair_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/ArmChair_01",
+      "authors": [
+        "Kirill Sannikov"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "055113eb7a583d827b5ce3fd2251cf391ee0b9fb924bc36c55e846f121959e37"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/ArmChair_01/Armchair_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/ArmChair_01",
+      "authors": [
+        "Kirill Sannikov"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "d272c68e8180f2a381314ac0cef5a9165d15d951a0558cb40a17af71cf6a51c6"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/ArmChair_01/Armchair_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/ArmChair_01",
+      "authors": [
+        "Kirill Sannikov"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "db30fc9ab61ac50c91ab7573583d2855a2910df1ecade02b89e3e8ab8d4e4c2d"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/ArmChair_01/Armchair_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/ArmChair_01",
+      "authors": [
+        "Kirill Sannikov"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "f5e4a43a12e79537e53e27c2bd4c5296b3e191cd6b301afce9fafd9d38238dde"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/ClassicNightstand_01/ClassicNightstand_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/ClassicNightstand_01",
+      "authors": [
+        "Kirill Sannikov"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "0cbcbb5e430c88ff95da7758b8569e8e6a0c5175b8225574e8a2d98ad65e7739"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/ClassicNightstand_01/ClassicNightstand_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/ClassicNightstand_01",
+      "authors": [
+        "Kirill Sannikov"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "2a2ba3094e6baedebdddc1660684f42aa8556e405ef8e540f08ffa5a083adbf3"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/ClassicNightstand_01/ClassicNightstand_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/ClassicNightstand_01",
+      "authors": [
+        "Kirill Sannikov"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "aa841a5dcea9154bb1a26eb1be37d6b69fc8b2777f3dfcc3f7c7880c7048a5c6"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/ClassicNightstand_01/ClassicNightstand_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/ClassicNightstand_01",
+      "authors": [
+        "Kirill Sannikov"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "42692b8c2645559db4803135c9e3b1e1f11bd8b2022bbe0b750f4c3e5d65c225"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/Rockingchair_01/Rockingchair_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/Rockingchair_01",
+      "authors": [
+        "Jorge Camacho"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "e9efe21a2bcd7f7c9b56919baf5cdb507c03ff962da22f6653e139357a0c578f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/Rockingchair_01/Rockingchair_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/Rockingchair_01",
+      "authors": [
+        "Jorge Camacho"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "21c6a462d6865a6e839b7dfe966f845df885a6dfe3ad64b3a87438db1598cf5d"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/Rockingchair_01/Rockingchair_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/Rockingchair_01",
+      "authors": [
+        "Jorge Camacho"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "d42426fe153296909d45abcbc4e91a3410b90d5a9cd58f01b1fa9af93a712ef0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/Rockingchair_01/Rockingchair_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/Rockingchair_01",
+      "authors": [
+        "Jorge Camacho"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "225008fcb16b3ee3b16372b4085d60e20dd660ab30b6a489b77b7e25a874b391"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/SchoolChair_01/SchoolChair_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/SchoolChair_01",
+      "authors": [
+        "Ethan Place"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "b024cdf0b2fb5e4b9a2ccef0d1aff0f1b4628efdca6d47a232594e9bd3ae21fd"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/SchoolChair_01/SchoolChair_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/SchoolChair_01",
+      "authors": [
+        "Ethan Place"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "ff773eb01c9d59130dc3cc0274951ac626d73fa1b2f7eee519af4ca80835568b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/SchoolChair_01/SchoolChair_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/SchoolChair_01",
+      "authors": [
+        "Ethan Place"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "f10ae4dbddfb056ef716770ebd96e0eff0aa6f0b5ad0f263ff51c5cade6e1d8f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/SchoolChair_01/SchoolChair_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/SchoolChair_01",
+      "authors": [
+        "Ethan Place"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "4ee930562ad26e8c98af75e8aa6577d01cb56f6d22628f4e95c385e5364f0623"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/Television_01/Television_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/Television_01",
+      "authors": [
+        "Gabriel Radi\u0107"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "702e5876bbeab73a28c7f2a91728fc24ff20ebb70b8b22020e6c383eece663f4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/Television_01/Television_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/Television_01",
+      "authors": [
+        "Gabriel Radi\u0107"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "b55594884fec13e47e22d1fdc3c89a528728454f65a7c26b482d9f3ec9200015"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/Television_01/Television_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/Television_01",
+      "authors": [
+        "Gabriel Radi\u0107"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "38e45263d115ab2832a4a2e99f93f03ff5f49c0aa0d5256528677a77c3ca4568"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/Television_01/Television_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/Television_01",
+      "authors": [
+        "Gabriel Radi\u0107"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "289519da9f2fa5aeca0246bbb6d42ea1b03e5f54865d8881d3b1e0b3116d300f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/alarm_clock_01/alarm_clock_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/alarm_clock_01",
+      "authors": [
+        "James Ray Cock",
+        "Yann Kervran"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "efc7881828eff2e486363b5166d59349bb370d798ea5aeaaeff5bab037a214e2"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/alarm_clock_01/alarm_clock_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/alarm_clock_01",
+      "authors": [
+        "James Ray Cock",
+        "Yann Kervran"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "99727eb8908dfea5aac2a2353af7ff60857e40c50b396d7efbe15df685fe4918"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/alarm_clock_01/alarm_clock_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/alarm_clock_01",
+      "authors": [
+        "James Ray Cock",
+        "Yann Kervran"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "deb82094c2c1aa8cda0a0ce7192b193a81c5376743344503764abbcd2db19ac1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/alarm_clock_01/alarm_clock_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/alarm_clock_01",
+      "authors": [
+        "James Ray Cock",
+        "Yann Kervran"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "a0a7b35de5712e23d06832e49516ec0e1170aa159eb60ec9b2af0b0df2102fa4"
+    },
+    {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/binder_notebook/binder_notebook_1k.fbx",
       "kind": "cc0",
       "source": "Poly Haven",
@@ -2070,6 +2974,222 @@
       "license": "CC0-1.0",
       "retrieved": "2026-09-27",
       "sha256": "24b18d9792c3816337d7d09b30aed400a887747ea6beb04b23612b6e1210a29e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/book_encyclopedia_set_01/book_encyclopedia_set_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "authors": [
+        "John Malcolm"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "9d1e3f94ff7078f1545ea1bcd572e32e17f09afd7224f3b8def07ac2f71b5521"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "authors": [
+        "John Malcolm"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "ab19b627092da77770de2212a04785940feb2df0957cab8993742a6b8b3f7bff"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "authors": [
+        "John Malcolm"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "a456aae6ef0ab24769527cccac5313a802ad253584c49fc10a377ce75969d382"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "authors": [
+        "John Malcolm"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "17ad410f2d1aab487e47c729a5b988ea4e4d196679c8696331b7960e77a91c17"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "authors": [
+        "John Malcolm"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "3fea877620eae4584b4079bbdf064fa87bb9eff3c85d3c5bca526db55a0630e0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "authors": [
+        "John Malcolm"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "b552d6829b75db7a75012bb761068c63507b69e8e944597ea53f6d1a70efa36c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "authors": [
+        "John Malcolm"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "705f4380c654c44d086ceb120595078e562438c6e4ba01458d2d23fd61483d9d"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/boombox/boombox_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/boombox",
+      "authors": [
+        "Thomas Paul Mouilleron"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "cd379b3640934fe80f8ca6e0c71cad779af85a5bf7ace47b736d55e880e74a2b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/boombox/boombox_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/boombox",
+      "authors": [
+        "Thomas Paul Mouilleron"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "8fa0c9a71c2606a9acea192763adc733298267243a3abae75c75a2477f42cbf6"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/boombox/boombox_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/boombox",
+      "authors": [
+        "Thomas Paul Mouilleron"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "8ad03125524ecc218810f2b100dc047958184b3e98c6c2d89854fd7ec88be981"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/boombox/boombox_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/boombox",
+      "authors": [
+        "Thomas Paul Mouilleron"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "684211254308ea8c8235852dc93b5c22dc80f62f2acfa83f71cf083076ab00cd"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/boombox/boombox_speakers_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/boombox",
+      "authors": [
+        "Thomas Paul Mouilleron"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "00d7de33b77f5c8f7386679dfcc9daad3f5ca124ced0021f641ecb6739364443"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/boombox/boombox_speakers_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/boombox",
+      "authors": [
+        "Thomas Paul Mouilleron"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "4240a5bbbed85dab19e10c753aa6022a9d5e8d3d1c3ff05620b8e62459dcd1b3"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/boombox/boombox_speakers_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/boombox",
+      "authors": [
+        "Thomas Paul Mouilleron"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "98dd9efefc9bb5598a4f1113952020a4631cc4fff697ebead4aef859c9d05a3e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/caged_hanging_light/caged_hanging_light_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/caged_hanging_light",
+      "authors": [
+        "Ulan Cabanilla"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "cba8af9233f67d7372de5262c932a37e863053c16629c34ac5ab755d615744d0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/caged_hanging_light/caged_hanging_light_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/caged_hanging_light",
+      "authors": [
+        "Ulan Cabanilla"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "130a460656edf97de6250b3758ea1893168d5b5656f2f878bf040814b3847681"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/caged_hanging_light/caged_hanging_light_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/caged_hanging_light",
+      "authors": [
+        "Ulan Cabanilla"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "45fb98ca86eab8bac7cd8a53a29b87c8e2893ed30e95f267ca5ec574cf74c6cb"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/caged_hanging_light/caged_hanging_light_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/caged_hanging_light",
+      "authors": [
+        "Ulan Cabanilla"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "f4dae767633530b6480933907b86bc4b6023c67fdd11e8e1d7f3ff4e81bc5c1b"
     },
     {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/cardboard_box_01/cardboard_box_01_1k.fbx",
@@ -2168,6 +3288,58 @@
       "sha256": "ea6700ba026222656f47c654d1631f075aedb57d52977ca22bdf8d417e1eca07"
     },
     {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/desk_lamp_arm_01",
+      "authors": [
+        "Kuutti Siitonen",
+        "Yann Kervran"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "f8c7a9e2b09ce34349c40426574dd22416477ef3f0218291d19231c35503e443"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/desk_lamp_arm_01/desk_lamp_arm_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/desk_lamp_arm_01",
+      "authors": [
+        "Kuutti Siitonen",
+        "Yann Kervran"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "206404c79fb7dcf8e2c4558c13544342f87d2190526231a1750c3c9adc256fbc"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/desk_lamp_arm_01/desk_lamp_arm_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/desk_lamp_arm_01",
+      "authors": [
+        "Kuutti Siitonen",
+        "Yann Kervran"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "159eb178aba3271bd555cbe07ca36431d8af9a006f0b8e9d8c67030cbdc9e4d3"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/desk_lamp_arm_01/desk_lamp_arm_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/desk_lamp_arm_01",
+      "authors": [
+        "Kuutti Siitonen",
+        "Yann Kervran"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "feefedc3835ecef3634e97a24977451671f8f57747a023f48cd14c84bc73513a"
+    },
+    {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/dining_table/dining_table_2k.fbx",
       "kind": "cc0",
       "source": "Poly Haven",
@@ -2214,6 +3386,54 @@
       "license": "CC0-1.0",
       "retrieved": "2026-09-27",
       "sha256": "1c3a85fce0878216bd28e33afaf8305d674489486c0a78396ce0bd3d45c3c74f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/garden_gloves_01/garden_gloves_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/garden_gloves_01",
+      "authors": [
+        "Satyaki Mandal"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "af31dae9c719212f8f0d41e5ec0eda1b9481a41ce3f3e89906c92b6ba3fec6ba"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/garden_gloves_01/garden_gloves_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/garden_gloves_01",
+      "authors": [
+        "Satyaki Mandal"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "4ca81495947ed5a7c29295caf83014c88a2eebd736f8dfbd92e7672e8e431a86"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/garden_gloves_01/garden_gloves_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/garden_gloves_01",
+      "authors": [
+        "Satyaki Mandal"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "09aa415fbb228cdc5c7539f0c79bd3caa5fff1b4a7aa8470c6163c497115b062"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/garden_gloves_01/garden_gloves_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/garden_gloves_01",
+      "authors": [
+        "Satyaki Mandal"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "da7ef6105041181532cc69466c645966b0e0d039ae1fdba3986d7e96af121f57"
     },
     {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/hanging_industrial_lamp/hanging_industrial_lamp_1k.fbx",
@@ -2286,6 +3506,190 @@
       "license": "CC0-1.0",
       "retrieved": "2026-09-27",
       "sha256": "ef524876a1a4c5b6d7fb4c652d21e55474ee85b50b8896537fd60e82b288b5f0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/industrial_wall_lamp/industrial_wall_lamp_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/industrial_wall_lamp",
+      "authors": [
+        "Kuutti Siitonen"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "9d8eb1e2fb81a7e56030adac610f809f10a75a6247f07ca5c91d26f70d4e9d63"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/industrial_wall_lamp/industrial_wall_lamp_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/industrial_wall_lamp",
+      "authors": [
+        "Kuutti Siitonen"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "70adef2921bfcf985f951f9f85fca8dbfb63dc84535613c3872684fea65ab025"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/industrial_wall_lamp/industrial_wall_lamp_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/industrial_wall_lamp",
+      "authors": [
+        "Kuutti Siitonen"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "e0f824b7e639fceb7ca5b7b7f67a8168bc53db184b818770126167d16d424b2e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/industrial_wall_lamp/industrial_wall_lamp_glass_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/industrial_wall_lamp",
+      "authors": [
+        "Kuutti Siitonen"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "a3ba7f76ff395ada04a804b94f4f2f506bc994336189916d2a414173e2360069"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/industrial_wall_lamp/industrial_wall_lamp_glass_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/industrial_wall_lamp",
+      "authors": [
+        "Kuutti Siitonen"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "215457a5d41ae5d999e94f4ea0f424ff769940e71e1449ce712f35687e33af67"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/industrial_wall_lamp/industrial_wall_lamp_glass_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/industrial_wall_lamp",
+      "authors": [
+        "Kuutti Siitonen"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "73ce4f34d90aee29db9a5e301934c0642bf89136353d7e400f63db1c2f99f345"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/industrial_wall_lamp/industrial_wall_lamp_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/industrial_wall_lamp",
+      "authors": [
+        "Kuutti Siitonen"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "427bafa2f14d9f81a5949507d5d6915bfb4b70a8e5e5076a3a18c7de49b3d78b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/korean_public_payphone_01/korean_public_payphone_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/korean_public_payphone_01",
+      "authors": [
+        "UM JOORIN"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "961467071a256956a8063122c2ce8fc952137108f8c5e551e5566e07e0e21565"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/korean_public_payphone_01/korean_public_payphone_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/korean_public_payphone_01",
+      "authors": [
+        "UM JOORIN"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "d91d6e502af197f7950f6ee09437f38795a84697be573f44c3007d51fcbb3537"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/korean_public_payphone_01/korean_public_payphone_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/korean_public_payphone_01",
+      "authors": [
+        "UM JOORIN"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "6975ea3ede9f7a8edc7d369529cc8ff0c1bb73b3c236d72e3728c5d268436ae1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/korean_public_payphone_01/korean_public_payphone_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/korean_public_payphone_01",
+      "authors": [
+        "UM JOORIN"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "1fd643f4ab8d5b477603089a9e8ab8b3db42bfb4b85224c28ed870299dc37ed0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/mantel_clock_01/mantel_clock_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/mantel_clock_01",
+      "authors": [
+        "Rico Cilliers",
+        "Yann Kervran"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "0c5e6c476cd30c1ecff0f6abe1fae80ad77677f6fedbd14d1fd9862b8b4ed271"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/mantel_clock_01/mantel_clock_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/mantel_clock_01",
+      "authors": [
+        "Rico Cilliers",
+        "Yann Kervran"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "08dea26547315f6a081bfe0763da8eb987430833cd82f65bd472de165aaa6ba7"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/mantel_clock_01/mantel_clock_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/mantel_clock_01",
+      "authors": [
+        "Rico Cilliers",
+        "Yann Kervran"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "278062fa68c0f763ecd55d59ed31873bfb7fb004a83ec7a3e5e26b31d3d1e23f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/mantel_clock_01/mantel_clock_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/mantel_clock_01",
+      "authors": [
+        "Rico Cilliers",
+        "Yann Kervran"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "faa4e33a64fee23010abc03fff82f277ed1b1f115ab0651259e9c7df0aca6d5f"
     },
     {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/metal_office_desk/metal_office_desk_2k.fbx",
@@ -2384,6 +3788,54 @@
       "sha256": "55d71cb01dd9afba245d4513728ce0cde8b112d5a7e1695a68578445c7b02b82"
     },
     {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/metal_toolbox/metal_toolbox_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/metal_toolbox",
+      "authors": [
+        "Mateusz Sadek"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "83c192a6ff834c76cf26c407e00f1c77d026d0b17ad28def91534d5fa8d23626"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/metal_toolbox/metal_toolbox_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/metal_toolbox",
+      "authors": [
+        "Mateusz Sadek"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "97676b2324b105b710904b20bfdeb32bfce3c6b4ccaaf215827b37961fc22763"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/metal_toolbox/metal_toolbox_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/metal_toolbox",
+      "authors": [
+        "Mateusz Sadek"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "21e1d21880e49db3fde0457d53b78a70db61234a201da9f0181dd0880b110473"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/metal_toolbox/metal_toolbox_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/metal_toolbox",
+      "authors": [
+        "Mateusz Sadek"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "7ba19a233bcfff9c3d95b62c3a992c8e19cb2d6355c98d6e12bdc756a8af44cf"
+    },
+    {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/mounted_fluorescent_lights/mounted_fluorescent_lights_1k.fbx",
       "kind": "cc0",
       "source": "Poly Haven",
@@ -2430,6 +3882,54 @@
       "license": "CC0-1.0",
       "retrieved": "2026-09-27",
       "sha256": "3a4504ed0f70061994b37c9ef512e7a2a7e0b7680a977add1643226ae56ea60d"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/old_bed_frame/old_bed_frame_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/old_bed_frame",
+      "authors": [
+        "Luca B"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "a37870da60c35ff12ba946b1ac7218944a719e99fe0ec8d76cc4e7a73a370046"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/old_bed_frame/old_bed_frame_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/old_bed_frame",
+      "authors": [
+        "Luca B"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "c1f265ff346ede024bd869f7aaab9421212ebc9bedd4e0478cf0c2bec9dd315e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/old_bed_frame/old_bed_frame_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/old_bed_frame",
+      "authors": [
+        "Luca B"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "eb9929f07eb43f530562a6ba05d0653f937474ab76e0e5dccea40ec64744a6e0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/old_bed_frame/old_bed_frame_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/old_bed_frame",
+      "authors": [
+        "Luca B"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "4c3d5132ae537a70d30216bb6055273fd00735e13b6c9d5064e0e545227ecba1"
     },
     {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/painted_wooden_cabinet/painted_wooden_cabinet_2k.fbx",
@@ -2576,6 +4076,54 @@
       "sha256": "b0a7131c14078cd7dc7bad3ea4512d49f90ce1c3c86fa0489f0ea3e478802562"
     },
     {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/planter_box_01/planter_box_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/planter_box_01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "d04f0c482c5b8ce9233714456331d70bd94a97b44e01520633764e5895c03b29"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/planter_box_01/planter_box_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/planter_box_01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "b80b08f88166360af32a076082daaed820f0d364a5bef0acea651485017ccbd6"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/planter_box_01/planter_box_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/planter_box_01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "5ad77068bf07ca371e18322c04641754a7758f4479e2835b93f671b4a5143bee"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/planter_box_01/planter_box_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/planter_box_01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "7d2ad01fdfc8ea9e39af0ddc1db710380afad859dc3848302ff72d21a6e21a27"
+    },
+    {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/plastered_wall_04/plastered_wall_04_arm_2k.jpg",
       "kind": "cc0",
       "source": "Poly Haven",
@@ -2610,6 +4158,102 @@
       "license": "CC0-1.0",
       "retrieved": "2026-09-26",
       "sha256": "904f6ca0b569754502675b8891b5d6aad1d8a07f938e8a43cf385170a21a12dc"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/plastic_crate_01/plastic_crate_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/plastic_crate_01",
+      "authors": [
+        "PierreB3D"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "cccb9dc8b19138d6049f1da09a6f09ae9fcf24170fd4eb3b76c43d2b52d71b70"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/plastic_crate_01/plastic_crate_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/plastic_crate_01",
+      "authors": [
+        "PierreB3D"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "9a4af28d6fe8d5459a3c1a8706c0f8877221873ac9b83de580e6cfa63c3ecaa0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/plastic_crate_01/plastic_crate_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/plastic_crate_01",
+      "authors": [
+        "PierreB3D"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "d9109a42e397e39bbd7f42976d93122dbd5ccdef8ff64bce353571e1c1b994f6"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/plastic_crate_01/plastic_crate_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/plastic_crate_01",
+      "authors": [
+        "PierreB3D"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "6f0c44778216d50672d6a23660b22dec8b96bb6e71518d699c24630c34cf9217"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/plastic_monobloc_chair_01/plastic_monobloc_chair_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/plastic_monobloc_chair_01",
+      "authors": [
+        "Kuutti Siitonen"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "cb47578bffb24aba941bb6c984f87cf29eb7c56c4885e38ea073b83348adb90e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/plastic_monobloc_chair_01/plastic_monobloc_chair_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/plastic_monobloc_chair_01",
+      "authors": [
+        "Kuutti Siitonen"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "78a67659a19a9df9efc0ef71789de0c949a727db62ade4c4c8887cd2c803c1a2"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/plastic_monobloc_chair_01/plastic_monobloc_chair_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/plastic_monobloc_chair_01",
+      "authors": [
+        "Kuutti Siitonen"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "fdd1255a02bf684cfcff2eae75c0e3eea0db1fb5ecbfbd8c4f9beab8fd83ff6c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/plastic_monobloc_chair_01/plastic_monobloc_chair_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/plastic_monobloc_chair_01",
+      "authors": [
+        "Kuutti Siitonen"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "9ffa876b37d72ae1c0aed84d4dc1f62c956c844b3efec1f786f9080c10f63c9e"
     },
     {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/portable_cassette_player/portable_cassette_player_1k.fbx",
@@ -2708,6 +4352,358 @@
       "sha256": "e489edcf2014fa96c3dfca2c966a5b3bb8c0d02e88c9adeea96465d44662f56e"
     },
     {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_01/potted_plant_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/potted_plant_01",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "42b240e5be4fc36c58eda3c197dcc32299cf3cb87f32b07547df5742657014ba"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_01/potted_plant_01_leaves_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/potted_plant_01",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "26d9909dd5440da4d38da682f59fef752ac85f18e06f196b8e8845c3eb1218e7"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_01/potted_plant_01_leaves_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/potted_plant_01",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "b73891a0a606e139d0fcdd9e6fe503cd1210be3fc9c55fbd033941288231ccaa"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_01/potted_plant_01_leaves_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/potted_plant_01",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "2faa756e0ee2b8341c752b283b93599157bf56f4083a9f61b825cdfa0c7138ff"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_01/potted_plant_01_pot_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/potted_plant_01",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "7b1f71bf67033d1694af0f75837995f63e033d24dc3daab03315ef46d9acc31c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_01/potted_plant_01_pot_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/potted_plant_01",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "51c9d80e8abe585bd3dbcebe7cba1d3ed1a22b137c7cb66baf0e462c08dca312"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_01/potted_plant_01_pot_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/potted_plant_01",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "ec02e51751e0822d229d48bea1373b06e2675c3725ff04fd1f87ac516719e620"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_02/potted_plant_02_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/potted_plant_02",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "744d8f167c6d9422fe539213561af963e5df5711fb433401bd106dc149d02182"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_02/potted_plant_02_leaves_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/potted_plant_02",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "ad3cc3505d3aef840da406770c597bc66a04bfafd401ebf96b96414a782320cc"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_02/potted_plant_02_leaves_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/potted_plant_02",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "3643dce6e6c0a9f40129bd837ec1a11802e8f43ea43cb29e58219d82e0ac632b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_02/potted_plant_02_leaves_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/potted_plant_02",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "e0fe090ff7a511729c9bbe59df7288b400430fdab178529443dec75e0f06007d"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_02/potted_plant_02_pot_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/potted_plant_02",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "76ae3eb205e84c8570905e6a3d8eeb27c5cf6842ee0340fecb24f4e2e530cb09"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_02/potted_plant_02_pot_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/potted_plant_02",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "684949bf24821d7e951d46915366b5a388d2e4ccaaa9d5284e718c83604705e9"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_02/potted_plant_02_pot_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/potted_plant_02",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "981a68721c8b7b9ac26b96d0210334599d5e8f529362f505082c071a0a58e86c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/power_box_01/power_box_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/power_box_01",
+      "authors": [
+        "Rico Cilliers",
+        "Yann Kervran"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "9090b2490bd9d4037f0c2421c1ec24726937cdb25ab4de43bc165d45ddaee3e3"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/power_box_01/power_box_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/power_box_01",
+      "authors": [
+        "Rico Cilliers",
+        "Yann Kervran"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "4601e901e2f7c1584ab5ecf65e0e192a99a4be86da505527f1622658e1b1e527"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/power_box_01/power_box_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/power_box_01",
+      "authors": [
+        "Rico Cilliers",
+        "Yann Kervran"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "845c425ebc0ded263a7d49909e2c26710dd6160da11c0ca44aebd723f4f6f168"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/power_box_01/power_box_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/power_box_01",
+      "authors": [
+        "Rico Cilliers",
+        "Yann Kervran"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "199b6fe93776aa0934f7bc36d8c82f1b4db9be9243e82e0cb3727bbcf25d85f1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/round_wooden_table_01/round_wooden_table_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/round_wooden_table_01",
+      "authors": [
+        "Ulan Cabanilla"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "342d9bfb9720f30e0f2a7c4e49e1010ecd4a916dd86110365a3a844d8442ba98"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/round_wooden_table_01/round_wooden_table_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/round_wooden_table_01",
+      "authors": [
+        "Ulan Cabanilla"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "32b5056dc36e3081987c20cd03f15e73298266c1aff3e573b832e9dd0f8145b9"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/round_wooden_table_01/round_wooden_table_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/round_wooden_table_01",
+      "authors": [
+        "Ulan Cabanilla"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "d83659d8d584bbadf160760b825f990c6264901e33051643d19fcd389b0d19ae"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/round_wooden_table_01/round_wooden_table_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/round_wooden_table_01",
+      "authors": [
+        "Ulan Cabanilla"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "5f80ed76e2eccaea8ab7c0cc9c85d29cc9b164aabfa2403304e1ec79dc47150c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/rubber_boots/rubber_boots_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/rubber_boots",
+      "authors": [
+        "L"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "2673fc7783efdd233cf3df8524ba937fe4a9c33dfedd6c6e9dc8a75fc44467e2"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/rubber_boots/rubber_boots_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/rubber_boots",
+      "authors": [
+        "L"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "138bc0281bf63053b667009e3ddd68ae692e7d31d6eb9d12b145fcd586c8c090"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/rubber_boots/rubber_boots_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/rubber_boots",
+      "authors": [
+        "L"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "23785002747feb5b8042025889cdc6d9b822e7f02ef56e41605bf22fdb9e2a68"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/rubber_boots/rubber_boots_dirty_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/rubber_boots",
+      "authors": [
+        "L"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "a6996bfb9b003574aa244fee1f6f455c94453ad33716d601fe7b7cb3d9c8e09e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/rubber_boots/rubber_boots_dirty_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/rubber_boots",
+      "authors": [
+        "L"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "4de29d2cfd4864cb97fcc7dd976ffc4dedb713896ffad7690086c7402c34ec85"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/rubber_boots/rubber_boots_dirty_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/rubber_boots",
+      "authors": [
+        "L"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "7ccf35399431feeb2257887e852e6bd340e958b9b7c1eb7b0ccc095faf63ffc2"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/rubber_boots/rubber_boots_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/rubber_boots",
+      "authors": [
+        "L"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "19b1adab8853b829e4e803f1c6920fe78767343e4bc49a63e59129ecaff47394"
+    },
+    {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/standing_chalkboard_01/standing_chalkboard_01_2k.fbx",
       "kind": "cc0",
       "source": "Poly Haven",
@@ -2792,6 +4788,158 @@
       "sha256": "b798608bc865db00714ddfb80be30546ff36319b451983f25962cfdec1d88e40"
     },
     {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/tea_set_01/tea_set_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/tea_set_01",
+      "authors": [
+        "James Ray Cock",
+        "Jurita Burger",
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "65c12ede2b82d046d3b5db66b2e0d8c394a0738dd645d80aec1a7d76b31b8069"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/tea_set_01/tea_set_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/tea_set_01",
+      "authors": [
+        "James Ray Cock",
+        "Jurita Burger",
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "160661eccada2ab02a78d4957ca804921d31633489433517f20f34f0db7ef502"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/tea_set_01/tea_set_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/tea_set_01",
+      "authors": [
+        "James Ray Cock",
+        "Jurita Burger",
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "110eb0aa11b6f532792e8b161cbe8e7a9a2b94694f217b4d9745fe32f3945ed8"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/tea_set_01/tea_set_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/tea_set_01",
+      "authors": [
+        "James Ray Cock",
+        "Jurita Burger",
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "0b3d5998d1d60a46a9807ccdbc8245464de4ba479bbca3eda6257575dc25b342"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/utility_box_01/utility_box_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/utility_box_01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "74777342eb9ea303109137c9b844f1bafe38557a2db643261e83082273fb2b84"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/utility_box_01/utility_box_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/utility_box_01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "e65428774e94b6a8aeb7a23802e0af8f1568952ea79e21a7a3475b957e34956b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/utility_box_01/utility_box_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/utility_box_01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "6a703a4cdf20c3fc3d0400fa815e5a1834836c96c207bdb57ba9e4a5db3a5532"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/utility_box_01/utility_box_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/utility_box_01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "1c4e377906c13e864c9c7ffbd31a7d86075f28b948bf54872d6ad3ab38a08124"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_day_bed/vintage_day_bed_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_day_bed",
+      "authors": [
+        "Aron \u0141yczek"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "46c4d49fb72c9954fdc4db56f2cf0615eb8cfaf4ee28d35417a78575c75848e7"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_day_bed/vintage_day_bed_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_day_bed",
+      "authors": [
+        "Aron \u0141yczek"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "b60e71c345fc1d16396a94a133390b4cdde5c05a38ebaadf2f5dc96be2895b11"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_day_bed/vintage_day_bed_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_day_bed",
+      "authors": [
+        "Aron \u0141yczek"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "78b7036a3254c780052b87ac962ac6ba212501821af03c56faa2d7a9ccb955ce"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_day_bed/vintage_day_bed_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_day_bed",
+      "authors": [
+        "Aron \u0141yczek"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "2902f47f4778fce0667c2a1dbff7e2e861a0aed475668ea3fce8a485487598eb"
+    },
+    {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_electric_kettle/vintage_electric_kettle_1k.fbx",
       "kind": "cc0",
       "source": "Poly Haven",
@@ -2838,6 +4986,102 @@
       "license": "CC0-1.0",
       "retrieved": "2026-09-27",
       "sha256": "7723e22b77b73c6cc20d2593849d56cc64ee5c8e54bacf3bf8b2f4dd4f2ffaf0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_oil_lamp/vintage_oil_lamp_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_oil_lamp",
+      "authors": [
+        "Monsta3D"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "211634b883c3d5d80ff60b43917aec8bf0608e6ea4000f6ebcdf04cdffdec940"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_oil_lamp/vintage_oil_lamp_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_oil_lamp",
+      "authors": [
+        "Monsta3D"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "004b7b6238632e4fc9e2ad7e76529caa292cfd96f5a42d6564531207f25c3e92"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_oil_lamp/vintage_oil_lamp_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_oil_lamp",
+      "authors": [
+        "Monsta3D"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "a96cc1383fb056618eca80a0cf4ae192286c8752f8e83cb52f9fec02ca94a471"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_oil_lamp/vintage_oil_lamp_flame_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_oil_lamp",
+      "authors": [
+        "Monsta3D"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "827c6a4fa9274141636cee9415f416a32937f2f257901bbe8488b22b862509f1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_oil_lamp/vintage_oil_lamp_glass_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_oil_lamp",
+      "authors": [
+        "Monsta3D"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "0ef2b0eb2087895851be979afc5ccb2c11076f71bc667f9e586b7f8038efc158"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_oil_lamp/vintage_oil_lamp_glass_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_oil_lamp",
+      "authors": [
+        "Monsta3D"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "dbe33017c012a00c74419bb8f05b16a2eeee5e06e2ceab49a80462d25c7a7c0a"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_oil_lamp/vintage_oil_lamp_glass_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_oil_lamp",
+      "authors": [
+        "Monsta3D"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "2752589c8f6c7724bf2aa5d097010bd9257fff8ca0f85add13ec2ac702909df0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_oil_lamp/vintage_oil_lamp_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_oil_lamp",
+      "authors": [
+        "Monsta3D"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "54db7efff64c4117782e25851544a0eb4881e5e28a13a06917a16d15ce26b1db"
     },
     {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_radio_transceiver/vintage_radio_transceiver_2k.fbx",
@@ -2924,6 +5168,138 @@
       "sha256": "0847075bff7d68574dcf65986f6c441cfb46c4619878786b1beffe3ad853622a"
     },
     {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_suitcase/vintage_suitcase_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_suitcase",
+      "authors": [
+        "Maximilian Schuster"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "cde01b9b4bee1e23060add6a4d166a48f69d3470a5b5cde35acd1e6738351796"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_suitcase/vintage_suitcase_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_suitcase",
+      "authors": [
+        "Maximilian Schuster"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "f226a5adb38e8e50b88f05eafbc1b3716797d325b2820aca3685618eef5e5f39"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_suitcase/vintage_suitcase_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_suitcase",
+      "authors": [
+        "Maximilian Schuster"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "77ea4998ae6c0d51b3ed72831216b814d8852c51c24d8bc99da83fe29b6535a5"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_suitcase/vintage_suitcase_02_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_suitcase",
+      "authors": [
+        "Maximilian Schuster"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "01a6da086159d09b1bce5b98a5a485b905926d1dd531c3484ee44ba77b3d9b2d"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_suitcase/vintage_suitcase_02_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_suitcase",
+      "authors": [
+        "Maximilian Schuster"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "d8d82b8d08c9400f6f2a9f9736175ba0555ed6c5132cdd97a273d19be3f9db76"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_suitcase/vintage_suitcase_02_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_suitcase",
+      "authors": [
+        "Maximilian Schuster"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "e79c275b94a2383bad5037d186e8c7807e78cac18f7f439cfe51b16fbe3d8ee6"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_suitcase/vintage_suitcase_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_suitcase",
+      "authors": [
+        "Maximilian Schuster"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "cc1953551698fd7e1e8edc57da7bfa11419539d66caa502989b4768d134fdd94"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_wooden_drawer_01/vintage_wooden_drawer_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_wooden_drawer_01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "94b8ad9f4e64c027352ec8408c2ef73f8362dd35ebdcce539bffe6461225afdf"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_wooden_drawer_01/vintage_wooden_drawer_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_wooden_drawer_01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "c0fd94c348869693e5f62369c2ce5ad9a643c61ed846161044b33be6a4088faa"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_wooden_drawer_01/vintage_wooden_drawer_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_wooden_drawer_01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "c911ab368803c5510d0bbfbbbfc7e0047c25895da8169dd8c6c0e98b12699c2f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_wooden_drawer_01/vintage_wooden_drawer_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/vintage_wooden_drawer_01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "8962f1c546dc71eecc691d772b68fd28659faa537f766e959eaf39ad43d8e905"
+    },
+    {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/wall_clock/wall_clock_1k.fbx",
       "kind": "cc0",
       "source": "Poly Haven",
@@ -2982,6 +5358,54 @@
       "license": "CC0-1.0",
       "retrieved": "2026-09-27",
       "sha256": "6138946e055828e92d5e0d8d50c75e3d2da0ea789dd6512b30f85f0e18435d00"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/watering_can_metal_01/watering_can_metal_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/watering_can_metal_01",
+      "authors": [
+        "Charles Nderitu"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "016fbbad528f7f88c74d7cd361378117519ccddb8473c58eebb6098a0389fddf"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/watering_can_metal_01/watering_can_metal_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/watering_can_metal_01",
+      "authors": [
+        "Charles Nderitu"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "966f78fca72dd7ae358c3199f6f7734830a7b09c782673e3e4bdfd0ce2d16689"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/watering_can_metal_01/watering_can_metal_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/watering_can_metal_01",
+      "authors": [
+        "Charles Nderitu"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "e684096ed02bf20dbe46875185aeef02bbc50d31730badfe5853a36ccc5ee2fe"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/watering_can_metal_01/watering_can_metal_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/watering_can_metal_01",
+      "authors": [
+        "Charles Nderitu"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "13aaedd908aba518ab28d3401881529c9d2ee656459a110f5619b9aad2e86be7"
     },
     {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/wood_floor_worn/wood_floor_worn_arm_2k.jpg",
@@ -3107,6 +5531,150 @@
       "sha256": "90f575dc0623901240c54a1b617833584f1f18e56b6f1ddd11a6a04e84c62b07"
     },
     {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/wooden_bucket_01/wooden_bucket_01_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/wooden_bucket_01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "c4169585ef42b6ebad3619316d6f346eb437d4f2acc22e51ef467c4d552cdf51"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/wooden_bucket_01/wooden_bucket_01_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/wooden_bucket_01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "3f093ca45792584632bbcc94fcc6a6521e5338a19202545f143303de6f6e8f17"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/wooden_bucket_01/wooden_bucket_01_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/wooden_bucket_01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "d9a8ec311099bc94510abdc4b246b67c893df5e829ada4a1014021dbc7c84561"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/wooden_bucket_01/wooden_bucket_01_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/wooden_bucket_01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "ae12106f8dd1e69813d42d714e9c99b70af3b5fcce6953cfbf8d8a741b4da40f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/wooden_candlestick/wooden_candlestick_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/wooden_candlestick",
+      "authors": [
+        "Josh Dean"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "23bf71158b866919f3a7ac6d91f13da9555a92a3bf4eb5507b3bc44f5f62e9ae"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/wooden_candlestick/wooden_candlestick_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/wooden_candlestick",
+      "authors": [
+        "Josh Dean"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "096024a3540cb878d087eeb35a1230437c8c4b83d04865e0c63f9035a5a816f7"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/wooden_candlestick/wooden_candlestick_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/wooden_candlestick",
+      "authors": [
+        "Josh Dean"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "b89345f84067f38b40b137f5eeebed64e8d4cbd84a089ecf886cf2d6c49fada3"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/wooden_candlestick/wooden_candlestick_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/wooden_candlestick",
+      "authors": [
+        "Josh Dean"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "8339a39429e777f3dc21a413778bfebffddee06e2bff9e574b382702efdca995"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/worn_metal_rack/worn_metal_rack_1k.fbx",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/worn_metal_rack",
+      "authors": [
+        "Luca B"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "b2a532b196637f90e5bfa6a9a609b9c3f8c93662cb9656487fee6d6a93ea47f1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/worn_metal_rack/worn_metal_rack_arm_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/worn_metal_rack",
+      "authors": [
+        "Luca B"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "b3523f947b3ebd960d508361bb323cec5a959d0b7043a8a7118ffab781925a65"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/worn_metal_rack/worn_metal_rack_diff_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/worn_metal_rack",
+      "authors": [
+        "Luca B"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "295c2d48ad55289fed76b7438513520cadd94516639ab8ffd8790ffe7c903dbb"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/worn_metal_rack/worn_metal_rack_nor_gl_1k.jpg",
+      "kind": "cc0",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/worn_metal_rack",
+      "authors": [
+        "Luca B"
+      ],
+      "license": "CC0-1.0",
+      "retrieved": "2026-12-23",
+      "sha256": "3222c47e6fac0d103afec06b8a53476828777f5282d6703266010ecf587ad49e"
+    },
+    {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/worn_tile_floor/worn_tile_floor_arm_2k.jpg",
       "kind": "cc0",
       "source": "Poly Haven",
@@ -3210,618 +5778,6 @@
       "kind": "generated",
       "sha256": "bb5658d8ab3b327cc917cf974e1c4df60692dd8e2cbddf8c81fa21302f1c5523",
       "generator": "tools/season/draw_images.py"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit01/male_casualsuit01_ao.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "9402d75d71318ef3ad90ee59f8b8688effefd13b3ec56423330e005bed5cd6c0"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit01/male_casualsuit01_diffuse.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "3fd0bba5dcbdea0ac427f644a6c7c298938f7369b8f96626621ce1e88989394e"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit01/male_casualsuit01_normal.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "ff029fc5a3350ebc72813cdf050afcffd23064c7701d99e664572713cfa98a5f"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit02/male_casualsuit02_ao.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "ef7f75de0868fdbe01c05e3c8ac3ec2a59a35247b501473b3aba79e7901dfbd9"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit02/male_casualsuit02_diffuse.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "8e1e63c471a8eb6ea8be48f2d540c15c81d2e7744ff80c8fdac86a6e6fde3179"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit02/male_casualsuit02_normal.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "1c31a7a5fbbef1ee40176114295038703f370d163a3cf040f55b60c85369d12c"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit03/male_casualsuit03_ao.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "b29aebd42545b874599be527c4ec8f89b851ba76613347b0475fac5188de7aea"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit03/male_casualsuit03_diffuse.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "d9079ed2e52d23e1ccce53ddc3d4397e48883729f9324c97c2737f4f79af5153"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit03/male_casualsuit03_normal.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "412c4610d3b2ea1cb04aa3c0715e747a7c9f61d865133b7d69f70eaa738cf99b"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit06/male_casualsuit06_ao.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "dc27b02602060a8df4c1117f55bde7dea952342d847003afe2c6e12145301147"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit06/male_casualsuit06_diffuse.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "e9a581e0d4eb64c7a031886f2faf109a4703a3046a5fcc97ea9ce9112e99a344"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_casualsuit06/male_casualsuit06_normal.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "ccdbf48a86eb922f5ccf38a7d3dc9de8828a6460c687eb84dacf8315d079a343"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/male_elegantsuit01/male_elegantsuit01_diffuse.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "eba3c9b662a35f145f28c8932fe96c01db258080daf1a1c09807def5497e3420"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes01/shoes01_diffuse.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "50c9a406a7f1cb6aa7b42912348e78f09d0252aa3963c8229cf18dfe8353cdbf"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes01/shoes01_normal.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "a9bfd7223e98b8f93100e89596135e3a94e6044f9db11b4d23cec625c37a4599"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes03/shoes03_diffuse.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "fe8216fbd0c34ecd3ac0e1a01970a4ccf844417be5fd1d72c527c9209256db93"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes04/shoes04_diffuse.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "dc3d3c294ba5bf4a47a7840172154ce7ab587ff0737ace0712c4cc310089c232"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes04/shoes04_normal.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "a9bfd7223e98b8f93100e89596135e3a94e6044f9db11b4d23cec625c37a4599"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes05/shoes05_diffuse.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "7fe5ea2600f6578cdf017da3392ae13aedabea8e8cc1dd6302a8f57e8fb7e5af"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/clothes/shoes06/shoes06_diffuse.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "0be0432efcd3be47c8e6f0015acd7f685735190be6bb8533ceca60b56cc269d1"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/eyebrows/eyebrow002/eyebrow002.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "1de4e4cb69b3f4324390219ffbeb17a0b2555104d3211d1ac667655b69b64038"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/eyebrows/eyebrow003/eyebrow003.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "e98837d77247f2c11a8259f8b265243b9053ba55683bd70223c668110e7dfb62"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/eyebrows/eyebrow004/eyebrow004.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "899b2ae3d6d46bef093b8da0fa2e2c21f07f7565b5e13c57139d1288a3a8e27e"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/eyebrows/eyebrow006/eyebrow006.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "1f6d34d722ef18e73494e62f2c7f1a933ff58ce75d01fd34de21d178d5afe4d8"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/eyebrows/eyebrow010/eyebrow010.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "d0aca671c7d51008177a2a607dc8eba3d3e84935375c6fcac2f85841563e44f3"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/eyelashes/eyelashes02/eyelashes02.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "6375eb8934d86d49eb2a37589e179614fb557dd92a772ced11e269ad6d72d79d"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/hair/afro01/afro_diffuse.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "dc0db7dd8a13802f02303ca7e49844b219e09db134471b7061538a8af8f7c7fb"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/hair/braid01/braid01_diffuse.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "24c0d2a639f04704734c3e38af97d110777c1b203e5a10c66a5c89563643a018"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/hair/ponytail01/ponytail01_diffuse.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "dcb364300cac06ce8bef91b2f7c0970baf310898bbdd06b0c6b884ee9306eb97"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/hair/short03/short03_diffuse.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "fe6ed0bb14498a48a2e8fc07e80e2a6f62c8b67686fcd0a7a570d345faec97da"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/hair/short04/short04_diffuse.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "0bef7fc0e403db5a40fabb2111ebfa6f7e8158e204c6e56b8da98e9ef527846e"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/skins/cutoff3d_indian_female_enhanced/indian_skin3e.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html",
-      "authors": [
-        "CutOff3D"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "087daf46924f3997f05a4ba66849409b564baf9c706f10879a40afe68899f5c4"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/skins/cutoff3d_indian_female_skin/indian_skin2e.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html",
-      "authors": [
-        "CutOff3D"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "09ec5071c5be9c3e1d36b52675eb053152796b3f75abc2e96853a277174856a8"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/skins/middleage_caucasian_female/middleage_lightskinned_female_diffuse.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "bcb9c2c8ace23880bc4407602a249abbcf4608b6ba0894e423b031913012a363"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/skins/young_african_male/young_darkskinned_male_diffuse.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "e3f0dbb634e4c68561338f0087f7a122444e84ec56df102212f1222aa12e4d50"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/Textures/skins/young_asian_female/young_lightskinned_female_diffuse3.png",
-      "kind": "cc0",
-      "source": "MakeHuman",
-      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-      "authors": [
-        "Data Collection AB",
-        "Joel Palmius",
-        "Jonas Hauquier"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-09-28",
-      "sha256": "1d82f782b7d2da732229633bd2d14754d873fff53cdb1d088977bcf67ae19dde"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/resident-dev/resident-dev.fbx",
-      "kind": "generated",
-      "generator": "tools/characters/mpfb_build.py",
-      "sha256": "fef7d061c2bd04bbb3f15e03a5a337d6b4cd5537effff55a93b9c4062b9d4f15",
-      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-dev.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/resident-ivo/resident-ivo.fbx",
-      "kind": "generated",
-      "generator": "tools/characters/mpfb_build.py",
-      "sha256": "c4a6183c45aa98d654814c1d3d6ce71382d58bd38b68b6a5d024ee9aa1797e8d",
-      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-ivo.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/resident-jo/resident-jo.fbx",
-      "kind": "generated",
-      "generator": "tools/characters/mpfb_build.py",
-      "sha256": "081f6f3346719afb0fbee114c1d4edcc052d947a60fbefd523280a5291eb901b",
-      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-jo.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/resident-kit/resident-kit.fbx",
-      "kind": "generated",
-      "generator": "tools/characters/mpfb_build.py",
-      "sha256": "174b9300266f27064e850eba40922fa51a1c17bdee4b18aea506dbb81a466cce",
-      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-kit.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/resident-min/resident-min.fbx",
-      "kind": "generated",
-      "generator": "tools/characters/mpfb_build.py",
-      "sha256": "a54f72f9fc10c0c4d8e559b2f5dea83f4ffbfeb6cfb063c9b5cd4467a215de07",
-      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-min.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Characters/resident-ren/resident-ren.fbx",
-      "kind": "generated",
-      "generator": "tools/characters/mpfb_build.py",
-      "sha256": "ad3da996ae064cad244b59e56f10fc2bdb72c31a59dd5ba4f3f92c9590c41746",
-      "changes": "MPFB 2.0.17 export of tools/characters/recipes/resident-ren.json with MakeHuman CC0 assets; built by scripts/characters.py in Blender 4.5.14."
-    },
-    {
-      "path": "Assets/CommonHouse/Art/RealLight/HouseProbes-Default.CellData.bytes",
-      "kind": "generated",
-      "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "64b22c7e79fe6f81d08419545b175106589499cd6bf5a394913bc6d7bb0c2aa6",
-      "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
-    },
-    {
-      "path": "Assets/CommonHouse/Art/RealLight/HouseProbes-Default.CellOptionalData.bytes",
-      "kind": "generated",
-      "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "9c3b373c06c15ccbfdc0f358455e3f4972f48606a73f8787d714b2f082c9276e",
-      "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
-    },
-    {
-      "path": "Assets/CommonHouse/Art/RealLight/HouseProbes.CellBricksData.bytes",
-      "kind": "generated",
-      "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "4f11c68e5676f70c10ce2914dce5dfea334d8d8e681b5be8a9513b7d931f8ae5",
-      "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
-    },
-    {
-      "path": "Assets/CommonHouse/Art/RealLight/HouseProbes.CellSharedData.bytes",
-      "kind": "generated",
-      "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "23176558752154765f77a54e7260414629ea77795b418f387c5ad915acdcdd4e",
-      "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
-    },
-    {
-      "path": "Assets/CommonHouse/Art/RealLight/HouseProbes.CellSupportData.bytes",
-      "kind": "generated",
-      "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "f030cb7c058e5d0aa21170f948a21ac67b1508bf764906ab51a4bd4b37070e92",
-      "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
-    },
-    {
-      "path": "Assets/CommonHouse/Art/RealLight/OutpostProbes-Default.CellData.bytes",
-      "kind": "generated",
-      "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "01a321625d3f93b4496d06b7b758d046737b98e624e6e2f2462c0e5c9ec19ef4",
-      "changes": "Bounced light of Case 01, baked into light probes by Unity 6000.4.10f1 when OutpostSceneGenerator builds the scene."
-    },
-    {
-      "path": "Assets/CommonHouse/Art/RealLight/OutpostProbes-Default.CellOptionalData.bytes",
-      "kind": "generated",
-      "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "1513bb89b6bb00c628f6639337caca15c8fa5990034cb1cb93e9e043f093577c",
-      "changes": "Bounced light of Case 01, baked into light probes by Unity 6000.4.10f1 when OutpostSceneGenerator builds the scene."
-    },
-    {
-      "path": "Assets/CommonHouse/Art/RealLight/OutpostProbes.CellBricksData.bytes",
-      "kind": "generated",
-      "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "4f11c68e5676f70c10ce2914dce5dfea334d8d8e681b5be8a9513b7d931f8ae5",
-      "changes": "Bounced light of Case 01, baked into light probes by Unity 6000.4.10f1 when OutpostSceneGenerator builds the scene."
-    },
-    {
-      "path": "Assets/CommonHouse/Art/RealLight/OutpostProbes.CellSharedData.bytes",
-      "kind": "generated",
-      "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "5b89178b8276c6a567fea34ecf68d6a785d840b56b72538004921ccf4a5d6284",
-      "changes": "Bounced light of Case 01, baked into light probes by Unity 6000.4.10f1 when OutpostSceneGenerator builds the scene."
-    },
-    {
-      "path": "Assets/CommonHouse/Art/RealLight/OutpostProbes.CellSupportData.bytes",
-      "kind": "generated",
-      "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "47cc0b4eac09e830fda6ee0f1e2d066db32f29f1396412f78beaac8a9c5b052e",
-      "changes": "Bounced light of Case 01, baked into light probes by Unity 6000.4.10f1 when OutpostSceneGenerator builds the scene."
     }
   ]
 }

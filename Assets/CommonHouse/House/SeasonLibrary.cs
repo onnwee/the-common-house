@@ -8,7 +8,8 @@ namespace CommonHouse.House
     /// <summary>Loads the season's text files once.</summary>
     public static class SeasonLibrary
     {
-        private const string HouseFile = "house";
+        /// <summary>Files whose names start with this hold what is there in every chapter.</summary>
+        private const string Always = "house";
         private static Season season;
 
         public static Season Season => season ?? (season = Load());
@@ -17,7 +18,8 @@ namespace CommonHouse.House
         {
             var episodes = Resources.LoadAll<TextAsset>("Season").Select(asset => (asset.name, Episode: EpisodeParser.Parse(asset.name, asset.text))).ToArray();
             if (episodes.Length == 0) throw new InvalidOperationException("The season's content files are missing from Resources/Season.");
-            return new Season(episodes.Where(item => item.name != HouseFile).Select(item => item.Episode), episodes.Single(item => item.name == HouseFile).Episode);
+            return new Season(episodes.Where(item => !item.name.StartsWith(Always, StringComparison.Ordinal)).Select(item => item.Episode),
+                episodes.Where(item => item.name.StartsWith(Always, StringComparison.Ordinal)).OrderBy(item => item.name, StringComparer.Ordinal).Select(item => item.Episode).ToArray());
         }
 
         /// <summary>Where a season is saved on this computer.</summary>

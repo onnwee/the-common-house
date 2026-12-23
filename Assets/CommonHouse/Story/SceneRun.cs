@@ -253,7 +253,9 @@ namespace CommonHouse.Story
                     case StepKind.Outcome: Outcome = state.Season.Outcome(step.Id); break;
                     case StepKind.Note: state.Record(step.Id); break;
                 }
-                Current = step;
+                // A line with a count in it is written out for this player.
+                var text = state.Fill(step.Text);
+                Current = ReferenceEquals(text, step.Text) ? step : step.With(text);
                 return;
             }
         }

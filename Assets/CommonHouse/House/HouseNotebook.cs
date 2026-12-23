@@ -8,7 +8,7 @@ using UnityEngine;
 namespace CommonHouse.House
 {
     /// <summary>
-    /// What the player has kept, in five sections. It only repeats records, notes, and decisions that
+    /// What the player has kept, in seven sections. It only repeats records, notes, and decisions that
     /// were explicitly kept, each with where it came from and what it does not show.
     /// </summary>
     public sealed class HouseNotebook
@@ -21,7 +21,7 @@ namespace CommonHouse.House
             public string Image;
         }
 
-        public static readonly string[] Sections = { "To do", "Records", "Compared", "Told to you", "Decided" };
+        public static readonly string[] Sections = { "To do", "Records", "Compared", "Told to you", "Decided", "Things", "Lines" };
         private static readonly string[] Empty =
         {
             "Nothing is waiting for you. The house carries on.",
@@ -29,6 +29,8 @@ namespace CommonHouse.House
             "You have not put two records side by side yet.",
             "Nobody has told you anything you need to keep yet.",
             "You have not decided anything for anyone yet.",
+            "Everything in this building has been somebody's. You have not asked about any of it yet.",
+            "There are cards beside the switchboard. You have not seen them yet.",
         };
 
         private readonly SeasonState state;
@@ -87,6 +89,11 @@ namespace CommonHouse.House
                         Body = "Together they show:\n" + item.Shows + "\n\nStill open:\n" + item.Open,
                     }).ToArray();
                 case 3: return state.KeptNotes.Select(note => new Entry { Title = note.Speaker, Tag = note.Via, Body = note.Text }).ToArray();
+                case 5:
+                    var things = state.KnownThings.ToArray();
+                    return things.Select(item => new Entry { Title = item.Title, Tag = "Things in the house. You know about " + things.Length + " of " + state.Season.Things.Count() + ".", Body = item.Entry }).ToArray();
+                case 6:
+                    return state.LineCards().Select(card => new Entry { Title = card.Number + "  " + card.Name, Tag = "Card beside the switchboard", Body = card.Text }).ToArray();
                 default:
                     return state.ChosenOutcomes.Select(item => new Entry
                     {

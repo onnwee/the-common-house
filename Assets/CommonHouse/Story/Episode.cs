@@ -38,6 +38,13 @@ namespace CommonHouse.Story
         public int Line { get; internal set; }
         internal string Label;
         internal int LineNumber;
+
+        internal Step With(string text)
+        {
+            var copy = (Step)MemberwiseClone();
+            copy.Text = text;
+            return copy;
+        }
     }
 
     public sealed class Option

@@ -36,7 +36,7 @@ namespace CommonHouse.House
         private HouseSpot goal;
         private string playing;
         private string speech;
-        private bool engaged;
+        private bool engaged, leaving;
 
         public string Id => id;
         public string DisplayName => displayName;
@@ -44,6 +44,8 @@ namespace CommonHouse.House
         /// <summary>The spot this person is at or on the way to; null when they are not in the house.</summary>
         public HouseSpot Spot { get; private set; }
         public bool Present => State != Stance.Away;
+        /// <summary>On the way out of this place.</summary>
+        public bool Leaving => leaving;
         public bool Settled => State == Stance.Standing || State == Stance.Seated;
         public Vector3 Face => head != null ? head.position : transform.position + Vector3.up * (State == Stance.Seated ? 1.2f : 1.6f);
 
@@ -81,6 +83,7 @@ namespace CommonHouse.House
             Spot = spot;
             goal = null;
             route = null;
+            leaving = false;
             if (spot == null) { State = Stance.Away; Show(false); return; }
             transform.SetPositionAndRotation(spot.transform.position, spot.transform.rotation);
             Show(true);
@@ -92,6 +95,7 @@ namespace CommonHouse.House
         {
             if (spot == Spot) return;
             if (spot == null || !Present) { PlaceAt(spot); return; }
+            leaving = false;
             Spot = spot;
             goal = spot;
             if (State == Stance.Seated || State == Stance.SittingDown) { Enter(Stance.StandingUp); return; }
@@ -106,6 +110,19 @@ namespace CommonHouse.House
             State = Stance.Standing;
             Spot = null;
             WalkTo(spot);
+        }
+
+        /// <summary>Walks to a way out and is gone from this place.</summary>
+        public void LeaveBy(Vector3 point)
+        {
+            route = State == Stance.Standing || State == Stance.Walking ? HouseRoutes.Route(transform.position, point) : null;
+            if (route == null || route.Length < 2) { PlaceAt(null); return; }
+            Spot = null;
+            goal = null;
+            leaving = true;
+            corner = 1;
+            blocked = 0f;
+            Enter(Stance.Walking);
         }
 
         /// <summary>Whether this person is taking part in the scene the player is in.</summary>
@@ -135,6 +152,7 @@ namespace CommonHouse.House
         private void Arrive()
         {
             route = null;
+            if (leaving) { PlaceAt(null); return; }
             var spot = goal;
             goal = null;
             if (spot.Seated)
@@ -257,10 +275,11 @@ namespace CommonHouse.House
         {
             if (playing == clip || animator.runtimeAnimatorController == null) return;
             playing = clip;
-            // The controller names its default state apart from the clip it plays.
-            var state = clip == "breathing-idle" ? "ResidentIdle" : clip;
-            if (animator.isActiveAndEnabled) animator.CrossFadeInFixedTime(state, fade, 0, fade > 0f ? 0f : Mathf.Repeat(id.GetHashCode() * 0.01f, 1.5f));
+            if (animator.isActiveAndEnabled) animator.CrossFadeInFixedTime(StateOf(clip), fade, 0, fade > 0f ? 0f : Mathf.Repeat(id.GetHashCode() * 0.01f, 1.5f));
         }
+
+        /// <summary>The controller names its default state apart from the clip it plays.</summary>
+        public static string StateOf(string clip) => clip == "breathing-idle" ? "ResidentIdle" : clip;
 
         private void Show(bool value)
         {

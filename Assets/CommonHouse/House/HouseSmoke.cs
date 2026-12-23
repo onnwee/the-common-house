@@ -12,13 +12,13 @@ using UnityEngine;
 namespace CommonHouse.House
 {
     /// <summary>
-    /// Plays the whole season in a built player for verification: walks to each goal, aims at it, uses
-    /// it, and answers. It runs only in the test environment with its exact command flag.
+    /// Plays the whole game in a built player for verification: walks to each goal, through the doors on
+    /// the way, aims at it, uses it, and answers. It runs only in the test environment with its exact command flag.
     /// </summary>
     public sealed class HouseSmoke : MonoBehaviour
     {
         private const string Argument = "--common-house-smoke=season";
-        private const float SecondsAllowed = 900f;
+        private const float SecondsAllowed = 2400f;
         private readonly HashSet<string> captured = new HashSet<string>();
         private readonly List<string> problems = new List<string>();
         private readonly System.Random random = new System.Random(7);
@@ -116,6 +116,14 @@ namespace CommonHouse.House
             }
             director.CloseFromModalInput();
             yield return null;
+            director.Interact("receiver");
+            yield return null;
+            director.SetFrequency(95f);
+            yield return Capture("dial-hiss", 0.6f);
+            director.SetFrequency(94.2f);
+            yield return Capture("dial-station", 0.6f);
+            director.CloseFromModalInput();
+            yield return null;
             var movement = FindFirstObjectByType<FirstPersonMovement>();
             movement.SetMenuOpen(true);
             yield return Capture("paused", 0.4f);
@@ -125,7 +133,9 @@ namespace CommonHouse.House
 
         private IEnumerator Use(HouseDirector director, Scene goal)
         {
-            var target = director.Targets.Single(item => item.Id == goal.Target);
+            var target = director.WayTo(goal.Target);
+            if (target == null) { problems.Add("There is no way to " + goal.Target + " for " + goal.Id); yield break; }
+            var there = target.Id == goal.Target;
             var movement = FindFirstObjectByType<FirstPersonMovement>();
             var inspection = FindFirstObjectByType<InspectionController>();
             // People may still be on their way there.
@@ -138,16 +148,19 @@ namespace CommonHouse.House
             foreach (var distance in new[] { 1.3f, 1.7f, 2.1f })
                 foreach (var around in Enumerable.Range(0, 12).Select(turn => Quaternion.Euler(0f, turn * 30f, 0f) * (target.transform.forward * distance)).OrderBy(item => (point + item - here).sqrMagnitude).ToArray())
                 {
-                    if (!HouseRoutes.Nearest(new Vector3(point.x, 0f, point.z) + around, out var stand) || HouseRoutes.Route(here, stand) == null) continue;
+                    // The floor under the spot in front of it; the staircase has five.
+                    if (!Physics.Raycast(point + around + Vector3.up * 0.2f, Vector3.down, out var floor, 4f)
+                        || !HouseRoutes.Nearest(floor.point, out var stand) || HouseRoutes.Route(here, stand) == null) continue;
                     movement.Place(stand + Vector3.up * 0.05f, 0f);
                     for (var i = 0; i < 40; i++) movement.TurnToward(point, 90f);
                     Physics.SyncTransforms();
                     inspection.RefreshFocus();
                     if (inspection.CurrentWorldFocus != target) continue;
-                    yield return Capture("find-" + goal.Id, 0.25f);
+                    if (there) yield return Capture("find-" + goal.Id, 0.25f);
+                    else yield return Capture("door-" + target.Id, 0.25f);
                     inspection.RefreshFocus();
                     if (!inspection.TryActivateFocused()) { yield return null; continue; }
-                    scenes++;
+                    if (there) scenes++;
                     yield break;
                 }
             problems.Add("Could not reach " + goal.Target + " for " + goal.Id);
@@ -158,13 +171,23 @@ namespace CommonHouse.House
             var run = director.Run;
             var step = run.Current;
             var kind = step.Kind;
-            if (kind == StepKind.Beat || kind == StepKind.Stage) { yield return null; yield break; }
+            if (kind == StepKind.Beat || kind == StepKind.Stage || kind == StepKind.Go) { yield return null; yield break; }
             // One picture of each kind of moment in each episode.
             var name = "e" + director.State.EpisodeNumber + "-" + kind.ToString().ToLowerInvariant();
             var wanted = !captured.Contains(name);
             if (wanted) yield return Capture(name, kind == StepKind.Line ? 1.6f : 0.8f);
             switch (kind)
             {
+                case StepKind.Ring: director.Answer(); break;
+                case StepKind.Connect:
+                    // The first caller is put through to the wrong line once, to see what happens.
+                    var right = step.Options.FirstOrDefault(option => option.Right && option.Lines.Count > 0);
+                    var line = right == null || captured.Add("wrong number") ? step.Line % Switchboard.LineCount + 1 : right.Lines[0];
+                    director.Point(line);
+                    if (wanted) yield return Capture(name + "-chosen", 0.3f);
+                    director.Plug(line);
+                    break;
+                case StepKind.Listen: director.Hold(random.Next(2) == 0); break;
                 case StepKind.Choice: director.Choose(random.Next(run.Options.Count)); break;
                 case StepKind.Source when run.SourceStep == null:
                     if (wanted || !captured.Contains(name + "-read")) yield return Capture(name + "-read", 0.4f);

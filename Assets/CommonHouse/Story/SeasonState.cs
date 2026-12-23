@@ -64,6 +64,22 @@ namespace CommonHouse.Story
 
         public string PlaceOf(string target) => Places.Of(SpotOf(target) ?? target);
 
+        /// <summary>The door to use next to get to another place, or null while there is no way there.</summary>
+        public string WayTo(string place)
+        {
+            // Searched from the far end, so that the first door found that opens from here is the right one.
+            var doors = Season.House.Scenes.Where(scene => scene.Steps.Count == 1 && scene.Steps[0].Kind == StepKind.Go && scene.Needs.Holds(Has)).ToArray();
+            var reached = new List<string> { place };
+            for (var i = 0; i < reached.Count; i++)
+                foreach (var door in doors.Where(item => item.Steps[0].Id == reached[i]))
+                {
+                    var from = Places.Of(door.Target);
+                    if (from == Place) return door.Target;
+                    if (!reached.Contains(from)) reached.Add(from);
+                }
+            return null;
+        }
+
         internal void Record(string fact)
         {
             if (facts.Add(fact)) Changed?.Invoke();
