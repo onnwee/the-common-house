@@ -85,7 +85,7 @@ scene H-BOARD at board "Look at the switchboard"
 
 scene H-PHONEBOX at phonebox "Look at the telephone box"
   @chat
-  @needs IN-S00
+  @needs IN-S01 & !MO-UP | IN-S01 & CC-O02
   > From here you can see that a pane is out and that something has grown up the inside. It's a few steps past the chalk. You stay where you are.
 
 scene H-NOTICE at noticeboard "Read the noticeboard"
@@ -150,7 +150,7 @@ scene H-DOOR at door "Look out"
 
 scene H-DOOR2 at door "Look out"
   @chat
-  > The step, the chalk, and then the edge. The outside ring has a date on it from last week. The dark comes to a good pace this side of it.
+  > The step, the chalk, and then the edge. The inside ring has a date on it from last week. The dark comes to a good pace this side of it.
 
 scene H-READER at reader "Look at the reading desk"
   @chat
@@ -158,7 +158,7 @@ scene H-READER at reader "Look at the reading desk"
 
 scene H-BENCH at bench-desk "Look at the bench"
   @chat
-  > A kettle in eleven pieces, in order. It isn't the kitchen kettle. It's another one.
+  > A kettle in nineteen pieces, in order. It isn't the kitchen kettle. It's another one.
 
 scene H-COT at cot "Sit on the bed"
   @chat
@@ -182,7 +182,7 @@ scene H-CHAIR at bad-chair "Look at the chair"
 
 scene H-ASK at transmitter "Read the card"
   @chat
-  > ASK FIRST. The card has been propped on this transmitter so long that it has faded round where the switch is.
+  > ASK FIRST. The card has been propped on this transmitter so long it has faded round where the switch is.
 
 scene H-TABLE at kitchen-table "Look at the table"
   @chat

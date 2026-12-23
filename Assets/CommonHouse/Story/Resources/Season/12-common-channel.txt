@@ -40,7 +40,7 @@ outcome CC-O01 Put them through
   act: Every place that said yes is joined to whoever it asked for. Then, when both ends have said goodbye, it lets go of them.
   to: The places that said yes, and this house
   sends: Nothing's recorded, and nothing's kept. There won't be any more tapes for anyone.
-  outside: Golden Sands said no, and line 16 couldn't be asked. They'll stay on hold, in the dark, until they ring.
+  outside: Golden Sands said no, and lines 16 and 17 couldn't be asked. They'll stay on hold, in the dark, until they ring.
 
 outcome CC-O02 Keep holding
   act: It holds everyone, and somebody sits here with it, in turns, every night from now on. You ask everybody again tomorrow, and the day after.
@@ -57,16 +57,19 @@ outcome CC-O03 Let go
 scene CC-S00 at kitchen-table "Sit down at the table"
   @goal Everybody's in the kitchen. There's one candle.
   > There are nine of you, and nine plates. Dev's been round twice to check. Somebody has put out a tenth. It's the lid of a biscuit tin. Nobody says who it's for.
-  Dev: Twenty-nine days. It's less, if it's cold. After that it goes under the red line, and it lets go of all of them at once, wherever they are, whatever they're in the middle of.
+  Dev: Thirty-four days. It's less, if it's cold. After that it goes under the red line, and it lets go of all of them at once, wherever they are, whatever they're in the middle of.
   Ivo: Then it will be done to them. As it was done to North Steps.
   Kit: Or we could tell it to do it now. And they'd get a morning.
   Sable: And no one to tell about it.
   Dev: Or there's wire. When I was across, for those four minutes. I was in the light, and I was talking to you. It was joined at both ends, and it was morning. If you joined them up first, and then it let go. Both ends at once.
+  Dev: Or we top it up. It's a wire, it goes both ways. If they all turned something off, and sent us a bit back, it'd hold. It'd want somebody sat with it, every night, counting.
+  Ren: For how long?
+  Dev: There isn't a how long.
   Min: It'd have to know who to join to who.
-  Jo: Well. Who do they want?
+  Jo: Who do they want?
   > Everyone stops and looks at her.
-  Jo: I'm only saying. Has anybody asked them?
-  > It's been on a card on the transmitter since before you came. It's so old that it's faded round the edges.
+  Jo: Well, has anybody asked them?
+  > It's been on a card on the transmitter since before you came. It's so old it's faded round the edges.
   Ren: How many lines have we got?
   > They push the candle over to your side of the table.
   Ren: You're best at it. You don't fill in the gaps.
@@ -78,20 +81,25 @@ scene CC-S01 at board "Ring everybody up"
   if TM-O01
     > They've all heard Sable. You can tell from how quickly they pick up.
   else
-    > You tell each of them about North Steps first. You tell them about the morning, and about the quiet. You do it eleven times. It never gets to sound like something that you've said before.
+    > You tell each of them about North Steps first. You tell them about the morning, and about the quiet. You do it every time. It never gets to sound like something that you've said before.
   You: If it could let go of you. If there was a morning, and you could be put through to somebody first. Who'd you want? And would you want it?
   :next
   ? Who's next?
   + Orchard. {!CC-R2}
     lamp 2 on
-    Wil (line 2): Yes. God, yes. I've got blossom out in the pitch dark, it thinks that I've gone mad.
-    Wil (line 2): Who do we want? We want the lad. We sent a lad to you in the second week with a jar of plums. I know that he's not on your board. But you said who do we want.
+    Wil (line 2): Yes. God, yes. I've got blossom out in the pitch dark, it thinks I've gone mad.
+    Wil (line 2): Who do we want? We want the lad. We sent a lad to you in the second week with a jar of plums. I know he's not on your board. But you said who do we want.
     > Ivo writes it down. He writes down PLUMS.
     set CC-R2
     -> next
   + South Relay. {!CC-R3}
     lamp 3 on
-    Mara (line 3): I'll tell you what I've not checked. I've not checked what's on the other end of my pipes since October. I've been sending water into the dark, and trusting it. Yes. I want The Terrace. I want to see it come out of the tap.
+    Mara (line 3): I'll tell you what I've not checked. I've not checked what's on the other end of my pipes since October. I've been sending water into the dark, and trusting it.
+    if SW-O01
+      Mara (line 3): Put it on the list, Ivo. It'll be about page nine.
+    else
+      Mara (line 3): I'd say so on the big channel. I've got quite good at it.
+    Mara (line 3): So, yes. I want The Terrace. I want to see it come out of the tap.
     > You hear a cat.
     Mara (line 3): And if you ever come across a Pat Noonan. I've got something to be horrible to him about.
     set CC-R3
@@ -101,13 +109,16 @@ scene CC-S01 at board "Ring everybody up"
     Mrs Adeyemi (line 4): Who do we want? We want Desmond! He's got my bucket!
     if TM-O02
       Mrs Adeyemi (line 4): And you knew about this yesterday, did you? And you thought, I'll wait, and I'll tell her properly. — No, that was right. That was manners.
-    Nessa (line 4): Put me down as well. Put me down as a yes from me. Nessa. You can use my name.
+    if PA-LIED
+      Nessa (line 4): You did listen to it, didn't you? You were that nice about the towel. — Put me down anyway. Nessa. You can use my name.
+    else
+      Nessa (line 4): Put me down as well. Put me down as a yes from me. Nessa. You can use my name.
     set CC-R4
     -> next
   + Mill Lock. {!CC-R5}
     lamp 5 on
     Hobb (line 5): There's a morning? What time?
-    > You tell him that you don't know.
+    > You tell him you don't know.
     Hobb (line 5): Oh. No, that's all right. I'd wait up. I've not seen them in colour since October. One of them's got a green head.
     Hobb (line 5): I don't really know anyone. I know you. Is there somebody who'd know what time it was, though? By looking? I'd like to be put through to one of them.
     set CC-R5
@@ -115,6 +126,10 @@ scene CC-S01 at board "Ring everybody up"
   + District News. {!CC-R6}
     lamp 6 on
     Bex (line 6): Yes. I'd like to look out of a window and not have to be so interesting.
+    if PA-O01
+      Bex (line 6): I tell them now, you know. Before they start. "I'm taping this, is that all right?" I've had one no. He rang back.
+    else
+      Bex (line 6): I've stopped taping, you know. I just listen. It's a lot harder.
     Bex (line 6): There was a man, in October. I lost the bit of paper. All I've got is that when he put the phone down to look for a pencil, you could hear a clock. I've listened out for that clock on every single call since. It's him that I want. I want to say, "Go on. I'm still here."
     > You look down the row, at 16. ENGAGED SINCE OCTOBER. There's a clock ticking in the room with it.
     set CC-CLOCK
@@ -123,7 +138,7 @@ scene CC-S01 at board "Ring everybody up"
   + Upper Box. {!CC-R7}
     lamp 7 on
     Edie (line 7): Did he say yes?
-    You: I haven't rung him yet. I'm asking what you want.
+    You: That's his to say. I'm asking what you want.
     Edie (line 7): I don't want anything. I want what he wants. No, I don't. I don't want to be the one who asked. You can put me down as "either."
     set CC-R7
     -> next
@@ -169,9 +184,9 @@ scene CC-S01 at board "Ring everybody up"
     Doreen (line 13): Yes, in principle. But I'm not being cut off before I've done drainage. I've got it coming up. I've been very clear with people.
     set CC-R13
     -> next
-  + The Lido. {!CC-R15}
+  + The Lido. {CC-R2 & !CC-R15}
     lamp 15 on
-    > It rings, and goes on ringing. TRY AT WEEKENDS. You look at Ivo's calendar. It's a Saturday. You've been holding for so long that you've forgotten there were any.
+    > It rings, and goes on ringing. TRY AT WEEKENDS. You look at Ivo's calendar. It's a Sunday. You'd forgotten there were any.
     > Somebody picks it up.
     Boy (line 15): Hello? Is this allowed?
     You: Who's that?
@@ -185,6 +200,7 @@ scene CC-S01 at board "Ring everybody up"
     + 2
       Wil (line 2): Orchard.
       Boy (line 15): Dad?
+      > Wil's been asking after "the lad" since October. He's never once said whose.
       > You take your hand off the key. You're not even tempted. You take your hand right off it, and you hold it in the other one.
       > The two lamps are very bright. Ivo writes down a YES, next to THE LIDO. The pen goes through the paper.
     - *
@@ -202,6 +218,8 @@ scene CC-S01 at board "Ring everybody up"
   + Line 17. {!CC-R17}
     lamp 17 blink
     > It doesn't ring. The lamp flickers, and it goes on flickering, for longer than it ever has.
+    if MD-O02
+      > Down by the terminals, the thing that Min put on Jo's camera goes ping. It's never done that before. It isn't a bin lid.
     > Jo's come to the door of the radio room. She's drying a cup. She's been drying it for a while.
     Jo: That's ours. That's forty Quarry Street.
     You: It's out of order.
@@ -224,9 +242,13 @@ scene CC-S02 at ivo "Look at the list with Ivo"
   Ivo: Mr Lyle said no. He said it so nicely. And there are two that we couldn't ask. So whatever one does now, one does it to somebody.
   > He blots the page. He's used the good pen.
   Ivo: I used to think that there would be a right answer, and that a better supervisor would know it.
+  if HC-O01
+    Ivo: I stood behind a chair and told them the worst thing I'd done, and nobody left the room. I find that I can stand behind another one.
+  else
+    Ivo: They all went and read that page by themselves, and came back, and Jo gave me the good mug. I think about that mug.
   Nell (from the stairs): Are we going up, or aren't we?
   > She's on the first step. She's changed her shoes. She's got her brooch on, and a candle in a jam jar. They're all behind her, right back into the kitchen, and everybody's got a candle in a jar.
-  Nell: There's twenty chairs. It'll want company. It's never once had anybody sit down.
+  Nell: There's twenty chairs. It'll want company. It's only ever had the one of us at a time.
   > Ivo holds out the headset to you, the one out of the locker, with the green wool. Then he gives you the third envelope.
   Ivo: I shall be right next to you. I've brought my feet.
 
@@ -235,7 +257,7 @@ scene CC-S03 at hall.board14 "Sit down at position fourteen"
   @goal Go up to the second floor. It's your chair.
   stage
   > They've each of them taken a position. Kit's at one. Nell's at nine, and it's still got a wobble. All down the length of the hall there's a face, and a candle, and a face. The dead machines have got little flames in all of their glass.
-  > It's the first time that more than one of these chairs has had anybody in it since a Tuesday in 1967.
+  > It's the first time since a Tuesday in 1967 that you could call it a row.
   > Your lamp's lit. It isn't blinking. You put your hands flat on the wood, and it's worn into two dips, just where your hands go.
   > You pick up the cord. You smile. They can hear it.
   ~ plug | It goes home with a sound like a full stop.
@@ -252,7 +274,7 @@ scene CC-S03 at hall.board14 "Sit down at position fourteen"
   + She meant to come back.
   The line (line 14): She said. "I'll be right back."
   > It's perfect. You hear Nell's chair creak.
-  The line (line 14): We have been. Holding. For. One hundred. And fifty. One. Days.
+  The line (line 14): We have been. Holding. For. One hundred. And forty. Six. Days.
   You: Can I play you something? It's two things. I want you to put them side by side, and tell me what you notice.
   > You've done it so many times, at that desk downstairs. It's just that it's always been you who had to answer.
   ~ tape | Min's got them both ready. She does the first one.
@@ -276,12 +298,19 @@ scene CC-S03 at hall.board14 "Sit down at position fourteen"
 scene CC-S04 at hall.board14 "Read it the letter"
   @needs CC-SAME
   @goal There's one letter left. It isn't yours.
+  if ND-O02
+    > Nell's got her hands in her lap. She read the other two. She isn't going to do this one.
+  else
+    Ren: Do it right to the end. Mine got better at the end.
   You: She left you a letter. Do you want me to read it to you?
+  if DR-O01
+    The line (line 14): Ask. First.
+    You: Yes. That's what I'm doing.
   > It takes such a long time that you think it's gone.
   The line (line 14): Nobody. Has asked. If I want.
   The line (line 14): Yes. Please.
   source CC-T01
-  > You fold it up, along her folds. Nell's got both of her hands over her nose. Somebody down at the far end's candle has gone out, and somebody else is lighting it again for them.
+  > You fold it up, along her folds. Nell's got both of her hands over her nose. Down the row a candle's gone out, and somebody's lighting it again.
   The line (line 14): "It isn't. Hanging up."
   You: No.
   The line (line 14): I did not know. There was. Another one.
@@ -310,10 +339,10 @@ scene CC-S04 at hall.board14 "Read it the letter"
   ?
   + It's when it gets light by itself, and nobody had to pay for it.
   + It's when you can see who you've been talking to.
-  + It's what you say to people, to let them know that you're glad they're still there.
+  + It's what you say to people, to let them know you're glad they're still there.
     The line (line 14): Every day. You said it. In the dark. I put it in.
     You: I saw. It was lovely.
-  > It's quiet, for a time. It isn't holding its breath any more. It's just breathing.
+  > Nobody says anything, for a time. It isn't holding its breath any more. It's just breathing.
   set CC-TOLD
 
 scene CC-S05 at hall.board14 "Let it ask you something"
@@ -342,7 +371,7 @@ scene CC-S05 at hall.board14 "Let it ask you something"
     ?
     + I wanted to. It was theirs.
       The line (line 14): How. Did you know. When to stop?
-      You: When they start talking to each other. That's when it's not about you.
+      You: When they start talking to each other. You can hear them forget that you're there.
     + Somebody told me not to.
       The line (line 14): Nobody. Told me.
       You: No. I know. I'm telling you.
@@ -351,10 +380,10 @@ scene CC-S05 at hall.board14 "Let it ask you something"
   The line (line 14): You rang. Me.
   > There's a click, and a hiss, and a very old bad line.
   You (recorded): Oh. Sorry. I think I've got the wrong number.
-  Operator (recorded): No harm done, love. Is there someone that you're trying to get hold of?
+  Operator (recorded): No harm done, love. Is there someone you're trying to get hold of?
   You (recorded): No. No, it's all right.
   > It doesn't end there. There's eleven seconds more. Nobody says anything at all.
-  > You don't remember it. You remember the feeling of it. You remember that somebody had asked.
+  > You don't remember it. You remember the feeling of it. You remember somebody had asked.
   The line (line 14): You did not. Hang up.
   set CC-ASKED
 
@@ -362,7 +391,7 @@ scene CC-S06 at hall.board14 "Tell it what to do"
   @needs CC-ASKED & !CC-DONE
   @goal It's waiting for you to tell it what to do.
   The line (line 14): What. Do I do. With them. All these. Calls.
-  > It's what it asked her. It's what it asked her at one o'clock in the morning, a hundred and fifty-one days ago, and she was tired, and she was being kind.
+  > It asked her that. It asked her at one o'clock in the morning, a hundred and forty-six days ago, and she was tired, and she was being kind.
   > You look down the row. There are eight faces, and eight candles. Nobody nods. Nobody shakes their head. They're not going to do that to you.
   > You've got Ivo's list in front of you.
   :choose
@@ -397,7 +426,7 @@ scene CC-S06 at hall.board14 "Tell it what to do"
 scene CC-S07 at hall.board14 "Look along the board"
   @needs CC-DONE
   @goal All of the lamps on the board have come on.
-  > It goes all the way along, position by position, from the far end down to you: nineteen dead panels, coming up one after another, like a street at dusk. There's a face under every one.
+  > It goes all the way along, position by position, from the far end down to you: nineteen dead panels, coming up one after another, like a street at dusk. There are eight faces in the light of it.
   if CC-O01
     > Everybody's got a cord in their hand. Nobody's told them to. It's the same as it always was. They'll tell you who they want, and you find them.
     The line (line 5): Hello. It's Hobb. Is it now? Is there somebody who'd know what time it was?
@@ -407,7 +436,7 @@ scene CC-S07 at hall.board14 "Look along the board"
       Hobb (line 5): Hello. You haven't got the time, have you?
       Dr Anand (line 12): Do you know, I have. I've got it to nine decimal places. Have you got a minute?
     - *
-      Hobb (line 5): I don't think that they'd know. It wants to be somebody who looks up.
+      Hobb (line 5): I don't think they'd know. It wants to be somebody who looks up.
     The line (line 7): It's the Upper Box. I'm just testing the line. I'm not asking for anybody.
     connect 7
     + 8
@@ -417,7 +446,7 @@ scene CC-S07 at hall.board14 "Look along the board"
       Arthur (line 8): It's slow.
       Edie (line 7): It was always slow, you daft—
     - *
-      Edie (line 7): That's not— no. I said that I wasn't asking.
+      Edie (line 7): That's not— no. I said I wasn't asking.
     The line (line 6): District News. It's a bit silly. I'm looking for a clock.
     connect 6
     + 16
@@ -428,13 +457,14 @@ scene CC-S07 at hall.board14 "Look along the board"
     - *
       Bex (line 6): No. It's got a sort of limp, the clock. I'd know it.
     > And after that you can't keep up, and you don't have to. Kit's got Orchard and the Lido. Dev's got the Garage. Ren's putting South Relay through to The Terrace, and saying, "Trying to connect you," in the worst Voice that Nell's ever heard. Cords are going across and across. It looks like knitting.
+    > Sable's put a cord in the hole for nine. Dev tells her it's dead. "I know it is," she says. Then it isn't.
   if CC-O02
     > It holds them. You can feel it. It's like a hand closing up, very gently, round something that it was afraid of squashing.
-    > And you all do what you've been told to do, and take a line each, and tell them. You tell them that it's not tonight. You tell them that you'll ring them again tomorrow. Kit's got Orchard. Ren's got The Terrace, and you can hear Mrs Adeyemi from here.
+    > And you all do what you've been told to do, and take a line each, and tell them. You tell them it's not tonight. You tell them you'll ring them again tomorrow. Kit's got Orchard. Ren's got The Terrace, and you can hear Mrs Adeyemi from here.
     Mr Lyle (line 11): You didn't have to do that for me.
     You: It wasn't only for you.
     Mr Lyle (line 11): No. Well. I'll think about it. I'll have another think, tomorrow. It's nice to be asked twice.
-    > Dev's gone down to the cellar to look at the pen. He shouts it up the lift shaft, two floors, so that everybody jumps.
+    > Dev's gone down to the cellar to look at the pen. He shouts it up the lift shaft, three floors, so that everybody jumps.
     Dev (far below): It's going UP! They're all sending a bit back! It's gone up by a HAIR!
   if CC-O03
     > It says goodbye to them. You hear it, all the way along the board, on every line at once. It does it in all of its voices. It waits for each of them.
@@ -446,7 +476,7 @@ scene CC-S07 at hall.board14 "Look along the board"
     Mr Lyle (line 11): Well. Goodbye, then. It's been very good company.
     > And the lamps go out. They don't dip. Each of them just stops, like someone who's finished what they were saying. Two. Three. Four.
   pause
-  > And then there's one that's still blinking. It's down at the end of the panel. It's been there all along.
+  > And then there's one that's still blinking, down at the end of the panel. It's been there all along.
   lamp 17 blink
   > 17.
   set CC-LAMPS
@@ -454,7 +484,9 @@ scene CC-S07 at hall.board14 "Look along the board"
 scene CC-S08 at jo "Tell Jo that it's for her"
   @needs CC-LAMPS
   @goal It's line 17.
-  > Jo's seen it. She's sitting at position four, with her hands in her lap, looking at it, as you'd look at a dog that might be friendly.
+  > Jo's seen it. She's sitting three along from you, with her hands in her lap, looking at it, as you'd look at a dog that might be friendly.
+  if MD-PROMISE
+    You: You said you wanted telling.
   Jo: Is that ringing?
   You: Yes.
   Jo: Is it for me?
@@ -500,13 +532,13 @@ scene CC-S09 at hall.board14 "See if it's still there"
   You: Let's ask them.
   connect 14
   + 1
-    ~ ring | It rings, four floors down. You hear it through the headset, and you hear it up the stairs. You hear a chair go back.
+    ~ ring | It rings, two floors down. You hear it through the headset, and you hear it up the stairs. You hear a chair go back.
     Jo (line 1): Common House.
     > There's plates. There's somebody saying "not that one". There's a kettle that's nearly there.
     Jo (line 1): Hello? Who's that?
-    > You think that it isn't going to manage it.
+    > You think it isn't going to manage it.
     The line (line 14): It's me.
-    > It's never said that before. It's a voice that you don't know. It isn't cut up out of anybody.
+    > It's never said that before. You don't know the voice. It isn't cut up out of anybody.
     Jo (line 1): Oh, it's you. No, love, you're not interrupting. We're only having our tea. Hang on, I'll put you where you can hear.
     > And you take your hand off the key.
   - *
@@ -544,7 +576,7 @@ scene CC-C4 at dev "Talk to Dev"
 scene CC-C5 at min "Talk to Min"
   @needs !CC-S02
   @chat
-  Min: I wrote the bit that waits. I never wrote the bit where it stops. I was sixteen. I didn't know that you'd need one.
+  Min: I wrote the bit that waits. I never wrote the bit where it stops. I was sixteen. I didn't know you'd need one.
 
 scene CC-C6 at nell "Talk to Nell"
   @needs !CC-S02

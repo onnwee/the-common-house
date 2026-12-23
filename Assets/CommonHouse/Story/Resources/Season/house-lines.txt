@@ -9,10 +9,10 @@ line 1 Kitchen
 line 2 Orchard
   Twenty-three people and a cider press. Wil is on nights. Fruit, frost, singing.
   wrong: Wil (line 2): Orchard. No, love, that's not us. We're the one with the trees.
-  wrong: Wil (line 2): Orchard, and if it's about the singing, it's stopping at eleven.
+  wrong: Wil (line 2): Orchard, and if it's about the singing, it's stopping at ten.
 
 line 3 South Relay
-  The water. Mara. She will say that it's fine.
+  The water. Mara. She will say it's fine.
   wrong: Mara (line 3): South Relay, it's fine, what is it? — Oh. No. That isn't us. But we're fine.
   wrong: Mara (line 3): If this is about pressure then I'd rather it was a wrong number. It is? Lovely.
 
@@ -75,7 +75,7 @@ line 15 The Lido
 
 line 16 Engaged
   Engaged since October.
-  wrong: > Engaged. Under the tone, if you hold your breath, you can hear that somebody's receiver has been left off. There's a clock ticking in the room with it.
+  wrong: > Engaged. Under the tone, if you hold your breath, you can hear somebody's receiver has been left off. There's a clock ticking in the room with it.
 
 line 17 40 Quarry Street
   Out of order.

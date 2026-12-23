@@ -27,11 +27,13 @@ source ND-T01 Quality and Training, number one
   Mrs Hallam (recorded): Whatever you'd say.
   Miss Pike (recorded): I don't know where I am.
   Mrs Hallam (recorded): Don't you worry, love. I've got you. What can you see?
+  > It goes up a little, on the "I".
   limit: It's sixty years old. It's the first tape there is. If you wanted to learn to talk to people, and you started at the beginning, this is what you'd hear.
 
 source ND-T02 The last minute before fourteen minutes past three
   tag: Stored | the visitors' recorder at position 14 | the first night
   Tess (recorded): I've somebody at the gate, love. I've talked them all the way in, and they're stood there freezing. I'm just going down to them. I'll be right back.
+  > It goes up a little, on the "I".
   The line (recorded): Right. Back.
   Tess (recorded): That's it. You hold on for me. With you in a minute.
   > A chair. Some quick footsteps. A door, a long way down.
@@ -49,13 +51,13 @@ compare ND-E01 ND-T01 ND-T02
   ask: Two voices, sixty years apart. Who are they?
   - Two women who'd read the same manual. => Ivo has read the same manual. When he says "love" it comes out like a parking ticket.
   - It's Nell, doing the Voice. => Nell's on it. She's the one who doesn't know where she is.
-  + It's the same woman. => "Love", as if she was handing you something hot. A little lift on the "I". It's the same woman, and she's the same age.
+  + It's the same woman. => The same lift, on the same word. And you've heard that sentence before. "I've got you. What can you see?" It's what she said to Ren.
   ask: She went down to the step last October. Where did she come out?
   - She didn't. She was never seen again. => There's a photograph of her in the corridor. You've walked past it every day.
   + On the same step, in 1964. => It could've been anywhere. It was somewhere that she could have walked to. She'd just gone a bit too far back.
   - Somewhere in the dark, like the others. => You've heard what she did next. She got a job.
   shows: Tess Hallam went down to let somebody in, and took a few steps too many. She came out in 1964, and she was Mrs Hallam, on the night desk, for twenty-seven years.
-  open: Whether she knew that you'd find out. What's in locker fourteen.
+  open: Whether she knew you'd find out. What's in locker fourteen.
 
 outcome ND-O01 Give each of them their own
   act: You'll take Ivo his letter, and Ren theirs, and leave them alone with it.
@@ -88,13 +90,13 @@ scene ND-S00 at nell "Sit down with Nell"
   > Nobody's nice to her. It's a great effort for all of them.
   Dev: You're saying that—
   Min: Dev.
-  Dev: No, I'm only— her name's Hallam. It's the same name. We all thought that it was funny. Ivo used to do a joke about it.
+  Dev: No, I'm only— her name's Hallam. It's the same name. It's on the queue, on that print. We all thought it was funny. Ivo used to do a joke about it.
   Ivo: I did. I used to do a joke.
 
 scene ND-S01 at nell "Ask Nell how you could be sure"
   @needs ND-S00
   @goal Nell's gone to sit in the lounge. Ask her how anybody could be sure.
-  Nell: You think that I've gone funny.
+  Nell: You think I've gone funny.
   ?
   + No.
   + A bit.
@@ -136,7 +138,7 @@ scene ND-V3 at rec-desk64.hallam "Look at Mrs Hallam"
   @needs ND-V2
   @goal Look at the supervisor.
   > She's standing at the end, by fourteen. She's got a good plain dress on, and her hair set, and a pencil in it.
-  > You've seen her before. She was wearing a green wool coat, and she was standing at desk fourteen, one floor down from here, with two hundred and eleven people waiting. She'd have been wearing it about a fortnight ago, as far as she's concerned.
+  > You know how she stands. One hand's already on the next thing. You've seen somebody stand like that, and it wasn't sixty years ago.
   Mrs Hallam (recorded): Don't you worry, love. I've got you. What can you see?
   > She's looking a bit to one side of the girl. She's looking at the microphone. She's looking at it as if there were somebody in it.
 
@@ -162,6 +164,7 @@ scene ND-S04 at reader "Put the two voices side by side"
   @needs ND-S03
   @goal Put the two of them side by side.
   compare ND-E01
+  > You think of her in that chair in 1964, with her hair set. Two hundred and eleven people waiting, and a green wool coat. She'd have been wearing it about a fortnight before, as far as she was concerned.
 
 scene ND-S05 at noticeboard "Fetch Ren and Ivo to the noticeboard"
   @needs ND-E01
@@ -183,8 +186,8 @@ scene ND-S05 at noticeboard "Fetch Ren and Ivo to the noticeboard"
   > Nell's come up behind you all. She's looking at the two gloves on the counter. She's gone as white as a plate.
   Nell: "When they find the other glove."
   Ivo: I beg your pardon?
-  Nell: When she retired. She gave me a key. She said, "Eleanor, when they find the other glove, you give them that." I said yes, of course I will. I thought that she'd gone soft.
-  > It's been in her handbag for thirty-three years. It's got a brass tag. 14.
+  Nell: When she retired. She gave me a key. She said, "Eleanor, when they find the other glove, you give them that." I said yes, of course I will. I thought she'd gone soft.
+  > It's been in her handbag for thirty-three years. There's a brass tag on it. 14.
   set ND-KEY
 
 scene ND-S06 at records.lockers "Open locker fourteen"
@@ -201,15 +204,15 @@ scene ND-S06 at records.lockers "Open locker fourteen"
 scene ND-W at tapes "Put the last tape on"
   @needs ND-LOCKER & !ND-WX
   @goal Play the tape that was in the locker.
-  > It's marked with a date, and nothing else. It's from the week that she retired.
+  > It's marked with a date, and nothing else: the week that she retired.
   go rec-desk91
-  > It's the switch hall again. It's nearly dark. There are dust sheets on nineteen of the positions.
+  > The switch hall again, and nearly dark. There are dust sheets on nineteen of the positions.
   end undone
 
 scene ND-W1 at rec-desk91.hallam "Go up to Mrs Hallam"
-  @goal She's by herself, at the end of the row.
+  @goal She's by herself, at fourteen.
   > She's seventy-one. She's got white hair, with a pencil in it. She's got a microphone on a little stand, and a cup of tea, and her knitting. It's green.
-  > You'd have known her anywhere. It's how she's sitting. She sits as if she was just about to get up for you.
+  > You'd have known her anywhere. She sits as if she was just about to get up for you.
   Mrs Hallam (recorded): I came out on this step, and it was daylight, and it was raining. I asked a lad with a bicycle what the date was. I said, "No, love, the year."
   Mrs Hallam (recorded): I did try. I wrote letters, I wrote to the papers. I told a policeman. I got it as far as a man in an office, once, and he gave me a biscuit. It's a very funny thing, trying to change something. It's like pushing on a door that's painted on a wall.
   Mrs Hallam (recorded): I saw my mum. She was nine. She was at a bus stop. I said, "Mind the road."
@@ -235,7 +238,7 @@ scene ND-WX at rec-desk91.exit "Take the headset off"
   @goal That's the last tape.
   source ND-T03
   go back
-  > You stay in the archive for a time. There's a wall of tapes in front of you. It goes back into the dark. You'd thought it was a record of something. It's a lullaby.
+  > You stay in the archive for a time. There's a wall of tapes in front of you. It goes back into the dark. You find the gap at the end, and you put hers in it.
 
 scene ND-S07 at nell "Decide about the letters"
   @needs ND-WX & !ND-DONE
@@ -255,19 +258,19 @@ scene ND-S07 at nell "Decide about the letters"
     > You find Ren on the front step, sitting next to the tomato. They hold it out to you.
     Ren: My eyes aren't working. Can you do it?
     > So you read it to them. You read it quite quietly, though there's no one there.
-    > I NEVER GOT YOUR NAME. I SAID STAY WHERE YOU ARE AND I'LL COME TO YOU, AND I DIDN'T COME. I TOOK ABOUT FOUR MORE STEPS THAN I SHOULD HAVE. I'VE THOUGHT ABOUT YOU EVERY DAY. I HOPE THAT SOMEBODY OPENED THE DOOR.
+    > I NEVER GOT YOUR NAME. I SAID STAY WHERE YOU ARE AND I'LL COME TO YOU, AND I DIDN'T COME. I TOOK ABOUT FOUR MORE STEPS THAN I SHOULD HAVE. I'VE THOUGHT ABOUT YOU EVERY DAY. I HOPE SOMEBODY OPENED THE DOOR.
   + Would you read them out?
     > She looks at you, hard. Then she goes and asks them, one after the other. You hear both of them say yes. Neither of them says it straight away.
     outcome ND-O02 else choose
     > She stands up to do it. She does it in the Voice. It lasts for about a line and a half.
-    Nell: "Dear Ivo. You'll have gone back up for the cup. You'll have heard me, and it wasn't me, and you'll have pulled the cord out. It's all right, love, I'd have done the same. It had been trying my voice on since two o'clock. I'd let it. I thought that it might need one."
+    Nell: "Dear Ivo. You'll have gone back up for the cup. You'll have heard me, and it wasn't me, and you'll have pulled the cord out. It's all right, love, I'd have done the same. It had been trying my voice on since two o'clock. I'd let it. I thought it might need one."
     Nell: "You're the best I ever trained, only it was you that trained me, out of my own book, so I don't know which of us to thank."
-    Nell: "I was at your wedding. I was at the back, in a green hat. I danced with your uncle. She led."
+    Nell: "I was at your wedding. I was at the back, in a green hat. I danced with your uncle. I led."
     > Ivo makes a small noise.
     Nell: "To whoever was on the step. I never got your name. I said, stay where you are and I'll come to you. And I didn't come. I took about four more steps than I should have. I've thought about you every day."
     > It isn't the Voice any more. It's just Nell.
-    Nell: "I hope that somebody opened the door."
-    > Nobody looks at Ren. Then everybody does. There are nine plates on that table, and there's somebody sitting behind every one.
+    Nell: "I hope somebody opened the door."
+    > Nobody looks at Ren. Then everybody does. There are eight of you at that table, and nine plates, and for once Dev doesn't say the number.
   + Not tonight.
     Nell: They've waited this long. I might not.
     end undone
@@ -297,7 +300,7 @@ scene ND-S09 at dev "See what Dev wants"
   Dev: It's done. It's four hundred metres, with one splice. I'd hang the house off that splice.
   Dev: It's thirty-six days, on that battery. It's less if we leave a light on. There's a new line wanted from pole seven to pole eight, and it wants somebody to go and put it there. And then we'd know. Whatever it is. We'd know if they're—
   > He stops. He folds up the end of a piece of tape, so that the next person will be able to find it.
-  Dev: I said I'd tell them to their face. I'm just waiting till they've had their tea.
+  Dev: I said I'd tell them to their face. I'm just waiting till they've had some sleep.
 
 scene ND-END at cot "Turn in"
   @needs ND-S09
@@ -324,7 +327,7 @@ scene ND-C3 at dev "Talk to Dev"
 scene ND-C4 at min "Talk to Min"
   @needs ND-S03
   @chat
-  Min: Eleven thousand tapes. I marked nine thousand calls. I always put "operator: polite." I should've had a better word.
+  Min: All of those tapes. I marked nine thousand calls. I always put "operator: polite." I should've had a better word.
 
 scene ND-C5 at ivo "Talk to Ivo"
   @needs ND-S05

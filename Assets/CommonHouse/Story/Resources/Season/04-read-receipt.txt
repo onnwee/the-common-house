@@ -29,7 +29,7 @@ source RR-T01 The receipt and the release note
   tag: Stored | mail-server receipt, with a file stapled to it
   > DELIVERED. The reminder went into devnull's mailbox on a Tuesday, at ten in the morning. "hi its latchkey. just checking im on the credits. sorry to be a pain."
   > HOLDFAST 1.0. Keeps you connected on a bad line. Interface and recovery routine by Dev. Released on the Friday.
-  > There's nothing on the receipt to say that it was opened.
+  > There's nothing on the receipt to say it was opened.
   > The envelope is another matter. It's new. Across the corner somebody has stamped NM-14.
   limit: Delivered isn't opened. The stamp belongs to whatever carried this, not to anyone who wrote it.
 
@@ -78,7 +78,7 @@ outcome RR-O02 Put it right in this house
 scene RR-S00 at dev "See what Dev is printing"
   @goal Something in the workshop has been printing since six o'clock.
   ~ printer | A label printer, going like a very small train.
-  Dev: I made labels. Before anybody says that we didn't need labels, I've made one for that.
+  Dev: I made labels. Before anybody says we didn't need labels, I've made one for that.
   You: "Unsolicited labels."
   Dev: Exactly. It's gone on the box of labels.
   > He tears one off and holds it out to you. VISITOR. Then, smaller, in brackets: PERMANENT.
@@ -171,14 +171,14 @@ scene RR-S03 at min "Talk to Min"
   You: It didn't say sixteen.
   Min: No.
   > She squares off the paper. She does all four sides.
-  Min: The cat was called Modem. That's, okay, that is in the log. I was going to say that the cat was called Modem as if it, no. You've got it. I can see you've got it.
+  Min: The cat was called Modem. That's, okay, that is in the log. I was going to say the cat was called Modem as if it, no. You've got it. I can see you've got it.
   Min: It was a good routine. It's still a good routine. I was sixteen, and I'd never shown anybody anything.
   ?
   + Does he know?
     Min: He knows there was a latchkey. He told me about her in my second week. He said, "There was this kid who was better than me." He said it to a kettle.
     Min: I waited for the rest. He didn't have the rest.
   + Did it matter? The credit?
-    Min: I said that it didn't. I got quite good at saying it. I got a job after that where you listened to people's phone calls and wrote down what they were feeling. Four pence each. I wasn't, I'm not saying that was him. But I didn't send anybody anything I'd made again.
+    Min: I said it didn't. I got quite good at saying it. I got a job after that where you listened to people's phone calls and wrote down what they were feeling. Four pence each. I wasn't, I'm not saying that was him. But I didn't send anybody anything I'd made again.
   Min: Three months I've been sat ten feet from him. I came here because I thought, it's a telephone exchange, someone will know how to find people. And there he was, being wrong about a fuse.
   Min: You're not going to say anything.
   ?
@@ -190,11 +190,11 @@ scene RR-S03 at min "Talk to Min"
     You: I won't say anything.
     set RR-SECRET
   + What do you want him to do?
-    Min: I want to see what he does when he thinks that nobody's looking.
+    Min: I want to see what he does when he thinks nobody's looking.
     > She thinks about it.
     Min: That's a rotten thing to want. I still want it.
     set RR-SECRET
-  note RR-C01 Min was latchkey | Private. Min told you, in the archive. Dev doesn't know. | She was sixteen, and at home by herself every night. She wrote the part of Holdfast that keeps a dropped call open. She's sat ten feet away from Dev for three months. "I want to see what he does when he thinks that nobody's looking."
+  note RR-C01 Min was latchkey | Private. Min told you, in the archive. Dev doesn't know. | She was sixteen, and at home by herself every night. She wrote the part of Holdfast that keeps a dropped call open. She's sat ten feet away from Dev for three months. "I want to see what he does when he thinks nobody's looking."
 
 scene RR-S04 at dev "Go and see Dev"
   @needs RR-S03
@@ -220,7 +220,7 @@ scene RR-S05 at dev "Ask Dev what he wants to do"
   @needs RR-S04 & !RR-DONE
   @goal The credit's still wrong. Dev wants to put it right.
   Dev: She could be anybody. She could be dead. She could be sat in the dark at North Steps, thinking "that's nice, I invented being on hold, and that prat's got the badge."
-  > Through the wall you can hear somebody straightening a chair.
+  > Through the wall you can hear somebody typing, and stopping.
   Dev: What do I do?
   :choose
   ?
@@ -234,7 +234,7 @@ scene RR-S05 at dev "Ask Dev what he wants to do"
     Dev: You can let go now.
     Min: Sorry. Yes. I was, sorry.
     pause
-    > Eleven people ring in the next hour. Nine of them want to know about toasters. One says that latchkey's routine got her through her finals. Dev writes that down, and he doesn't know who to give it to.
+    > A dozen people ring in the next hour. Most of them want to know about toasters. One says that latchkey's routine got her through her finals. Dev writes that down, and he doesn't know who to give it to.
   + Put it right here first.
     Dev: Our copy? That's one copy.
     You: It's one.
@@ -286,9 +286,9 @@ scene RR-S08 at records.pigeonholes "Look through the call tickets"
 scene RR-S09 at nell "Ask Nell about position fourteen"
   @needs RR-E02
   @goal Nell has gone very quiet over there.
-  Nell: She always took fourteen. It was the end of the row, so she could see all of us. You'd hear her over your shoulder. "With you in a minute, love."
+  Nell: She always took fourteen. Nights, they only lit one to fourteen, so it was the end of the row, and she could see all of us. You'd hear her over your shoulder. "With you in a minute, love."
   You: What happened to her?
-  Nell: She retired. Then she died. Ninety-three. I'd a card from her the Christmas before.
+  Nell: She retired. Then she died. Nineteen ninety-three. I'd a card from her the Christmas before.
   > She smooths the rug across her knees. She does it twice.
   Nell: If I tell you something, will you tell Ren that I've gone funny? Only they'd have me downstairs, with a blanket on.
   ?

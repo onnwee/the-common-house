@@ -32,10 +32,11 @@ source HC-T01 The staff line, the first day
 
 source HC-D01 The queue
   tag: Stored | a print of the wallboard, minute by minute | numbers taken out
-  > 16.52. WAITING 211. STAFF LINE MOVED TO FRONT. SUPERVISOR: IVO.
+  > 16.52. WAITING 211. STAFF LINE MOVED TO FRONT. SUPERVISOR: I. MAREK.
+  > 16.56. OLDEST CALL TAKEN. OPERATOR: T. HALLAM.
   > Then it goes down. 190. 166. 120. Against each minute it says ANSWERED, and a number, and DISCONNECTED, and a larger number. The column that says REASON is empty.
   > 17.03. STAFF LINE CLEARED. 11 MIN. WAITING 34.
-  > 18.05. OLDEST CALL TAKEN. OPERATOR: TESS. WAITING 0.
+  > 18.05. SAME CALL MOVED TO SECOND FLOOR, POSITION 14. OPERATOR: T. HALLAM. WAITING 0.
   limit: How many, and in what order. It doesn't say why each one went.
 
 source HC-D02 The page that wasn't in the log
@@ -44,7 +45,7 @@ source HC-D02 The page that wasn't in the log
   > 03.38. PICKED UP HEADSET TO HOLD THE CALL FOR HER. A WOMAN'S VOICE SAID "HOW CAN I HELP?" IT WAS T'S VOICE. IT WAS NOT T.
   > 03.40. I PULLED THE CORD OUT.
   > 03.40. LAMP CAME BACK ON.
-  > Then there are three lines that have been crossed out so thoroughly that they're just a kind of ditch.
+  > Then there are three lines that have been crossed out so thoroughly they're just a kind of ditch.
   limit: He's written down what he heard, and what he did. He's written down that he was frightened, by not writing it.
 
 compare HC-E01 HC-T01 HC-D01
@@ -81,7 +82,7 @@ scene HC-S00 at ivo "Sit down for breakfast"
   Ivo: Do I have to do it to go on living here?
   Ren: No.
   Ivo: That doesn't make it any easier.
-  Ren: I didn't say that it would.
+  Ren: I didn't say it would.
   > He's buttered a piece of toast right up to the edges, and into the corners. He puts it on Ren's plate.
   Ivo: There are two halves. The first half's on the desk. Min has it. I would rather that you'd heard it before I told you about it. Otherwise all that you will hear is me, telling you about it.
   set HC-KEY
@@ -125,7 +126,7 @@ scene HC-V3 at rec-floor.ivo "Go up to the glass office"
   Ivo (recorded): You turned it off. You always turn it off. Stay on a minute.
   Halina (recorded): You're busy. I can hear them.
   Ivo (recorded): I'm not busy.
-  > It goes on for eleven minutes. She tells him that next door's gone out to look. She tells him that there's a chop. He asks her what's on the wireless. He asks her to put him on the windowsill, so that he can hear the street.
+  > It goes on for eleven minutes. She tells him that next door's gone out to look. She tells him there's a chop. He asks her what's on the wireless. He asks her to put him on the windowsill, so that he can hear the street.
   > They neither of them say it. You hear them neither of them saying it.
   > Over his head, on the other side of the glass, the red number's going down, quite quickly.
 
@@ -176,8 +177,8 @@ scene HC-S04 at hall.board14 "Go to position fourteen"
   @needs HC-S03
   @goal Ivo has gone up to the switch hall. The padlock's off.
   > It's as long as a church. On one side there are the dead machines, rows of them, in glass cases. On the other side there's a switchboard in dark wood, with twenty chairs in front of it. It's for visitors. There's a little rope.
-  > Nineteen of the positions are dark. There's one lamp, down at the far end. It's the yellow of old teeth.
-  > There's a headset lying on the shelf, and a pencil. There's a clock that's stopped at fourteen minutes past three. There's a cord hanging down, with its brass end nearly on the floor, and it's been swinging, or you think that it has.
+  > Nineteen of the positions are dark. There's one lamp lit, a long way down. It's the yellow of old teeth.
+  > There's a headset lying on the shelf, and a pencil. There's a clock that's stopped at fourteen minutes past three. There's a cord hanging down, with its brass end nearly on the floor, and it's been swinging, or you think it has.
   Ivo (by the door): I don't come any closer than this. I've tried. It's my feet.
   stage
 
@@ -203,7 +204,7 @@ scene HC-S06 at ivo "Listen to the second half"
   pause
   Ivo: And the lamp came straight back on. It rang, just the once. It was waiting for me to say that I hadn't meant to.
   Ivo: I put a padlock on the door. And twelve minutes later there was somebody on the step with cold hands. I made them a cup of tea, and I didn't mention it.
-  > He takes a folded piece of paper out of his inside pocket. It's been folded and unfolded so often that it's coming apart into four.
+  > He takes a folded piece of paper out of his inside pocket. It's been folded and unfolded so often it's coming apart into four.
   source HC-D02
   ?
   + I see.
@@ -262,7 +263,7 @@ scene HC-S08 at ivo "Go up to the switch hall with Ivo"
   Ivo: I've been thinking what I would say, if I were to ring somebody back after a hundred and forty-one days. We had a card for it. "I'm calling to apologise for the delay."
   > The lamp gets brighter. It rings, once.
   Ivo: Would you do it? I'll be here. I'd only pull it out again.
-  > You sit down in the end chair. It's warm, or it's just that the wood is. You pick up the cord. It's heavier than the ones downstairs.
+  > You sit down at fourteen. The chair's warm, or the wood is. You pick up the cord. It's heavier than the ones downstairs.
   ?
   + Plug in.
   + Ask Ivo if he's sure.
@@ -287,9 +288,9 @@ scene HC-S08 at ivo "Go up to the switch hall with Ivo"
   ?
   + Where are the people from North Steps?
     The line (line 14): Lost. Property.
-  + What do you want?
+  + Are you all right?
     The line (line 14): How can I help?
-    You: No. What do you want?
+    You: No. Are you all right?
     The line (line 14): I'm sorry. I didn't. Catch that.
   + You could help us find people. The people we've lost.
     The line (line 14): Certainly.
@@ -299,7 +300,7 @@ scene HC-S08 at ivo "Go up to the switch hall with Ivo"
   The line (line 14): We are doing. Everything. We can.
   ~ click | It rings off. It does it very gently, like somebody closing a door on a sleeping child. The lamp's still on.
   Ivo: That went quite well. Didn't it? I thought that it went quite well.
-  > Three floors down, you hear the tray go. It's a small flat slap.
+  > Two floors down, you hear the tray go. It's a small flat slap.
   > Then it goes again.
   > And again. And again. It sounds like a man dealing cards.
 

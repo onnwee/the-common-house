@@ -14,7 +14,7 @@ program R-DOREEN-2 88.1 "Any Container, with Doreen Catch"
   ~ tune | The signal goes, at exactly the wrong moment.
 program R-DOREEN-3 88.1 "Any Container, with Doreen Catch"
   @needs PA-S00
-  Doreen (radio): I wasn't going to mention it. But I'd like to say to whoever it was on the news the other night. You'll have thought that it was the end of the world. And I'd just like to say, I once did an hour on parsnips with my microphone on my lap, and I was having a row with my sister the whole time.
+  Doreen (radio): I wasn't going to mention it. But I'd like to say to whoever it was on the news the other night. You'll have thought it was the end of the world. And I'd just like to say, I once did an hour on parsnips with my microphone on my lap, and I was having a row with my sister the whole time.
   Doreen (radio): Nobody wrote in. Not one. They thought it was about parsnips.
 program R-DOREEN-4 88.1 "Any Container, with Doreen Catch"
   @needs LS-S00
@@ -42,7 +42,7 @@ program R-NEWS-4 91.4 "District News"
   Bex (radio): I've cleaned it. It isn't the window.
 program R-NEWS-5 91.4 "District News"
   @needs DR-DONE
-  Bex (radio): Lost property. We've had a great deal of it. I'm not going to read it out. If you've had something through the post that isn't yours, then you'll know whose it is. You'll have listened to it. Just ring them up. Say, "I think that I've got your mum here."
+  Bex (radio): Lost property. We've had a great deal of it. I'm not going to read it out. If you've had something through the post that isn't yours, then you'll know whose it is. You'll have listened to it. Just ring them up. Say, "I think I've got your mum here."
 
 # 94.2: Golden Sands
 program R-SANDS-1 94.2 "Golden Sands: Bingo at Ten"
@@ -76,7 +76,7 @@ program R-GARAGE-2 97.7 "The Garage: Ask Len"
   Len (radio): Have you checked?
   Colin (radio): I'm standing on it. — I was standing on it.
 program R-GARAGE-3 97.7 "The Garage: Ask Len"
-  @needs RR-DONE
+  @needs RR-O01
   Len (radio): I want to say something. That thing about the credit. It got me thinking. That trick I do with the candle, for a sticking lug. I've been telling everybody it's mine. It's Colin's.
   Colin (radio): It's my mum's.
   Len (radio): It's Colin's mum's.
@@ -106,13 +106,13 @@ program R-LIST-4 99.9 "A quiet station"
   Reader (radio): North Steps. No word. North Steps. No word. North Steps. No word.
   > She does it eleven times.
 program R-LIST-5 99.9 "A quiet station"
-  @needs RADIO-HALINA & TM-DONE
+  @needs RADIO-HALINA & TM-O01 | RADIO-HALINA & CC-S01
   Reader (radio): Corrections. North Steps, eleven. For "no word", please read "morning".
   Reader (radio): Marek, H. Has been told that it's off.
 
 # 102.5: Orchard
 program R-ORCHARD-1 102.5 "Orchard, after hours"
-  > It's twenty-three people singing in a barn. They're not good. They've been at it for some time. It's got forty verses, and it's about a pig.
+  > Twenty-three people are singing in a barn. They're not good. They've been at it for some time. There are a great many verses, and it's about a pig.
   Wil (radio): Are we on? Is it on? Oh, blimey. Good evening! It's just us. We're not a programme.
 program R-ORCHARD-2 102.5 "Orchard, after hours"
   @needs LS-DONE
@@ -126,7 +126,7 @@ program R-ORCHARD-3 102.5 "Orchard, after hours"
 # 104.8: the far end of the dial
 program R-HOLD-1 104.8 "The far end of the dial"
   ~ hold | Music. It's small, and it goes round. It's eleven seconds long. It doesn't stop, and nobody comes on.
-  > You get as far as the ninth time. You find that you're tapping your foot, and that you're a bit cross, and you've no idea who with.
+  > You get as far as the ninth time. You find you're tapping your foot, and that you're a bit cross, and you've no idea who with.
 program R-HOLD-2 104.8 "The far end of the dial"
   @needs NR-S07
   ~ hold | Music. It goes round.

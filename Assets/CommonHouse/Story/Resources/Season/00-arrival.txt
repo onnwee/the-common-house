@@ -182,7 +182,7 @@ scene IN-S06 at receiver "See what Ivo is listening to"
   ~ music | Music, a long way down in the noise.
   Presenter (radio): —for the night shift at Orchard, who asked for this on Sunday. I know. I know. The post is terrible.
   ~ tune | He turns the dial. Static, and then a voice as steady as a shelf.
-  Newsreader (radio): South window, dark. West window, dark, with something going on behind it. The upper tanks at South Relay are filling again. The Terrace says that it is pleased to hear so, and would like some.
+  Newsreader (radio): South window, dark. West window, dark, with something going on behind it. The upper tanks at South Relay are filling again. The Terrace says it is pleased to hear so, and would like some.
   ~ tune | Static again.
   Repairman (radio): I didn't say cut it, I said disconnect it.
   Second repairman (radio): Well, it's disconnected.

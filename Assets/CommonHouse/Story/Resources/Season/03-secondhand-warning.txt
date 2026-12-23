@@ -49,7 +49,7 @@ compare SW-E01 SW-T01 SW-T02
 outcome SW-O01 Mara tells Ivo, and Ivo writes it down
   act: Mara reads out everything that hasn't been checked, and stops B until the cover's off.
   to: Ivo, Min and you
-  sends: The list. The Terrace will be told that it's delayed. They won't be told why.
+  sends: The list. The Terrace gets the new time, and nothing about the list.
   outside: Nothing goes out on the open channel.
 
 outcome SW-O02 Mara tells everybody
@@ -63,7 +63,7 @@ scene SW-S00 at jo "Sit down for breakfast"
   > The telephone's on its hook. It has the look of having just been put there.
   Jo: Her again. That's four times. She's got a voice on her like a gate.
   Kit: Who?
-  Jo: The Terrace. Three days they've been without. There's a baby. I said, love, this is a kitchen. She said, well, have you got a tap in it?
+  Jo: The Terrace. Over a week they've been without. There's a baby. I said, love, this is a kitchen. She said, well, have you got a tap in it?
   > Everybody looks at the tap.
   Dev: We can't send it. I did look. It's a hose with no other end.
   Ren: I know we can't send it, Dev.
@@ -76,7 +76,7 @@ scene SW-S00 at jo "Sit down for breakfast"
   + What are they doing for water?
     Ren: Radiators. Then the tank in the loft. There's a bath somebody'd left in, and they've been very fair about that, she says.
     > Ren washes a cup and doesn't run the tap to do it.
-  > It's six minutes to seven. It would be nice to say that the light was coming up.
+  > It's six minutes to seven. It would be nice to say the light was coming up.
   Ivo (calling through): Could I have somebody? Now, please?
 
 scene SW-S01 at receiver "Go to the radio room"
@@ -153,7 +153,7 @@ scene SW-VX at rec-pumps.exit "Take the headset off"
   @goal You've heard what there is.
   source SW-T01
   go back
-  > You find that you're holding your right hand in your left. Ivo's put a glass of water by you, and you look at that for a while too.
+  > You find you're holding your right hand in your left. Ivo's put a glass of water by you, and you look at that for a while too.
 
 scene SW-S02 at min "Ask who the man was"
   @needs SW-VX
@@ -165,7 +165,7 @@ scene SW-S02 at min "Ask who the man was"
   Min: No.
   > She looks at the page and a half.
   Min: So he said he had. So that it'd be, okay. So that it wasn't on her. That's either very kind or it's the worst thing I've read this week.
-  note SW-C01 What Pat Noonan told the inquiry | Min found it in the back papers. | He said that he'd heard Mara's message and used his own judgement. The tape says he hadn't heard it. He thought that if anything was wrong, she would have said.
+  note SW-C01 What Pat Noonan told the inquiry | Min found it in the back papers. | He said he'd heard Mara's message and used his own judgement. The tape says he hadn't heard it. He thought that if anything was wrong, she would have said.
 
 scene SW-S03 at reader "Put the tape beside what Mara can see"
   @needs SW-VX
@@ -218,7 +218,7 @@ scene SW-S05 at board "Answer The Terrace"
     You: Mara. And us. We heard something wrong with it.
     Mrs Adeyemi (line 4): You heard something. And have you got water there?
     You: Yes.
-    Mrs Adeyemi (line 4): Yes. I thought that you might have.
+    Mrs Adeyemi (line 4): Yes. I thought you might have.
     set SW-TOLD
   + Mara will tell you herself.
     Mrs Adeyemi (line 4): She's told me herself since Saturday. What I'm asking is what you'd tell me.
@@ -248,9 +248,9 @@ scene SW-S06 at receiver "Ask Mara what she wants to do"
     outcome SW-O01 else choose
     ~ paper | Paper, a lot of it. It takes an hour and ten minutes. Ivo says "go on" twenty-three times and doesn't say anything else.
     Mara (radio): That's not a list, is it. That's a personality.
-    Ivo: I'll tell The Terrace that it is delayed.
-    Mara (radio): Will you say why?
-    Ivo: I'll say that it's delayed.
+    Ivo: I'll ring The Terrace with the time.
+    Mara (radio): Will you tell them about the list?
+    Ivo: If they ask me for it.
   + Tell them what you just told us.
     Mara (radio): On the channel? With people listening?
     Mara (radio): Don't write it for me. If you write it, it'll sound like somebody wrote it.
@@ -258,7 +258,7 @@ scene SW-S06 at receiver "Ask Mara what she wants to do"
     ~ transmit | The open channel. Everybody's there; you can hear them being quiet.
     Mara (radio): This is Mara Kaye at South Relay. I've told you all since Saturday that B was fine. I hadn't looked. I wanted it to be fine, and I'd told you, and then I'd have had to un-tell you. It isn't fine. It's two more days. I'm sorry. That's the report.
     pause
-    > Nobody answers. Then somebody at Orchard says that they've cider they could be drinking instead of water, and somebody at the Garage says they always have done, and it's all right. It isn't all right at The Terrace. But it's all right to say so.
+    > Nobody answers. Then somebody at Orchard says they've cider they could be drinking instead of water, and somebody at the Garage says they always have done, and it's all right. It isn't all right at The Terrace. But it's all right to say so.
   + Leave it a minute.
     Mara (radio): I've had four days of leaving it a minute.
     end undone

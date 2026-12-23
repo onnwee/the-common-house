@@ -31,8 +31,8 @@ source LS-D01 Ivo's list of the poles
   tag: Document | pinned behind the map | Ivo wrote it down as she went
   image: survey
   > Seven poles, drawn like matchsticks, with a line running from one to the next. Beside each of them there's what she said was on it, and the time.
-  > Between three and four it says: CAME BACK FOR GLOVES. LEFT AGAIN 14.10.
-  > After seven there's a space, with nothing in it. On the other side of the space he's drawn an eighth, and he's rubbed it out so hard that he's gone through the paper.
+  > Between three and four it says: CAME BACK FOR GLOVES. LEFT AGAIN 21.10.
+  > After seven there's a space, with nothing in it. On the other side of the space he's drawn an eighth, and he's rubbed it out so hard he's gone through the paper.
   limit: They're not directions. They're what one person saw while she'd got hold of a wire.
 
 compare LS-E01 LS-T01 LS-D01
@@ -65,8 +65,8 @@ scene LS-S00 at ivo "Ask Ivo about line nine"
   > Ivo's sitting at a chessboard. You'd taken it for an ornament. There are five weeks of dust on the table, and there isn't any on the pieces.
   Ivo: I've rung at every quarter. It doesn't ring out. It isn't engaged. I've been doing this for thirty-one years, and I don't know what to call it. It's as though there had never been a hole there.
   ?
-  + Is that Sable's game?
-    Ivo: She has me in four. She thinks that I haven't noticed. I thought that if I took a long time over it, she would keep on ringing up to complain.
+  + Who are you playing?
+    Ivo: Sable. She has me in four. She thinks that I haven't noticed. I thought that if I took a long time over it, she would keep on ringing up to complain.
   + It could still be a fuse.
     Ivo: It could. I've been thinking about that fuse since one o'clock. I've got very fond of it.
   > He moves a bishop. He moves it back.
@@ -80,7 +80,7 @@ scene LS-S01 at ren "Go out to Ren on the step"
   > You walk it. You stop when you can't see your feet.
   You: Eight.
   Ren: Yeah.
-  > There are nine rings of chalk on the ground, with a date by each. The last one's got no light on it. You can only see it because you know that it's there.
+  > There are nine rings of chalk on the ground, with a date by each. The last one's got no light on it. You can only see it because you know it's there.
   Ren: I do it every morning. It comes in by about a hand a week. I've been telling Dev it's my feet. That's a whole pace since yesterday tea time.
   Ren: I'll have to move the tomato.
   > They pick up the pot, and hold it. They don't put it down anywhere.
@@ -97,7 +97,7 @@ scene LS-S02 at roof.edge "Look where Ren's pointing"
   > You count. You get fourteen. You do it again, and you get fourteen.
   pause
   You: What's that?
-  > It's low down, over to one side. It isn't a light. It's a place where the dark isn't quite so black. It's grey, like a room when somebody's opened the curtains and it's still too early.
+  > It's low down, over to one side. You wouldn't call it a light. There's a place where the dark has gone grey, like a room when somebody's opened the curtains too early.
   Ren: I don't know. It's what you get when you've looked at a lamp and shut your eyes. Isn't it?
   > You both shut your eyes. You both open them. It's still there.
 
@@ -127,7 +127,7 @@ scene LS-S04 at kitchen-table "Go down to breakfast"
   Dev: There's eleven people sat there in the dark, Ren, and there's nobody—
   Ren: I know how many people there are.
   > It's gone very quiet and very polite.
-  Ren: I've stood on that step and I've said "mind how you go" to nine people. I can tell you what every one of them had on. I'd like to not do it with you, please.
+  Ren: I've stood on that step and I've said "mind how you go" to thirty-odd people. I can tell you what every one of them had on. I'd like to not do it with you, please.
   Dev: You don't get to decide who goes out of a door.
   Ren: No. I just have to shut it after them.
   > Jo's moved the bread. She's put it on the draining board, and she's cutting it, much too thick.
@@ -184,7 +184,7 @@ scene LS-V6 at rec-poles.seven "Go to where Sable's standing"
   > 7. It's burnt black, from the top down. The wire hangs off it to the ground, and it stops.
   > She's standing right next to it. She's small, with a big bag, and a lamp held up over her head. She's got one foot in the air.
   Sable (recorded): I can see eight. It's no further than you to the kettle.
-  > You look where she's looking. She said that there was a pole there, so there is. She never said that there was any ground.
+  > You look where she's looking. She said there was a pole there, so there is. She never said there was any ground.
 
 scene LS-VX at rec-poles.exit "Take the headset off"
   @needs LS-V6
@@ -192,11 +192,11 @@ scene LS-VX at rec-poles.exit "Take the headset off"
   > You stay for the twelve minutes. It seems rude not to.
   source LS-T01
   go back
-  > The archive. Ivo is there. He's holding a piece of toast. You don't think that he knows.
+  > The archive. Ivo is there. He's holding a piece of toast. You don't think he knows.
 
 scene LS-S05 at map "Look behind the map"
   @needs LS-VX
-  @goal Ivo wrote down what she said. It's behind the map in the archive.
+  @goal Ivo wrote down what she said. It's behind the map, on the wall at reception.
   source LS-D01
 
 scene LS-S06 at reader "Work out what the wire does"
@@ -220,10 +220,10 @@ scene LS-S07 at dev "Tell Dev what the tape shows"
   Dev: I plugged in the amp.
   ?
   + You couldn't have known.
-    Dev: I did know. I said, "it takes nine amps." I said it out loud. And then somebody told me that it was my birthday.
+    Dev: I did know. I said, "it takes nine amps." I said it out loud. And then somebody told me it was my birthday.
   + It was all of us.
     Dev: It was all of us dancing. It was me with the plug.
-  Dev: I don't know that that's what did it. I'm only saying that the numbers are the same shape. Don't tell Kit. He's lying on the floor in there. He thinks it's a fuse.
+  Dev: I don't know that that's what did it. I'm only saying the numbers are the same shape. Don't tell Kit. He's lying on the floor in there. He thinks it's a fuse.
   Dev: So I'm not being brave, all right? I'm going to go and see who I've unplugged.
   note LS-C01 What Dev thinks he's done | Private. Dev told you, in the workshop. Kit doesn't know. | When the lights dipped at the party, the battery fell to 41 volts, at ten to one. A relay lets go at about 42. North Steps went at the same moment. "I'm going to go and see who I've unplugged."
 
@@ -279,7 +279,7 @@ scene LS-S09 at ivo "Decide what to tell everybody"
 
 scene LS-S10 at ren "Go and see Ren at the map"
   @needs LS-DONE
-  @goal Ren and Dev are both in the archive. Nobody's shouting.
+  @goal Ren and Dev are both at the map, in reception. Nobody's shouting.
   > Ren's drawn the seven poles on to the map in the good pen. They've left the space.
   Ren: Len rang. Colin's taken his boots off.
   > Dev's got the end of the cable in his hand. He's been tying a knot in it, and undoing it.
@@ -291,12 +291,12 @@ scene LS-S10 at ren "Go and see Ren at the map"
   Dev: I'll tell you before.
   Ren: To my face.
   Dev: To your face. I'll come and find you. I'll be wearing a coat.
-  > Ren goes back to the map. There's a list down the side of it, that you haven't seen before. It's nine lines long. RED ANORAK. GREEN HAT, BOBBLE. SLIPPERS. You stop reading it.
+  > Ren goes back to the map. There's a list down the side of it that you haven't seen before. It goes the whole way down. RED ANORAK. GREEN HAT, BOBBLE. SLIPPERS. You stop reading it.
 
 scene LS-END at cot "Turn in"
   @needs LS-S10
   @goal Get some sleep.
-  > It used to be Sable's bed. You never knew. You find that you're lying a bit over to one side.
+  > It used to be Sable's bed. You never knew. You find you're lying a bit over to one side.
   > From the radio room comes a small sound, every quarter of an hour. A plug goes in. A plug comes out. Somebody's brought him a blanket; you can hear them telling him to lift his feet.
   ~ ring-once | And at fourteen minutes past three, it rings.
   next
@@ -306,9 +306,14 @@ scene LS-C1 at kit "Talk to Kit"
   Kit: Dev says a fuse can take days. If it's a big one.
 
 scene LS-C2 at kit "Talk to Kit"
-  @needs LS-DONE
+  @needs LS-DONE & SB-O01
   @chat
   Kit: He said, "Did you mean it?" I keep going back and answering. I've got it really good now.
+
+scene LS-C2B at kit "Talk to Kit"
+  @needs LS-DONE & !SB-O01
+  @chat
+  Kit: I'd got as far as "Have you got a music teacher?" That's the whole of what I said. I've got the rest of it really good now.
 
 scene LS-C3 at jo "Talk to Jo"
   @chat

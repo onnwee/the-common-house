@@ -27,7 +27,8 @@ source NR-D01 The wallboard
   image: wallboard
   > It hangs from the ceiling over forty empty desks. Red letters, each made of dots.
   > CALLS WAITING 1. LONGEST WAIT 124 DAYS 11 HOURS 22 MINUTES.
-  ~ relay | Something inside it clicks over. 23 MINUTES.
+  > There's a clock at the end of it. 15.02.
+  ~ relay | Something inside it clicks over. 23 MINUTES. 15.03.
   limit: It says that a call is waiting, and for how long. It doesn't say who it is.
 
 source NR-D02 Ivo's log for the first day
@@ -38,7 +39,7 @@ source NR-D02 Ivo's log for the first day
   limit: It's what Ivo wrote down. There's nothing between ten o'clock that night and eight minutes to four.
 
 compare NR-E01 NR-D01 NR-D02
-  ask: Count back along the wallboard. When did this call start waiting?
+  ask: The clock on it said 15.02. Count back eleven hours and twenty-two minutes. When did this call start waiting?
   - When it happened. Twenty to five in the afternoon. => Close. But count the hours. It's eleven hours short.
   + That night. About twenty to four in the morning. => Eleven hours after the lights went. The same night, in the dark.
   - Last week. It's a fault. => It would have to be a fault that can count.
@@ -69,7 +70,7 @@ scene NR-S00 at ivo "Ask Ivo what that is"
   ?
   + Show me.
   + Isn't there a computer for that?
-    Ivo: There were eleven. They stopped. This has never stopped. It has no opinions about whether it is plugged in.
+    Ivo: There were thirty. They stopped. This has never stopped. It has no opinions about whether it is plugged in.
   Ivo: A lamp comes on. You plug in, and you say "Number, please." They will not give you a number. Nobody knows anybody's number. They'll say "You know, her with the ducks."
   Ivo: So there are the cards. I wrote the cards. You work out who they mean, and you put them through.
   Ivo: And then you take your hand off the key.
@@ -108,7 +109,7 @@ scene NR-N1 at board "Sit down at the board"
       Hobb (line 5): Well, it's dark. But there's ducks on it. So it's not the same dark.
       > A pause, and the scratch of a pencil.
       Bex (line 6): How many ducks?
-    > The two lamps burn side by side. Eleven minutes later they go out together.
+    > The two lamps burn side by side. Twenty minutes later they go out together.
     set NR-CALL-A
   if !NR-CALL-B
     ring 4
@@ -226,7 +227,7 @@ scene NR-S04 at stairs-door "Hold the probe to the door"
   @needs NR-TONE
   @goal Follow the tone. The hound gets louder as you get closer.
   ~ tone | It sings. It's on the other side of this.
-  > A fire door with wired glass in it. STAIRS, and under that, KEEP SHUT, and under that somebody's added, IN BIRO, WHY. It's locked.
+  > A fire door with wired glass in it. STAIRS, and under that, KEEP SHUT, and under that, in biro, WHY. It's locked.
   Ren (behind you): You after something?
   stage
   > They've got a tray, with a plate on it and another plate on top. They look at the hound. It's still whining.
@@ -247,7 +248,7 @@ scene NR-S04 at stairs-door "Hold the probe to the door"
 scene NR-S05 at stairs.box "Hold the probe to the box on the wall"
   @needs NR-TONE2
   @goal Take the stairs, and keep following the tone.
-  ~ tone | It's so loud that you nearly drop it. You turn it down with your thumb.
+  ~ tone | It's so loud you nearly drop it. You turn it down with your thumb.
   > The second-floor landing. A grey box, a cable as thick as your thumb, and a door. The cable goes through the wall beside the door, and line 14 goes with it.
   > SWITCH HALL. VISITORS BY APPOINTMENT. The door has an old lock and a new padlock. The padlock is the only clean thing on the whole staircase.
   Nell (from upstairs): Is that my dinner, or is that the telephone?
@@ -338,7 +339,7 @@ scene NR-S09 at kitchen-table "Decide who to tell"
     Dev: For how long?
     > Ivo is standing in the doorway. He's heard all of it.
     Min: That's the first night.
-    Kit: Hang on, somebody's been on hold since the first—  that's not funny. Why did I say that as if it was funny?
+    Kit: Hang on, somebody's been on hold since the first— that's not funny. Why did I say that as if it was funny?
     Dev: I asked you. I asked you in December.
     Ivo: It's a fault.
     > He says it to the bread.
@@ -375,7 +376,7 @@ scene NR-END at cot "Turn in"
   else
     > You lie there with a number in your head. It goes on changing.
   ~ ring-once | Upstairs, a telephone rings. Once.
-  > It didn't like to be a nuisance. You wish that Nell hadn't said that.
+  > It didn't like to be a nuisance. You wish Nell hadn't said that.
   next
 
 scene NR-C1 at jo "Talk to Jo"
@@ -408,7 +409,7 @@ scene NR-C6 at dev "Talk to Dev"
 scene NR-C7 at nell "Talk to Nell"
   @needs NR-S06
   @chat
-  Nell: You can tell him downstairs that I could do with more light on that second landing. And you can tell him that I know what he's got in there. It's my old job.
+  Nell: You can tell him downstairs that I could do with more light on that second landing. And you can tell him I know what he's got in there. It's my old job.
 
 scene NR-C8 at ivo "Talk to Ivo"
   @chat

@@ -119,7 +119,7 @@ scene SB-V2 at rec-studio.sol "Look at the man at the keyboard"
 scene SB-V3 at rec-studio.wall "Read what's pinned to the egg boxes"
   @needs SB-V1
   @goal There's a piece of paper pinned to the wall.
-  > An invoice to Meridian Answer, for eleven seconds of hold music. PAID. Next to it's a gas bill for fifty-eight pounds.
+  > An invoice to Meridian Answer, for eleven seconds of hold music. PAID. Next to it there's a gas bill for fifty-eight pounds.
   > There's a drawing of two stick men dancing round the two pounds that were left.
 
 scene SB-V4 at rec-studio.bag "Look at the bag by the door"
@@ -155,7 +155,7 @@ scene SB-S03 at kit "Tell Kit"
   Kit: I was going to put it out, you know. The row. I'd got as far as a title. He's sat there breaking his heart, and I'm thinking, ooh, levels.
   pause
   You: There was a letter. A school with a hundred and nine steps.
-  > He nods. He takes his time over it. You see that he's been waiting for somebody to be the one to say it.
+  > He nods. He takes his time over it. You see he's been waiting for somebody to be the one to say it.
   Kit: He's on line nine.
   Kit: I've known since the second week. Sable said, "We've got a music teacher here, he's got the kids doing rounds." And I said, "Lovely!" And I went and put my head in the airing cupboard.
   ?
@@ -194,7 +194,7 @@ scene SB-S04 at kit "Ask Kit about tonight"
 scene SB-S05 at battery "Help Dev with the power"
   @needs SB-DONE
   @goal Dev wants somebody to read him the meter while he plugs things in.
-  > Every lamp that they own is on an extension lead, and every extension lead's in another one. He's humming. He's got a paper hat on, and he's forgotten that he has.
+  > Every lamp that they own is on an extension lead, and every extension lead's in another one. He's humming. He's got a paper hat on, and he's forgotten he has.
   Dev: What does it say?
   You: Fifty-one.
   Dev: That's lovely. That's what it always says. Fifty-one, fifty-two. Hang on.
@@ -202,7 +202,7 @@ scene SB-S05 at battery "Help Dev with the power"
   You: Forty-nine.
   Dev: That's nothing. That's a sneeze.
   You: Where does it all come from?
-  Dev: Batteries, down the cellar. They're as big as wardrobes. It's an old common-battery house, so the exchange used to feed every phone in the Vale. That's why they'd work in a power cut. We only run a few lights and a kettle off it. It hardly knows that we're here.
+  Dev: Batteries, down the cellar. They're as big as wardrobes. It's an old common-battery house, so the exchange used to feed every phone in the Vale. That's why they'd work in a power cut. We only run a few lights and a kettle off it. It hardly knows we're here.
   > He pats the casing. It's a thing he does. You don't think about it until afterwards.
 
 scene SB-PARTY at kit "Go to the party"
@@ -218,7 +218,7 @@ scene SB-PARTY at kit "Go to the party"
   else
     Kit: That's by Kit and Sol. This is a new show. I haven't got an opening.
   pause
-  Kit: The last one was me being funny for about six years. So. I'm Kit. I'm in a room with some people. One of them's got a carrot. I'm all right. I hope that you are. I'm sorry it's taken me so long to say so.
+  Kit: The last one was me being funny for about six years. So. I'm Kit. I'm in a room with some people. One of them's got a carrot. I'm all right. I hope you are. I'm sorry it's taken me so long to say so.
   > He takes his hand off the microphone, and it squeaks.
   > Nobody says a word, and then everybody does. Jo dances with Dev. Dev dances like a man putting up a shelf. Min dances for exactly one song and then says that's enough of that. Ivo turns out to be rather good.
   pause
@@ -240,7 +240,7 @@ scene SB-S06 at ren "Go to Ren"
   Dev: What phone?
   Ren: I never said. It sounds mad. I was out in it, I'd been out in it for hours, and there was this phone box, and it was ringing. And I can't walk past a phone. It went to that, that music. And then a woman came on, and she said, "Don't you worry, love, I've got you. What can you see?"
   > Nobody laughs.
-  Ren: And I told her, and she'd say, right, go towards that. And she talked me in. All the way to the gate. She said, "I'm coming down to you now, stay where you are." And there was nobody. There was just a glove.
+  Ren: And I told her, and she'd say, right, go towards that. And I'd still got the phone in my hand. The cord wasn't on anything. She talked me in. All the way to the gate. She said, "I'm coming down to you now, stay where you are." And there was nobody. There was just a glove.
   Jo: Mine rang.
   > She says it into her cup.
   Jo: They'd cut me off in the summer. I'd not paid it. It was dead, was that phone. And it rang. And it was a woman, and she said, "There's a fault on my line, love, would you mind having a look?" I thought, oh, she sounds lonely.
@@ -267,7 +267,7 @@ scene SB-S06 at ren "Go to Ren"
   Ivo: Nobody rang me. I—
   > He puts his glass down. It takes him two goes to find the table.
   Ivo: No. That isn't so. I beg your pardon. I'll tell you about it. I'm going to need to do it upstairs.
-  Dev: It fetched us. We're not— I thought that we were lucky. I thought we'd found it. We've been fetched.
+  Dev: It fetched us. We're not— I thought we were lucky. I thought we'd found it. We've been fetched.
   Min: What for?
 
 scene SB-S07 at board "Look at the switchboard"

@@ -62,16 +62,21 @@ scene TM-S00 at kitchen-table "Come in to breakfast"
   + I've only heard it.
     Nell: That's all that any of us ever did, love.
   Ren: Okay.
-  > It's the smallest word that you've ever heard anybody pick up and carry.
+  pause
   Ren: Okay. Eat something first.
 
 scene TM-S01 at dev "See Dev off"
   @needs TM-S00
   @goal Dev's going. Go and say something to him.
   > You're all in the corridor. It's like waiting for a taxi.
-  Kit: If you see him. If there's a, if he's there. Tell him yes.
-  Dev: Yes what?
-  Kit: He'll know. No, he won't. Tell him, "Kit says yes, he did mean it."
+  if SB-O01
+    Kit: If you see him. If there's a, if he's there. Tell him yes.
+    Dev: Yes what?
+    Kit: He'll know. No, he won't. Tell him, "Kit says yes, he did mean it."
+  else
+    Kit: If you see him. If there's a, if he's there. Tell him I rang.
+    Dev: He knows you rang.
+    Kit: No, but tell him. Tell him, "Kit rang. He got further than the plug."
   > Dev writes it on his hand.
   > Min's by the door. She's been there for some time.
   Min: Dev. I'm—
@@ -185,7 +190,7 @@ scene TM-S05 at board "Get Dev on his feet"
   @needs TM-S04A
   @goal Dev's sat down, at the bird box, and he won't get up.
   Dev (on the wire): I just need a minute. You go. You take her. I'm just, my legs have stopped. It's all right. I'm fine.
-  > In the doorway behind you somebody breathes in. He said that he was fine.
+  > In the doorway behind you somebody breathes in. He said he was fine.
   Dev (on the wire): I'll drop off, in a minute. You'll only lose the line. It doesn't matter. I'd only, I was only going to say sorry to them. I didn't even get to the gate.
   > There's a hand on your shoulder. Min's holding out the other one for the headset.
   ?
@@ -200,10 +205,14 @@ scene TM-S05 at board "Get Dev on his feet"
   Dev (on the wire): What did you say?
   Min: You heard.
   Dev (on the wire): That's—
-  Min: All small letters. You read it out, and I was holding the button down. I've been sat ten feet away from you for five months, you absolute prat. I knew that it was your birthday. I'm not doing this over the telephone. Get up.
+  if RR-O01
+    Min: All small letters. You read it out, and I was holding the button down.
+  else
+    Min: All small letters. You stuck a blank one under it, in case I'd got anything to add. I've had it in my pocket ever since.
+  Min: I've been sat ten feet away from you for months, you absolute prat. I knew it was your birthday. I'm not doing this over the telephone. Get up.
   pause
   Sable (on the wire): I don't know what you've said, but he's up.
-  > Min gives you back the headset. Her hands are shaking so much that it rattles. She sits down on the floor again, and puts her head between her knees.
+  > Min gives you back the headset. Her hands are shaking so much it rattles. She sits down on the floor again, and puts her head between her knees.
   Min: Keep going. Don't stop. Three's got a gatepost.
   Dev (on the wire): I'm at a gate! It's a gate! It's got a post, and a chain, it's the gate, we're home!
   :gate
@@ -228,7 +237,7 @@ scene TM-S05 at board "Get Dev on his feet"
 scene TM-S06 at door "Go out to the others"
   @needs TM-S05A
   @goal They're all outside. Go on.
-  > The front door's wide open. Every lamp in the house is dark, and every one of them's out here.
+  > The front door's wide open. Every lamp in the house is dark, and everybody who can hold on to somebody is out here.
   > Jo's got one hand round the door frame. She's got the other hand round Ivo's wrist. Ivo's got a candle, and he's got hold of the back of Kit's jumper. Kit's right out on the last ring of chalk, with the telephone cord wound round his arm. He's leaning out as far as he'll go.
   > And past Kit there's Ren. You can only see their hand. It's holding Kit's, and it's got a green glove on.
   Jo: Get hold of him. He's slipping.
@@ -249,8 +258,13 @@ scene TM-S07 at sable "Hear what Sable has to say"
   @needs TM-S06
   @goal Sable's in the radio room, with a towel round her head.
   > She won't sit down. Then Jo looks at her, and she sits down.
-  Sable: I'll tell it the once. I'm better at other people's messages.
-  Sable: The lights went. It was the middle of the night, I was holding out the telephone to a man in his pyjamas. We lit some candles. We thought, well, that's it. That's us. We put all the kids in one room, and we sang the school song.
+  if LS-O02
+    Sable: He says you played them my ten words. Good. That's what they were for. Not the breath before?
+    Ivo: Not the breath before.
+  else
+    Sable: He says you told them all about the wire, and never said whose wire. That was nicely done. You could have used my name. I'd have been insufferable.
+  Sable: I'll tell this the once. I'm better at other people's messages.
+  Sable: The lights went. It was the middle of the night, I was stood next to a man in his pyjamas, and the telephone died. We lit some candles. We thought, well, that's it. That's us. We put all the kids in one room, and we sang the school song.
   Sable: And then one of the kids said, "What's that?" And it was the window. It had gone grey.
   > Nobody moves.
   Sable: There was a morning. It was just an ordinary one. It was a bit drizzly. We went down all of the hundred and nine steps, and there's a road at the bottom. I walked along it, and I turned round, and the school was still there. I did that about forty times. I'd have done it all day.
@@ -258,7 +272,7 @@ scene TM-S07 at sable "Hear what Sable has to say"
   Sable: They're all right. They've got a hill, and a road. They've got sheep.
   pause
   Sable: And there's nobody on it. I walked for three days. There's no cars. There's no smoke. You turn the wireless on, and it's only hiss. We'd had you lot in the corner of the room every night for five months, going on about tomatoes. And now there's nobody at the other end of anything.
-  Sable: I don't mean that they're dead. I mean I don't know. I mean that it's morning, and it's lovely, and it's so quiet that you could scream.
+  Sable: I don't mean that they're dead. I mean I don't know. I mean that it's morning, and it's lovely, and it's so quiet you could scream.
   Ren: Why did you come back?
   Sable: Somebody had to tell you. I walked the wire from our end, till I ran out of it. I'd been standing at that pole for two days, shouting. And then that came out of a hole in the air, and said hello.
   ?
@@ -274,12 +288,15 @@ scene TM-S08 at kit "Stand near Kit"
   @goal Sable's got something for Kit.
   > He's by the transmitter. He's got both of his hands in his armpits.
   Sable: I'm to say this in the right order. He made me practise it.
-  Sable: He says that he's all right. He says, "And I did mean it." He says that the little ones can do "Side B" on the recorder, and it's horrible. And he says that you still touch the microphone.
+  Sable: He says he's all right. He says the little ones can do "Side B" on the recorder, and it's horrible. And he says you still touch the microphone.
   Kit: Is that it?
   Sable: That's the message. Then I'd got as far as the bottom of the steps, and he came running down after me, all hundred and nine, in his slippers. He said, "Tell him I waited up."
   > Kit nods. He nods quite a lot of times.
-  Kit: Dev was going to tell him yes.
-  Sable: Dev did. Dev shouted it at the first person he saw. It was me. So I've said, "Yes," and I didn't know what I was saying it to. I'll put it in the post.
+  if SB-O01
+    Kit: Dev was going to tell him yes.
+  else
+    Kit: Dev was going to tell him I rang.
+  Sable: Dev told me instead, at the stile. It's on his hand. I'll put it in the post.
   > And Kit laughs, and it isn't any of his voices.
   Ivo (from the chessboard): You had me in four.
   Sable: I've still got you in four. You've moved the bishop.
@@ -289,14 +306,19 @@ scene TM-S09 at dev "See how Dev is"
   @needs TM-S08
   @goal Dev and Min are in the workshop. The door's open, a bit.
   > He's at the bench in a blanket. She's at the other end of the bench. There's a soldering iron between them, and neither of them's using it.
-  Dev: You held the button down.
-  Min: Yes.
-  Dev: You let me stand there like a, and you held the button down.
-  Min: I wanted to see what you'd do when you thought that nobody was looking.
+  if RR-O01
+    Dev: You held the button down.
+    Min: Yes.
+    Dev: You let me stand there like a, and you held the button down.
+  else
+    Dev: I gave you a blank label.
+    Min: Yes.
+    Dev: You let me stand there like a, and I told you about her, and you said "good", and you borrowed my stapler.
+  Min: I wanted to see what you'd do when you thought nobody was looking.
   Dev: And?
   Min: You did it all right.
   pause
-  Dev: I'm sorry. I said it to the whole Vale. I said it to a kettle. I've been saying it for fifteen years to everything that wasn't you.
+  Dev: I'm sorry. I said it to a kettle. I've been saying it for fifteen years to everything that wasn't you.
   Dev: I'm sorry, Min.
   > She's got a bit of solder, and she's winding it round her finger.
   Min: Okay.
@@ -315,7 +337,7 @@ scene TM-S10 at sable "Talk to Sable on the roof"
   You: For about four minutes there was a wire across. Dev was in the light, and we could hear him.
   Sable: Yes. I've been thinking about that as well.
   > She counts the lights. You see her do it. Everybody does.
-  Sable: There's fourteen places out there who don't know that there's any such thing as Thursday. That's not my message. I'm only asking whose it is.
+  Sable: There's fourteen places out there who don't know there's any such thing as Thursday. That's not my message. I'm only asking whose it is.
   :choose
   ?
   + Tell them tonight. All of them.
@@ -326,7 +348,7 @@ scene TM-S10 at sable "Talk to Sable on the roof"
     > When she's finished there's such a long silence that Ivo checks the fuse. Then Hobb comes on.
     Hobb (radio): What did it look like?
     Sable (live): Grey. Then a sort of dirty yellow. Then blue.
-    Hobb (radio): Blue. Oh, yes. I'd forgotten that it did that.
+    Hobb (radio): Blue. Oh, yes. I'd forgotten it did that.
   + Tell them one at a time, when we can ask what they want.
     Sable: You'd be sitting on it.
     You: For a day. I don't want them to hear it by themselves.

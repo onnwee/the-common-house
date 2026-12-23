@@ -43,7 +43,7 @@ compare MD-E01 MD-V02 MD-C02
   + The same night. After she'd sent him away. => She said he mended the rail that afternoon. It's mended when he comes down the steps.
   - Years before. => The rail. It was broken for four years, and in this it's mended.
   ask: Jo went down that night and left the bolt off. She's never known if it mattered. What can you tell her?
-  - That he's all right. => You don't know that. She'll know that you don't.
+  - That he's all right. => You don't know that. She'll know you don't.
   + That the door was open, and he used it. => He pushed the handle and it opened. You can tell her that much and every word of it is true.
   - Nothing. It's only a recording. => It's a recording of the one thing she's never been able to find out.
   shows: Jo's son came back the same night. She had left the door unbolted, and he went in by it.
@@ -133,7 +133,7 @@ scene MD-S02 at jo "Ask Jo about the door"
   Jo: I said, "Good."
   pause
   Jo: I went down after, about midnight. Stood there like a lemon with my hand on the bolt. And I left it off. In case.
-  Jo: Then it was the next day. And then it was all this.
+  Jo: I never went down to look, next morning. I thought, I'll leave it till tonight. And then it was all this.
   note MD-C02 What Jo told you about the last time | Private. Jo told you, in the kitchen. | He mended the handrail that afternoon; it had been broken for four years. Eighty pounds went missing, she searched his bag, and she sent him away. He said, "You'll not have to worry about me any more." She said, "Good." At midnight she went down and left the bolt off, in case. She has never known if it made any difference.
   Jo: I found the money. If you're wondering. It was in the other tin.
 
@@ -225,7 +225,7 @@ scene MD-S05 at jo "Tell Jo what you saw"
   You: Yes. It stops there. I don't know what happened after.
   Jo: No.
   Jo: No, you wouldn't.
-  Jo: I'd like to see it. Not the—  I only want to see him on the steps.
+  Jo: I'd like to see it. Not the— I only want to see him on the steps.
   stage
   > You stand in the doorway of the radio room while she watches it. She watches it four times. On the last one she says something to the screen, under her breath, and you don't try to hear it.
 

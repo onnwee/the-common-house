@@ -46,7 +46,7 @@ compare PA-E01 PA-T01 PA-D01
 outcome PA-O01 Bex says so on the news
   act: Bex reads a correction, in the words that Nessa's agreed to.
   to: Everybody who listens to the news, which is everybody
-  sends: "I recorded somebody without telling them, and then I played it by mistake. Please don't pass it on, and please don't ask who."
+  sends: "I recorded a caller without telling them, and then I played it by mistake. Please don't pass it on, and please don't ask who."
   outside: This leaves the house. It'll remind people who'd forgotten.
 
 outcome PA-O02 Say nothing, and let it sink
@@ -99,8 +99,8 @@ scene PA-S01 at receiver "Talk to Bex"
     Bex (radio): So I tape everybody. I should tell them. It's just that it's always such a bad time to say it.
   + Is she all right? The woman?
     Bex (radio): I don't know. I've not dared ring her. She's going to have eleven kitchens looking at her.
-    Bex (radio): I tape everybody. I lost a man in October by writing him down on a bit of paper. So now I tape everybody. I should tell them that I do.
-  Min: She rang us. The woman. She's called Nessa, she says you can know that, and she's sent me the first eleven seconds and she says that is what you can have.
+    Bex (radio): I tape everybody. I lost a man in October by writing him down on a bit of paper. So now I tape everybody. I should tell them I do.
+  Min: She rang us. The woman. She's called Nessa, she says you can know that. She's told Bex to send the first eleven seconds, and she says that's what you can have.
   source PA-T01
   Bex (radio): And this is mine. I'll read it out to you. I'll do it in my own voice, I don't deserve the other one.
   source PA-D01
@@ -126,7 +126,7 @@ scene PA-S03 at kitchen-table "Decide what to do with the tape"
   > You put it down in the middle. Everyone leans back from it slightly.
   Dev: We ought to know. If she's done something. If it's a, say it's a safety thing. I'm only being devil's advocate.
   Ren: He's got enough on.
-  Kit: I'd like it noted that I haven't asked again.
+  Kit: I'm being very good. I want everybody to see me being good.
   Dev: Three hundred people have all heard "I've done something." They're each of them making something up. Whatever it is, it can't be as bad as what they've got by now.
   Jo: That's hers to say, though.
   Dev: Yes. All right. Yes.
@@ -135,7 +135,7 @@ scene PA-S03 at kitchen-table "Decide what to do with the tape"
   > They all look at you. They all look as though they've had some weight taken off them, and you can feel exactly how much.
 
 scene PA-TAPE at tapes "Decide what to do with the tape"
-  @needs PA-S03 & !PA-NESSA
+  @needs PA-S03 & !PA-NESSA & !PA-S08
   @optional
   @goal The tape's in your pocket. Nobody would know, either way.
   > The archive. There's a machine in here, and a pair of headphones, and a door that shuts.
@@ -153,7 +153,7 @@ scene PA-TAPE at tapes "Decide what to do with the tape"
     set PA-NESSA
     > You put it back in its box. The box looks just the same.
   + Wipe it.
-    > It takes eleven minutes to wipe a tape. You sit there and watch it go round. You think of nine different things she might have done.
+    > It takes a quarter of an hour to wipe a tape. You sit there and watch it go round. You think of seven different things she might have done.
     set PA-NESSA
     set PA-WIPED
   + Leave it for now.
@@ -189,13 +189,13 @@ scene PA-S06 at receiver "Talk to Nessa"
   + What would you like to happen?
     Nessa (private line): I don't know. If she says something, it'll be all fresh again. If she doesn't, I'm the woman who did something until I die. You tell me. You've got the big switchboard.
   + I'm sorry.
-    Nessa (private line): You didn't do it. I know that you mean it. It's just that I've got a lot of sorry here already.
+    Nessa (private line): You didn't do it. I know you mean it. It's just that I've got a lot of sorry here already.
   note PA-C01 What Nessa wants | Private. Nessa told you, on her own line, with nobody recording. | It's to be about what was done to her, and not what she did. No name. No clip. She'll go along with a correction or with silence. She isn't sure which is worse.
 
 scene PA-S07 at receiver "Settle it with both of them"
   @needs PA-S06 & !PA-DONE
   @goal The late news is in ten minutes. Settle it with Bex and Nessa.
-  > Two lamps. Bex is on one line and Nessa's on the other, and they each know that the other one's there.
+  > Two lamps. Bex is on one line and Nessa's on the other, and they each know the other one's there.
   Bex (radio): I can say it, or I can not say it. I'll do whichever you want. I'm good at both.
   :choose
   ?
@@ -282,7 +282,7 @@ scene PA-N1 at board "Take the night desk"
       pause
       Nessa (line 4): No. No, don't. Don't have another look. Stay there.
       if PA-NESSA-HEARD
-        > You're the only person in the Vale, apart from the two of them and Bex, who knows what you've just listened to. There isn't anybody you can tell. You find that your hand's over your mouth.
+        > You're the only person in the Vale, apart from Nessa and Bex, who knows what you've just listened to. There isn't anybody you can tell. You find your hand's over your mouth.
     > They stay on for an hour and ten minutes. He can't get home. No one says so. At one point there's singing.
     set PA-CALL-C
   pause
@@ -300,7 +300,7 @@ scene PA-N1 at board "Take the night desk"
     > Nothing happens. You feel a fool. Then the lamp dips, once, like a head, and comes up again.
     > You look round the back later on. There's no wire to the hole. It couldn't have heard you.
   + Leave it alone.
-    > You fold your hands and look at it. It looks at you. It's very patient. It's got so much practice.
+    > You fold your hands and look at it. It looks at you. It's very patient. It's had so much practice.
   lamp 14 off
   clear
 
@@ -310,7 +310,7 @@ scene PA-S08 at receiver "Say goodnight to Nessa"
   Nessa (private line): Is this just you?
   You: Just me.
   Nessa (private line): He's playing bingo. He's won a towel.
-  > It's the first time that you've heard her voice with any air in it.
+  > It's the first time you've heard her voice with any air in it.
   Nessa (private line): I wanted to ask you something. She says a copy went to your house. The whole of it. Did anybody listen to it?
   ?
   + I did. {PA-NESSA-HEARD}
@@ -324,7 +324,7 @@ scene PA-S08 at receiver "Say goodnight to Nessa"
   + No. {PA-NESSA-HEARD}
     set PA-LIED
     Nessa (private line): Oh, good. That's good. You're the only people who didn't, then.
-    > She's so relieved that she tells you about the towel all over again. You say that it sounds like a nice towel.
+    > She's so relieved she tells you about the towel all over again. You say it sounds like a nice towel.
   + No. Nobody did. {!PA-NESSA-HEARD}
     set PA-CLEAN
     if PA-WIPED

@@ -49,7 +49,7 @@ scene T-KEYS at ren "Ask about the keys round their neck"
   You: Of the shelter?
   Ren: I was on shift. I'd only gone out for milk.
   > They tuck them back inside their jumper.
-  Ren: There were forty-two people asleep in there, and I've got the key. I know that there's a bar on the inside. I know they could get out. I just think about it.
+  Ren: There were forty-two people in there having their tea, and I've got the key. I know there's a bar on the inside. I know they could get out. I just think about it.
 
 scene T-CHALK at ren "Ask about the chalk"
   @thing The chalk | School chalk, white. There's half a box left. There's a colour that nobody's using.
@@ -101,7 +101,7 @@ scene T-SOCKS at jo "Ask about the box of socks"
 scene T-ROTA at jo "Ask about the rota"
   @thing The rota | Everybody's names, in pencil. Jo's is underlined because it's hers.
   @needs H-FRIDGE & MD-DONE
-  Jo: We'd a big row, in November, about who did what. Dev did us a chart, with points. By the Thursday he owed Kit eleven hundred points, for a bath.
+  Jo: We'd a big row, in November, about who did what. Dev did us a chart, with points. By the Thursday he owed Kit six hundred points, for a bath.
   Jo: So Ren tore it up. They wrote all the names down, and they left a rubber on a string. If you can't do it, rub yourself out. That's it. Nobody asks.
   Jo: The first week, everybody rubbed themselves out. And the second week they'd all come down in the night and put themselves back.
 
@@ -117,17 +117,17 @@ scene T-TAPE at min "Ask about the tape marked DO NOT TAPE OVER"
   @thing DO NOT TAPE OVER | Forty minutes of Kit asleep. There's something underneath it.
   @needs H-TAPES & RR-DONE
   Min: It's forty minutes of Kit snoring. He did it as a sound effect. He says he needed "surf".
-  Min: But you can hear that there's something underneath. If you turn it right up. It's Dev. He's saying, "Hello, this is a message for—" and then he stops, and says it again. He does it nine times. "Hello, this is a message for latch—"
+  Min: But you can hear there's something underneath. If you turn it right up. It's Dev. He's saying, "Hello, this is a message for—" and then he stops, and says it again. He does it nine times. "Hello, this is a message for latch—"
   > She puts the tape back on the shelf, with its spine exactly level with the others.
-  Min: I haven't told him that you can hear it.
+  Min: I haven't told him you can hear it.
 
 scene T-RACKS at min "Ask about the racks"
-  @thing The server racks | Nine of them are shelves. The other three make the bath water. One still thinks that it's working.
+  @thing The server racks | Nine of them are shelves. The other three make the bath water. One still thinks it's working.
   @needs H-RACK & SW-S01
   Min: They were for the phone system. The new one, the clever one. They got hot, so Dev ran a pipe through them. So it's, technically you're having a bath in a data centre.
   Min: There's one that's still going. It isn't connected to anything. But if you put your hand on it, it's doing something. It's been doing it since October.
   You: What's it doing?
-  Min: I think that it's trying again. It just keeps trying again.
+  Min: I think it's trying again. It just keeps trying again.
 
 scene T-GLOVEBAND at ivo "Ask about the headset"
   @thing The training headset | One ear, and a band mended with green wool. It's older than Ivo's career.
@@ -142,7 +142,7 @@ scene T-COAT at ivo "Ask about the coat at desk fourteen"
   Ivo: I go down and brush it. On Sundays. I turn the collar down. I know that it's ridiculous. It's only that if she came back, and it was dusty, she'd think that we hadn't expected her.
 
 scene T-SLIPPERS at ivo "Ask about the slippers"
-  @thing The supervisor's slippers | Tartan, size nine. Under the desk in the glass office, for eleven years.
+  @thing The supervisor's slippers | Tartan, size nine. Under the desk in the glass office, where he left them.
   @needs C-GLASS & NR-S10
   Ivo: Ah. You've been in the fishbowl.
   Ivo: Everybody could see you, you understand. From the knees up. So from the knees up I was a night supervisor.
@@ -162,7 +162,7 @@ scene T-POSTER at nell "Ask about the woman in the poster"
   Nell: That's me, that is.
   > You look at her. You take the moustache off, in your head.
   Nell: Nineteen eighty-one. I'd been up since four, and I'd had words with a man from Orchard about a sheep. And the photographer says, "Smile." And I said, "What for?" And he said, "So they can hear it." And I thought that was that daft, I laughed.
-  Nell: It was up in every exchange in the country. I've had that moustache in eleven different counties.
+  Nell: It was up in every exchange in the country. I've had that moustache in seven different counties.
 
 scene T-BROOCH at nell "Ask about the brooch"
   @thing Nell's brooch | Paste, not diamonds. It's the only thing she's ever stolen.
@@ -175,9 +175,9 @@ scene T-PIE at nell "Ask about the pie"
   @needs S-BUCKET & NR-S06
   Nell: Fridays. It was meat and potato. It'd got a crust on it like a pavement. You'd smell it at two in the morning, coming up the lift shaft, and all your callers would go up at the end.
   You: What was in it?
-  Nell: I don't know. That's what I'm telling you. Mrs Hallam made it. She'd come in on her night off. I've had that Jo try. I've had her try eleven times.
+  Nell: I don't know. That's what I'm telling you. Mrs Hallam made it. She'd come in on her night off. I've had that Jo try. I've had her try five times.
   > She lifts up the top plate, just in case.
-  Nell: Nutmeg, I think. Don't tell her that I've worked it out. I like the dinners.
+  Nell: Nutmeg, I think. Don't tell her I've worked it out. I like the dinners.
 
 scene T-GERANIUM at nell "Ask about the geranium"
   @thing Nell's geranium | It's turned to face the window. It grows towards that, though there's nothing there.
@@ -187,7 +187,7 @@ scene T-GERANIUM at nell "Ask about the geranium"
   Nell: I thought, well. It knows something that I don't.
 
 scene T-CHESS at ivo "Ask about the chess set"
-  @thing The chess set | One white pawn's a relay. Sable says that it's a promotion.
+  @thing The chess set | One white pawn's a relay. Sable says it's a promotion.
   @needs LS-S00
   Ivo: She found it in the lost property. There was a pawn missing, so she used a relay. It clicks when you take it.
   Ivo: She was here for eleven days, and we played eleven games. She won eleven. And the last morning she set it up again, and she made her first move, and she put her coat on. She said, "I'll ring you with the rest."
@@ -232,14 +232,14 @@ scene T-LEAFLET at ivo "Ask about the leaflet"
   @thing WELCOME TO YOUR EXCHANGE | A leaflet for visitors, printed for the ninetieth birthday. Two thousand copies. They make good firelighters.
   @needs NR-S02B
   Ivo: "You may ask our staff about anything." I wrote that. I wrote the whole of it. There's a page on the history, and a word search.
-  Ivo: We'd had two thousand done, for one afternoon. We'd had eleven visitors by twenty to five. One of them was a dog.
+  Ivo: We'd had two thousand done, for one afternoon. We'd had fourteen visitors by twenty to five. One of them was a dog.
   > He finds you one. It's got a picture of the switch hall on the front, with a little rope. On the back it says, WE LOOK FORWARD TO CONNECTING YOU.
 
-scene T-PRINT at ren "Ask about the print in the corridor"
+scene T-PRINT at ren "Ask about the print on the wall"
   @thing MAKE ROOM | A lino print, over an old fire notice. It's by number nineteen.
   @needs H-PRINT & MD-DONE
   Ren: That was Ama. She was number nineteen. She was here for three weeks. She cut it out of a bit of the kitchen floor, with a potato peeler. That's why there's a square missing by the fridge.
   You: Where is she?
   Ren: She'd a sister. She went to look.
-  > They straighten it. It was straight.
+  > They move it a hair to the left. They move it back.
   Ren: She did it backwards. The first one. You've got to do it backwards, and she forgot. So there's one somewhere that says MOOR EKAM. Dev thinks it's a place.
