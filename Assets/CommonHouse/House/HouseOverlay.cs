@@ -214,15 +214,16 @@ namespace CommonHouse.House
             var end = time - 1.5f - outcomes.Length * 0.35f;
             // What does not fit at a large text size rolls up once the list has been there for a moment.
             var area = new Rect(0f, y, W, H - y - Px(28));
-            var needed = outcomes.Length * GameUi.TextPx(27) + Px(22) + farewellHeight + Px(20) + creditsHeight;
+            var rows = outcomes.Select(outcome => Mathf.Max(GameUi.TextPx(27), GameUi.Height(outcome.Title, width * 0.56f, style) + Px(4))).ToArray();
+            var needed = rows.Sum() + Px(22) + farewellHeight + Px(20) + creditsHeight;
             GUI.BeginGroup(area);
             y = -Mathf.Max(0f, needed - area.height) * Mathf.SmoothStep(0f, 1f, (end - 3f) / 4f);
             for (var index = 0; index < outcomes.Length; index++)
             {
                 var alpha = Mathf.Clamp01(time - 1f - index * 0.35f);
-                GameUi.Text(new Rect(x, y, width * 0.42f, GameUi.TextPx(26)), director.State.Season.EpisodeOf(outcomes[index]).Title, style, WithAlpha(GameUi.Dim, alpha));
-                GameUi.Text(new Rect(x + width * 0.44f, y, width * 0.56f, GameUi.TextPx(26)), outcomes[index].Title, style, WithAlpha(GameUi.Bone, alpha));
-                y += GameUi.TextPx(27);
+                GameUi.Text(new Rect(x, y, width * 0.42f, rows[index]), director.State.Season.EpisodeOf(outcomes[index]).Title, style, WithAlpha(GameUi.Dim, alpha));
+                GameUi.Text(new Rect(x + width * 0.44f, y, width * 0.56f, rows[index]), outcomes[index].Title, style, WithAlpha(GameUi.Bone, alpha));
+                y += rows[index];
             }
             y += Px(22);
             GameUi.Text(new Rect(x, y, width, farewellHeight), farewell, last, WithAlpha(GameUi.Bone, Mathf.Clamp01(end)));
