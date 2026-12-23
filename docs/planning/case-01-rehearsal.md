@@ -33,7 +33,7 @@ confirmation and aftermath delivery cannot add disclosures or effects.
 
 ## Observed action transcripts
 
-These excerpts are from the passing focused run on Kvant with Unity
+These excerpts are from the passing focused run on the development host with Unity
 6000.4.10f1 on September 24, 2026 (September 25 UTC). Each comes from
 `SkipOptionalContentCancelDeferAndResumeStillReachEveryOutcome` with the named
 route. Per-test NUnit output in `results.xml` includes the complete action
@@ -97,7 +97,7 @@ Present R3: Ada requests Mara: the road is clear.
 Source T01; recipients: ren, ivo, player
 Acknowledge warning: This room-speaker disclosure is not authorized.
 Aftermath phase recorded once. The matching household scene is not implemented by this rehearsal.
-Saving results to: /home/onnwee/.local/state/common-house-unity/tests-editmode-20260925T033404Z-tueatzo2/results.xml
+Saving results to: ~/.local/state/common-house-unity/tests-editmode-20260925T033404Z-tueatzo2/results.xml
 ```
 
 ## Final facts and aftermath boundary

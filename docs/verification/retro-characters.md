@@ -32,7 +32,7 @@ dialogue targets.
 
 ## Results
 
-On Kvant, 2026-09-29 UTC, Unity 6000.4.10f1 (RX 7900 XT, Vulkan). The source was an uncommitted
+On the development host, 2026-09-29 UTC, Unity 6000.4.10f1 (RX 7900 XT, Vulkan). The source was an uncommitted
 tree based on the retro-look branch (`t3code/retro-look`).
 
 | Check | Result | Evidence |

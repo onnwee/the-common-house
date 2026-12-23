@@ -33,7 +33,7 @@ upward light and the project has no global illumination.
 
 ## Results
 
-All results were produced on Kvant on 2026-09-28 UTC with Unity 6000.4.10f1 (AMD Radeon
+All results were produced on the development host on 2026-09-28 UTC with Unity 6000.4.10f1 (AMD Radeon
 RX 7900 XT, Vulkan). The source was an uncommitted tree based on `b25e25c`. Evidence is under
 `~/.local/state/common-house-unity/`.
 

@@ -119,7 +119,7 @@ play once; the rest loop. Each resident gets an override controller whose defaul
 its own idle, set in `OutpostSceneGenerator.Residents`, so residents do not move in step.
 
 The full downloaded library (1,254 animations and 22 packs) is kept outside the repository in
-`~/Documents/Common House Assets/Mixamo/` on Kvant. Only the clips the game uses are imported;
+`~/Documents/Common House Assets/Mixamo/` on the development host. Only the clips the game uses are imported;
 the 2026-09-29 selection is listed there in `kept-2026-09-29.txt`. To add one, copy it into an
 empty folder and run `python3 scripts/import_mixamo.py FOLDER`.
 
@@ -138,7 +138,7 @@ status and materials. The command fails if an image is missing. Inspect the imag
 
 ## Test resident
 
-Rendered on Kvant on 2026-09-28 from an uncommitted tree based on `2ad5783` (evidence
+Rendered on the development host on 2026-09-28 from an uncommitted tree based on `2ad5783` (evidence
 `characters-20260928T172330Z-1eg4l_xk`). The avatar is a valid humanoid, and all nine parts use
 project materials.
 

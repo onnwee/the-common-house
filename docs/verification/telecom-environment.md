@@ -32,7 +32,7 @@ prove Unity rendering or scene behavior.
 
 ## Native focused evidence
 
-Editor: Unity 6000.4.10f1 on Kvant, using the normal local license and Vulkan
+Editor: Unity 6000.4.10f1 on the development host, using the normal local license and Vulkan
 display. Final generation: `editor-method-20260930T002609Z-gojgbaxf`.
 Unrelated resident-controller and retro-volume serialization churn was restored
 to the committed baseline before tests.

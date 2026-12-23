@@ -5,7 +5,7 @@ check-in, and optional escalating hints to the generated outpost.
 
 ## Native checks
 
-Unity 6000.4.10f1 on Kvant passed 94 EditMode and 67 PlayMode tests:
+Unity 6000.4.10f1 on the development host passed 94 EditMode and 67 PlayMode tests:
 
 - `tests-editmode-20260925T044545Z-4o2ltejv`
 - `tests-playmode-20260925T044544Z-1p_fjot9`

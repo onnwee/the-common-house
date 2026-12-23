@@ -8,7 +8,7 @@ canonical repair note.
 
 ## Executed checks
 
-On Kvant, Unity 6000.4.10f1 passed 89 EditMode and 55 PlayMode tests:
+On the development host, Unity 6000.4.10f1 passed 89 EditMode and 55 PlayMode tests:
 
 - `tests-editmode-20260925T043429Z-ek0im3ad`
 - `tests-playmode-20260925T043555Z-umejvhcu`

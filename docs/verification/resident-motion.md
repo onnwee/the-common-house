@@ -1,6 +1,6 @@
 # Resident motion verification
 
-Verified locally on Kvant on 2026-09-29 for
+Verified locally on the development host on 2026-09-29 for
 [issue #85](https://git.subcult.tv/subculture-collective/the-common-house/issues/85).
 Source: `t3code/wire-resident-animations` in the thread worktree, with uncommitted
 changes over `c786c0e4594ec688943b4725cae144b09fe623f6`. These are local results;

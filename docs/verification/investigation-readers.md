@@ -7,7 +7,7 @@ opening and resident-specific interactions remain separate tasks.
 
 ## Native checks
 
-On Kvant, Unity 6000.4.10f1 passed 89 EditMode and 26 PlayMode tests against
+On the development host, Unity 6000.4.10f1 passed 89 EditMode and 26 PlayMode tests against
 the integrated source on 2026-09-25 UTC. Private receipts:
 
 - `tests-editmode-20260925T041008Z-e5oa0dw7`

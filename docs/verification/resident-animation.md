@@ -20,13 +20,13 @@ animations to be picked and the rest stored outside the repository.
 - Walking: walking, starting and stopping, and turns.
 
 Combat, dance, sport, creature, and weapon animations were left out. The whole download,
-including the kept clips, is in `~/Documents/Common House Assets/Mixamo/` on Kvant, with a README
+including the kept clips, is in `~/Documents/Common House Assets/Mixamo/` on the development host, with a README
 on the licence and the list of kept clips. It was moved out of the main checkout, where it had
 been untracked.
 
 ## Results
 
-On Kvant, 2026-09-29 UTC. The source was an uncommitted tree based on the retro-characters branch.
+On the development host, 2026-09-29 UTC. The source was an uncommitted tree based on the retro-characters branch.
 
 | Check | Result | Evidence |
 |---|---|---|

@@ -5,7 +5,7 @@ review scenes on experimental branches.
 
 ## Results
 
-On Kvant, 2026-09-28 UTC, Unity 6000.4.10f1, AMD Radeon RX 7900 XT (Vulkan). The source was an
+On the development host, 2026-09-28 UTC, Unity 6000.4.10f1, AMD Radeon RX 7900 XT (Vulkan). The source was an
 uncommitted tree based on `0a5b674`. Evidence is under `~/.local/state/common-house-unity/`.
 
 | Check | Result | Evidence |

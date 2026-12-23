@@ -8,7 +8,7 @@ The generator replaces that scene explicitly; it is not an import hook.
 
 ## Editor-rendered views and local traversal
 
-The pinned Unity 6000.4.10f1 Editor rendered these images on Kvant with the
+The pinned Unity 6000.4.10f1 Editor rendered these images on the development host with the
 AMD Radeon RX 7900 XT / OpenGL 4.6. They are actual scene-camera captures from
 the Editor, not mockups or screenshots of Editor window chrome. The cutaway
 hides ceiling renderers only for that capture; first-person views retain them.

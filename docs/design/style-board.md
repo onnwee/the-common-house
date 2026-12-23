@@ -157,7 +157,7 @@ judge quality, so inspect the images. Output stays under
 `~/.local/state/common-house-unity/style-board-*`. In the Editor, **Common House → Style
 Board → Build Studies In New Scene** builds the same studies in an unsaved scene.
 
-The committed images come from source revision `935c42a` on Kvant (AMD Radeon RX 7900 XT,
+The committed images come from source revision `935c42a` on the development host (AMD Radeon RX 7900 XT,
 Vulkan, RADV NAVI31, Mesa 26.2.2). Two earlier runs of the same code produced byte-identical
 kitchen and swatch images, while the other three differed. Expect small differences between
 runs as well as between GPUs.

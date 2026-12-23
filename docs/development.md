@@ -34,7 +34,7 @@ HTML links, escaped delimiters, and nested-parenthesis destinations are outside
 its scope. Local targets must be files inside the repository, including after
 symlink resolution. The existing T3 recipe remains unchanged.
 
-The T3 project on Kvant has Setup Worktree, Start Dev, Watch Changes, Sync
+The T3 project on the development host has Setup Worktree, Start Dev, Watch Changes, Sync
 Changes, Preview URL, Test, Check Code, Dev Status, Dev Logs, and Stop Dev.
 New threads default to worktrees; existing threads keep their current checkout.
 Run these commands from the intended checkout:
@@ -79,7 +79,7 @@ python3 scripts/check_unity_import.py --editor /absolute/path/to/Editor/Unity
 ```
 
 `UNITY_EDITOR` is also accepted. Without an override, the tool uses the path
-in the Kvant readiness inventory and verifies its version against the generated
+in the development host's readiness inventory and verifies its version against the generated
 project pin. It fails if that Editor is absent or mismatched. This is a Linux
 local-desktop tool; it does not install Unity, activate licenses, or configure
 a remote worker. Python 3.10 or newer is required.
@@ -110,7 +110,7 @@ python3 scripts/run_unity_tests.py --platform playmode --filter CommonHouse.Test
 
 The runner uses the pinned Editor and accepts a fully qualified namespace,
 fixture, or test name. `--timeout SECONDS` bounds execution (default 240).
-Both smoke suites passed with `-nographics` on Kvant. `--graphics` instead uses
+Both smoke suites passed with `-nographics` on the development host. `--graphics` instead uses
 the normal local display for future tests that require rendering; that mode
 and wider graphical interaction are not qualified by these headless checks.
 
@@ -137,7 +137,7 @@ The unchanged default T3 Test/Check Code actions still check the document pack;
 the command above adds the Python tools' regression suite. Unity tests must
 use the separately qualified native runner.
 
-Recipe ownership: `/home/onnwee/Work/Tools/t3-dev-environments` on Kvant.
+Recipe ownership: `~/Work/Tools/t3-dev-environments` on the development host.
 Installed copy: `~/.local/share/t3-dev-environments`. The profile works with
 the original design-only checkout because it needs no new repository scripts.
 The private canonical remote is

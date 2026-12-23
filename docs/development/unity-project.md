@@ -1,6 +1,6 @@
 # Unity project creation and import
 
-Verified on Kvant, September 24 local time / September 25 UTC, 2026.
+Verified on the development host, September 24 local time / September 25 UTC, 2026.
 The [readiness inventory](unity-readiness.md) identified the real installed
 Editor before creation. This report records later execution evidence.
 

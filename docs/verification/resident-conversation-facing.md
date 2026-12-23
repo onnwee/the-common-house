@@ -1,6 +1,6 @@
 # Resident conversation facing verification
 
-Verified locally on Kvant on 2026-09-29 for
+Verified locally on the development host on 2026-09-29 for
 [issue #86](https://git.subcult.tv/subculture-collective/the-common-house/issues/86).
 The source is the thread worktree on `t3code/wire-resident-animations`, with
 the facing changes over animation commit `b42831828724c3e7c78a9df702bc4908276fe7e5`.

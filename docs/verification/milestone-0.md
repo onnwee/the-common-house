@@ -1,7 +1,7 @@
 # Milestone 0 verification
 
-Verified September 24 local time / September 25 UTC, 2026, on Kvant, in
-`/home/onnwee/.t3/worktrees/the-common-house/t3code-db3a25f7`.
+Verified September 24 local time / September 25 UTC, 2026, on the development host, in
+`~/.t3/worktrees/the-common-house/t3code-db3a25f7`.
 The work began at `b24755a` with a clean worktree. Each M0 issue has a scoped
 implementation commit. Source changes are submitted for review; this report
 does not claim merge, hosted CI, or automatic Open Pilot execution.
@@ -68,7 +68,7 @@ The original source and ordinary user save identity are not used for test writes
 
 ## Limits
 
-Normal native licensing on Kvant worked. Redirecting Unity's configuration
+Normal native licensing on the development host worked. Redirecting Unity's configuration
 home caused exit 198 in two preserved attempts. The solution preserves normal
 licensed context and isolates source/save state; it does not copy or activate
 a license. This is not a container security or network sandbox. The T3

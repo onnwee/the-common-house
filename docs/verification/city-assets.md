@@ -20,7 +20,7 @@ hosted CI, publication, or final location/story art.
 
 ## Native receipts
 
-Unity 6000.4.10f1 on Kvant, normal existing license and graphical Vulkan context.
+Unity 6000.4.10f1 on the development host, normal existing license and graphical Vulkan context.
 Final generation: `editor-method-20260930T005336Z-162jmyh5`.
 Focused graphical fixture: `tests-editmode-20260930T005545Z-xl5qvzhj`,
 5 passed, 0 failed/skipped. Views inspected: street overview, storefront,

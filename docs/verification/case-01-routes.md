@@ -40,7 +40,7 @@ and the remaining limits with the run that qualifies a change.
 
 ## Executed qualification
 
-The focused matrix passed 6/6 PlayMode tests on Kvant with Unity 6000.4.10f1:
+The focused matrix passed 6/6 PlayMode tests on the development host with Unity 6000.4.10f1:
 `tests-playmode-20260925T051107Z-9_yun2o7`.
 
 After the build-smoke source was added, clean commit

@@ -34,7 +34,7 @@ python3 scripts/run_editor_method.py CommonHouse.Editor.OutpostSceneGenerator.Ge
 
 ## Results
 
-All results were produced on Kvant on 2026-09-28 UTC with Unity 6000.4.10f1 (AMD Radeon
+All results were produced on the development host on 2026-09-28 UTC with Unity 6000.4.10f1 (AMD Radeon
 RX 7900 XT, Vulkan). The source was an uncommitted tree based on `a99644b`. Evidence is under
 `~/.local/state/common-house-unity/`.
 

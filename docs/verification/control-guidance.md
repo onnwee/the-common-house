@@ -69,12 +69,12 @@ project and unique persistent-data identity were absent after cleanup.
 
 This is scripted player evidence, separate from the Editor images above and
 from human observations. Your existing development save was not used or
-changed. Run this retained build on Kvant with its own development save slot:
+changed. Run this retained build on the development host with its own development save slot:
 
 ```sh
 COMMON_HOUSE_ENV=development \
 COMMON_HOUSE_SAVE_PATH="$HOME/.local/share/the-common-house/development/case01-8789643" \
-"/home/onnwee/.local/state/common-house-unity/local-poc-build-20260925T205119Z-mj6dd1o4/test-data/player/TheCommonHouse.x86_64" \
+"$HOME/.local/state/common-house-unity/local-poc-build-20260925T205119Z-mj6dd1o4/test-data/player/TheCommonHouse.x86_64" \
   -screen-width 1280 -screen-height 720 -screen-fullscreen 0
 ```
 

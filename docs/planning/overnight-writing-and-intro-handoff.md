@@ -38,7 +38,7 @@ In the active worktree, open `Assets/CommonHouse/Scenes/IntroOpening.unity`. Use
 
 The final message is "You have a place here. The desk can wait until you are ready." Completion starts no episode and assigns no work obligation. Radio replay explicitly stays local. Progress lasts only for the current Play session; Save/Load and the MD runtime connector are not implemented.
 
-The updated branch lives at `/home/onnwee/.t3/worktrees/the-common-house/t3code-7e11d389`. The original checkout at `/home/onnwee/Work/Subcult/the-common-house` was safely pulled to main `c6d1f93` earlier and does not gain unmerged PR changes automatically. Open the worktree project to try the new intro before merge; after review/merge, pull main in the original checkout. The renderer fix is now on main and can be pulled independently of the remaining writing and intro reviews. No reset or forced checkout is required.
+The updated branch lives at `~/.t3/worktrees/the-common-house/t3code-7e11d389`. The original checkout at `~/Work/Subcult/the-common-house` was safely pulled to main `c6d1f93` earlier and does not gain unmerged PR changes automatically. Open the worktree project to try the new intro before merge; after review/merge, pull main in the original checkout. The renderer fix is now on main and can be pulled independently of the remaining writing and intro reviews. No reset or forced checkout is required.
 
 ## Verification actually completed
 
@@ -54,7 +54,7 @@ Exact private Unity receipt paths and the limits of each claim are in the verifi
 
 Issues #97, #99, and #101 record the renderer, writing, and presentation evidence. Previously merged intro foundation tasks #92, #94, and #95 were reconciled with PR #96 and closed; their earlier unmerged notes remain historical. Renderer issue #97 was also closed after its host merge was verified. Writing and presentation issues #99/#101 remain open for review. No automation account is assigned and no execution queue labels were added.
 
-The owner's modified GraphicsSettings, ProjectSettings, QualitySettings, ShaderGraphSettings, and VFXManager remain uncommitted, along with untracked HDRPProjectSettings and PackageManagerSettings. Skills were not edited. Case 01 content, state, scene, and saves were not changed. The old-checkout pull backup remains at `/home/onnwee/.local/state/common-house-pull-backups/20260930T034625Z`.
+The owner's modified GraphicsSettings, ProjectSettings, QualitySettings, ShaderGraphSettings, and VFXManager remain uncommitted, along with untracked HDRPProjectSettings and PackageManagerSettings. Skills were not edited. Case 01 content, state, scene, and saves were not changed. The old-checkout pull backup remains at `~/.local/state/common-house-pull-backups/20260930T034625Z`.
 
 ## Next bounded work
 

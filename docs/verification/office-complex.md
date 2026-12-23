@@ -1,6 +1,6 @@
 # Converted-office home base verification
 
-Local verification on Kvant, 2026-09-29, for
+Local verification on the development host, 2026-09-29, for
 [issue #87](https://git.subcult.tv/subculture-collective/the-common-house/issues/87).
 Source: `t3code/wire-resident-animations` in the thread worktree, with the
 office conversion over `9ac9a3d0be55edfb15ebc03ca95b560b6b39004e`.

@@ -24,7 +24,7 @@ This is scripted local desktop-player evidence. It proves one local Linux build 
 
 ## Qualified local build
 
-On 2026-09-25 UTC, the exact command above passed on Kvant using Unity
+On 2026-09-25 UTC, the exact command above passed on the development host using Unity
 6000.4.10f1 and clean source commit
 `55ed4c425565fa5f44d78f96c499664b7a5b1b4e`.
 
@@ -54,13 +54,13 @@ that committed fix. Use the provided build command for this qualified entry.
 
 ## Run the retained player manually
 
-The artifact remains on Kvant. This command selects a separate development
+The artifact remains on the development host. This command selects a separate development
 save root and leaves the automated smoke disabled:
 
 ```sh
 COMMON_HOUSE_ENV=development \
 COMMON_HOUSE_SAVE_PATH="$HOME/.local/share/the-common-house/development/case01-55ed4c4" \
-"/home/onnwee/.local/state/common-house-unity/local-poc-build-20260925T051721Z-xrevuj_r/test-data/player/TheCommonHouse.x86_64" \
+"$HOME/.local/state/common-house-unity/local-poc-build-20260925T051721Z-xrevuj_r/test-data/player/TheCommonHouse.x86_64" \
   -screen-width 1280 -screen-height 720 -screen-fullscreen 0
 ```
 

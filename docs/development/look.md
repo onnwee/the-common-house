@@ -96,7 +96,7 @@ IMGUI panels are drawn after the scale-up, at full resolution, so text stays sha
 
 On 2026-09-29, the owner reported texture swimming during camera movement and requested removal of that effect for now. The shared surface shader now uses stable geometry and perspective-correct texture mapping in its colour and depth passes. Existing scenes use the change without regeneration. Low-poly assets, small textures, lighting, fog, and the frame post-processing remain in place.
 
-The local graphical check `python3 scripts/capture_panels.py --intro --scale 1.5` passed after this change. The arrival-world image was inspected and the surface shader rendered successfully. Evidence is retained privately at `/home/onnwee/.local/state/common-house-unity/panel-graphics-20260930T033838Z-ifsy1lvd`. The disposable snapshot included the owner's current Editor-generated project settings; those files were not edited or committed for this task. This static capture is not a human camera-motion playtest or a new desktop build.
+The local graphical check `python3 scripts/capture_panels.py --intro --scale 1.5` passed after this change. The arrival-world image was inspected and the surface shader rendered successfully. Evidence is retained privately at `~/.local/state/common-house-unity/panel-graphics-20260930T033838Z-ifsy1lvd`. The disposable snapshot included the owner's current Editor-generated project settings; those files were not edited or committed for this task. This static capture is not a human camera-motion playtest or a new desktop build.
 
 ### Limits of the retro look
 

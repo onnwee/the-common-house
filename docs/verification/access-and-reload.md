@@ -8,7 +8,7 @@ persistent-data identity and remove it afterward.
 
 ## Executed checks
 
-Unity 6000.4.10f1 on Kvant passed 94 EditMode and 82 PlayMode tests:
+Unity 6000.4.10f1 on the development host passed 94 EditMode and 82 PlayMode tests:
 
 - `tests-editmode-20260925T050250Z-x4dbv0xy`
 - `tests-playmode-20260925T050623Z-nfgvq7ji`

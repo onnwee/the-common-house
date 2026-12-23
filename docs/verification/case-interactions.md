@@ -8,7 +8,7 @@ verifying a route.
 
 ## Executed checks
 
-On Kvant with Unity 6000.4.10f1, 89 EditMode tests and 41 PlayMode tests passed:
+On the development host with Unity 6000.4.10f1, 89 EditMode tests and 41 PlayMode tests passed:
 
 - `tests-editmode-20260925T042138Z-sr4c5bpg`
 - `tests-playmode-20260925T042315Z-1j0z_q8d`

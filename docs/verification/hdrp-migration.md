@@ -3,7 +3,7 @@
 Decision [D-20](../design/decisions-and-open-questions.md) moves the project from the built-in
 renderer to the High Definition Render Pipeline for higher visual realism. This report covers
 the switch and the temporary blockout lighting. It does not cover final art, performance, or
-any GPU other than Kvant's.
+any GPU other than the development host's.
 
 ## What changed
 
@@ -46,7 +46,7 @@ Unity also rewrites unrelated settings files and leaves trailing whitespace in Y
 
 ## Results
 
-All results were produced on Kvant on 2026-09-26 UTC with Unity 6000.4.10f1 (AMD Radeon
+All results were produced on the development host on 2026-09-26 UTC with Unity 6000.4.10f1 (AMD Radeon
 RX 7900 XT, Vulkan, RADV NAVI31). The source was an uncommitted tree based on `6b91b4f`.
 Evidence is under `~/.local/state/common-house-unity/`.
 

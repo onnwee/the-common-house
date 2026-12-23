@@ -58,7 +58,7 @@ All design details are proposed unless identified as confirmed in Decisions and 
 
 This repository's `docs/design/` directory is the authoritative design source. The user owns creative decisions; agent-authored details remain proposals until accepted. Update the owning document first, then reconcile summaries and case examples. Record material accepted choices in Decisions and Open Questions with their date and reason.
 
-The original Ars Malefica notes are retained as frozen migration snapshots. Continue design edits here. Source file hashes and the import boundary are recorded in [Import provenance](../import-provenance.json).
+The original private notes are retained as frozen migration snapshots. Continue design edits here. Source file hashes and the import boundary are recorded in [Import provenance](../import-provenance.json).
 
 ## Current review sequence
 

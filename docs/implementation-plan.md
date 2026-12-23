@@ -132,7 +132,7 @@ The implementation must verify Editor identity, fail on zero selected tests,
 preserve failure logs, and use disposable state. Actual compatibility, graphics
 requirements, and licensing are established by #2–#5, not inferred from this
 interface. The generated project now pins Unity 6000.4.10f1; the import and smoke
-results apply to that installed Editor on Kvant.
+results apply to that installed Editor on the development host.
 
 Verification increases in scope as implementation proceeds:
 
