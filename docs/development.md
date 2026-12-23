@@ -104,8 +104,9 @@ for Unity. See [project evidence](development/unity-project.md).
 
 `build_game.py`, `build_poc.py`, `run_unity_tests.py` and `run_editor_method.py` start
 their disposable project from the `Library` of the last run whose Editor ended well.
-It holds the imported assets, compiled shaders and compiled scripts. Unity compares
-it with the sources and redoes only what changed. The copy is per Editor version, in
+It holds the imported assets and compiled shaders. Unity compares it with the sources
+and redoes only what changed. Scripts compile again in every run, because Unity's
+script builds only work in the folder they were made in. The copy is per Editor version, in
 `~/.cache/common-house-unity/`, and takes about 4 GB.
 
 A failed Editor run does not replace it. Delete the folder to make the next run
