@@ -103,6 +103,9 @@ are no brackets. `#HEARD>2` counts the facts that end in `-HEARD`.
 | `end`, `end undone` | Ends the scene. `undone` leaves it available. |
 | `next`, `finish` | Ends the chapter, or the game. Each chapter has exactly one, except the last. |
 
+Whoever speaks in person is brought near the player if `cast` has them in another room, and walks back
+afterwards. Write `Ivo (by the door):` for somebody who is only heard; they stay where they are.
+
 `{HEARD:call}` in a line becomes a count for this player, such as "three calls".
 
 Reaching the end of a scene records the scene's own ID, so `@needs RR-S01` means that scene has been

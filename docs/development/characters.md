@@ -70,8 +70,28 @@ maps are applied. Run it on a disposable copy and bring the results back with:
 python3 scripts/run_editor_method.py CommonHouse.Editor.CharacterAssets.PrepareAll --copy-back
 ```
 
-The season and Case 01 use these detailed residents (D-44). `CharacterAssets` cools the colour of Ren's skin
+The game and Case 01 use these detailed residents (D-44). `CharacterAssets` cools the colour of Ren's skin
 texture, which is much more saturated than the others and turned orange under the lamps.
+
+### People in recordings
+
+Recipes named `figure-*` are for people who stand still in a recording, or are seen from far away. Some of
+their fields have no counterpart in the asset packs, so `mpfb_build.py` makes them:
+
+| Field | What it makes |
+|---|---|
+| `coat`, `gloves` | A wool coat or knitted gloves in the given colour, cut from the base mesh's own clothing helpers |
+| `tints` | Another colour for one piece of clothing |
+| `grey` | Grey hair and brows |
+| `faceless` | A smooth face, for somebody whom the recording did not catch |
+
+Colours are linear, so they look lighter on screen than the numbers suggest: 0.03 is a dark cloth.
+`PlaceBuilder.Figure` places a figure, `Coat` gives it a coat of another colour, and `HouseFigure` holds it at
+one moment of a movement.
+
+`InHand` puts an object in a figure's hand, and `CoatHalfOn` cuts a coat with one empty sleeve to its pose.
+There is no movement with a telephone, so people on the telephone use `drinking` near its middle, where one
+hand is beside the face. `talking` is a seated movement.
 
 ## Retro characters
 

@@ -21,7 +21,10 @@ models and small textures. Then
 | Residents | The detailed characters in `Art/Characters/resident-*`; see [characters](characters.md). |
 | Lamps | Every lamp casts shadows. Colours are 40% closer to white than in the retro look, because skin turns orange otherwise. |
 | Faces | A weak light beside the player's head reaches only the residents, so that somebody with a lamp behind them still has a face. |
-| Bounced light | Worked out once, when the scene is generated, and stored in light probes half a metre apart (`HouseProbes*` and `OutpostProbes*` in `Art/RealLight/`). Outside the rooms, the sky's light is used. |
+| Bounced light | Worked out once, when the scene is generated, and stored in light probes half a metre apart (`HouseProbes*` and `OutpostProbes*` in `Art/RealLight/`). The street, the roof and the recordings do without it and use the sky's light or a few extra lamps. |
+| Air | Each floor and recording has its own brightness, haze and colour, in a local volume that reaches only that place. Some have several, such as the light and dark ends of the cellar. |
+| Glass | `ClearGlass` is for the telephone box, the partitions and the wallboard. `Mirror` is for windows seen from outside by day. The retro step only knows solid surfaces, so glass is added after it. |
+| Boxes | The rooms are made of thousands of boxes. `RoomMerger` joins those that share a material, stand near each other and appear together, and stores the result in `Art/RealLight/Rooms/`. |
 | Frame | At most 1080 lines, scaled up by HDRP's temporal upscaler, with thin haze and a little bloom. |
 
 Regenerate the house and the title screen, or Case 01, with:
@@ -46,14 +49,18 @@ Measured on the development laptop (RTX 3050 Ti, 2560×1440); times are for the 
   come through their heads. Doing the same for the room lamps and updating them when needed was slower than
   drawing them every frame.
 - The moon has one shadow map instead of four, because it only reaches the street.
+- Only the floor or recording that the player is in is switched on. They stand 150 m apart, so that no lamp
+  reaches the next one.
 - `HouseFrames` measures a built player; see [the playable game](playable-game.md#frame-times).
 
 ### Things to know
 
 - The player setting `UNIFIED_BAKER` makes Unity work out the probes on the graphics card. Without it,
   Unity asks for an OpenCL driver.
-- `Bake` describes the objects to Unity in very small textures. With the usual size, the thousand objects
-  in the house filled the graphics card and crashed the Editor.
+- `Bake` describes the objects to Unity in very small textures. With the usual size, the thousands of objects
+  in the building filled the graphics card and crashed the Editor.
+- Generating the house again changes the probes and the joined rooms. Refresh their checksums in the
+  [provenance manifest](asset-sourcing.md) afterwards, or `check_provenance.py` fails.
 - Orange spots on the walls mean too few rays for each probe; `Bake` uses eight times Unity's usual number.
 - Pictures for review: `CommonHouse.Editor.HouseEvidence.Capture` for the house and
   `python3 scripts/capture_outpost.py` for Case 01.
