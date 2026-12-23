@@ -82,12 +82,14 @@ def main(argv=None):
     try:
         editor, version = unity.resolve_editor(explicit=args.editor)
         unity.record_source(evidence, unity.snapshot(unity.ROOT, project))
+        unity.restore_library(project, version)
         command = [str(editor), "-batchmode", "-nographics", "-quit", "-projectPath", str(project),
                    "-executeMethod", "CommonHouse.Editor.LocalPocBuild.BuildGame", "-logFile", str(evidence / "editor.log")]
         code = unity.execute(command, evidence, args.timeout, "test")
         if code:
             raise ValueError(f"The game build failed with exit {code}")
         unity.validate_log(evidence / "editor.log", require_import=True)
+        unity.keep_library(project, version)
         built = evidence / "test-data/player"
         executable = built / f"{NAME}.x86_64"
         if not executable.is_file() or not os.access(executable, os.X_OK):

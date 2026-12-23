@@ -67,16 +67,18 @@ class UnityRunnerTests(unittest.TestCase):
         project = self.base / 'project'
         save = self.base / 'save'
         def snapshot(*args):
-            project.mkdir(); save.mkdir(); return {}
+            (project / 'Library').mkdir(parents=True); save.mkdir(); return {}
         with patch.object(unity, 'new_evidence', return_value=self.base), \
              patch.object(unity, 'resolve_editor', return_value=(Path('/Unity'), '6000.4.10f1')), \
              patch.object(unity, 'snapshot', side_effect=snapshot), \
+             patch.object(unity, 'LIBRARY_CACHE', self.base / 'cache'), \
              patch.object(unity, 'record_source'), \
              patch.object(unity, 'isolate_save_identity', return_value=save), \
              patch.object(unity, 'execute', return_value=198), \
-             contextlib.redirect_stderr(io.StringIO()):
+             contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(runner.main(['--platform', 'editmode', '--filter', 'Probe']), 1)
         self.assertFalse(project.exists())
+        self.assertEqual([path.name for path in (self.base / 'cache').iterdir()], ['lock'])
         self.assertFalse(save.exists())
         self.assertIn('198', (self.base / 'result.json').read_text())
 

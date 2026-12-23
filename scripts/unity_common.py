@@ -1,5 +1,7 @@
 """Shared native Unity checks using disposable source snapshots and private logs."""
+import contextlib
 from datetime import datetime, timezone
+import fcntl
 import hashlib
 import json
 import os
@@ -12,6 +14,7 @@ import tempfile
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
+LIBRARY_CACHE = Path.home() / ".cache/common-house-unity"
 VERSION = re.compile(r"\d+\.\d+\.\d+[abfp]\d+")
 FAILURES = re.compile(r"error CS\d+|Scripts have compiler errors|Aborting batchmode due to failure|No valid Unity Editor license", re.I)
 
@@ -74,6 +77,34 @@ def snapshot(root, destination):
                 hashes[str(relative)] = hashlib.sha256(path.read_bytes()).hexdigest()
         (destination / name).mkdir(exist_ok=True)
     return hashes
+
+
+@contextlib.contextmanager
+def kept_library(version):
+    """The Library kept for this Editor version. One run at a time may copy or replace it."""
+    LIBRARY_CACHE.mkdir(parents=True, exist_ok=True)
+    with (LIBRARY_CACHE / "lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield LIBRARY_CACHE / f"Library-{version}"
+
+
+def restore_library(project, version):
+    """Start from a copy of the kept imports, compiled shaders and scripts. Unity redoes what the sources changed."""
+    with kept_library(version) as kept:
+        if not kept.is_dir():
+            print("No kept Unity Library yet: this run imports and compiles everything.", flush=True)
+            return
+        copied = subprocess.run(["cp", "-a", "--reflink=auto", str(kept), str(project / "Library")], capture_output=True, text=True)
+        if copied.returncode:
+            raise ValueError(f"Could not copy the kept Unity Library; delete {kept} to start clean: {copied.stderr.strip()[-300:]}")
+
+
+def keep_library(project, version):
+    """Keep this copy's Library for the next run. Call it only after the Editor has ended well."""
+    with kept_library(version) as kept:
+        if kept.exists():
+            shutil.rmtree(kept)
+        shutil.move(project / "Library", kept)
 
 
 def development_env(evidence, mode):

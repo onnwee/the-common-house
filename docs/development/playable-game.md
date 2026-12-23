@@ -12,8 +12,9 @@ python3 scripts/build_game.py --smoke --editor /path/to/Editor/Unity
 Builds/TheCommonHouse-linux/TheCommonHouse.x86_64
 ```
 
-The build runs in a disposable copy of the project, so Unity imports everything again each time: about
-8 minutes on the development laptop. `--smoke` then plays the season in the built player, about 5
+The build runs in a disposable copy of the project that starts from the
+[kept Unity Library](../development.md#kept-unity-library). On the development laptop the first build takes
+about 8 minutes, and later ones about one minute. `--smoke` then plays the season in the built player, about 5
 minutes, with a configuration folder of its own. It needs a display. The finished game is copied to `Builds/`, which
 Git ignores, and replaces only an earlier build of the same game. Delete the folder to remove it.
 
