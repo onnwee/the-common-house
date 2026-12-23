@@ -1,0 +1,144 @@
+# What's on the dial. Each station plays the first programme that hasn't been heard yet.
+episode RADIO 0 The dial
+
+# 88.1: Doreen Catch
+program R-DOREEN-1 88.1 "Any Container, with Doreen Catch"
+  Doreen (radio): —and people will say, "Doreen, I haven't got a garden." I say, have you got a bucket? "I've not got a bucket." I say, have you got a hat?
+  Doreen (radio): I had a very good crop of radishes out of a bowler. It was my husband's. He wasn't using it, he was in hospital.
+  Doreen (radio): Now, the important thing with a hat is the drainage. I'll be coming to that.
+program R-DOREEN-2 88.1 "Any Container, with Doreen Catch"
+  @needs SW-S00
+  Doreen (radio): I've had a letter. I say a letter, a gentleman's rung up and said it. He says, "Dear Doreen, how do they know which way's up, in the dark?"
+  Doreen (radio): Well. They don't look. They feel which way it is that they're falling, and they go the other way. That's all it is. I've known people who could do with that.
+  Doreen (radio): So long as they aren't sat in water. Which reminds me.
+  ~ tune | The signal goes, at exactly the wrong moment.
+program R-DOREEN-3 88.1 "Any Container, with Doreen Catch"
+  @needs PA-S00
+  Doreen (radio): I wasn't going to mention it. But I'd like to say to whoever it was on the news the other night. You'll have thought that it was the end of the world. And I'd just like to say, I once did an hour on parsnips with my microphone on my lap, and I was having a row with my sister the whole time.
+  Doreen (radio): Nobody wrote in. Not one. They thought it was about parsnips.
+program R-DOREEN-4 88.1 "Any Container, with Doreen Catch"
+  @needs LS-S00
+  Doreen (radio): No music today. I've put eleven beans in. I've put them in a row, on the sill, and I've written on the pots. I don't know any names, so I've just put "North Steps, 1", and "North Steps, 2".
+  Doreen (radio): It isn't a memorial. I want to be clear about that. You don't put a bean in for a memorial. You put a bean in because you expect it to come up.
+program R-DOREEN-5 88.1 "Any Container, with Doreen Catch"
+  @needs TM-S08
+  Doreen (radio): Nine of them are up. I don't like to say anything about the other two. They do come when they're ready. I've had a bean take five weeks, and then it went through the ceiling.
+
+# 91.4: District News
+program R-NEWS-1 91.4 "District News"
+  Bex (radio): North window, dark. East window, dark. South window, dark. West window. I'm going to be honest with you. I've painted a view on the west window. It's got a cow.
+  Bex (radio): In other news. The Garage would like it to be known that they've found the noise. It was Colin.
+program R-NEWS-2 91.4 "District News"
+  @needs NR-DONE
+  Bex (radio): North window, dark. East, dark. South, I thought I saw a cat. It was me.
+  Bex (radio): Lost: a boy, twelve, with a jar of plums. He's not in any trouble. Lost: one bishop, black. Found: one glove, left. Whoever keeps on ringing up about that glove, it's not me that you want, it's a noticeboard.
+program R-NEWS-3 91.4 "District News"
+  @needs PA-DONE
+  Bex (radio): Good evening. Before I start. I'm not recording this. Well, I'm not recording you. If you ring me up, there's no tape in. I've put the machine out on the landing, and shut the door on it.
+  Bex (radio): North window, dark. It felt different, that's all. It felt as though it was only for tonight.
+program R-NEWS-4 91.4 "District News"
+  @needs LS-S02
+  Bex (radio): East window. I've been doing the east window for a hundred and forty days. I know the east window. And there's something wrong with it. It's low down, on the left. It isn't dark enough.
+  Bex (radio): I've cleaned it. It isn't the window.
+program R-NEWS-5 91.4 "District News"
+  @needs DR-DONE
+  Bex (radio): Lost property. We've had a great deal of it. I'm not going to read it out. If you've had something through the post that isn't yours, then you'll know whose it is. You'll have listened to it. Just ring them up. Say, "I think that I've got your mum here."
+
+# 94.2: Golden Sands
+program R-SANDS-1 94.2 "Golden Sands: Bingo at Ten"
+  Mr Lyle (radio): Eyes down! Forty-two. Forty-two's just been in, he's new, be nice to him. One little duck, number two. Hello, Hobb.
+  > You count the voices calling back. There are about thirty. You can't tell which of them are in the room.
+  Mr Lyle (radio): Was that a line? No? Someone's just coughed. Well, we'll call it a line. Give that man a towel.
+program R-SANDS-2 94.2 "Golden Sands: Bingo at Ten"
+  @needs PA-N1
+  Mr Lyle (radio): Two buckets, twenty-two! It used to be two little ducks, but we've had a request.
+  Mr Penhale (radio): I never requested it.
+  Mr Lyle (radio): I requested it on your behalf, Desmond. Number nine, doctor's orders. Number nine, the Terrace, they've left your light on.
+program R-SANDS-3 94.2 "Golden Sands: Bingo at Ten"
+  @needs LS-DONE
+  Mr Lyle (radio): No bingo tonight. I thought that I'd just leave the microphone on. You can hear the sea, if you've not got one.
+  ~ water | It's the sea. It comes in. It thinks about it. It goes out.
+  Mr Lyle (radio): Nothing's a hundred and nine. It only goes up to ninety. I did look.
+program R-SANDS-4 94.2 "Golden Sands: Bingo at Ten"
+  @needs CC-S00
+  Mr Lyle (radio): Eyes down, for what might be the— eyes down.
+  Mr Lyle (radio): On its own, number one. — I beg your pardon. On its own. — I'll do that one again.
+
+# 97.7: The Garage
+program R-GARAGE-1 97.7 "The Garage: Ask Len"
+  Len (radio): "Dear Len, my toaster's making a ticking noise." Is it plugged in, love?
+  Colin (radio): She can't hear you, it's a letter.
+  Len (radio): If it's ticking, and it's not plugged in, then that's a clock.
+program R-GARAGE-2 97.7 "The Garage: Ask Len"
+  @needs SW-DONE
+  Len (radio): Right. What we've checked. We've checked the van. What we haven't checked. The brakes. The lights. The other lights. Who the van belongs to. Whether there's a floor in it.
+  Colin (radio): There's a floor.
+  Len (radio): Have you checked?
+  Colin (radio): I'm standing on it. — I was standing on it.
+program R-GARAGE-3 97.7 "The Garage: Ask Len"
+  @needs RR-DONE
+  Len (radio): I want to say something. That thing about the credit. It got me thinking. That trick I do with the candle, for a sticking lug. I've been telling everybody it's mine. It's Colin's.
+  Colin (radio): It's my mum's.
+  Len (radio): It's Colin's mum's.
+program R-GARAGE-4 97.7 "The Garage: Ask Len"
+  @needs TM-S06
+  Len (radio): They said it was the splice that went. On that cable. I'd like to see that splice.
+  Colin (radio): He's making us do splices. We've done four hundred. We've done them with our eyes shut.
+  Len (radio): You will be doing them with your eyes shut. That's the point, that it's dark.
+
+# 99.9: The list
+program R-LIST-1 99.9 "A quiet station"
+  > A woman's reading out a list. She isn't doing it to anybody. She turns over a page every thirty names or so.
+  Reader (radio): Abbott, J. Safe. Abbott, R. Safe. Achebe, two adults, one child. Safe. Adair, no word. Akhtar, P. Safe. Would like her cat fed.
+  > There's no address, and there's no name for the station. It doesn't stop. You listen until she gets to the Bs.
+program R-LIST-2 99.9 "A quiet station"
+  @needs SW-S01
+  Reader (radio): Kapoor, no word. Kaye, D., looking for M. Kaye. Kendal, safe. Keogh, four brothers, all safe, not speaking. King, T. Safe, and sorry. Kiss, no word.
+program R-LIST-3 99.9 "A quiet station"
+  @needs HC-S03
+  Reader (radio): Mallory. No word. Marek, H. Safe. Asks if the oven is off.
+  > It takes you a second. By then she's on the Marlowes. You've stood up.
+  > There's no number, and there's nobody you can ring. She just goes on turning over the pages. But Ivo ought to be told. You go and tell him, right then, in your socks.
+  > He doesn't say anything. He puts his hand flat on top of the radio, as if it had a temperature.
+  set RADIO-HALINA
+program R-LIST-4 99.9 "A quiet station"
+  @needs RADIO-HALINA & DR-S05
+  Reader (radio): North Steps. No word. North Steps. No word. North Steps. No word.
+  > She does it eleven times.
+program R-LIST-5 99.9 "A quiet station"
+  @needs RADIO-HALINA & TM-DONE
+  Reader (radio): Corrections. North Steps, eleven. For "no word", please read "morning".
+  Reader (radio): Marek, H. Has been told that it's off.
+
+# 102.5: Orchard
+program R-ORCHARD-1 102.5 "Orchard, after hours"
+  > It's twenty-three people singing in a barn. They're not good. They've been at it for some time. It's got forty verses, and it's about a pig.
+  Wil (radio): Are we on? Is it on? Oh, blimey. Good evening! It's just us. We're not a programme.
+program R-ORCHARD-2 102.5 "Orchard, after hours"
+  @needs LS-DONE
+  > The singing's stopped. There's somebody playing a squeezebox on their own, with a long wait between the notes.
+  Wil (radio): This is one that we used to do for the lad. He'd do the high bit. We leave a gap for it.
+program R-ORCHARD-3 102.5 "Orchard, after hours"
+  @needs CC-S01
+  > It's the one with the gap. They get to the gap.
+  > Down a telephone, a long way off, with an echo on it like a swimming bath, there's a boy doing the high bit.
+
+# 104.8: the far end of the dial
+program R-HOLD-1 104.8 "The far end of the dial"
+  ~ hold | Music. It's small, and it goes round. It's eleven seconds long. It doesn't stop, and nobody comes on.
+  > You get as far as the ninth time. You find that you're tapping your foot, and that you're a bit cross, and you've no idea who with.
+program R-HOLD-2 104.8 "The far end of the dial"
+  @needs NR-S07
+  ~ hold | Music. It goes round.
+  > And it stops. Somebody's there. You'd swear to it. You can hear them not saying anything.
+  > You say, "Hello?" You feel silly. It's only a receiver. It can't hear you.
+  ~ hold | The music starts again. It starts again quite quickly.
+program R-HOLD-3 104.8 "The far end of the dial"
+  @needs HC-S08
+  > There's no music. There's somebody practising.
+  Somebody (radio): Good morning. Good. Morning. Morning! Morning. All right? Morning.
+  > It does it in Ren's voice. It does it in Jo's. It isn't mocking anyone. It's working its way through them, very slowly, trying to find one that fits.
+program R-HOLD-4 104.8 "The far end of the dial"
+  @needs ND-S08
+  > There's knitting. That's all it is. It's thirty-three years old: two needles, and a clock, and a woman breathing through her nose.
+  > It must have been listening to it for months. You wonder if this is what it has instead of a cot.

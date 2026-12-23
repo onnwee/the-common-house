@@ -1,0 +1,245 @@
+# Where everything in the house came from. Look at a thing, then ask whoever would know.
+episode THINGS 0 The ledger of things
+
+scene T-CHAIR at jo "Ask about the bad chair"
+  @thing The deputy regional director | A folding chair. In 2011 it saved the night desk. Nobody's allowed to throw it out.
+  @needs H-CHAIR & IN-S05
+  You: Why's that one called the deputy regional director?
+  Jo: Ask Ivo. No, don't, he does the voices. There was a man came from head office, to shut the night desk. He'd a briefcase. He sat down in that, and he said, "Now, nobody likes change," and it folded up on him.
+  Jo: They'd to cut his tie. He never came back. They kept the night desk on for another thirteen years, because nobody would sign the form.
+  Jo: So it lives here. It's done more for this place than I have.
+
+scene T-MUG at ren "Ask about the mug that leaks"
+  @thing The mug that leaks | Moira's mug, from Accounts. It didn't leak when she left it.
+  @needs H-MUG & IN-S05
+  Ren: That's Moira's. The one who did the recording. She'd washed it up and turned it over on the first day, before she went home. Ivo won't let anybody chuck it.
+  You: Did it always leak?
+  Ren: No. I dropped it. In week two. I glued it, and I told him it was like that.
+  > They look at you.
+  Ren: He knows. He bought the glue.
+
+scene T-KETTLE at dev "Ask about the kettle"
+  @thing The kettle | KETTLE, by Dev. YES, by somebody else.
+  @needs H-KETTLE & RR-S00
+  Dev: I labelled it. It's a kettle. It's a perfectly clear label. And I came down the next day, and somebody had put a label on my label.
+  You: "Yes."
+  Dev: With my printer. In my font. They'd got the spacing right.
+  Dev: I've interviewed everybody.
+  > Across the room, Min turns over a page.
+
+scene T-CLOCKS at ivo "Ask about the two clocks"
+  @thing Two clocks | The one on the wall is the building's. The one on Ivo's wrist was Halina's father's. They're four minutes apart, and he writes down both.
+  @needs H-CLOCK & IN-S04
+  Ivo: One of them's right. I don't know which. The one on the wall used to be set from London, every hour, down a wire. The watch was my father-in-law's. He was a railwayman.
+  Ivo: On the first night they were together, to the second. I've noticed that they're drifting apart. It's about two seconds a day.
+  You: Which one do you go by?
+  Ivo: When they were the same, I didn't look at either of them. Now I write them both down. It's a bit like having children, I should imagine.
+
+scene T-BELL at ivo "Ask about the bell under the cup"
+  @thing The counter bell | PLEASE RING FOR ATTENTION. It's under a cup.
+  @needs H-BELL & NR-S00
+  Ivo: Ren rang it. On the first night. I'd gone to find a blanket, and I was longer than I should have been, and they stood there and rang it. They rang it for twenty minutes. I could hear it from the third floor. I couldn't find a blanket.
+  Ivo: I came down with a cardigan and a tablecloth. They'd stopped ringing it by then. They'd just got their hand on it.
+  Ivo: So I put a cup over it. Neither of us has ever mentioned it. I should be obliged if you didn't.
+
+scene T-KEYS at ren "Ask about the keys round their neck"
+  @thing Ren's keys | Eleven keys on a string. One of them's for this building.
+  @needs NR-S04
+  Ren: That's stairs. That one's bikes. That's the drugs cupboard, that's the other drugs cupboard, that's Sheila's office. That's the front door.
+  You: Of the shelter?
+  Ren: I was on shift. I'd only gone out for milk.
+  > They tuck them back inside their jumper.
+  Ren: There were forty-two people asleep in there, and I've got the key. I know that there's a bar on the inside. I know they could get out. I just think about it.
+
+scene T-CHALK at ren "Ask about the chalk"
+  @thing The chalk | School chalk, white. There's half a box left. There's a colour that nobody's using.
+  @needs IN-S04 & MD-S00
+  Ren: Ivo had it for the training room. You draw round where you can see your feet, and you put the date.
+  Ren: The first week it was twelve paces. I thought it'd be the other way. I thought we were colonising.
+  > They turn the box round. There's one stick in it that's yellow. It's never been used.
+  Ren: That's for if it ever goes out instead of in.
+
+scene T-TOMATO at jo "Ask about the tomato plant"
+  @thing The tomato | Grown from a sandwich. It's never had a day's sun, and it's got four tomatoes on it.
+  @needs MD-S00 & H-CHAIR
+  Jo: It was from the birthday do. There were forty rounds of sandwiches, for the building being ninety, and nobody ate them. We'd to live on them for a week. And Ren's picking the pips out, at the table, one at a time, on to a bit of kitchen roll.
+  Jo: I said, "What do you think you're doing?" They said, "Any container."
+
+scene T-SAUCEPAN at kit "Ask about the saucepan"
+  @thing Kit's saucepan | It's B flat. The handle was somebody else's idea.
+  @needs SB-S00
+  Kit: It's B flat. Listen. — That's B flat. I went through every pan in the building. There's a milk pan on the second shelf that's nearly an A, but it hasn't got the attack.
+  Kit: The first week I was here I didn't speak. Did they tell you that? Nine days. I was "Blank". And Jo was doing the potatoes, and she dropped this, and I said, "B flat."
+  Kit: She said, "What did you say?" So then I'd started.
+
+scene T-TOOL at dev "Ask about the gap on the tool board"
+  @thing The missing pliers | YOU KNOW WHO YOU ARE. He does, too.
+  @needs H-TOOLS & MD-S00
+  You: Who took the pliers?
+  > He looks at the board. He looks at the door. He lowers his voice.
+  Dev: Me.
+  Dev: I'd left them on the roof. I'd already put the notice up. I'd made a bit of a speech about it. And then I found them, and I thought, I can't put them back now, there's been a speech.
+  You: Where are they?
+  > He opens his coat. There's a pocket on the inside, and it's shaped exactly like a pair of pliers.
+
+scene T-KNIFE at jo "Ask about the butter knife"
+  @thing Jo's butter knife | Sheffield steel. It's opened fourteen radios and not one packet of butter.
+  @needs MD-S02
+  Jo: Wedding present. We got six. He took the forks.
+  Jo: It was in my cardigan pocket. When the phone rang, I'd been doing the back off the wireless. I came out as I was. So that's what I've got: a cardigan, a butter knife, and a sock.
+  You: Whose sock?
+  Jo: Don't start.
+
+scene T-SOCKS at jo "Ask about the box of socks"
+  @thing The box of socks | Lost property, 1996 to last October. They're all odd. Jo's pairing them up.
+  @needs MD-S05
+  Jo: It's lost property. It's from upstairs. It's nearly thirty years of people coming to work in two socks, and going home in one. I don't know what they were up to.
+  Jo: I've been matching them. I don't mean the same, there's none of them the same. I mean, that one'd get on with that one.
+  > She's got a pair in her lap that she isn't putting back. They're thick, and grey, and they're a size ten. They match.
+  Jo: Them two I'm hanging on to.
+
+scene T-ROTA at jo "Ask about the rota"
+  @thing The rota | Everybody's names, in pencil. Jo's is underlined because it's hers.
+  @needs H-FRIDGE & MD-DONE
+  Jo: We'd a big row, in November, about who did what. Dev did us a chart, with points. By the Thursday he owed Kit eleven hundred points, for a bath.
+  Jo: So Ren tore it up. They wrote all the names down, and they left a rubber on a string. If you can't do it, rub yourself out. That's it. Nobody asks.
+  Jo: The first week, everybody rubbed themselves out. And the second week they'd all come down in the night and put themselves back.
+
+scene T-SOFA at ren "Ask about the sofa"
+  @thing The sofa | Two sofas. One of them's inside the other one.
+  @needs H-SOFA & SW-S00
+  Ren: It was the director's. It's leather, it'd got a split in it. And there was a horrible orange one in the staff room, and it'd got good stuffing. So me and Jo did an operation.
+  Ren: There was a biscuit down the back of the leather one. It was from nineteen eighty-something. It had a king on it, no, a queen. A jubilee biscuit. Dev wanted to keep it.
+  You: What did you do?
+  Ren: Kit was hungry.
+
+scene T-TAPE at min "Ask about the tape marked DO NOT TAPE OVER"
+  @thing DO NOT TAPE OVER | Forty minutes of Kit asleep. There's something underneath it.
+  @needs H-TAPES & RR-DONE
+  Min: It's forty minutes of Kit snoring. He did it as a sound effect. He says he needed "surf".
+  Min: But you can hear that there's something underneath. If you turn it right up. It's Dev. He's saying, "Hello, this is a message for—" and then he stops, and says it again. He does it nine times. "Hello, this is a message for latch—"
+  > She puts the tape back on the shelf, with its spine exactly level with the others.
+  Min: I haven't told him that you can hear it.
+
+scene T-RACKS at min "Ask about the racks"
+  @thing The server racks | Nine of them are shelves. The other three make the bath water. One still thinks that it's working.
+  @needs H-RACK & SW-S01
+  Min: They were for the phone system. The new one, the clever one. They got hot, so Dev ran a pipe through them. So it's, technically you're having a bath in a data centre.
+  Min: There's one that's still going. It isn't connected to anything. But if you put your hand on it, it's doing something. It's been doing it since October.
+  You: What's it doing?
+  Min: I think that it's trying again. It just keeps trying again.
+
+scene T-GLOVEBAND at ivo "Ask about the headset"
+  @thing The training headset | One ear, and a band mended with green wool. It's older than Ivo's career.
+  @needs MD-TAUGHT & HC-S00 & !ND-S00
+  Ivo: It was in the drawer when I came. My first night. There was a note with it. "This is the good one. It pinches, but you can hear them breathe."
+  Ivo: It wasn't signed. It was my predecessor's. She'd died the week before. I've often thought that I'd have liked to thank her.
+
+scene T-COAT at ivo "Ask about the coat at desk fourteen"
+  @thing Tess's coat | Green wool, at desk fourteen, on the first floor. Somebody brushes it.
+  @needs C-COAT & HC-S06
+  Ivo: She'd gone up without it. It was cold on the second floor, I did say so. She said, "I've got my gloves."
+  Ivo: I go down and brush it. On Sundays. I turn the collar down. I know that it's ridiculous. It's only that if she came back, and it was dusty, she'd think that we hadn't expected her.
+
+scene T-SLIPPERS at ivo "Ask about the slippers"
+  @thing The supervisor's slippers | Tartan, size nine. Under the desk in the glass office, for eleven years.
+  @needs C-GLASS & NR-S10
+  Ivo: Ah. You've been in the fishbowl.
+  Ivo: Everybody could see you, you understand. From the knees up. So from the knees up I was a night supervisor.
+  Ivo: Tess knew. She used to ring me on the internal line. "Feet nice and warm, Mr Marek?" In front of forty people. I'd have to say, "Yes, thank you, that's all in hand."
+
+scene T-HOLDBOX at kit "Ask about the grey box"
+  @thing Music on hold | A grey box with one knob. DO NOT ADJUST. It's been adjusted to about as sad as it'll go.
+  @needs C-HOLD & SB-S06
+  Kit: You found it! Did it say sixty quid on it anywhere?
+  Kit: They sped it up. No, they slowed it down. Then they took all of the bottom out, so it'd go down a phone. It's got no bass, no left hand, it's just this little tune with its arms cut off, going, "is anybody there?"
+  Kit: Four million people have heard that. We never got to three hundred with the actual show.
+  > He hums it, with the left hand put back in. It's a completely different song.
+
+scene T-POSTER at nell "Ask about the woman in the poster"
+  @thing SMILE! THEY CAN HEAR IT | A poster from 1981. The moustache is by Moira. The smile's by Nell.
+  @needs C-POSTER & NR-S06
+  Nell: That's me, that is.
+  > You look at her. You take the moustache off, in your head.
+  Nell: Nineteen eighty-one. I'd been up since four, and I'd had words with a man from Orchard about a sheep. And the photographer says, "Smile." And I said, "What for?" And he said, "So they can hear it." And I thought that was that daft, I laughed.
+  Nell: It was up in every exchange in the country. I've had that moustache in eleven different counties.
+
+scene T-BROOCH at nell "Ask about the brooch"
+  @thing Nell's brooch | Paste, not diamonds. It's the only thing she's ever stolen.
+  @needs ND-VX
+  Nell: It was my mother's. I took it off her dressing table on my way out of the door. I was sixteen. My dad was stood there with my case. I thought, well, I'm having something.
+  Nell: I wrote and told her, when I was thirty. She wrote back. She said, "I put it where you'd see it."
+
+scene T-PIE at nell "Ask about the pie"
+  @thing Not the pie | There was a pie, on Fridays, in the canteen. It's not that one.
+  @needs S-BUCKET & NR-S06
+  Nell: Fridays. It was meat and potato. It'd got a crust on it like a pavement. You'd smell it at two in the morning, coming up the lift shaft, and all your callers would go up at the end.
+  You: What was in it?
+  Nell: I don't know. That's what I'm telling you. Mrs Hallam made it. She'd come in on her night off. I've had that Jo try. I've had her try eleven times.
+  > She lifts up the top plate, just in case.
+  Nell: Nutmeg, I think. Don't tell her that I've worked it out. I like the dinners.
+
+scene T-GERANIUM at nell "Ask about the geranium"
+  @thing Nell's geranium | It's turned to face the window. It grows towards that, though there's nothing there.
+  @needs R-WINDOW & SW-S01
+  Nell: It was at the do. It was a table decoration. I'd put it in my bag.
+  Nell: I turned it round, so that it'd grow straight. They grow to the light. And I came in the next day and it'd turned itself back. It's got a perfectly good lamp. It wants to look out of the window.
+  Nell: I thought, well. It knows something that I don't.
+
+scene T-CHESS at ivo "Ask about the chess set"
+  @thing The chess set | One white pawn's a relay. Sable says that it's a promotion.
+  @needs LS-S00
+  Ivo: She found it in the lost property. There was a pawn missing, so she used a relay. It clicks when you take it.
+  Ivo: She was here for eleven days, and we played eleven games. She won eleven. And the last morning she set it up again, and she made her first move, and she put her coat on. She said, "I'll ring you with the rest."
+
+scene T-LETTUCE at ren "Ask about the lettuces"
+  @thing The lettuces | Filed in four drawers, under Personnel.
+  @needs LS-S03
+  Ren: They're filing cabinets. You take the drawer out, and you put some holes in it. That's all it is.
+  Ren: They were full of people's records. When they'd been late, and what for. I read a few. "Late, bus." "Late, mother." There was one that only said, "Late, sky." So I burnt them, for the ash. It's good for lettuces.
+  Ren: I kept the sky one.
+
+scene T-MAP at min "Ask who wrote PROVE IT"
+  @thing HERE. PROVE IT | Two notes on the service map, in two people's writing. They've been friends since.
+  @needs IN-MAP & MD-S01
+  Min: That was me. Dev had drawn a little house, and he'd put "HERE". And I'd only been here for an hour. I hadn't even got my coat off. I wrote "Prove it."
+  Min: He came and found me. He was so cross. He'd got a tape measure. He said, "You're standing in it."
+  Min: I said that wasn't a proof, that was an assertion. And he laughed so much he had to sit down. And I thought, oh no. I like him.
+
+scene T-TOWEL at jo "Ask about the lighthouse tea towel"
+  @thing A tea towel from Golden Sands | It's got a lighthouse on it. The lighthouse is fibreglass.
+  @needs PA-N1
+  Jo: We went every year. It was a caravan. It was him, and me, and a bucket. There was a feller used to do the bingo in a gold jacket. He let him call the numbers, once. He was eight. He'd to stand on a crate.
+  You: Mr Lyle?
+  > She folds it, so that the lighthouse is on the outside.
+  Jo: I've not said, to Mr Lyle. I'd like to. I think he'd remember. I don't know what I'd do if he remembered.
+
+scene T-HAT at dev "Ask about the paper hat"
+  @thing Dev's birthday hat | Newspaper. There are five numbers written on the inside.
+  @needs LS-S07
+  Dev: Kit made it. It's the crossword. I was wearing it when it all went, and I'd got it on when I worked it out. I'd got a hat on. I stood there in a paper hat, and I did the sum.
+  Dev: I can't throw it out. It's evidence. And it's the only birthday hat that I've ever had.
+
+scene T-BAG at sable "Ask what's in the bag"
+  @thing Sable's bag | Thirty-one letters that never got there. She's kept them dry.
+  @needs TM-S08
+  Sable: Post. It's from October. I'd got a round. I was half way through it, when it all went. There's thirty-one.
+  > She lets you hold it. It weighs about the same as a small dog.
+  Sable: There's a gas bill in there. There's somebody's X-ray. There's one from a kid to a footballer. I've not opened any of them. I've had people say, "Well, it hardly matters now."
+  Sable: I took them. When you take it then it's yours till they've got it. I don't know what else you'd call it.
+
+scene T-LEAFLET at ivo "Ask about the leaflet"
+  @thing WELCOME TO YOUR EXCHANGE | A leaflet for visitors, printed for the ninetieth birthday. Two thousand copies. They make good firelighters.
+  @needs NR-S02B
+  Ivo: "You may ask our staff about anything." I wrote that. I wrote the whole of it. There's a page on the history, and a word search.
+  Ivo: We'd had two thousand done, for one afternoon. We'd had eleven visitors by twenty to five. One of them was a dog.
+  > He finds you one. It's got a picture of the switch hall on the front, with a little rope. On the back it says, WE LOOK FORWARD TO CONNECTING YOU.
+
+scene T-PRINT at ren "Ask about the print in the corridor"
+  @thing MAKE ROOM | A lino print, over an old fire notice. It's by number nineteen.
+  @needs H-PRINT & MD-DONE
+  Ren: That was Ama. She was number nineteen. She was here for three weeks. She cut it out of a bit of the kitchen floor, with a potato peeler. That's why there's a square missing by the fridge.
+  You: Where is she?
+  Ren: She'd a sister. She went to look.
+  > They straighten it. It was straight.
+  Ren: She did it backwards. The first one. You've got to do it backwards, and she forgot. So there's one somewhere that says MOOR EKAM. Dev thinks it's a place.
