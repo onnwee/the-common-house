@@ -35,6 +35,6 @@ Material:
     - _WorldUV: 1
     - _WorldUVScale: 1
     m_Colors:
-    - _Color: {r: 0.46, g: 0.54, b: 0.7, a: 1}
+    - _Color: {r: 0.42, g: 0.43, b: 0.46, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

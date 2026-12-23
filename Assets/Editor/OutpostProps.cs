@@ -145,7 +145,7 @@ namespace CommonHouse.Editor
             foreach (var path in Directory.GetFiles(folder, "*.jpg").Select(path => path.Replace('\\', '/')))
             {
                 var name = Path.GetFileName(path);
-                if (!name.StartsWith(asset + "_", StringComparison.Ordinal)) continue;
+                if (!name.StartsWith(asset + "_", StringComparison.OrdinalIgnoreCase)) continue;
                 var match = MapFile.Match(name.Substring(asset.Length));
                 if (!match.Success) continue;
                 var part = match.Groups["part"].Success ? match.Groups["part"].Value : "";

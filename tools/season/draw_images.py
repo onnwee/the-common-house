@@ -179,6 +179,8 @@ def wallboard():
     for row, line in enumerate(("CALLS WAITING", "LONGEST WAIT", "124 DAYS", "11 HRS 22 MIN")):
         small.text((8, 4 + row * 14), line, font=face, fill=255)
     small.text((112, 4), "1", font=face, fill=255)
+    # The clock at the end of it.
+    small.text((86, 32), "15:02", font=face, fill=255)
     glow = Image.new("RGB", size, (0, 0, 0))
     shine = ImageDraw.Draw(glow)
     for y in range(3, lit.height - 3):
@@ -189,6 +191,7 @@ def wallboard():
             if on:
                 shine.ellipse((box[0] - 6, box[1] - 6, box[2] + 6, box[3] + 6), (150, 14, 8))
     image = Image.blend(image, Image.composite(image, glow.filter(ImageFilter.GaussianBlur(9)), image.convert("L").point(lambda v: 255 if v > 60 else 90)), 0.75)
+    ImageDraw.Draw(image).rectangle((664, 260, 1000, 374), outline=(74, 71, 71), width=7)
     image.save(OUTPUT / "wallboard.png", optimize=True)
 
 

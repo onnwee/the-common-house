@@ -17,7 +17,7 @@ namespace CommonHouse.Editor
         internal static readonly Color Warm = new Color(1f, 0.82f, 0.60f), Cold = new Color(0.62f, 0.76f, 1f), Red = new Color(1f, 0.16f, 0.09f);
 
         internal static Material Steel => Surface("steel", Ink);
-        internal static Material Oak => Boards("old-oak", new Color(0.34f, 0.21f, 0.12f));
+        internal static Material Oak => Wood("old-oak", new Color(0.34f, 0.21f, 0.12f));
         internal static Material Brass => Surface("brass-metal", new Color(0.72f, 0.56f, 0.28f));
         internal static Material Paper => Surface("paper-sheet", new Color(0.86f, 0.83f, 0.72f));
         internal static Material Cream => Plaster("stair-plaster", new Color(0.72f, 0.68f, 0.56f));
@@ -241,6 +241,8 @@ namespace CommonHouse.Editor
             p.Box("Wallboard case", 7.35f, 2.36f, 0f, 0.14f, 0.82f, 2.9f, Surface("wallboard-shell", new Color(0.05f, 0.05f, 0.055f)));
             Plate(p.Root, awake ? "wallboard-screen-day" : "wallboard-screen", awake ? new[] { "CALLS WAITING 211", "LONGEST WAIT  4:51:07" } : new[] { "CALLS WAITING     1", "LONGEST WAIT 124:11:22" },
                 new Vector3(7.27f, 2.36f, 0f), 0.62f, new Color(1f, 0.10f, 0.05f), new Color(0.02f, 0.004f, 0.003f), 270f, 1.6f);
+            p.Box("Wallboard clock case", 7.35f, 2.12f, -2.12f, 0.12f, 0.34f, 0.74f, Surface("wallboard-shell", new Color(0.05f, 0.05f, 0.055f)));
+            Plate(p.Root, awake ? "wallboard-clock-day" : "wallboard-clock", new[] { awake ? "16:52" : "15:02" }, new Vector3(7.28f, 2.12f, -2.12f), 0.24f, new Color(1f, 0.10f, 0.05f), new Color(0.02f, 0.004f, 0.003f), 270f, 1.6f);
         }
 
         /// <summary>Four desks back to back, with screens, telephones, and whatever was left on them.</summary>
@@ -369,11 +371,11 @@ namespace CommonHouse.Editor
             Run(p.Root, "Washing line", 0.012f, Surface("washing-line", Yellow), new Vector3(-3f, 2.3f, 9f), new Vector3(5f, 2.2f, 9f));
             for (var i = 0; i < 7; i++) p.Box("Washing", -1.8f + i * 0.8f, 1.95f - i % 2 * 0.05f, 9f, 0.44f, 0.66f - i % 3 * 0.14f, 0.02f, Surface("washing-" + i % 3, new[] { Bone, Pink, Teal }[i % 3]));
 
-            p.Lamp("Wallboard glow", 6.2f, 2.25f, 0f, 950f, 17f, Red, true);
+            WallboardGlow(p, 620f, 17f);
             p.Lamp("Wallboard glow behind", 8.6f, 2.3f, 0f, 120f, 5f, Red, false, false);
-            foreach (var x in new[] { -8f, 1.2f, 8f }) p.Lamp("Window light", x, 1.9f, 7.2f, 230f, 9f, Cold);
-            p.Lamp("Stairs spill", -10.4f, 2.4f, -7.2f, 240f, 5f, Warm);
-            p.Air("CallsAir", profile => RealLook.Override<Exposure>(profile, item => { item.mode.Override(ExposureMode.Fixed); item.fixedExposure.Override(3.2f); }));
+            foreach (var x in new[] { -8f, 1.2f, 8f }) p.Lamp("Window light", x, 1.9f, 7.2f, 330f, 9f, Cold);
+            p.Lamp("Stairs spill", -10.4f, 2.4f, -7.2f, 420f, 7f, Warm);
+            p.Air("CallsAir", profile => RealLook.Override<Exposure>(profile, item => { item.mode.Override(ExposureMode.Fixed); item.fixedExposure.Override(2.6f); }));
             p.Sound("loop-room", 0f, 1f, 0f, 0.35f, 0f);
             p.Sound("loop-racks", 7.3f, 2.2f, 0f, 0.25f, 8f);
             return p;
@@ -447,7 +449,7 @@ namespace CommonHouse.Editor
             p.Box("Board plinth", 3.95f, 0.36f, 0f, 0.7f, 0.72f, length, Oak, true);
             p.Box("Board back", 4.15f, 1.55f, 0f, 0.55f, 1.7f, length, Oak, true);
             p.Box("Board cornice", 4.08f, 2.44f, 0f, 0.8f, 0.14f, length + 0.2f, Oak);
-            p.Box("Key shelf", 3.52f, 0.77f, 0f, 0.62f, 0.05f, length, Boards("shelf-oak", new Color(0.42f, 0.27f, 0.15f)), true);
+            p.Box("Key shelf", 3.52f, 0.77f, 0f, 0.62f, 0.05f, length, Wood("shelf-oak", new Color(0.42f, 0.27f, 0.15f)), true);
             for (var number = 1; number <= 20; number++)
             {
                 var z = PositionZ(number);
@@ -691,7 +693,7 @@ namespace CommonHouse.Editor
             p.Prop("Television_01", 2.4f, 0f, -4.6f, North);
             // A sink, a ring, and a shelf: enough to make a pie in.
             p.Box("Kitchenette", 5.4f, 0.44f, -4.7f, 2.4f, 0.88f, 0.55f, Surface("kitchenette-shell", new Color(0.62f, 0.66f, 0.55f)), true);
-            p.Box("Kitchenette top", 5.4f, 0.90f, -4.68f, 2.46f, 0.04f, 0.62f, Boards("shelf-oak", new Color(0.42f, 0.27f, 0.15f)));
+            p.Box("Kitchenette top", 5.4f, 0.90f, -4.68f, 2.46f, 0.04f, 0.62f, Wood("shelf-oak", new Color(0.42f, 0.27f, 0.15f)));
             p.Box("Kitchenette shelf", 5.4f, 1.75f, -4.85f, 2.2f, 0.03f, 0.24f, Oak);
             p.Prop("vintage_electric_kettle", 6.2f, 0.92f, -4.65f, North);
             p.Prop("pot_enamel_01", 4.7f, 0.92f, -4.68f, North);
@@ -818,7 +820,7 @@ namespace CommonHouse.Editor
                 p.Prop("caged_hanging_light", 0f, 2.32f, z, South, 0.8f);
                 p.Lamp("Cellar light", 0f, 2.25f, z, lumens, 7f, Warm, moving);
             }
-            p.Lamp("Screen glow", 0.05f, 1.2f, 7.75f, 170f, 5f, new Color(0.35f, 1f, 0.5f), true);
+            p.Lamp("Screen glow", 0.05f, 1.2f, 7.75f, 80f, 5f, new Color(0.50f, 1f, 0.62f), true);
             foreach (var x in new[] { -3.6f, 3.6f }) p.Lamp("Behind the cells", x, 0.9f, 0.6f, 150f, 6f, new Color(0.45f, 0.85f, 0.80f), false, false);
             p.Sound("loop-racks", 0f, 1f, 0f, 0.55f, 14f);
             p.Air("CellarAir", profile => RealLook.Override<Exposure>(profile, item => { item.mode.Override(ExposureMode.Fixed); item.fixedExposure.Override(3.3f); }));
@@ -849,7 +851,7 @@ namespace CommonHouse.Editor
             Run(p.Root, "Roof rail", 0.05f, Steel, new Vector3(-13f, 1.2f, 8.05f), new Vector3(13f, 1.2f, 8.05f));
             for (var x = -13f; x <= 13f; x += 2.6f) p.Box("Rail post", x, 1.0f, 8.05f, 0.04f, 0.4f, 0.04f, Steel);
             // What the building itself looks like from up here: straight down.
-            p.Box("Front of the building", 0f, -10.4f, 8.2f, 26.4f, 19.6f, 0.1f, Surface("night-masonry", new Color(0.46f, 0.54f, 0.70f), true));
+            p.Box("Front of the building", 0f, -10.4f, 8.2f, 26.4f, 19.6f, 0.1f, Surface("night-masonry", new Color(0.42f, 0.43f, 0.46f), true));
 
             // The head of the stairs.
             var brick = Brick("roof-brick", new Color(0.40f, 0.33f, 0.30f));
@@ -915,22 +917,38 @@ namespace CommonHouse.Editor
 
             // Fourteen lights, a long way down or a long way off, and one place that is only less dark.
             var coins = p.Group("Lights in the dark", 0f, 0f, 0f);
-            var pale = Surface("refuge-coin", new Color(1.6f, 1.45f, 1.05f));
-            var rim = Surface("refuge-coin-edge", new Color(0.22f, 0.21f, 0.17f));
+            Material Pool(string id, Color middle, float firm)
+            {
+                var material = Surface("print-" + id, Color.white * 2.4f);
+                material.SetTexture("_MainTex", OfficeAssetKit.Texture("print-" + id, 128, 128, (x, y) =>
+                    middle * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((1f - new Vector2(x - 63.5f, y - 63.5f).magnitude / 63.5f) * firm))));
+                UnityEditor.EditorUtility.SetDirty(material);
+                return material;
+            }
+            var pale = Pool("refuge", new Color(0.42f, 0.35f, 0.22f), 1.1f);
+            var lit = Pool("refuge-window", new Color(1f, 0.88f, 0.60f), 40f);
+            p.Box(coins, "The dark", 0f, -24.4f, 300f, 900f, 0.1f, 900f, Surface("the-dark", Color.black));
             foreach (var (x, z, size) in Refuges)
             {
-                Round(coins, "Refuge", new Vector3(x, -24f, z), size, 0.02f, pale, Quaternion.identity);
-                Round(coins, "Refuge edge", new Vector3(x, -24.05f, z), size * 1.35f, 0.02f, rim, Quaternion.identity);
+                p.Box(coins, "Refuge", x, -24f, z, size * 1.7f, 0.02f, size * 1.7f, pale);
+                p.Box(coins, "House in it", x, -23.2f, z, size * 0.16f, 1.2f, size * 0.12f, lit, false, x * 7f);
             }
-            Round(coins, "Grey place", new Vector3(-62f, -24f, 92f), 34f, 0.02f, Surface("grey-place", new Color(0.05f, 0.055f, 0.065f)), Quaternion.identity);
+            p.Box(coins, "Grey place", -62f, -24f, 92f, 52f, 0.02f, 52f, Pool("grey-place", new Color(0.035f, 0.04f, 0.05f), 1f));
             p.When("!CC-END | CC-O02", coins);
 
             p.Lamp("Stair head light", -8.5f, 2.55f, -4.2f, 620f, 9f, Warm, true);
             p.Lamp("Mast glow", 6.5f, 11.6f, -3.4f, 900f, 17f, Red, false, false);
-            p.Lamp("Roof light", 0f, 5.5f, 3f, 900f, 15f, Cold, true);
-            p.Lamp("Roof light", 9f, 4.5f, 5f, 420f, 11f, Cold);
+            p.Lamp("Roof light", 0f, 5.5f, 3f, 1500f, 17f, Cold, true);
+            p.Lamp("Roof light", 9f, 4.5f, 5f, 700f, 12f, Cold);
             p.Sound("loop-outside", 0f, 1f, 0f, 0.7f, 0f);
-            p.Air("RoofAir", profile => RealLook.Override<UnityEngine.Rendering.HighDefinition.Fog>(profile, item => { item.meanFreePath.Override(400f); item.enableVolumetricFog.Override(false); }));
+            p.Switch(HouseExtras.Morning, p.Sound("loop-morning", 0f, 1f, 0f, 0.45f, 0f));
+            p.Air("RoofAir", profile =>
+            {
+                RealLook.Override<Exposure>(profile, item => { item.mode.Override(ExposureMode.Fixed); item.fixedExposure.Override(2.7f); });
+                HouseExtras.NoSky(profile);
+                RealLook.Override<UnityEngine.Rendering.HighDefinition.Fog>(profile, item => { item.meanFreePath.Override(400f); item.enableVolumetricFog.Override(false); });
+            }, coins);
+            HouseMorning.Roof(p);
             return p;
         }
 
@@ -942,6 +960,10 @@ namespace CommonHouse.Editor
         };
 
         // ---- Shared pieces --------------------------------------------------------------------------
+
+        /// <summary>Red light from the letters. It must not shine back off the glass that they are behind.</summary>
+        internal static void WallboardGlow(PlaceBuilder p, float lumens, float range)
+            => p.Later(() => MakeLamp(p.Root, "Wallboard glow", new Vector3(6.2f, 2.25f, 0f), lumens, range, Red, true, true).GetComponent<HDAdditionalLightData>().affectSpecular = false);
 
         internal static Material Picture(string id, string image)
         {

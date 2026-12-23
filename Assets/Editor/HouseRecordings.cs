@@ -177,7 +177,7 @@ namespace CommonHouse.Editor
             p.Target("phone", -3.2f, 1.4f, -1.4f, 0.9f, 0.9f, 0.7f, 90f);
             p.Target("man", -1.3f, 1.4f, 3.6f, 0.7f, 0.9f, 0.6f, 180f);
             p.Target("tag", -0.72f, 1.15f, 1.75f, 0.4f, 0.6f, 0.4f, 180f);
-            p.Target("cover", 0.85f, 0.62f, 1.75f, 0.6f, 0.6f, 0.3f, 180f);
+            p.Target("cover", 0.85f, 0.62f, 1.50f, 0.6f, 0.6f, 0.3f, 180f);
             Exit(p, -0.6f, 1.45f, -2.0f, 0f);
             p.Lamp("Heard light", -2.6f, 2.5f, -1.0f, 520f, 6.5f, new Color(0.95f, 0.92f, 0.78f), true);
             p.Lamp("Roar", 0.4f, 2.7f, 1.0f, 260f, 5.5f, new Color(0.65f, 0.85f, 0.80f), true);
@@ -263,11 +263,11 @@ namespace CommonHouse.Editor
             p.Way("house", 0.1f, -1.0f, 345f);
             p.Target("screen", -1.0f, 0.95f, 1.35f, 0.5f, 0.5f, 0.5f, 180f);
             p.Target("cat", -0.5f, 0.88f, 1.35f, 0.4f, 0.3f, 0.4f, 180f);
-            p.Target("window", 0.35f, 1.55f, 1.9f, 0.9f, 1.2f, 0.15f, 180f);
+            p.Target("window", 0.35f, 1.55f, 1.75f, 0.9f, 1.2f, 0.3f, 180f);
             p.Target("blazer", 1.35f, 0.9f, 0.4f, 0.5f, 0.3f, 0.7f, 270f);
             p.Target("door", 0.95f, 1.3f, -1.75f, 0.7f, 1.2f, 0.5f, 315f);
             Exit(p, -1.35f, 1.4f, -1.5f, 45f);
-            p.Lamp("Screen glow", -1.05f, 1.05f, 0.95f, 420f, 6f, new Color(0.42f, 1f, 0.58f), true);
+            p.Lamp("Screen glow", -1.05f, 1.05f, 0.95f, 270f, 6f, new Color(0.55f, 1f, 0.68f), true);
             p.Lamp("Bus light", 0.9f, 1.3f, 4.6f, 220f, 5f, Warm, false);
             p.RecordingAir(2.6f, -30f, new Color(0.94f, 1f, 0.96f));
             return p;
@@ -483,7 +483,7 @@ namespace CommonHouse.Editor
             p.Target("tess", fourteen.x, 1.35f, fourteen.y, 0.6f, 1.2f, 0.6f, 270f);
             p.Target("coats", -8.6f, 1.4f, -4.4f, 5.2f, 1.2f, 0.7f);
             Exit(p, -3.3f, 1.45f, 7.0f, 180f);
-            p.Lamp("Wallboard glow", 6.2f, 2.25f, 0f, 700f, 14f, Red, true);
+            WallboardGlow(p, 480f, 14f);
             foreach (var (x, z, moving) in new[] { (-9f, -4.6f, true), (-3f, -4.6f, true), (-3f, 0.6f, true), (3f, -0.4f, false), (-3f, 5.2f, false), (3f, 5.2f, false), (3f, -5f, false) })
                 p.Lamp("Ceiling light", x, 2.8f, z, 900f, 7.5f, new Color(0.95f, 1f, 0.94f), moving);
             p.Lamp("Office light", 9.8f, 2.7f, 0f, 700f, 5.5f, new Color(1f, 0.95f, 0.84f), true);
@@ -520,7 +520,7 @@ namespace CommonHouse.Editor
             for (var i = 0; i < 120; i++) Ball(p.Root, "Dust", new Vector3(random.Next(-200, 200) / 100f, 0.4f + random.Next(210) / 100f, -1.5f + random.Next(500) / 100f), Vector3.one * (0.006f + random.Next(6) / 1000f), dust);
 
             // Eleven plates: they have argued about them so often that it has rounded up.
-            p.Box("Table", 0f, 0.72f, 0f, 4.4f, 0.07f, 1.3f, Boards("shelf-oak", new Color(0.42f, 0.27f, 0.15f)), true, 3f);
+            p.Box("Table", 0f, 0.72f, 0f, 4.4f, 0.07f, 1.3f, Wood("shelf-oak", new Color(0.42f, 0.27f, 0.15f)), true, 3f);
             for (var i = 0; i < 6; i++) p.Box("Table leg", -2f + i * 0.8f, 0.35f, i % 2 == 0 ? 0.5f : -0.5f, 0.08f, 0.7f, 0.08f, Oak);
             for (var i = 0; i < 11; i++)
             {
@@ -612,18 +612,18 @@ namespace CommonHouse.Editor
             Round(p.Root, "Cup of tea", new Vector3(3.40f, 0.835f, at - 0.30f), 0.08f, 0.075f, Surface("cup-white-shell", Bone), Quaternion.identity);
             Round(p.Root, "Tea", new Vector3(3.40f, 0.872f, at - 0.30f), 0.066f, 0.004f, Surface("tea-surface", new Color(0.30f, 0.14f, 0.06f)), Quaternion.identity);
             var wool = Surface("green-coat-cloth", new Color(0.13f, 0.30f, 0.19f), true);
-            var knitting = p.Group("Knitting", 3.06f, 0.70f, at + 0.02f, 12f);
+            var knitting = p.Group("Knitting", 2.98f, 0.68f, at - 0.2f, 12f);
             p.Box(knitting, "Glove", 0f, 0f, 0f, 0.10f, 0.02f, 0.16f, wool);
             p.Box(knitting, "Thumb", 0.06f, 0.005f, 0.02f, 0.03f, 0.02f, 0.06f, wool);
             Run(knitting, "Needle", 0.006f, Brass, new Vector3(-0.12f, 0.02f, 0.09f), new Vector3(0.12f, 0.05f, 0.07f));
             Run(knitting, "Needle", 0.006f, Brass, new Vector3(-0.11f, 0.05f, 0.06f), new Vector3(0.12f, 0.02f, 0.10f));
             Ball(p.Root, "Wool", new Vector3(2.95f, 0.05f, at + 0.45f), Vector3.one * 0.1f, wool);
             Ball(p.Root, "Lamp fourteen", new Vector3(3.81f, 1.02f, at), Vector3.one * 0.055f, Surface("lamp-fourteen", new Color(4.6f, 2.9f, 0.7f)));
-            Bound(p, -3.4f, 3.0f, -13.8f, 13.8f);
+            Bound(p, -3.4f, 3.7f, -13.8f, 13.8f);
             p.Way("house", 0.4f, at - 3.0f, 30f);
             p.Target("hallam", 2.6f, 1.15f, at, 0.7f, 0.8f, 0.55f, 270f);
-            p.Target("knitting", 3.05f, 0.72f, at + 0.02f, 0.34f, 0.16f, 0.4f, 270f);
-            p.Target("microphone", 3.40f, 0.95f, at + 0.42f, 0.3f, 0.4f, 0.34f, 270f);
+            p.Target("knitting", 2.88f, 0.72f, at - 0.38f, 0.5f, 0.26f, 0.36f, 270f);
+            p.Target("microphone", 3.20f, 1.0f, at + 0.50f, 0.6f, 0.4f, 0.4f, 270f);
             Exit(p, -0.6f, 1.45f, at - 3.2f, 45f);
             p.Prop("desk_lamp_arm_01", 3.55f, 0.79f, at + 0.62f, West);
             p.Lamp("Desk light", 3.15f, 1.55f, at + 0.35f, 520f, 6.5f, Warm, true);

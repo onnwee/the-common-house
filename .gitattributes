@@ -32,3 +32,5 @@ Assets/**/*.blend filter=lfs diff=lfs merge=lfs -text
 Assets/**/*.glb filter=lfs diff=lfs merge=lfs -text
 # Baked light probes, rewritten whenever a scene is generated.
 Assets/**/*.bytes filter=lfs diff=lfs merge=lfs -text
+# Joined room shapes, one binary file for each scene.
+Assets/CommonHouse/Art/RealLight/Rooms/*.asset filter=lfs diff=lfs merge=lfs -text

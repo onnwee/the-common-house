@@ -156,8 +156,12 @@ namespace CommonHouse.Editor
             => Box(name, x, y, z, alongX ? length : depth, height, alongX ? depth : length, material);
 
         /// <summary>An unseen wall.</summary>
-        public void Edge(float x, float y, float z, float width, float height, float depth)
-            => Group("Unseen edge", x, y, z).gameObject.AddComponent<BoxCollider>().size = new Vector3(width, height, depth);
+        public Transform Edge(float x, float y, float z, float width, float height, float depth)
+        {
+            var edge = Group("Unseen edge", x, y, z);
+            edge.gameObject.AddComponent<BoxCollider>().size = new Vector3(width, height, depth);
+            return edge;
+        }
 
         /// <summary>A shut door on a wall, whose front faces the way <paramref name="yaw"/> points.</summary>
         public Transform Door(string name, float x, float y, float z, float yaw, Material leaf, Material frame, bool wired = false)
@@ -206,23 +210,31 @@ namespace CommonHouse.Editor
         // ---- What the story uses --------------------------------------------------------------------
 
         /// <summary>Something to use. Its forward axis points to where the player would stand.</summary>
-        public void Target(string id, float x, float y, float z, float width, float height, float depth, float yaw = 0f)
+        public Transform Target(string id, float x, float y, float z, float width, float height, float depth, float yaw = 0f)
         {
-            var item = Group(targets, "Target: " + Id + "." + id, new Vector3(x, y, z), yaw);
+            var item = Group(targets, "Target: " + Named(id), new Vector3(x, y, z), yaw);
             var box = item.gameObject.AddComponent<BoxCollider>();
             box.size = new Vector3(width, height, depth);
-            item.gameObject.AddComponent<HouseTarget>().Configure(Id + "." + id, Vector3.zero, Vector3.up * (height / 2f + 0.2f));
+            item.gameObject.AddComponent<HouseTarget>().Configure(Named(id), Vector3.zero, Vector3.up * (height / 2f + 0.2f));
+            return item;
         }
 
+        /// <summary>The house's own things are named without it.</summary>
+        private string Named(string id) => Id == Story.Places.House ? id : Id + "." + id;
+
         public void Spot(string id, float x, float z, float heading, bool seated = false, string idle = null, float y = 0f)
-            => Group(spots, "Spot: " + Id + "." + id, new Vector3(x, y, z), heading).gameObject.AddComponent<HouseSpot>().Configure(Id + "." + id, seated, idle);
+            => Group(spots, "Spot: " + Named(id), new Vector3(x, y, z), heading).gameObject.AddComponent<HouseSpot>().Configure(Named(id), seated, idle);
 
         /// <summary>Where somebody from another place comes in, facing the way they walk.</summary>
         public void Way(string from, float x, float z, float heading, float y = 0f)
             => ways.Add(Group(Root, HousePlace.EntranceName(from), new Vector3(x, y + 0.05f, z), heading));
 
-        public void Sound(string loop, float x, float y, float z, float volume, float range)
-            => Group(targets, "Sound: " + loop, new Vector3(x, y, z)).gameObject.AddComponent<AmbientSound>().Configure(loop, volume, range);
+        public GameObject Sound(string loop, float x, float y, float z, float volume, float range)
+        {
+            var source = Group(targets, "Sound: " + loop, new Vector3(x, y, z)).gameObject;
+            source.AddComponent<AmbientSound>().Configure(loop, volume, range);
+            return source;
+        }
 
         /// <summary>Shows a group only while a condition holds.</summary>
         public void When(string condition, Transform content)
@@ -230,9 +242,18 @@ namespace CommonHouse.Editor
             var traces = Root.Find("Traces");
             if (traces == null) traces = Group(Root, "Traces", Vector3.zero);
             content.SetParent(traces, true);
+            Switch(condition, content.gameObject);
+        }
+
+        /// <summary>
+        /// The same for something that belongs to the room, such as its lamps: it stays where it is, and the
+        /// room's bounced light is worked out with it switched on.
+        /// </summary>
+        public void Switch(string condition, GameObject content)
+        {
             var trace = new GameObject("When " + condition).AddComponent<HouseTrace>();
-            trace.transform.SetParent(traces, false);
-            trace.Configure(condition, content.gameObject);
+            trace.transform.SetParent(Root, false);
+            trace.Configure(condition, content);
         }
 
         // ---- After the materials --------------------------------------------------------------------
@@ -284,14 +305,32 @@ namespace CommonHouse.Editor
         public void Later(Action work) => later.Add(work);
 
         /// <summary>How this place looks through the air: brighter or darker, greyer, grainier.</summary>
-        public void Air(string name, Action<VolumeProfile> settings)
+        public void Air(string name, Action<VolumeProfile> settings, Transform parent = null)
+            => later.Add(() => MakeAir(name, settings, parent).isGlobal = true);
+
+        /// <summary>The same for a part of the place, coming in over the last metres before it.</summary>
+        public void AirIn(string name, Vector3 middle, Vector3 size, float blend, Action<VolumeProfile> settings, Transform parent = null)
             => later.Add(() =>
             {
-                var volume = Group("Air", 0f, 0f, 0f).gameObject.AddComponent<Volume>();
-                volume.isGlobal = true;
-                volume.priority = 10f;
-                volume.sharedProfile = RealLook.Profile(name, settings);
+                var volume = MakeAir(name, settings, parent);
+                volume.isGlobal = false;
+                volume.blendDistance = blend;
+                volume.priority = 11f;
+                // A layer that nobody can walk into or look at.
+                volume.gameObject.layer = RealLook.AirLayer;
+                var box = volume.gameObject.AddComponent<BoxCollider>();
+                box.isTrigger = true;
+                box.center = middle;
+                box.size = size;
             });
+
+        private Volume MakeAir(string name, Action<VolumeProfile> settings, Transform parent)
+        {
+            var volume = Group(parent != null ? parent : Root, "Air", Vector3.zero).gameObject.AddComponent<Volume>();
+            volume.priority = 10f;
+            volume.sharedProfile = RealLook.Profile(name, settings);
+            return volume;
+        }
 
         /// <summary>The usual air of a recording: little colour, some grain, darkness where nothing was caught.</summary>
         public void RecordingAir(float exposure, float saturation, Color filter, float haze = 14f)
@@ -385,6 +424,12 @@ namespace CommonHouse.Editor
         public static Material Plaster(string id, Color colour) => Patterned(id, colour, 64, 64, 0.5f, (x, y) => 0.90f + Noise(x, y) * 0.55f + Noise(x / 9, y / 7) * 0.35f);
         public static Material Boards(string id, Color colour) => Patterned(id, colour, 64, 64, 0.8f, (x, y) =>
             y % 8 == 0 || (x + y / 8 * 23) % 64 == 0 ? 0.55f : 0.78f + Noise(x / 5, y / 8 * 7) * 1.6f + Noise(x, y) * 0.5f);
+        /// <summary>Planed wood in one piece, for furniture: long grain, and no joints.</summary>
+        public static Material Wood(string id, Color colour) => Patterned(id, colour, 64, 64, 1.3f, (x, y) =>
+        {
+            var line = y + Mathf.RoundToInt(Mathf.Sin(x / 64f * Mathf.PI * 2f) * 1.5f);
+            return 0.80f + Noise(x / 16 + line * 3, line * 7) * 1.5f + Noise(x, y) * 0.3f - ((line + 64) % 16 == 5 ? 0.16f : 0f) - ((line + 64) % 32 == 12 ? 0.10f : 0f);
+        });
         public static Material FloorTiles(string id, Color light, Color dark, float perMetre) => Patterned(id, Color.white, 32, 32, perMetre, (x, y) =>
             (x % 16 == 0 || y % 16 == 0 ? new Color(0.35f, 0.35f, 0.33f) : (x / 16 + y / 16) % 2 == 0 ? light : dark) * (0.9f + Noise(x, y)));
     }

@@ -32,24 +32,32 @@ namespace CommonHouse.Editor
         private static readonly (string Id, float X, float Z, float Heading, bool Seated, string Idle)[] Spots =
         {
             ("doorstep", 0.1f, -15.2f, 180f, false, null),
+            ("doorstep-b", -0.75f, -14.4f, 170f, false, null),
             ("reception-side", 1.2f, -13.3f, 200f, false, null),
             ("counter", 3.1f, -15.4f, 0f, false, "looking-down"),
             ("commons", -1.5f, -10.6f, 165f, false, null),
+            ("commons-b", 0.9f, -10.3f, 200f, false, null),
+            ("lounge-chair", -3.9f, -8.95f, 140f, true, null),
             ("sofa-a", -2.72f, -13.2f, 90f, true, null),
             ("kitchen-chair-a", -0.55f, 2.42f, 180f, true, null),
             ("kitchen-chair-b", 0.6f, 2.42f, 180f, true, null),
-            ("kitchen-counter", 2.6f, 2.45f, 15f, false, "looking-down"),
+            ("kitchen-chair-c", 2.42f, 1.5f, 270f, true, null),
+            ("kitchen-counter", 2.35f, 2.72f, 5f, false, "looking-down"),
+            ("kitchen-counter-b", 4.0f, 2.6f, 0f, false, null),
             ("kitchen-side", -3.0f, 1.3f, 95f, false, null),
             ("kitchen-door", -1.9f, -2.7f, 30f, false, "arm-stretching"),
-            ("kitchen-north", -2.3f, 3.0f, 140f, false, null),
             ("radio-seat", -10.4f, 2.32f, 0f, true, null),
             ("radio-stand", -6.9f, 2.5f, 300f, false, null),
-            ("radio-west", -12.6f, 1.2f, 60f, false, null),
+            ("radio-west", -12.1f, -1.6f, 45f, false, null),
+            ("board-side", -12.7f, -0.6f, 320f, false, null),
             ("radio-door", -6.1f, -1.9f, 320f, false, null),
             ("archive", 9.4f, -2.3f, 180f, false, "looking-down"),
             ("map-stand", -3.7f, -11.7f, 230f, false, "thinking"),
             ("map-side", -4.1f, -14.9f, 340f, false, null),
+            ("map-side-b", -3.8f, -11.2f, 225f, false, null),
+            ("stairs-side", 11.7f, -6.7f, 110f, false, null),
             ("bench", -7.45f, -10.5f, 90f, false, "looking-down"),
+            ("bench-b", -7.6f, -11.75f, 75f, false, null),
             ("repair", -8.3f, -13.3f, 190f, false, "happy-idle"),
             ("terminals", -12.0f, -13.2f, 180f, true, "typing"),
             ("racks", 7.0f, -13.6f, 180f, false, "thinking"),
@@ -63,6 +71,8 @@ namespace CommonHouse.Editor
             ("min", "Min", "resident-min", "idle"),
             ("dev", "Dev", "resident-dev", "happy-idle"),
             ("kit", "Kit", "resident-kit", "weight-shift"),
+            ("nell", "Nell", "resident-nell", "breathing-idle"),
+            ("sable", "Sable", "resident-sable", "neutral-idle"),
         };
 
         [UnityEditor.MenuItem("Common House/Generate Season Scenes")]
@@ -90,25 +100,81 @@ namespace CommonHouse.Editor
             OutpostSceneGenerator.BuildShell(root);
             OutpostSceneGenerator.CreateLighting(root);
             OfficeComplex.Build(root);
+            var house = new PlaceBuilder(root, Story.Places.House, "The house", 0, new Vector3(0f, 1f, -13.4f), new Vector3(30f, 4f, 40f));
             FrontDoor(root, playable);
             Furnish(root);
-            Outside(root);
+            Front(root);
+            HouseExtras.Outside(house, playable);
             Lights(root);
             var camera = playable ? Player(root) : TitleCamera(root);
+            foreach (var (from, x, z, heading) in Ways) house.Way(from, x, z, heading);
+            var places = new List<PlaceBuilder> { house };
             if (playable)
             {
                 Targets(root);
-                Traces(root);
-                foreach (var (id, x, z, heading, seated, idle) in Spots) Spot(root, id, new Vector3(x, Seat(id), z), heading, seated, idle);
+                HouseExtras.Inside(house);
+                HouseTraces.Build(house);
+                HouseMorning.House(house);
+                foreach (var (id, x, z, heading, seated, idle) in Spots) house.Spot(id, x, z, heading, seated, idle, Seat(id));
+                places.AddRange(HousePlaces.Build(root));
+                places.AddRange(HouseRecordings.Build(root, places.Count));
             }
             RetroLook.Apply(root, false);
             RealLook.RestoreProps(root);
             if (playable) Residents(root);
-            SolidFurniture(root);
+            SolidFurniture(root.Find("Props"));
+            foreach (var place in places) SolidFurniture(place.Root.Find("Props"));
             if (playable) Direct(root, camera);
             RealLook.Apply(root, camera);
+            if (playable) ByChapter(root, house);
+            foreach (var place in places) place.Finish();
+            // Everything that is the house belongs to its place, so that it can be left behind.
+            foreach (var item in root.Cast<Transform>().Where(item => item.GetComponent<HousePlace>() == null && !Everywhere.Contains(item.name) && item.GetComponent<Volume>() == null).ToList())
+                item.SetParent(house.Root, true);
+            if (!playable) FirstNight(root);
+            RoomMerger.Merge(root, playable ? "House" : "Title");
             if (!EditorSceneManager.SaveScene(scene, playable ? HousePath : TitlePath)) throw new InvalidOperationException("Could not save the season scene.");
-            if (playable) RealLook.Bake(root, "House");
+            if (!playable) return;
+            RealLook.Bake(root, "House");
+            foreach (var place in places.Where(item => item != house)) place.Root.gameObject.SetActive(false);
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        /// <summary>What the player takes from place to place.</summary>
+        private static readonly string[] Everywhere = { "Player", "Residents", "Arrival", "Step", "Bedside" };
+
+        /// <summary>
+        /// Ways in and out: the middle of the corridor first, then each doorway. People who must be somewhere
+        /// else come and go through whichever of these the player cannot see.
+        /// </summary>
+        private static readonly (string From, float X, float Z, float Heading)[] Ways =
+        {
+            ("the corridor", 0f, -6f, 0f), ("stairs", 12.6f, -6.9f, 300f), ("cellar", -12.9f, -5.7f, 90f),
+            ("the radio room", -9.5f, -6f, 0f), ("the archive", 9.5f, -6f, 0f), ("the west end", -13f, -5f, 90f), ("the east end", 13f, -5f, 270f), ("the store", 9.5f, -13f, 0f),
+        };
+
+        /// <summary>The electric light, which goes off to save the battery; and the moon, which is there while it is night.</summary>
+        private static void ByChapter(Transform root, PlaceBuilder house)
+        {
+            var electric = Group(house.Root, "Electric light", Vector3.zero);
+            foreach (var light in root.GetComponentsInChildren<Light>().Where(item => item.type != LightType.Directional && item.name != "Face light" && item.name != "Porch light" && item.name != "Street lamp").ToList())
+                light.transform.SetParent(electric, true);
+            foreach (var screen in root.GetComponentsInChildren<Transform>().Where(item => item.name == "Terminal screen").ToList()) screen.SetParent(electric, true);
+            house.Switch("!DR-S10", electric.gameObject);
+            var outdoors = Group(house.Root, "Night outdoors", Vector3.zero);
+            foreach (var light in root.GetComponentsInChildren<Light>().Where(item => item.type == LightType.Directional || item.name == "Porch light" || item.name == "Street lamp").ToList())
+                light.transform.SetParent(outdoors, true);
+            house.Switch(HouseExtras.Night, outdoors.gameObject);
+        }
+
+        /// <summary>The title screen shows the house before anything has happened.</summary>
+        private static void FirstNight(Transform root)
+        {
+            foreach (var trace in root.GetComponentsInChildren<HouseTrace>(true))
+            {
+                if (!Story.Condition.Parse(trace.Condition).Holds(flag => false)) UnityEngine.Object.DestroyImmediate(trace.Content.gameObject);
+                UnityEngine.Object.DestroyImmediate(trace.gameObject);
+            }
         }
 
         // ---- Shell ----------------------------------------------------------------------------------
@@ -139,8 +205,10 @@ namespace CommonHouse.Editor
             if (!playable) { UnityEngine.Object.DestroyImmediate(open); return; }
             Target(closed.transform, "entrance", new Vector3(half, 1.25f, 0f), new Vector3(half * 2f, 2.4f, 0.12f), Vector3.up * 0.3f);
             Target(open.transform, "door", new Vector3(half, 1.25f, 0f), new Vector3(half * 2f, 2.4f, 0.12f), Vector3.up * 0.3f);
-            Trace(conversion, "!IN-OPEN", closed);
-            Trace(conversion, "IN-OPEN", open);
+            // They hold two hinged leaves, so they keep out of the bounced light like everything that comes and goes.
+            var house = root.Find("Place: house");
+            Trace(house, "!IN-OPEN", closed);
+            Trace(house, "IN-OPEN", open);
         }
 
         private static GameObject Leaf(Transform parent, string name, Vector3 hinge, float yaw, float width, bool glowing)
@@ -154,7 +222,7 @@ namespace CommonHouse.Editor
             return leaf.gameObject;
         }
 
-        private static void Remove(Transform parent, string name)
+        internal static void Remove(Transform parent, string name)
         {
             var item = parent.Find(name) ?? throw new InvalidOperationException("Missing shell part " + name);
             UnityEngine.Object.DestroyImmediate(item.gameObject);
@@ -174,11 +242,9 @@ namespace CommonHouse.Editor
             Place("vintage_radio_transceiver", -10.75f, Desk, 3.4f, South);
             Place("vintage_radio_transceiver", -8.45f, Desk, 3.4f, South);
             Place("portable_cassette_player", -9.45f, Desk, 3.35f, South + East * 0.3f);
-            Place("pot_enamel_01", -7.65f, Desk, 3.3f, South);
             Place("painted_wooden_chair_01", -10.4f, 0f, 2.32f, North);
             Place("painted_wooden_cabinet", -13.3f, 0f, -2.6f, East);
-            Place("cardboard_box_01", -13.2f, 0f, 3.2f, East);
-            Place("metal_stool_01", -12.9f, 0f, 2.3f, South);
+            Place("cardboard_box_01", -12.6f, 0f, 3.35f, East);
             Place("mounted_fluorescent_lights", -9.5f, 2.965f, 0f, North);
             Season(root, "station-card", new Vector3(-9.15f, Desk, 3.1f), 190f);
             Season(root, "folder-open", new Vector3(-9.85f, Desk, 3.12f), 175f);
@@ -194,14 +260,12 @@ namespace CommonHouse.Editor
             Place("painted_wooden_chair_02", -0.65f, 0f, 0.45f, North);
             Place("painted_wooden_chair_01", 0.75f, 0f, 0.4f, North + West * 0.3f);
             Place("hanging_industrial_lamp", 0f, 1.645f, 1.1f, South);
-            Place("painted_wooden_cabinet", 2.6f, 0f, 3.45f, South);
-            Place("painted_wooden_cabinet", 4.05f, 0f, 3.45f, South);
-            Place("vintage_electric_kettle", 2.35f, 1.182f, 3.4f, South);
-            Place("pot_enamel_01", 4.1f, 1.182f, 3.4f, South);
+            Place("painted_wooden_cabinet", 4.15f, 0f, 3.45f, South);
+            Place("vintage_electric_kettle", 3.3f, 0.9f, 3.62f, South);
+            Place("pot_enamel_01", 3.85f, 1.182f, 3.45f, South);
             Place("cardboard_box_01", 4.4f, 0f, -3.2f, North);
             Place("wall_clock", -2.5f, 1.94f, 3.85f, South);
             Season(root, "biscuit-tin", new Vector3(0.35f, 0.75f, 1.5f), 20f, "dining_table");
-            Season(root, "saved-meal", new Vector3(2.95f, 1.182f, 3.3f), 0f);
 
             // Archive: tapes to the south, the reading desk on the north wall.
             Place("wooden_bookshelf_worn", 9.0f, 0f, -3.55f, North);
@@ -226,13 +290,9 @@ namespace CommonHouse.Editor
             Place("portable_cassette_player", -9.15f, 0.7f, -14.9f, North);
 
             // Commons: reception, and the map everybody argues over.
-            var map = Box(root, "Service-area map", new Vector3(-4.86f, 1.65f, -12.75f), new Vector3(1.9f, 1.45f, 0.02f), Picture("map-wall", "map"));
+            var map = Box(root, "Service-area map", new Vector3(-4.86f, 1.65f, -12.75f), new Vector3(1.9f, 1.45f, 0.02f), HousePlaces.Picture("map-wall", "map"));
             map.transform.localRotation = Quaternion.Euler(0f, 90f, 0f);
-            var print = root.Find("OfficeConversion/ReceptionCommons/Sign: shared-print");
-            print.localPosition = new Vector3(-4.85f, 1.8f, -9.7f);
             Season(root, "contact-ledger", new Vector3(2.7f, 1.19f, -14.55f), 180f);
-            Season(root, "folder-closed", new Vector3(3.7f, 1.19f, -14.6f), 165f);
-            Season(root, "folding-chair", new Vector3(4.3f, 0f, -12.4f), 60f);
             Place("cardboard_box_01", 1.4f, 0f, -8.6f, South);
 
             // The desk cables follow the desk to its new wall.
@@ -241,7 +301,6 @@ namespace CommonHouse.Editor
             Remove(cables, "Junction: radio");
             TelecomAssetKit.Route(cables, "radio desk", new Vector3(-11.4f, 2.65f, -7.35f), new Vector3(-11.4f, 2.65f, 3.7f), new Vector3(-11.4f, 1.1f, 3.7f));
             TelecomAssetKit.Junction(cables, "radio", new Vector3(-11.4f, 1.1f, 3.72f), 180f);
-            Sign(root, "house-rota", new[] { "WASHING", "UP", "ROTA" }, new Vector3(-4.86f, 1.6f, 2.6f), new Vector2(0.9f, 0.62f), Yellow, 90f);
         }
 
         private static float Shelf(Transform root, Vector3 at)
@@ -292,7 +351,7 @@ namespace CommonHouse.Editor
         }
 
         /// <summary>How high a prop's surface is under a point; a tablecloth is not flat.</summary>
-        private static float Top(Transform prop, Vector3 at)
+        internal static float Top(Transform prop, Vector3 at)
         {
             var height = float.MinValue;
             Physics.SyncTransforms();
@@ -314,9 +373,9 @@ namespace CommonHouse.Editor
         }
 
         /// <summary>Gives standing furniture a box to walk round. Case 01 leaves its props without one.</summary>
-        private static void SolidFurniture(Transform root)
+        private static void SolidFurniture(Transform props)
         {
-            foreach (Transform prop in root.Find("Props"))
+            foreach (Transform prop in props)
             {
                 var bounds = WorldBounds(prop);
                 if (bounds.min.y > 0.2f || bounds.size.y < 0.25f) continue;
@@ -329,21 +388,13 @@ namespace CommonHouse.Editor
             }
         }
 
-        private static Material Picture(string id, string image)
-        {
-            var material = Surface(id, Color.white);
-            material.SetTexture("_MainTex", AssetDatabase.LoadAssetAtPath<Texture2D>(SeasonImages.Root + "/" + image + ".png")
-                ?? throw new InvalidOperationException("Generate the season images first."));
-            EditorUtility.SetDirty(material);
-            return material;
-        }
-
         // ---- Outside --------------------------------------------------------------------------------
 
-        private static void Outside(Transform root)
+        /// <summary>The front of the building, and the step.</summary>
+        private static void Front(Transform root)
         {
             var massing = root.Find("OfficeExteriorMassing");
-            var night = Surface("night-masonry", new Color(0.46f, 0.54f, 0.70f), true);
+            var night = Surface("night-masonry", new Color(0.42f, 0.43f, 0.46f), true);
             var dark = Surface("night-window", new Color(0.13f, 0.18f, 0.27f), true);
             foreach (var renderer in massing.GetComponentsInChildren<Renderer>())
             {
@@ -368,11 +419,10 @@ namespace CommonHouse.Editor
             Box(massing, "Washing line", new Vector3(-7.0f, 5.75f, -16.45f), new Vector3(2.6f, 0.02f, 0.02f), Surface("washing-line", Yellow));
             for (var i = 0; i < 5; i++)
                 Box(massing, "Washing", new Vector3(-8.0f + i * 0.5f, 5.42f - i % 2 * 0.06f, -16.45f), new Vector3(0.34f, 0.62f - i % 3 * 0.12f, 0.02f), Surface("washing-" + i % 3, new[] { Bone, Pink, Teal }[i % 3]));
-            // The company's name, painted out; the house's own name, painted on.
-            Box(massing, "Painted-out company sign", new Vector3(0f, 3.42f, -18.3f), new Vector3(4.6f, 0.62f, 0.08f), Surface("painted-out", new Color(0.30f, 0.33f, 0.34f), true));
-            Sign(massing, "house-name", new[] { "COMMON", "HOUSE" }, new Vector3(-2.6f, 1.75f, -16.24f), new Vector2(1.9f, 0.95f), Teal, 180f);
+            CarvedName(massing);
             // The step itself, with something to stop at on each side.
             var landing = massing.Find("Entrance landing").gameObject;
+            landing.transform.localScale = new Vector3(9.5f, 0.2f, 5f);
             landing.AddComponent<BoxCollider>();
             var kerb = Surface("night-kerb", new Color(0.42f, 0.46f, 0.50f), true);
             foreach (var x in new[] { -4.6f, 4.6f }) Box(massing, "Planter wall", new Vector3(x, 0.32f, -18.2f), new Vector3(0.35f, 0.65f, 4.4f), kerb);
@@ -387,34 +437,30 @@ namespace CommonHouse.Editor
             }
             Prefab(massing, "CityKit", "bench", new Vector3(-3.1f, -0.02f, -17.1f), 0f);
 
-            // Beyond the step there is ground, a fence, and then nothing anyone agrees about.
-            Box(massing, "Ground", new Vector3(0f, -0.42f, -46f), new Vector3(120f, 0.3f, 62f), Surface("night-grass", new Color(0.17f, 0.24f, 0.20f), true));
-            Box(massing, "Front path", new Vector3(0f, -0.26f, -31f), new Vector3(2.4f, 0.06f, 21f), Surface("night-path", new Color(0.36f, 0.39f, 0.42f), true));
-            Box(massing, "Lower step", new Vector3(0f, -0.2f, -20.75f), new Vector3(6f, 0.18f, 0.6f), kerb);
-            var post = Surface("night-post", new Color(0.20f, 0.19f, 0.18f), true);
-            for (var x = -40f; x <= 40f; x += 2.5f)
-            {
-                if (Mathf.Abs(x) < 1.6f) continue;
-                Box(massing, "Fence post", new Vector3(x, 0.25f, -34f), new Vector3(0.12f, 1.15f, 0.12f), post);
-            }
-            foreach (var side in new[] { -1f, 1f })
-                foreach (var y in new[] { 0.3f, 0.65f })
-                    Box(massing, "Fence rail", new Vector3(side * 21f, y, -34f), new Vector3(38f, 0.07f, 0.05f), post);
-            var trees = new[] { (-13f, -27f, 6.5f), (-19f, -31f, 8f), (12f, -28f, 7f), (18f, -25f, 5.5f), (-27f, -24f, 7.5f), (25f, -36f, 9f), (-8f, -41f, 8f), (7f, -43f, 9f), (-22f, -45f, 10f), (16f, -47f, 10f), (-34f, -38f, 9f), (33f, -30f, 8f) };
-            var bark = Surface("night-bark", new Color(0.20f, 0.17f, 0.15f), true);
-            var crown = Surface("night-crown", new Color(0.13f, 0.20f, 0.18f), true);
-            foreach (var (x, z, height) in trees)
-            {
-                var tree = Group(massing, "Tree", new Vector3(x, -0.3f, z), x * 17f);
-                Box(tree, "Trunk", new Vector3(0f, height * 0.2f, 0f), new Vector3(0.3f, height * 0.4f, 0.3f), bark);
-                for (var i = 0; i < 4; i++)
-                {
-                    var layer = Box(tree, "Crown", new Vector3(0f, height * (0.34f + i * 0.18f), 0f), new Vector3(1f, 0.55f, 1f) * (height * (0.42f - i * 0.085f)), crown);
-                    layer.transform.localRotation = Quaternion.Euler(6f * (i % 2 == 0 ? 1 : -1), i * 38f, 5f);
-                }
-            }
-            Prefab(massing, "CityKit", "streetlamp", new Vector3(6.4f, -0.27f, -22.4f), 200f);
-            Prefab(massing, "CityKit", "utility-pole", new Vector3(-10.5f, -0.27f, -23.5f), 0f);
+            Box(massing, "Lower step", new Vector3(0f, -0.2f, -20.75f), new Vector3(6f, 0.18f, 0.6f), kerb, true);
+            // One lamp still works. The pole beside the step carries wires that go out into the dark.
+            Prefab(massing, "CityKit", "streetlamp", new Vector3(5.25f, -0.27f, -19.4f), 200f);
+            Prefab(massing, "CityKit", "utility-pole", new Vector3(-5.6f, -0.27f, -18.9f), 0f);
+            foreach (var x in new[] { -0.85f, 0.85f }) PlaceBuilder.Hang(massing, "Line wire", 0.018f, Surface("steel", Ink), new Vector3(-5.6f + x, 6.3f, -18.9f), new Vector3(-9f + x, 6.6f, -52f), 1.1f, 14);
+        }
+
+        /// <summary>
+        /// COMMON BATTERY EXCHANGE HOUSE, cut into the stone over the door, with the middle painted out: what
+        /// is left was the only name anybody could see.
+        /// </summary>
+        private static void CarvedName(Transform massing)
+        {
+            const float dot = 0.033f, height = 3.42f;
+            var stone = Surface("name-stone-masonry", new Color(0.56f, 0.55f, 0.52f), true);
+            var cut = Surface("carved-ink", new Color(0.07f, 0.07f, 0.08f));
+            Box(massing, "Stone over the door", new Vector3(0f, height, -18.3f), new Vector3(6.1f, 0.66f, 0.22f), stone);
+            Box(massing, "Stone moulding", new Vector3(0f, height + 0.36f, -18.32f), new Vector3(6.3f, 0.08f, 0.30f), stone);
+            // Twenty-nine letters, of which eleven can be read. Seen from the path, left is towards -x.
+            PlaceBuilder.Letters(massing, "COMMON", new Vector3(-69f * dot, height, -18.416f), 7f * dot, cut, 180f);
+            PlaceBuilder.Letters(massing, "HOUSE", new Vector3(72f * dot, height, -18.416f), 7f * dot, cut, 180f);
+            var paint = Surface("painted-out", new Color(0.33f, 0.35f, 0.36f), true);
+            for (var i = 0; i < 9; i++)
+                Box(massing, "Painted-out name", new Vector3(-1.48f + i * 0.4f, height + Mathf.Sin(i * 2.3f) * 0.025f, -18.418f - i % 2 * 0.002f), new Vector3(0.44f, 0.36f + Mathf.Sin(i * 1.7f) * 0.05f, 0.012f), paint).transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(i * 3.1f) * 3f);
         }
 
         private static GameObject Prefab(Transform parent, string kit, string id, Vector3 position, float yaw)
@@ -442,9 +488,12 @@ namespace CommonHouse.Editor
                 light.color = color;
                 light.shadows = LightShadows.None;
             }
+            // The tubes are still up there when they are off.
+            foreach (var strip in root.GetComponentsInChildren<Transform>().Where(item => item.name == "Reused light strip").ToList())
+                Box(root, "Dead light strip", strip.position + Vector3.up * 0.006f, new Vector3(1.49f, 0.08f, 0.19f), Surface("globe-shell", new Color(0.55f, 0.53f, 0.46f)));
             var warm = new Color(1f, 0.80f, 0.55f);
             Lamp("Porch light", 0f, 2.7f, -17.4f, 1700f, 7.5f, warm);
-            Lamp("Street lamp", 6.2f, 4.2f, -22.2f, 1700f, 15f, new Color(0.72f, 0.84f, 1f));
+            Lamp("Street lamp", 5.05f, 4.2f, -19.2f, 1700f, 15f, new Color(0.72f, 0.84f, 1f));
             Lamp("Radio desk lamp", -8.9f, 1.75f, 2.4f, 800f, 4.2f, new Color(0.55f, 0.95f, 0.88f));
             Lamp("Reading desk lamp", 11.5f, 1.7f, 2.5f, 900f, 4.2f, warm);
             Lamp("Worktop lamp", 3.2f, 2.0f, 2.6f, 700f, 4f, warm);
@@ -463,15 +512,16 @@ namespace CommonHouse.Editor
                 Target(item, id, Vector3.zero, new Vector3(width, height, depth), Vector3.up * (height / 2f + 0.2f));
             }
             // Each forward axis points to where the player would stand.
-            At("receiver", -8.45f, 1.05f, 3.3f, 1.0f, 0.55f, 0.7f, 180f);
+            At("receiver", -8.45f, 1.05f, 3.3f, 0.9f, 0.55f, 0.7f, 180f);
+            At("transmitter", -10.75f, 1.0f, 3.25f, 0.75f, 0.45f, 0.5f, 180f);
+            At("board", -13.45f, 1.2f, 0.7f, 1.9f, 0.85f, 0.4f, 90f);
             At("map", -4.82f, 1.65f, -12.75f, 1.9f, 1.45f, 0.12f, 90f);
             At("reader", 11.5f, 0.95f, 3.3f, 1.5f, 0.45f, 0.75f, 180f);
             At("cot", 12.3f, 0.55f, -10f, 1.1f, 0.35f, 2.1f, 270f);
             At("noticeboard", -4.1f, 1.7f, -7.7f, 1.3f, 1.1f, 0.12f);
-            At("print", -4.82f, 1.8f, -9.7f, 2.0f, 1.4f, 0.1f, 90f);
+            At("print", -4.82f, 1.8f, -9.95f, 1.2f, 1.1f, 0.1f, 90f);
             At("clock", -2.5f, 2.1f, 3.8f, 0.5f, 0.5f, 0.15f, 180f);
-            At("kettle", 2.35f, 1.3f, 3.4f, 0.4f, 0.4f, 0.45f, 180f);
-            At("rota", -4.82f, 1.6f, 2.6f, 0.9f, 0.62f, 0.1f, 90f);
+            At("kettle", 3.3f, 1.05f, 3.6f, 0.34f, 0.36f, 0.4f, 180f);
             At("racks", 6.65f, 1.05f, -14.75f, 1.9f, 2.0f, 0.75f);
             At("battery", 11.1f, 0.7f, -14.8f, 1.0f, 1.4f, 0.66f);
             At("tools", -11.4f, 1.9f, -15.5f, 2.4f, 1.0f, 0.25f);
@@ -480,9 +530,13 @@ namespace CommonHouse.Editor
             At("sofa", 2.8f, 0.6f, -10.3f, 0.95f, 0.8f, 2.2f, 270f);
             At("bench-desk", -6.4f, 1.0f, -10.2f, 0.95f, 0.45f, 1.3f, 270f);
             Sound(holder, "loop-radio", new Vector3(-8.45f, 1f, 3.3f), 0.35f, 7f);
-            Sound(holder, "loop-racks", new Vector3(6.65f, 1f, -14.8f), 0.4f, 6f);
             Sound(holder, "loop-outside", new Vector3(0f, 2f, -20f), 0.6f, 9f);
-            Sound(holder, "loop-room", Vector3.zero, 0.5f, 0f);
+            // The mains hum goes when the mains does, and then the wind can be heard indoors.
+            const string mains = "!DR-S10 | CC-END & !CC-O02";
+            Trace(holder, mains, Sound(holder, "loop-racks", new Vector3(6.65f, 1f, -14.8f), 0.4f, 6f));
+            Trace(holder, mains, Sound(holder, "loop-room", Vector3.zero, 0.5f, 0f));
+            Trace(holder, HouseExtras.Candles, Sound(holder, "loop-outside", Vector3.zero, 0.14f, 0f));
+            Trace(holder, HouseExtras.Morning, Sound(holder, "loop-morning", new Vector3(0f, 2f, -20f), 0.8f, 26f));
         }
 
         private static void Target(Transform item, string id, Vector3 centre, Vector3 size, Vector3 marker)
@@ -493,74 +547,11 @@ namespace CommonHouse.Editor
             item.gameObject.AddComponent<HouseTarget>().Configure(id, item.TransformVector(centre), marker);
         }
 
-        private static void Sound(Transform parent, string loop, Vector3 position, float volume, float range)
-            => Group(parent, "Sound: " + loop, position).gameObject.AddComponent<AmbientSound>().Configure(loop, volume, range);
-
-        /// <summary>What each decision leaves behind in the house.</summary>
-        private static void Traces(Transform root)
+        private static GameObject Sound(Transform parent, string loop, Vector3 position, float volume, float range)
         {
-            var holder = Group(root, "Traces", Vector3.zero);
-            Transform Made(string outcome, float x, float y, float z, float yaw, Vector3 size, Vector3 centre)
-            {
-                var content = Group(holder, "Trace: " + outcome, new Vector3(x, y, z), yaw);
-                Target(content, "trace-" + outcome.ToLowerInvariant(), centre, size, Vector3.up * (size.y / 2f + 0.2f));
-                Trace(holder, outcome, content.gameObject);
-                return content;
-            }
-            void Paper(string outcome, float x, float y, float z, float yaw, Color accent, params string[] lines)
-            {
-                // The forward axis faces the reader; the sheet's readable side is its front too.
-                var content = Made(outcome, x, y, z, yaw, new Vector3(0.8f, 0.55f, 0.08f), Vector3.zero);
-                Sign(content, "trace-" + outcome.ToLowerInvariant(), lines, Vector3.zero, new Vector2(0.78f, 0.52f), accent);
-            }
-            Transform Small(string outcome, string prop, float x, float y, float z, float yaw)
-            {
-                var content = Made(outcome, x, y, z, yaw, new Vector3(0.45f, 0.3f, 0.45f), Vector3.up * 0.15f);
-                Prefab(content, "SeasonOne", prop, content.position, yaw + 180f);
-                return content;
-            }
-            var chair = Made("MD-O01", -7.35f, 0f, 2.35f, 200f, new Vector3(0.5f, 0.95f, 0.5f), Vector3.up * 0.48f);
-            Prefab(chair, "SeasonOne", "folding-chair", chair.position, 20f);
-            Paper("MD-O02", -12.4f, 1.6f, 3.84f, 180f, Teal, "SHIFTS", "MIN", "JO");
-            Paper("SW-O01", -13.84f, 1.6f, 1.4f, 90f, Pink, "SECOND", "PAIR OF", "EARS");
-            Paper("SW-O02", -2.2f, 1.6f, -7.84f, 0f, Yellow, "REPORTED", "CHECKED", "UNKNOWN");
-            Small("RR-O01", "station-card", -6.4f, 0.85f, -11.4f, 270f);
-            Small("RR-O02", "folder-open", -6.4f, 0.85f, -11.4f, 270f);
-            Paper("PA-O01", -9.4f, 1.65f, 3.84f, 180f, Pink, "PRIVATE", "PUBLIC");
-            Paper("PA-O02", -9.4f, 1.65f, 3.84f, 180f, Yellow, "REPLAYS", "WITHHELD");
-            Paper("SB-O01", -7.4f, 1.6f, -15.83f, 0f, Teal, "NEW SHOW", "KIT", "SOL");
-            Paper("SB-O02", -7.4f, 1.6f, -15.83f, 0f, Pink, "REHEARSAL", "ALL", "WELCOME");
-            var gap = Made("LS-O01", -4.84f, 1.55f, -14.7f, 90f, new Vector3(0.8f, 0.55f, 0.08f), Vector3.zero);
-            GapDrawing(gap);
-            var sentence = Made("LS-O02", -4.84f, 1.55f, -14.7f, 90f, new Vector3(0.8f, 0.55f, 0.08f), Vector3.zero);
-            GapDrawing(sentence);
-            Box(sentence, "Added sentence", new Vector3(0f, -0.19f, 0.012f), new Vector3(0.6f, 0.05f, 0.005f), Surface("steel", Ink));
-            Paper("HC-O01", -5.6f, 1.6f, -7.84f, 0f, Pink, "WHAT", "HAPPENED", "HERE");
-            Paper("HC-O02", -5.6f, 1.6f, -7.84f, 0f, Yellow, "ONE", "CALL", "ANSWERED");
-            Small("DR-O01", "restricted-input-card", -11.05f, 0.85f, -14.0f, 0f);
-            Small("DR-O02", "loose-patch-lead", -11.05f, 0.85f, -14.0f, 0f);
-            foreach (var outcome in new[] { "CC-O01", "CC-O02" })
-            {
-                var ledger = Made(outcome, -0.15f, Top(root.Find("Props/Prop: dining_table"), new Vector3(-0.15f, 0f, 1.35f)), 1.35f, 180f, new Vector3(0.55f, 0.2f, 0.4f), Vector3.up * 0.1f);
-                Prefab(ledger, "SeasonOne", "contact-ledger", ledger.position, 0f);
-                if (outcome == "CC-O02") Prefab(ledger, "SeasonOne", "folder-closed", ledger.position + new Vector3(-0.45f, 0f, 0f), 12f);
-            }
-        }
-
-        /// <summary>A line, two circles, and a space, drawn on one sheet.</summary>
-        private static void GapDrawing(Transform sheet)
-        {
-            var ink = Surface("steel", Ink);
-            Box(sheet, "Sheet edge", Vector3.back * 0.003f, new Vector3(0.81f, 0.55f, 0.012f), Surface("sheet-edge", Yellow));
-            Box(sheet, "Sheet", Vector3.zero, new Vector3(0.78f, 0.52f, 0.012f), Surface("sheet-paper", new Color(1.15f, 1.1f, 0.95f), true));
-            Box(sheet, "Line", new Vector3(-0.17f, 0.04f, 0.01f), new Vector3(0.2f, 0.014f, 0.005f), ink);
-            Box(sheet, "Line", new Vector3(0.21f, 0.04f, 0.01f), new Vector3(0.12f, 0.014f, 0.005f), ink);
-            foreach (var x in new[] { -0.3f, 0.3f })
-                for (var i = 0; i < 10; i++)
-                {
-                    var dot = Box(sheet, "Circle", new Vector3(x + Mathf.Cos(i * 0.628f) * 0.05f, 0.04f + Mathf.Sin(i * 0.628f) * 0.05f, 0.01f), new Vector3(0.034f, 0.012f, 0.005f), ink);
-                    dot.transform.localRotation = Quaternion.Euler(0f, 0f, i * 36f + 90f);
-                }
+            var source = Group(parent, "Sound: " + loop, position).gameObject;
+            source.AddComponent<AmbientSound>().Configure(loop, volume, range);
+            return source;
         }
 
         private static void Trace(Transform parent, string condition, GameObject content)
@@ -570,19 +561,13 @@ namespace CommonHouse.Editor
             trace.Configure(condition, content);
         }
 
-        private static void Spot(Transform root, string id, Vector3 position, float heading, bool seated, string idle)
-        {
-            var holder = root.Find("Spots");
-            if (holder == null) holder = Group(root, "Spots", Vector3.zero);
-            Group(holder, "Spot: " + id, position, heading).gameObject.AddComponent<HouseSpot>().Configure(id, seated, idle);
-        }
-
         // ---- People ---------------------------------------------------------------------------------
 
         private static void Residents(Transform root)
         {
             var holder = Group(root, "Residents", Vector3.zero);
             var animation = ResidentAnimation.Build() ?? throw new InvalidOperationException("No resident animations have been imported.");
+            PlaceBuilder.Movement = animation;
             foreach (var (id, name, character, idle) in People)
             {
                 var model = CharacterAssets.Prepare(character);
@@ -607,7 +592,7 @@ namespace CommonHouse.Editor
         {
             var player = new GameObject("Player");
             player.transform.SetParent(root, false);
-            player.transform.position = new Vector3(0f, 0.05f, -19.4f);
+            player.transform.position = new Vector3(0f, 0f, -26.2f);
             var body = player.AddComponent<CharacterController>();
             body.height = 1.8f;
             body.radius = 0.28f;
@@ -620,22 +605,10 @@ namespace CommonHouse.Editor
             var modal = player.AddComponent<ModalInputCoordinator>();
             player.AddComponent<InspectionController>().Configure(camera, movement, modal);
             player.AddComponent<PauseMenu>().Configure(HouseControls);
-            player.AddComponent<Footsteps>().Configure(new[]
-            {
-                new Bounds(new Vector3(0f, 0.5f, 0f), new Vector3(10f, 2f, 8f)),
-                new Bounds(new Vector3(0f, 0.5f, -18.5f), new Vector3(10f, 2f, 5f)),
-            });
-            // Unseen edges to the step: the house asks people to stay where they can see it.
-            foreach (var (name, centre, size) in new[]
-            {
-                ("Step edge south", new Vector3(0f, 1.5f, -20.5f), new Vector3(10f, 3f, 0.2f)),
-                ("Step edge west", new Vector3(-4.6f, 1.5f, -18.3f), new Vector3(0.35f, 3f, 4.6f)),
-                ("Step edge east", new Vector3(4.6f, 1.5f, -18.3f), new Vector3(0.35f, 3f, 4.6f)),
-            })
-            {
-                var edge = Group(root, name, centre).gameObject.AddComponent<BoxCollider>();
-                edge.size = size;
-            }
+            // The kitchen, the step and the path; then the places that have no carpet.
+            var hard = new List<Bounds> { new Bounds(new Vector3(0f, 0.5f, 0f), new Vector3(10f, 2f, 8f)), new Bounds(new Vector3(0f, 0.5f, -26f), new Vector3(12f, 2f, 20f)) };
+            foreach (var slot in new[] { 1, 3, 4, 5, 6, 7 }) hard.Add(new Bounds(Vector3.right * PlaceBuilder.Apart * slot + Vector3.up * 8f, new Vector3(60f, 40f, 60f)));
+            player.AddComponent<Footsteps>().Configure(hard.ToArray());
             return camera;
         }
 
@@ -650,7 +623,7 @@ namespace CommonHouse.Editor
             camera.tag = "MainCamera";
             camera.fieldOfView = 62f;
             camera.nearClipPlane = 0.05f;
-            camera.farClipPlane = 160f;
+            camera.farClipPlane = 900f;
             camera.gameObject.AddComponent<HDAdditionalCameraData>();
             camera.gameObject.AddComponent<AudioListener>();
             return camera;
@@ -658,9 +631,9 @@ namespace CommonHouse.Editor
 
         private static Camera TitleCamera(Transform root)
         {
-            var camera = ViewCamera(root, new Vector3(-9.5f, 1.35f, -31f));
+            var camera = ViewCamera(root, new Vector3(-3.9f, 1.25f, -31.5f));
             camera.fieldOfView = 50f;
-            camera.transform.LookAt(new Vector3(-6.0f, 5.2f, -16f));
+            camera.transform.LookAt(new Vector3(-1.9f, 3.6f, -16f));
             root.gameObject.AddComponent<TitleMenu>().Configure(camera.transform);
             Sound(root, "loop-outside", Vector3.zero, 0.25f, 0f);
             return camera;
@@ -671,13 +644,9 @@ namespace CommonHouse.Editor
             var player = camera.transform.parent.gameObject;
             Transform Point(string name, Vector3 position, float heading) => Group(root, name, position, heading);
             var lamp = Box(root, "On-air lamp", new Vector3(-9.4f, 2.35f, 3.82f), new Vector3(0.5f, 0.2f, 0.12f), Surface("on-air", new Color(4f, 0.35f, 0.25f)));
-            var routes = root.gameObject.AddComponent<HouseRoutes>();
-            routes.Configure(new Bounds(new Vector3(0f, 1f, -8f), new Vector3(30f, 4f, 28f)));
-            var director = root.gameObject.AddComponent<HouseDirector>();
-            director.Configure(player.GetComponent<FirstPersonMovement>(), player.GetComponent<ModalInputCoordinator>(), camera, player.GetComponent<PauseMenu>(),
-                Point("Arrival", new Vector3(0f, 0.05f, -19.4f), 0f), Point("Bedside", new Vector3(11.1f, 0.05f, -9.6f), 300f), lamp,
-                new[] { new Vector3(0f, 0f, -6f), new Vector3(-9.5f, 0f, -6f), new Vector3(9.5f, 0f, -6f), new Vector3(-13f, 0f, -5f), new Vector3(13f, 0f, -5f), new Vector3(9.5f, 0f, -13f) }
-                    .Select((point, index) => Point("Doorway " + index, point, 0f)).ToArray());
+            root.gameObject.AddComponent<HouseRoutes>();
+            root.gameObject.AddComponent<HouseDirector>().Configure(player.GetComponent<FirstPersonMovement>(), player.GetComponent<ModalInputCoordinator>(), camera, player.GetComponent<PauseMenu>(),
+                Point("Arrival", new Vector3(0f, -0.1f, -26.15f), 180f), Point("Step", new Vector3(0f, 0.05f, -18.6f), 0f), Point("Bedside", new Vector3(11.1f, 0.05f, -9.6f), 300f), lamp);
             root.gameObject.AddComponent<HouseOverlay>().Configure(player.GetComponent<InspectionController>());
         }
     }

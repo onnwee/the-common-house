@@ -27,6 +27,8 @@ namespace CommonHouse.Editor
         public const string ProfilePath = Root + "/RealLightVolumeProfile.asset";
         /// <summary>Lines drawn at most; larger screens are filled by HDRP's temporal upscaler.</summary>
         public const int Lines = 1080;
+        /// <summary>Unity's "Ignore Raycast" layer, for air that belongs to one part of a place.</summary>
+        internal const int AirLayer = 2;
 
         // Real light shows where decimation broke these, and the player stands right beside them.
         private static readonly string[] DetailedProps =
@@ -34,11 +36,11 @@ namespace CommonHouse.Editor
             "dining_table", "metal_office_desk", "painted_wooden_cabinet", "vintage_radio_transceiver",
             "portable_cassette_player", "pot_enamel_01", "vintage_electric_kettle", "wall_clock", "clipboard", "binder_notebook",
             // The rest of the building, which was never in the retro look.
-            "old_bed_frame", "vintage_day_bed", "Rockingchair_01", "ArmChair_01", "ClassicNightstand_01", "vintage_oil_lamp", "wooden_candlestick",
-            "mantel_clock_01", "alarm_clock_01", "tea_set_01", "vintage_suitcase", "worn_metal_rack", "vintage_wooden_drawer_01", "book_encyclopedia_set_01",
-            "korean_public_payphone_01", "SchoolChair_01", "caged_hanging_light", "industrial_wall_lamp", "power_box_01", "utility_box_01", "planter_box_01",
+            "vintage_day_bed", "ArmChair_01", "ClassicNightstand_01",
+            "mantel_clock_01", "alarm_clock_01", "tea_set_01", "vintage_suitcase", "worn_metal_rack", "vintage_wooden_drawer_01",
+            "SchoolChair_01", "caged_hanging_light", "power_box_01", "utility_box_01", "planter_box_01",
             "potted_plant_01", "potted_plant_02", "watering_can_metal_01", "wooden_bucket_01", "plastic_crate_01", "Television_01", "boombox",
-            "desk_lamp_arm_01", "garden_gloves_01", "metal_toolbox", "round_wooden_table_01", "plastic_monobloc_chair_01", "rubber_boots",
+            "desk_lamp_arm_01", "garden_gloves_01", "metal_toolbox", "round_wooden_table_01", "rubber_boots",
         };
 
         /// <summary>Turns on what this look needs in the HDRP asset.</summary>
@@ -59,7 +61,8 @@ namespace CommonHouse.Editor
         {
             foreach (var holder in root.GetComponentsInChildren<Transform>(true).Where(item => DetailedProps.Any(prop => item.name == "Prop: " + prop)).ToList())
             {
-                OutpostProps.Place(holder.parent, holder.name.Substring("Prop: ".Length), holder.position, -holder.forward);
+                var restored = OutpostProps.Place(holder.parent, holder.name.Substring("Prop: ".Length), holder.position, -holder.forward);
+                restored.transform.localScale = holder.localScale;
                 UnityEngine.Object.DestroyImmediate(holder.gameObject);
             }
         }
@@ -89,6 +92,7 @@ namespace CommonHouse.Editor
             data.antialiasing = HDAdditionalCameraData.AntialiasingMode.TemporalAntialiasing;
             data.TAAQuality = HDAdditionalCameraData.TAAQualityLevel.High;
             data.backgroundColorHDR = new Color(0.06f, 0.09f, 0.21f);
+            data.volumeLayerMask |= 1 << AirLayer;
             var screen = camera.GetComponent<RetroScreen>();
             screen.lines = Lines;
             screen.temporal = true;
@@ -172,6 +176,21 @@ namespace CommonHouse.Editor
             material.SetFloat("_Metallic", 0f);
             material.SetFloat("_Smoothness", 0.72f);
             material.SetFloat("_EnableBlendModePreserveSpecularLighting", 0f);
+            HDMaterial.ValidateMaterial(material);
+            AssetDatabase.CreateAsset(material, path);
+            return material;
+        }
+
+        /// <summary>Dark glass seen from outside by day, which shows the sky.</summary>
+        internal static Material Mirror(Color tint)
+        {
+            var path = MaterialRoot + "/Mirror.mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material != null) return material;
+            material = new Material(Shader.Find("HDRP/Lit")) { name = "Mirror" };
+            material.SetColor("_BaseColor", tint);
+            material.SetFloat("_Metallic", 1f);
+            material.SetFloat("_Smoothness", 0.94f);
             HDMaterial.ValidateMaterial(material);
             AssetDatabase.CreateAsset(material, path);
             return material;
@@ -295,7 +314,7 @@ namespace CommonHouse.Editor
                 GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, StaticEditorFlags.ContributeGI);
                 renderer.receiveGI = ReceiveGI.LightProbes;
             }
-            foreach (var light in root.GetComponentsInChildren<Light>().Where(item => item.name != "Face light")) light.lightmapBakeType = LightmapBakeType.Mixed;
+            foreach (var light in root.GetComponentsInChildren<Light>().Where(item => item.name != "Face light" && Still(item.transform))) light.lightmapBakeType = LightmapBakeType.Mixed;
 
             Bounced(root, new Vector3(0f, 1.5f, -6f), new Vector3(28f, 3f, 20f));
 

@@ -2440,13 +2440,13 @@
     {
       "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-md-o02.png",
       "kind": "generated",
-      "sha256": "53cb0048467ec97256279bef5b9d7721535f467cff7bde2ce9a538f67cd74d69",
+      "sha256": "51f3df6b21072cde56c6102855c405d0e929202997e32fba6ad3a8f952656d40",
       "generator": "Assets/Editor/OfficeAssetKit.cs"
     },
     {
       "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-pa-o01.png",
       "kind": "generated",
-      "sha256": "cd0eb49c79496900c172bd532dd094d5e65e9ed9231105ea883d6861a0e9bd1c",
+      "sha256": "adaa09132d2539a6fbf0bb5c6e2da901958465f3e5522262c7ee5ad23a549137",
       "generator": "Assets/Editor/OfficeAssetKit.cs"
     },
     {
@@ -2458,25 +2458,25 @@
     {
       "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-sb-o01.png",
       "kind": "generated",
-      "sha256": "7967f563d1ab63a9c95fe002b939bbb2df7d43b2e4cd6458e70f7e138c524fd6",
+      "sha256": "e10d42d9bce57d3bcc2e28fd746e55e7d20e49967bfbbe4cce249187b135508c",
       "generator": "Assets/Editor/OfficeAssetKit.cs"
     },
     {
       "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-sb-o02.png",
       "kind": "generated",
-      "sha256": "e9f1dbcc348b1a3cf859979ac227bb60960d99ae680821e98b7c121da9c12d5c",
+      "sha256": "97b70a2249ee7ef500388d59f893cfce589207498d0f1fcdf25ffb48f82f52f2",
       "generator": "Assets/Editor/OfficeAssetKit.cs"
     },
     {
       "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-sw-o01.png",
       "kind": "generated",
-      "sha256": "693f38108dadbb2f92490e9e9304c5fbe57cd8fff2dab72d1bd624d40178d8b2",
+      "sha256": "944ae54c8e247d9fc5105e19ddf440bb788c2ad3be7cb817e76c9467b478b8ef",
       "generator": "Assets/Editor/OfficeAssetKit.cs"
     },
     {
       "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-sw-o02.png",
       "kind": "generated",
-      "sha256": "a53b6f655db68a969d8ea93aa12026dc95576aee4e8e9dd1390a85840fb497d2",
+      "sha256": "3d9a5b6ec52b107c1a957d503aed6ed22da958b0f616072b898040145a504433",
       "generator": "Assets/Editor/OfficeAssetKit.cs"
     },
     {
@@ -2569,35 +2569,35 @@
       "path": "Assets/CommonHouse/Art/RealLight/HouseProbes-Default.CellData.bytes",
       "kind": "generated",
       "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "64b22c7e79fe6f81d08419545b175106589499cd6bf5a394913bc6d7bb0c2aa6",
+      "sha256": "cea65f680a30496eeda50d4da60ed85e4bd5e1223d7fef4fc83e85f174ba87dd",
       "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
     },
     {
       "path": "Assets/CommonHouse/Art/RealLight/HouseProbes-Default.CellOptionalData.bytes",
       "kind": "generated",
       "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "9c3b373c06c15ccbfdc0f358455e3f4972f48606a73f8787d714b2f082c9276e",
+      "sha256": "915c25c9570a685f43ed7a5622b33bf8d05ad123664b67ec2bdf804feacdbe03",
       "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
     },
     {
       "path": "Assets/CommonHouse/Art/RealLight/HouseProbes.CellBricksData.bytes",
       "kind": "generated",
       "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "4f11c68e5676f70c10ce2914dce5dfea334d8d8e681b5be8a9513b7d931f8ae5",
+      "sha256": "a65a4a48332a4969bed326c04c102447c1e4a91218aa30de82424efa1fbb538a",
       "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
     },
     {
       "path": "Assets/CommonHouse/Art/RealLight/HouseProbes.CellSharedData.bytes",
       "kind": "generated",
       "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "23176558752154765f77a54e7260414629ea77795b418f387c5ad915acdcdd4e",
+      "sha256": "46f85f559ee38af1ffd13f0ad936554346f73a9553e6e19240c66e8e081fb2e8",
       "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
     },
     {
       "path": "Assets/CommonHouse/Art/RealLight/HouseProbes.CellSupportData.bytes",
       "kind": "generated",
       "generator": "Assets/Editor/RealLook.cs",
-      "sha256": "f030cb7c058e5d0aa21170f948a21ac67b1508bf764906ab51a4bd4b37070e92",
+      "sha256": "573152a72cbfc12b126ffa7d5fe32c95f7ea7b13409bebd1a4a30dc7f1347293",
       "changes": "Bounced light of the house, baked into light probes by Unity 6000.4.10f1 when HouseSceneGenerator builds the scene."
     },
     {
@@ -3103,54 +3103,6 @@
       "sha256": "42692b8c2645559db4803135c9e3b1e1f11bd8b2022bbe0b750f4c3e5d65c225"
     },
     {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/Rockingchair_01/Rockingchair_01_1k.fbx",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/Rockingchair_01",
-      "authors": [
-        "Jorge Camacho"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "e9efe21a2bcd7f7c9b56919baf5cdb507c03ff962da22f6653e139357a0c578f"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/Rockingchair_01/Rockingchair_01_arm_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/Rockingchair_01",
-      "authors": [
-        "Jorge Camacho"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "21c6a462d6865a6e839b7dfe966f845df885a6dfe3ad64b3a87438db1598cf5d"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/Rockingchair_01/Rockingchair_01_diff_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/Rockingchair_01",
-      "authors": [
-        "Jorge Camacho"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "d42426fe153296909d45abcbc4e91a3410b90d5a9cd58f01b1fa9af93a712ef0"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/Rockingchair_01/Rockingchair_01_nor_gl_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/Rockingchair_01",
-      "authors": [
-        "Jorge Camacho"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "225008fcb16b3ee3b16372b4085d60e20dd660ab30b6a489b77b7e25a874b391"
-    },
-    {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/SchoolChair_01/SchoolChair_01_1k.fbx",
       "kind": "cc0",
       "source": "Poly Haven",
@@ -3204,7 +3156,7 @@
       "source": "Poly Haven",
       "url": "https://polyhaven.com/a/Television_01",
       "authors": [
-        "Gabriel Radi\u0107"
+        "Gabriel Radić"
       ],
       "license": "CC0-1.0",
       "retrieved": "2026-12-23",
@@ -3216,7 +3168,7 @@
       "source": "Poly Haven",
       "url": "https://polyhaven.com/a/Television_01",
       "authors": [
-        "Gabriel Radi\u0107"
+        "Gabriel Radić"
       ],
       "license": "CC0-1.0",
       "retrieved": "2026-12-23",
@@ -3228,7 +3180,7 @@
       "source": "Poly Haven",
       "url": "https://polyhaven.com/a/Television_01",
       "authors": [
-        "Gabriel Radi\u0107"
+        "Gabriel Radić"
       ],
       "license": "CC0-1.0",
       "retrieved": "2026-12-23",
@@ -3240,7 +3192,7 @@
       "source": "Poly Haven",
       "url": "https://polyhaven.com/a/Television_01",
       "authors": [
-        "Gabriel Radi\u0107"
+        "Gabriel Radić"
       ],
       "license": "CC0-1.0",
       "retrieved": "2026-12-23",
@@ -3345,90 +3297,6 @@
       "license": "CC0-1.0",
       "retrieved": "2026-09-27",
       "sha256": "24b18d9792c3816337d7d09b30aed400a887747ea6beb04b23612b6e1210a29e"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/book_encyclopedia_set_01/book_encyclopedia_set_01_1k.fbx",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
-      "authors": [
-        "John Malcolm"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "9d1e3f94ff7078f1545ea1bcd572e32e17f09afd7224f3b8def07ac2f71b5521"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_arm_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
-      "authors": [
-        "John Malcolm"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "ab19b627092da77770de2212a04785940feb2df0957cab8993742a6b8b3f7bff"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_diff_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
-      "authors": [
-        "John Malcolm"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "a456aae6ef0ab24769527cccac5313a802ad253584c49fc10a377ce75969d382"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_nor_gl_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
-      "authors": [
-        "John Malcolm"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "17ad410f2d1aab487e47c729a5b988ea4e4d196679c8696331b7960e77a91c17"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_arm_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
-      "authors": [
-        "John Malcolm"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "3fea877620eae4584b4079bbdf064fa87bb9eff3c85d3c5bca526db55a0630e0"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_diff_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
-      "authors": [
-        "John Malcolm"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "b552d6829b75db7a75012bb761068c63507b69e8e944597ea53f6d1a70efa36c"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_nor_gl_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
-      "authors": [
-        "John Malcolm"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "705f4380c654c44d086ceb120595078e562438c6e4ba01458d2d23fd61483d9d"
     },
     {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/boombox/boombox_1k.fbx",
@@ -3716,7 +3584,7 @@
       "source": "Poly Haven",
       "url": "https://polyhaven.com/a/dining_table",
       "authors": [
-        "Aron \u0141yczek"
+        "Aron Łyczek"
       ],
       "license": "CC0-1.0",
       "retrieved": "2026-09-27",
@@ -3728,7 +3596,7 @@
       "source": "Poly Haven",
       "url": "https://polyhaven.com/a/dining_table",
       "authors": [
-        "Aron \u0141yczek"
+        "Aron Łyczek"
       ],
       "license": "CC0-1.0",
       "retrieved": "2026-09-27",
@@ -3740,7 +3608,7 @@
       "source": "Poly Haven",
       "url": "https://polyhaven.com/a/dining_table",
       "authors": [
-        "Aron \u0141yczek"
+        "Aron Łyczek"
       ],
       "license": "CC0-1.0",
       "retrieved": "2026-09-27",
@@ -3752,7 +3620,7 @@
       "source": "Poly Haven",
       "url": "https://polyhaven.com/a/dining_table",
       "authors": [
-        "Aron \u0141yczek"
+        "Aron Łyczek"
       ],
       "license": "CC0-1.0",
       "retrieved": "2026-09-27",
@@ -3877,138 +3745,6 @@
       "license": "CC0-1.0",
       "retrieved": "2026-09-27",
       "sha256": "ef524876a1a4c5b6d7fb4c652d21e55474ee85b50b8896537fd60e82b288b5f0"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/industrial_wall_lamp/industrial_wall_lamp_1k.fbx",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/industrial_wall_lamp",
-      "authors": [
-        "Kuutti Siitonen"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "9d8eb1e2fb81a7e56030adac610f809f10a75a6247f07ca5c91d26f70d4e9d63"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/industrial_wall_lamp/industrial_wall_lamp_arm_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/industrial_wall_lamp",
-      "authors": [
-        "Kuutti Siitonen"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "70adef2921bfcf985f951f9f85fca8dbfb63dc84535613c3872684fea65ab025"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/industrial_wall_lamp/industrial_wall_lamp_diff_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/industrial_wall_lamp",
-      "authors": [
-        "Kuutti Siitonen"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "e0f824b7e639fceb7ca5b7b7f67a8168bc53db184b818770126167d16d424b2e"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/industrial_wall_lamp/industrial_wall_lamp_glass_arm_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/industrial_wall_lamp",
-      "authors": [
-        "Kuutti Siitonen"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "a3ba7f76ff395ada04a804b94f4f2f506bc994336189916d2a414173e2360069"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/industrial_wall_lamp/industrial_wall_lamp_glass_diff_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/industrial_wall_lamp",
-      "authors": [
-        "Kuutti Siitonen"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "215457a5d41ae5d999e94f4ea0f424ff769940e71e1449ce712f35687e33af67"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/industrial_wall_lamp/industrial_wall_lamp_glass_nor_gl_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/industrial_wall_lamp",
-      "authors": [
-        "Kuutti Siitonen"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "73ce4f34d90aee29db9a5e301934c0642bf89136353d7e400f63db1c2f99f345"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/industrial_wall_lamp/industrial_wall_lamp_nor_gl_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/industrial_wall_lamp",
-      "authors": [
-        "Kuutti Siitonen"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "427bafa2f14d9f81a5949507d5d6915bfb4b70a8e5e5076a3a18c7de49b3d78b"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/korean_public_payphone_01/korean_public_payphone_01_1k.fbx",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/korean_public_payphone_01",
-      "authors": [
-        "UM JOORIN"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "961467071a256956a8063122c2ce8fc952137108f8c5e551e5566e07e0e21565"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/korean_public_payphone_01/korean_public_payphone_01_arm_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/korean_public_payphone_01",
-      "authors": [
-        "UM JOORIN"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "d91d6e502af197f7950f6ee09437f38795a84697be573f44c3007d51fcbb3537"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/korean_public_payphone_01/korean_public_payphone_01_diff_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/korean_public_payphone_01",
-      "authors": [
-        "UM JOORIN"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "6975ea3ede9f7a8edc7d369529cc8ff0c1bb73b3c236d72e3728c5d268436ae1"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/korean_public_payphone_01/korean_public_payphone_01_nor_gl_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/korean_public_payphone_01",
-      "authors": [
-        "UM JOORIN"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "1fd643f4ab8d5b477603089a9e8ab8b3db42bfb4b85224c28ed870299dc37ed0"
     },
     {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/mantel_clock_01/mantel_clock_01_1k.fbx",
@@ -4253,54 +3989,6 @@
       "license": "CC0-1.0",
       "retrieved": "2026-09-27",
       "sha256": "3a4504ed0f70061994b37c9ef512e7a2a7e0b7680a977add1643226ae56ea60d"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/old_bed_frame/old_bed_frame_1k.fbx",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/old_bed_frame",
-      "authors": [
-        "Luca B"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "a37870da60c35ff12ba946b1ac7218944a719e99fe0ec8d76cc4e7a73a370046"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/old_bed_frame/old_bed_frame_arm_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/old_bed_frame",
-      "authors": [
-        "Luca B"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "c1f265ff346ede024bd869f7aaab9421212ebc9bedd4e0478cf0c2bec9dd315e"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/old_bed_frame/old_bed_frame_diff_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/old_bed_frame",
-      "authors": [
-        "Luca B"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "eb9929f07eb43f530562a6ba05d0653f937474ab76e0e5dccea40ec64744a6e0"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/old_bed_frame/old_bed_frame_nor_gl_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/old_bed_frame",
-      "authors": [
-        "Luca B"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "4c3d5132ae537a70d30216bb6055273fd00735e13b6c9d5064e0e545227ecba1"
     },
     {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/painted_wooden_cabinet/painted_wooden_cabinet_2k.fbx",
@@ -4577,54 +4265,6 @@
       "license": "CC0-1.0",
       "retrieved": "2026-12-23",
       "sha256": "6f0c44778216d50672d6a23660b22dec8b96bb6e71518d699c24630c34cf9217"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/plastic_monobloc_chair_01/plastic_monobloc_chair_01_1k.fbx",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/plastic_monobloc_chair_01",
-      "authors": [
-        "Kuutti Siitonen"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "cb47578bffb24aba941bb6c984f87cf29eb7c56c4885e38ea073b83348adb90e"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/plastic_monobloc_chair_01/plastic_monobloc_chair_01_arm_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/plastic_monobloc_chair_01",
-      "authors": [
-        "Kuutti Siitonen"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "78a67659a19a9df9efc0ef71789de0c949a727db62ade4c4c8887cd2c803c1a2"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/plastic_monobloc_chair_01/plastic_monobloc_chair_01_diff_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/plastic_monobloc_chair_01",
-      "authors": [
-        "Kuutti Siitonen"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "fdd1255a02bf684cfcff2eae75c0e3eea0db1fb5ecbfbd8c4f9beab8fd83ff6c"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/plastic_monobloc_chair_01/plastic_monobloc_chair_01_nor_gl_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/plastic_monobloc_chair_01",
-      "authors": [
-        "Kuutti Siitonen"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "9ffa876b37d72ae1c0aed84d4dc1f62c956c844b3efec1f786f9080c10f63c9e"
     },
     {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/portable_cassette_player/portable_cassette_player_1k.fbx",
@@ -5268,7 +4908,7 @@
       "source": "Poly Haven",
       "url": "https://polyhaven.com/a/vintage_day_bed",
       "authors": [
-        "Aron \u0141yczek"
+        "Aron Łyczek"
       ],
       "license": "CC0-1.0",
       "retrieved": "2026-12-23",
@@ -5280,7 +4920,7 @@
       "source": "Poly Haven",
       "url": "https://polyhaven.com/a/vintage_day_bed",
       "authors": [
-        "Aron \u0141yczek"
+        "Aron Łyczek"
       ],
       "license": "CC0-1.0",
       "retrieved": "2026-12-23",
@@ -5292,7 +4932,7 @@
       "source": "Poly Haven",
       "url": "https://polyhaven.com/a/vintage_day_bed",
       "authors": [
-        "Aron \u0141yczek"
+        "Aron Łyczek"
       ],
       "license": "CC0-1.0",
       "retrieved": "2026-12-23",
@@ -5304,7 +4944,7 @@
       "source": "Poly Haven",
       "url": "https://polyhaven.com/a/vintage_day_bed",
       "authors": [
-        "Aron \u0141yczek"
+        "Aron Łyczek"
       ],
       "license": "CC0-1.0",
       "retrieved": "2026-12-23",
@@ -5357,102 +4997,6 @@
       "license": "CC0-1.0",
       "retrieved": "2026-09-27",
       "sha256": "7723e22b77b73c6cc20d2593849d56cc64ee5c8e54bacf3bf8b2f4dd4f2ffaf0"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_oil_lamp/vintage_oil_lamp_1k.fbx",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/vintage_oil_lamp",
-      "authors": [
-        "Monsta3D"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "211634b883c3d5d80ff60b43917aec8bf0608e6ea4000f6ebcdf04cdffdec940"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_oil_lamp/vintage_oil_lamp_arm_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/vintage_oil_lamp",
-      "authors": [
-        "Monsta3D"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "004b7b6238632e4fc9e2ad7e76529caa292cfd96f5a42d6564531207f25c3e92"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_oil_lamp/vintage_oil_lamp_diff_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/vintage_oil_lamp",
-      "authors": [
-        "Monsta3D"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "a96cc1383fb056618eca80a0cf4ae192286c8752f8e83cb52f9fec02ca94a471"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_oil_lamp/vintage_oil_lamp_flame_diff_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/vintage_oil_lamp",
-      "authors": [
-        "Monsta3D"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "827c6a4fa9274141636cee9415f416a32937f2f257901bbe8488b22b862509f1"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_oil_lamp/vintage_oil_lamp_glass_arm_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/vintage_oil_lamp",
-      "authors": [
-        "Monsta3D"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "0ef2b0eb2087895851be979afc5ccb2c11076f71bc667f9e586b7f8038efc158"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_oil_lamp/vintage_oil_lamp_glass_diff_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/vintage_oil_lamp",
-      "authors": [
-        "Monsta3D"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "dbe33017c012a00c74419bb8f05b16a2eeee5e06e2ceab49a80462d25c7a7c0a"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_oil_lamp/vintage_oil_lamp_glass_nor_gl_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/vintage_oil_lamp",
-      "authors": [
-        "Monsta3D"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "2752589c8f6c7724bf2aa5d097010bd9257fff8ca0f85add13ec2ac702909df0"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_oil_lamp/vintage_oil_lamp_nor_gl_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/vintage_oil_lamp",
-      "authors": [
-        "Monsta3D"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "54db7efff64c4117782e25851544a0eb4881e5e28a13a06917a16d15ce26b1db"
     },
     {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_radio_transceiver/vintage_radio_transceiver_2k.fbx",
@@ -5950,54 +5494,6 @@
       "sha256": "ae12106f8dd1e69813d42d714e9c99b70af3b5fcce6953cfbf8d8a741b4da40f"
     },
     {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/wooden_candlestick/wooden_candlestick_1k.fbx",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/wooden_candlestick",
-      "authors": [
-        "Josh Dean"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "23bf71158b866919f3a7ac6d91f13da9555a92a3bf4eb5507b3bc44f5f62e9ae"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/wooden_candlestick/wooden_candlestick_arm_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/wooden_candlestick",
-      "authors": [
-        "Josh Dean"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "096024a3540cb878d087eeb35a1230437c8c4b83d04865e0c63f9035a5a816f7"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/wooden_candlestick/wooden_candlestick_diff_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/wooden_candlestick",
-      "authors": [
-        "Josh Dean"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "b89345f84067f38b40b137f5eeebed64e8d4cbd84a089ecf886cf2d6c49fada3"
-    },
-    {
-      "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/wooden_candlestick/wooden_candlestick_nor_gl_1k.jpg",
-      "kind": "cc0",
-      "source": "Poly Haven",
-      "url": "https://polyhaven.com/a/wooden_candlestick",
-      "authors": [
-        "Josh Dean"
-      ],
-      "license": "CC0-1.0",
-      "retrieved": "2026-12-23",
-      "sha256": "8339a39429e777f3dc21a413778bfebffddee06e2bff9e574b382702efdca995"
-    },
-    {
       "path": "Assets/CommonHouse/Art/Sourced/PolyHaven/worn_metal_rack/worn_metal_rack_1k.fbx",
       "kind": "cc0",
       "source": "Poly Haven",
@@ -6084,7 +5580,7 @@
     {
       "path": "Assets/CommonHouse/House/Resources/Images/map.png",
       "kind": "generated",
-      "sha256": "d338a5ecd43d0e43fa885ae1b1127b3c170e41a2bfef00d67122e869a933aa8a",
+      "sha256": "9408dc763daaa1b521dfc765338d362f8cf414538b35ff7d2810542c43a84b68",
       "generator": "tools/season/draw_images.py"
     },
     {
@@ -6100,21 +5596,9 @@
       "generator": "tools/season/draw_images.py"
     },
     {
-      "path": "Assets/CommonHouse/House/Resources/Images/md-v03.png",
-      "kind": "generated",
-      "sha256": "b0205a9c73a15fadf059ea2e2a550543f32a2ee3422e353e9dc687020087a96d",
-      "generator": "tools/season/draw_images.py"
-    },
-    {
-      "path": "Assets/CommonHouse/House/Resources/Images/proposal.png",
-      "kind": "generated",
-      "sha256": "27c6c302cddfa59bf19979e79cd8d50df3f85bc8f3bced6cb24a1389ad7a2609",
-      "generator": "tools/season/draw_images.py"
-    },
-    {
       "path": "Assets/CommonHouse/House/Resources/Images/survey.png",
       "kind": "generated",
-      "sha256": "6b3a99e4afb096217366f38e6cbc859fcde6c6015cb018e39522db709e660559",
+      "sha256": "1e9a18a57fcd50056ec506de65cbb50e63bddfcdc73fd9b8eb1d8a06dec22351",
       "generator": "tools/season/draw_images.py"
     },
     {
@@ -6149,6 +5633,2297 @@
       "kind": "generated",
       "sha256": "bb5658d8ab3b327cc917cf974e1c4df60692dd8e2cbddf8c81fa21302f1c5523",
       "generator": "tools/season/draw_images.py"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/ArmChair_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/ArmChair_01/Armchair_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "9c6bf343c475b5703c72008593d043d3a7a05a3be58c3774b506872ad7740aa4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/ClassicNightstand_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/ClassicNightstand_01/ClassicNightstand_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "da9619db0746448a80ceaf309215b316c622083e094032c2aa0258d1ba90e635"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/SchoolChair_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/SchoolChair_01/SchoolChair_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "be012ee915ca1f652885fcb9d2760ef960827f718717863ff9f4b93b51b2e81a"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/Television_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/Television_01/Television_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "29d3055a0e31ef2b94518c557d25094d53db09f27e7edf8eddbb9597e80fcd14"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/alarm_clock_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/alarm_clock_01/alarm_clock_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "9264bf856d3e16dc6c700d6168f1bf35ede61e005d60b48c2d9504801f2cae95"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/boombox_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/boombox/boombox_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "4454b486392430851ecd680637c9e746ef847de6f0b8179e703a2dc4db046ead"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/boombox_speakers_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/boombox/boombox_speakers_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "3fb8f383ed5499e188521e9b94b58870fa474bdf2d79cb082f489ea9383bcdac"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/caged_hanging_light_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/caged_hanging_light/caged_hanging_light_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "df1f947748e9d0aedb92417c64272c65e07615045f58980fe4f21024354dc3fd"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/desk_lamp_arm_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/desk_lamp_arm_01/desk_lamp_arm_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "df39bec706f680177639393cd9f87b7ee30e4bfd4a1937d7d64c71701aac7eac"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/garden_gloves_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/garden_gloves_01/garden_gloves_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "b399ce5f211d8e3fbbb56718babebba91a94577f69997f806db87f8dbfb9366d"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/mantel_clock_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/mantel_clock_01/mantel_clock_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "65c8610c50d1e5d8682da1d20505899bb2e0a201f1172965fc48a3a983f70612"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/metal_toolbox_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/metal_toolbox/metal_toolbox_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "379acbaccea063d4429298f15704a13160359bd4593c37cbfa12bd68dc3e0c80"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/planter_box_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/planter_box_01/planter_box_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "f5214dc6ccb9f2dcb3d8e744d3ae14c2138fb8e3d6dfb705676a02b056d7822f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/plastic_crate_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/plastic_crate_01/plastic_crate_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "d700f9532413c6e34bfd3156314ef6c31108ceceedeb0d94dcf1805a4635836a"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/potted_plant_01_leaves_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_01/potted_plant_01_leaves_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "da37c205aa17da7c513cf4bae31e7ee5f2ef17e2383c8a51672a13f105d94c9b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/potted_plant_01_pot_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_01/potted_plant_01_pot_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "bd34bc89e9c4db2819c1b3666b84abe1b2d09511561701250543467072859d83"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/potted_plant_02_leaves_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_02/potted_plant_02_leaves_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "2edf4d7f6979a208920b2ee595ee8962a61f0ee2c03906d69ef67cc119b984c0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/potted_plant_02_pot_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_02/potted_plant_02_pot_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "4e814ff989d833a4bedda6bb3e165f292cbc40b02912280c7491125dadef9652"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/power_box_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/power_box_01/power_box_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "4bb91c0d026764de2987c92254169388685ec2869f7e232d40610371c7cd911b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/round_wooden_table_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/round_wooden_table_01/round_wooden_table_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "6db46a174e9d3348db6426a1e1d9e602a66c692f3a280af995aa97338f1f6c86"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/rubber_boots_dirty_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/rubber_boots/rubber_boots_dirty_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "3d151329b71fe2f8e9679ed56276eee4fcd5809c6c253bfbf121a0f8c783eb99"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/rubber_boots_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/rubber_boots/rubber_boots_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "c49146296c9b6b3248cc2310edd4855bd1a59ec4cda068509d8668c89c8a5c5e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/tea_set_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/tea_set_01/tea_set_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "a35ffed2860969af56f7ce8abc297aa54bc9ffcdbef00025c118c5d8d25910b9"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/utility_box_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/utility_box_01/utility_box_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "98f92aa1bc0b834737515a952a036b303a4ebbaea803b03fd54064e5f4134fd4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/vintage_day_bed_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_day_bed/vintage_day_bed_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "1e84d8244481a7c4dcef1118722ea9da9daeecf1d67a1c524c9ef30935b4c148"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/vintage_suitcase_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_suitcase/vintage_suitcase_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "c509908a8302bd63b77636c3ad6f8c4012f584ee2c44c526dd9a685357ff7e50"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/vintage_suitcase_02_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_suitcase/vintage_suitcase_02_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "f2bbdaf395657043d0fccdf0e6d08ad8451dde9b9679414ec0a8e7c21932932b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/vintage_wooden_drawer_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_wooden_drawer_01/vintage_wooden_drawer_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "9a843516e008412ac0bdfebfbeab50f50163559b5c9b86b4895aa4f4b838dcb0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/watering_can_metal_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/watering_can_metal_01/watering_can_metal_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "11e8498c1e556e880c34e30475b8da6fcfc9f06edd4c4068a3472bbd6e88f9f2"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/wooden_bucket_01_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/wooden_bucket_01/wooden_bucket_01_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "7c8963699dbb487c434b904d8450cf94271a67ca87742eb2e6c2881fc25a6535"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Generated/worn_metal_rack_mask_1k.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OutpostProps.cs",
+      "changes": "HDRP mask map repacked from Assets/CommonHouse/Art/Sourced/PolyHaven/worn_metal_rack/worn_metal_rack_arm_1k.jpg (CC0-1.0, Poly Haven): metal to R, occlusion to G, 1 - roughness to A.",
+      "sha256": "09987281a92e29d0a566b6e98fdf23d8b9e38de728e71fa901aa7b2b13075711"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/archive-box.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/ash-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/bag-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/battery-plates.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "369cdbee4d4efac8838cb4f31c3b1912d202fe21682adaa0c9d3035026c9c8b4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/bedroom-boards.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "d004dcb2727c2317df0ac5fe0bc390fd849c2b95ac4ef62887ec55efb0aca1a3"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/bedroom-seat-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/bedroom-wallpaper.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "48044c6d3eea94c3f6f16782bb2263ff7844acce6bb08111fab9158bd9996eed"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/blazer-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/burnt-bark.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/calls-carpet.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/calls-ceiling.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "7b393b68a9e53b74bbfa6a13187f3800383e96c6824cfb8075547f20fdd8a19e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/calls-desk.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/calls-screen-fabric.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/calls-seat-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/calls-wall.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "4bfa2647d18ac5139132a4e30279e64676de3c6e7c7df0926f52c48c7a3d48af"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/cardigan-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/cat-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/cellar-brick.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "99b1d1dfd2c343d4251d18516275e2579ab2f7029ad73aa3554de2f4a5b242fb"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/cottage-slate.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/cottage-tiles.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/cottage-wall-a.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/cottage-wall-b.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/crt-shell.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/curtain-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/cushion-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/day-barley-grass.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "1a537b634e368c7a6d90a79874701eb63a983688da52353214015a48bc4d2dc1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/day-clover-grass.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "1a537b634e368c7a6d90a79874701eb63a983688da52353214015a48bc4d2dc1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/day-crown-a.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "1a537b634e368c7a6d90a79874701eb63a983688da52353214015a48bc4d2dc1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/day-crown-b.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "1a537b634e368c7a6d90a79874701eb63a983688da52353214015a48bc4d2dc1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/day-crown-c.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "1a537b634e368c7a6d90a79874701eb63a983688da52353214015a48bc4d2dc1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/day-far-hill.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "1a537b634e368c7a6d90a79874701eb63a983688da52353214015a48bc4d2dc1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/day-grass.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "1a537b634e368c7a6d90a79874701eb63a983688da52353214015a48bc4d2dc1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/day-hedge-leaves.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "1a537b634e368c7a6d90a79874701eb63a983688da52353214015a48bc4d2dc1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/day-meadow-grass.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "1a537b634e368c7a6d90a79874701eb63a983688da52353214015a48bc4d2dc1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/day-path.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/day-plough-bark.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "1a537b634e368c7a6d90a79874701eb63a983688da52353214015a48bc4d2dc1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/day-road.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/day-stubble-grass.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "1a537b634e368c7a6d90a79874701eb63a983688da52353214015a48bc4d2dc1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/deckchair-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "1df725e485bab15cbb664ea9a281323f50f19c50710cf91f0256f285a8464719"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/dust-sheet-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/egg-box-carton.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "bd78126d4346c0f4262e43971bd1dca1df8bc97759aa0f78ade0c7ec647d8be4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/gingham-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "d2f2189676823cf76243db246e7694bc80d164ed1eea42751710574dcb59ae99"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/green-coat-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/hall-Tiles.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "d4a21ae982454c2cd3e38de94f8086f0314a06f0465375d6ee0a0243801f5967"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/hall-parquet.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "da9d3c8be1eac5a1e520fad6f8a1bdbb2f8b7ee97a7be9c0e0ff5ef8f90d61fc"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/hall-plaster.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "4bfa2647d18ac5139132a4e30279e64676de3c6e7c7df0926f52c48c7a3d48af"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/heard-boards.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "d004dcb2727c2317df0ac5fe0bc390fd849c2b95ac4ef62887ec55efb0aca1a3"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/heard-plaster.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "4bfa2647d18ac5139132a4e30279e64676de3c6e7c7df0926f52c48c7a3d48af"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/ironing-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/ivy-leaves.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/jack-field.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "17f89a76c18f6b2d6530e66b065709de6dda6be37fd2b1309b3f73d868a78fa4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/lettuce-dark-leaves.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/lettuce-leaves.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/lino-boards.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "d004dcb2727c2317df0ac5fe0bc390fd849c2b95ac4ef62887ec55efb0aca1a3"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/loaf-bark.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/name-stone-masonry.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "7fdfcbecc56bf1dee59589d334b305b69d8c299f2317a652f6b20815f076ed20"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/nell-rug.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "6dd23ba62762f910835792dc3c4b9b81226a0966a19bc780b96602434f82608d"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/night-road.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/old-oak.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "5a33eadb2a900001f01597a1eec846b4e6d1ad898361eb5c69af8cdc17ad2bc4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/operator-coat-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/piano-walnut.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "5a33eadb2a900001f01597a1eec846b4e6d1ad898361eb5c69af8cdc17ad2bc4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/pole-grass.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/pole-path-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/print-grey-place.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "f1bf2c5e9fd4d4bd26509ebc900353932a425e8fc2492e606ee84d1472dcd488"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/print-refuge-window.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "896055e1b0b8e4066a728949e28f60102e59d2e5b7a9e1414d28f3a937ce5bf6"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/print-refuge.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "e50de0a2f9e6fd684958407c2efdb25bea01f18214807c0edb1bd965fab3779a"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/pump-Tiles.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "36965cfea69d4a1cac0cb2ed9d0858f17cc788e708ab9de076909a7c6365d1ea"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/pump-plaster.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "4bfa2647d18ac5139132a4e30279e64676de3c6e7c7df0926f52c48c7a3d48af"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/records-Tiles.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "4eec7ba4b44c57615c3e31c425965053e100a72b54c73e4375d2701193fe3a72"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/records-plaster.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "4bfa2647d18ac5139132a4e30279e64676de3c6e7c7df0926f52c48c7a3d48af"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/records-wallpaper.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "3a7ce064319b4e7e25c91c735ecf1be5db2c58c78a306817f366d68b7b4ac134"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/roof-brick.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "99b1d1dfd2c343d4251d18516275e2579ab2f7029ad73aa3554de2f4a5b242fb"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/roof-felt.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/roof-stone.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "4bfa2647d18ac5139132a4e30279e64676de3c6e7c7df0926f52c48c7a3d48af"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/selector-metal.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "bdce657404f78f7829d09e2d5599fab92808984cbfee44998ae96619055c47fe"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/shelf-oak.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "5a33eadb2a900001f01597a1eec846b4e6d1ad898361eb5c69af8cdc17ad2bc4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-arm-halder-2.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "fda526b7647ecde0d8b560902942ef7c3779048cb097023f9620e5077889145b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-arm-north-steps-4.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "031433ae15b6b672e64ac9b7d686709a1ee86cba7856d24e48c09ee97136b091"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-arm-orchard-3.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "5e7dbe3a34359f26627f0ebdd2cfe6b463e1c6dffc8bc1cde508d33f59723764"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-arm-south-relay-1.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "f16b8b64e5d46cf5eac176851e4439ff5a0d142fe94f27545b4cbd37851332e8"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-arm-understow-5.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "10f0c4d80ae47524f54072c43c9dfca33d0cabc29ac8e6d6d1af334af9cb2109"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-arm-west-marle-7.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "322eee5e34660bce97e79049a01c72669880a3bae17470e59ecba17329218dbf"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-ask-first.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "e8bfe9eac60e9f3a86df3756569d7beda876bf2bf4f721bbeec87c5302f54b68"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-bedroom-screen.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "2a74218c121380e6d7fd2a0839a4cc8f4a499b013913d77dd88b0303bcb33168"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-box-14.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "5811811b262eaa42f02d4e51639acd128cdde32e986bdf2bc7fc059dd98275b8"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-cable-chamber.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "00512475886d3d27770f05f369326b50ba91f1471abb6ef372490b9691c1b8eb"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-calls-green-screen.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "2a74218c121380e6d7fd2a0839a4cc8f4a499b013913d77dd88b0303bcb33168"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-calls-slogan-1.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "5c79f93c5e947f382689e228d95041438138395404c0c5831e903537c38f83cc"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-calls-slogan-4.6.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "c61df2e33f43068f56efc15a3d61dcde6ece59aed6065429b001eeb048cfcbc0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-calls-stairs.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "0eb90141a350d1a10b15a036d7788802116b24f316d37e7384374a89b05b5e51"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-cellar-green-screen.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "2a74218c121380e6d7fd2a0839a4cc8f4a499b013913d77dd88b0303bcb33168"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-cellar-prompt-screen.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "5bb2b5d7d7015dcc2c709585e0bc0e4e55e2d9f01ababe63800d803b84b31867"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-collect-tom.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "3fff83072bab23f1295a77245090965ec4607fca6d5b0c717343e7e3b6e107e4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-common-battery.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "081c1a9639279033b43f976fefafba86ea4f9e4be0151e4cbcfecb4349ffa888"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-credit.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "f506374602498ff54f1be4128e73795230f013b9a7907472dca3bd2ae3de635c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-1.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "c229c2445bf89b077ec44e6f8a1f02b3da668b5460c011228c4e17b095a44f3f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-10.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "5889cc50e383c7adea94be6b928e521c2287aa059faf2574c97230edb66a4e62"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-11.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "84b0a084bdacfd7a9c77b448fc6c5e58c863cc895d9b9221ff7528f8305eb863"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-12.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "8395b95a77ca1a90bcf31cf5f402d6ecf40d743f269f354b1a4509db257b98b4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-13.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "cb85077b38177db8a3fad3953a748e835fab6f3421ace94b0e03845b1dc9357c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-14.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "e46fbc9c89324365d650e903afd4ffa9bc09f1dccbd827d95e2969cb66380e7e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-15.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "b77fa2713e232ddd736d7fa3810cbb684faa51a2c8edbc1390a3d7f8bab66b41"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-16.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "aaacb9efa441ff4fbe6fe693075e26ead95bec2bd4fef551d9bfd1084cdb25db"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-17.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "175ccd56353346d3ff129212e74e8e859c699506931d9213ad8af53b5e1307a2"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-18.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "e5bb4555c0f09781dfe88b374aac4e72d02559172f8069a510b6127bfbe1502b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-19.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "162300843bdb1aca75d182508a9bba3e036f354662233785331b3305a964501b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-2.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "9cb109de643dd9580136aade338d16848ba9d9de1260345739d45b7ee0b7ae4d"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-20.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "32165939bac0f317bbe9f3d2850528b24a176265b5cd04ff755df4659968ac35"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-21.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "161fc14c1a0a1953063fcf08a8eb85bc17b95305cf18a587a1e469712e3bd6d0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-22.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "05dffe59f676fc8ed1756bc457b532b06defa23f393d65dbab95887a50fc1f88"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-23.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "19afb7e465304d5c83ae7ff3ccb78a5779bab56defbcd6d8080d34d6b428b5d9"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-24.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "8a3996b537214c0b031acd443d5f697caf5a20c40d2d79292bb24c92692f0abd"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-25.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "8a98951de8646789646fa5b182af9ab7d3515c890f2900241212f5368f405288"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-26.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "b8876a3b309650ae8efb9f4f35918e1922019b40a14788fa27eef149e4cf363f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-27.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "82da333ad032c6655e5da2d0d4fa0a0b07d1799fa9412b542dde67c658602c0e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-28.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "c929cb1e41326df3eb7756dd45ff67e80eec092c2d0752bf4515829eb4c094a4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-29.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "dcd8710a3cd533b2e4654b160293ec22d401f276c7d3cc00d1146c1b14cdfe4e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-3.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "9201ad06b1b1d411c7a2ee7df5201b97ea659747eda8966fecb89c138e825036"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-30.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "79bf74ff66c6a564bbfddbcac35de555d1ebd30e4df48280d3e730a913a5162f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-31.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "260a7e28bfa4e5b1908de5496d3456cbd4e5da99bb699de7b45d8115b33e718b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-32.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "99fd5658b7453e42e866c3c8ad87fd4b7e8ee8c75f1c657b09782f009f540776"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-33.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "204754008e87bf0ff2c08bec80547a83313d7c3aa12ed81dd016a9b2da623e5d"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-34.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "bf5aab89f643af6c8f828ca05b54ab0e3a61bb8c3406f6bdf36e73a835c9f45f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-35.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "8981de67446fd49c18fe7f68f57aaca23790b628128252175660c37f3999fd82"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-36.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "d7a191ee04958b39b3fde9a3d9160a4a10882fa78831da881772218aac8d2324"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-37.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "5902f680b095d71788d3805d4b3f04ab3452d11eab35e3b8e43a190ea4b39d99"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-38.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "d0dd3cf911629f4f2f0a5250023880bf43bcf6f68e89dc8a2486366de79ed747"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-39.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "8bd1a009c47903a25be58df0dc09e969796a5cf9ec69362d5e0490dc446b4b1c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-4.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "527f91d2614cd959fd94b4f2de8e98a75f511681ec543c143b4669f2c57420fb"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-40.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "65475bdfce679b0822307b6f555f39c826596648060cd4327c82bc75501808a0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-5.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "a6664c5ab40777e603e140d878845e7029e0e439b6ba2e20819c7fda417cf21a"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-6.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ded6578179e1f6dae96e40fca9a89f7b2f40f4b8175bac19a8edf40ee1491ec1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-7.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "817534c3a2e97c2a256ed77b0d15fa6ccbbb15dbd70aec2fca4b440295767451"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-8.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "a970cea0649c5e98aa574e1daa29d3f1285dd4d1e9f97ab33af41f3b7a467678"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-desk-9.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "23b3b2c522137f4e2f92a179a12bd1e3ca682ac3f30ed19cd3f7d6cfe60d0249"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-A.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "dae0e3a90419c0e478e6ef161790499663c2e7141dd8de18b751f2faa48f942c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-B.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "fd729dfcdec96dc2f291db26615677b94a8fa47a7e7d5c474ed0e428b0a4056c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-C.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "5c0a1cee09a5173fd960022a56d55739364659493fedd5e70d452a2b6a403150"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-D.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "65e31527f069acf6b5b5981a9754bef89063b683be5573ef6cbc72d48278823b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-E.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ce34baae6104cf9e310c4ca7e80251a43dd1f6ecaecf295a0118544e1fffd0bc"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-F.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "acd1d94906bb854a3bc1a1a1b6292fc295f26854c6c0318bc871f8f91e4e09c4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-G.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "09641cdd76b8f7f0d8412f389f4cd70e9562095a35b3d99b2d5b5add62cd84bb"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-H.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "8a31ca043aaa109168950af2b26c1a17a82ef7ccbb53297cfc6f335737bda795"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-I.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "9ea6fba90129826c431680db2af8030d7214c1611965a52c7177d8fa86307c78"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-J.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "53722ae8c4fe6cc62130cdde22fd5b29316a7b2bc10d2872c03b5c5ed993e73c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-K.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "d72410859437a00375265b6dd9607a88d82d3c8399e1b3a66fc81c590e53b94b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-L.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ddc718195b20f05b201b30f3c766217c1a8651bceb53543032d976a52a5888b3"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-M.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "02f7dbf1cc7dedfa73dc2608b100e0cbc37f8b384ae402f8db189cebeba12c10"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-N.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "1fadc0193631b4e47595297e5023ab4cd3659956f342654bbbf538405c855f2e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-O.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "6dafd034800081f66ece84685da6a99a0cebfc1376753eb0bb0f5a3d16bc5a0d"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-P.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ac364e20bfc6cff4125a3a9b20ffcdf4ae64eea353243be86ef67152a02caf73"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-Q.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ab92a7bfca48285224667ff45566221feb5b7440c58fab4c8c78326cb57a04de"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-drawer-R.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "f8663a8ac08b2e2cb8b784221bfbdc58cfe6435a33b3eae96d78548a478ad47d"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-eleven-minutes.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "0186c9968ce91edfefd1c0950cbf453e964dc3ce5cf67c766d44b4c4310bfba3"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-fire-assembly.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "8f8658aab2468e1ac7addbc606c180925e39f7847da2780553970bb8c33720ac"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-hall-card.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "4f999d4cb2cb2b4b07b477b29a52919bbafca551c2cf30f5188efe3ef26d8811"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-her-words.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "85bb4dcd96722d9ed0837d92594e39878a380cbd0505a24bd6f88a2a54f0d5e3"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-hold-box.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "3fe49f2fedba7257a99be0e7417b1fb17b3193b98f46d9a9bf3d2511564994ec"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-1.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "aa868f85f8fe79deafc90d29875fd6e935092242c739d3424774a955bfb1b3db"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-10.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "da07b150fe6ff7f7e07a4e3379d4549c542943c6bca67ab8bcb6e5375483429e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-11.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "6c0e339992e3d2a306f09ff50ebefb18a337952a85164bc61f6e28b084b244bb"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-12.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "792a1ad181b5d20f697e28b748669ea8c338c16b17921148dfa095b7b7bfa457"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-13.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "9ed6c8b14fa4e71bdd8da8f328ad48187b3fe31b5f400fd6e2ea22a546a971ef"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-14.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "472576200fa6351ffefa7cb8fe082dac73fa372a6b183e5efdd864cb229ef29b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-15.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "9caf447d2a51c386100f47bd2ffa74b7388ba3164c24b868f7fa13ed6c51086c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-16.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "8543d1bf469d22a9689ffda9f7bfc74e09cc2bd2ff5121e3e6c72a26fd815166"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-17.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "2ffe9fc8d73859cd07e16fbe250d676dc7f2e7a0cbb59c96d4d4994bdd892366"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-18.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "7c8fabe650dbb29a42cd02ff2c3f2614b4751898685b53e99de433c4dbc45aaf"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-19.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "3d5cf87ca9239bf136c1d2b837287a063ae5a531e55a59e77de7fe74f21b7eb7"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-2.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "79e8936396379ab64bad502ee9d2c9e119dee34be719584a065724fb68a2a0f4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-20.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "f2697c79d4aba6747f5a347b81fc752918587091da903481a0cc3b18f75fd056"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-3.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "5f7e06282ca47e5f0d50907f827d29a13df2eef0f1f8e01d1b5976f4572bce75"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-4.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "abcd8287fd1ab44597b29cb5568aa9d4a48b0657234bf32ba5e15a001020f476"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-5.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "a2a855fa9a7878bf9b09232f0e8e957a3f26252da3c53f0ea728f4b4aa9f807b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-6.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "821e9d01e1c5f3db96ebfa99952c5eef206630467047c66e66a6281d8920f916"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-7.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "c63dae018bce0b82205b05e2741fa7d63f9ed6e2d0df98ef179fac657a52398d"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-8.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "59aea69b913c4ea84ef15366cf5cc7a9d57d624b24edb8b94ff1593457176f0b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-locker-9.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "d2016f21ce1d0aa43a1f5fa1daae940dd89284ea2503bd0733efb9499ec1bd19"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-maintenance-14.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "bdf34f71a4eb9d3bfea2d669c891d361b9af4fb28792053327012fac8f339ba6"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-make-room.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "1116b6e2019c67e3b296ed1e31960f8c8bd6f9069bd6a9c5ad1d53b9d76a1e86"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-morning-sky.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "e6e45d6131f697cd1d07c215c272b5fdd5ed185812f84a8b3ee00f39cf7db8a0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-nell-sampler.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "380a0fdd84254ec9c79243dd36be65b34252cdf57df030f51c2aea294858f654"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-night-desk.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "e0190e81565a775b87fe3cf58c161f3191c51315e5464be51031cde8fd23472c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-notice-cook.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "14da0c286507edec0bf7270a61949e83bcedaff891954085811f6abb1c6bf07c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-notice-found.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "f0c415f6bb4f85ea7206ac546f63feece4b1b79f74618d278b87f26dff23179f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-notice-lost.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "f11a42423448aa10fb6c332c304a0e8ae0353946808296f475d73860c870f046"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-one-rule.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "96f03d66fca51994b801e48f62a593f993e3c4dc661db10df85c8ead4b6d2584"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-pole-1.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "48be7fc50af5d3f6df252545041a85017fd2c10c7550c7b841a303f5f90b4241"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-pole-3.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "f5566aae9bfbb62f9694be088b77b16784c4b81165a62df53d6c89bf7bf730cf"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-pole-4.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "09497e64cca3019d34a2fd546f87d16c3fe7aa5baa4d3b8879bf81a13fd6d5d6"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-pole-5.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "4c623ca5a6a5c70a6ed1dc96f92d261d8ca670b6f561e2926266c6ec3c3b15ea"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-pole-6.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "2a4fae844e211d18dccb5576bb3a195bfa9b137d7ad0120d260193fcb6032abf"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-1.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "aa868f85f8fe79deafc90d29875fd6e935092242c739d3424774a955bfb1b3db"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-10.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "da07b150fe6ff7f7e07a4e3379d4549c542943c6bca67ab8bcb6e5375483429e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-11.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "6c0e339992e3d2a306f09ff50ebefb18a337952a85164bc61f6e28b084b244bb"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-12.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "792a1ad181b5d20f697e28b748669ea8c338c16b17921148dfa095b7b7bfa457"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-13.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "9ed6c8b14fa4e71bdd8da8f328ad48187b3fe31b5f400fd6e2ea22a546a971ef"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-14.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "472576200fa6351ffefa7cb8fe082dac73fa372a6b183e5efdd864cb229ef29b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-15.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "9caf447d2a51c386100f47bd2ffa74b7388ba3164c24b868f7fa13ed6c51086c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-16.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "8543d1bf469d22a9689ffda9f7bfc74e09cc2bd2ff5121e3e6c72a26fd815166"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-17.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "2ffe9fc8d73859cd07e16fbe250d676dc7f2e7a0cbb59c96d4d4994bdd892366"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-18.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "7c8fabe650dbb29a42cd02ff2c3f2614b4751898685b53e99de433c4dbc45aaf"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-19.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "3d5cf87ca9239bf136c1d2b837287a063ae5a531e55a59e77de7fe74f21b7eb7"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-2.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "79e8936396379ab64bad502ee9d2c9e119dee34be719584a065724fb68a2a0f4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-20.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "f2697c79d4aba6747f5a347b81fc752918587091da903481a0cc3b18f75fd056"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-3.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "5f7e06282ca47e5f0d50907f827d29a13df2eef0f1f8e01d1b5976f4572bce75"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-4.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "abcd8287fd1ab44597b29cb5568aa9d4a48b0657234bf32ba5e15a001020f476"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-5.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "a2a855fa9a7878bf9b09232f0e8e957a3f26252da3c53f0ea728f4b4aa9f807b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-6.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "821e9d01e1c5f3db96ebfa99952c5eef206630467047c66e66a6281d8920f916"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-7.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "c63dae018bce0b82205b05e2741fa7d63f9ed6e2d0df98ef179fac657a52398d"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-8.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "59aea69b913c4ea84ef15366cf5cc7a9d57d624b24edb8b94ff1593457176f0b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-position-9.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "d2016f21ce1d0aa43a1f5fa1daae940dd89284ea2503bd0733efb9499ec1bd19"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-pump-numbers.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "11039ef3c28e85a6ffa119862e2679e06730446962bed839be7db7102c79f78a"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-rota.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "c793e617bd90e3810d51c88749acb6110afa12fa05891fe4fb91fb5825e5d25f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-stairs-first.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "b6fc351882c257cb3da93702ab06d91ac6f290b758442411d6c633c9d8e2aed5"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-stairs-ground.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "a37cf3b395fa3231e03630adac3f480f8758956ad514bb0397a24cd5fc5bf3bf"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-stairs-roof.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "066db32797faaece10b14c80d16ac735c2d5cacce83b3530661a11c52de53bd5"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-stairs-second.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "f8c2a7e2cedd3ff7ad35587ed5b2f6802f742084b252926088c1790002457716"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-stairs-shut.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "d6061d1f28dff21d744ba9088db44bc9f97b96726a0d2a69fa865c2d4d716a0d"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-stairs-third.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "e56289d15963fd481e3a49dd143260a00452fd995bb99d407435e980395503f0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-studio-gas.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "631a48cb111dd981a3c695bb2332ff4c3ca00980ac03ce96464eec9db91c84e9"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-studio-invoice.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "19498ba7a15853daa2ac270bf44259b357265a33c3d3320e898d40fe9aecc665"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-switch-hall-visitors.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "7f89d87c6602639537878a062a8564b01aa5c3d00aafa574a71a673582c255a1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-tapes-1964.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "7f68a40fc2ff1b618cb4a7c79d8be6cb729bf40c401dd4f202a9f28f90f45d93"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-tapes-1980.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "d2491b5f293cb3b7b6bfcd35631438cb81a9a774df977e52b0be48f49c58c5ee"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-telephone-dark.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "da81fe164d5c30b2a178e1a7c068da065c9661a86c4adfea7a0828a36e5b3067"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-telephone-lit.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "c612205d69e2a50150331580dc118ec576522704760880782749cc1c12875180"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-nr-o02.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "93e4636b3f4825945601adf8db87a4e6ffb066de1ecc7d97583bf14faae6f481"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-tm-o01.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "01f3b661e3209cf88a27bafdf72f03c9b0aa132e684c1b6257f8b4cdde934aa3"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-trace-tm-o02.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "cf157bdca3d98d9a28b3ee94de7f4aa8d233c0183146333cae5766a0ec167cbd"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-training-turn.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "c877e0e46bf773234806c9e25528e64dae40ca44adf609833f66a81674c7a2cf"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-vale-telephones.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "079477219f8dd8c96c8fd6d2c6e4f808a9b5bbd78ac899297bdc989f089c23dd"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-wallboard-clock-day.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "09f0fa23a7bbd8b838e4f6187549655ac452dd6233c9b9caf5ff345d71625188"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-wallboard-clock.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "79b53e7657a8114820b74d4c56233015d8c7f6760f294ca6ff9748da2dbdb551"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-wallboard-screen-day.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "a8314787f13f96e6525d1aa38ca362ac6501033bbc2f5beae23f2425cda17d57"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-wallboard-screen.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "f6de2cc678e7f5db7a0354e7c8f48c96d2f46d19516c5e43ad7277aadcb6b066"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-warm-box.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "0320ce9c56944a431202a583f2900429f47dbb6a0c4f4e4b807fd2cec13580a5"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sign-who-you-are.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "1434e3c271d8271fb1c223eaceb59e14819437e607438824e1714596628f58c2"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/sink-boards.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "5a33eadb2a900001f01597a1eec846b4e6d1ad898361eb5c69af8cdc17ad2bc4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/soil-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/stair-plaster.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "4bfa2647d18ac5139132a4e30279e64676de3c6e7c7df0926f52c48c7a3d48af"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/steps-brick.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "99b1d1dfd2c343d4251d18516275e2579ab2f7029ad73aa3554de2f4a5b242fb"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/table-oak.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "5a33eadb2a900001f01597a1eec846b4e6d1ad898361eb5c69af8cdc17ad2bc4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/tank-boards.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "d004dcb2727c2317df0ac5fe0bc390fd849c2b95ac4ef62887ec55efb0aca1a3"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/tape-run-0.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "68a15a1509c2815592654626528d40ff8fad884a233e4f9818191cf4be0f7ba6"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/tape-run-1.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "68a15a1509c2815592654626528d40ff8fad884a233e4f9818191cf4be0f7ba6"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/tape-run-2.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "68a15a1509c2815592654626528d40ff8fad884a233e4f9818191cf4be0f7ba6"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/tape-run-disc.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "68a15a1509c2815592654626528d40ff8fad884a233e4f9818191cf4be0f7ba6"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/tape-run-plastic.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "68a15a1509c2815592654626528d40ff8fad884a233e4f9818191cf4be0f7ba6"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/tarred-bark.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/tartan-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "6d361922ca45614f3c7b733af09dbb0c63f123863eda5bd3c5259c66cf341472"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/tea-towel-cloth.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "f4ba31dcade2ad8e466a56cbdf12228eab31f6205e7c72fcf9b44373fc93aae0"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/ticket-buff.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/ticket-paper.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/tower-brick.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "99b1d1dfd2c343d4251d18516275e2579ab2f7029ad73aa3554de2f4a5b242fb"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/warm-box.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "ef543c8927d455f836d21e07a07fe6f9932832286a5269a958a464bf29fea90f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/wet-concrete.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "4bfa2647d18ac5139132a4e30279e64676de3c6e7c7df0926f52c48c7a3d48af"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/wired-pane.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "decaf55a3248d060a1ba1bcaff9bd4c459d25b92ca7902fdbfab8982224b8c38"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/OfficeComplex/Textures/worn-concrete.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/OfficeAssetKit.cs",
+      "changes": "Original procedural surface, sign or print for the whole game (D-45).",
+      "sha256": "4bfa2647d18ac5139132a4e30279e64676de3c6e7c7df0926f52c48c7a3d48af"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/Rooms/House.asset",
+      "kind": "generated",
+      "generator": "Assets/Editor/RoomMerger.cs",
+      "changes": "Simple shapes of the scene joined by place and material when HouseSceneGenerator builds it.",
+      "sha256": "40b4aba232dc7b9850a262452e67ceab9798fa7c59e72e44da7cac6f4883909c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/RealLight/Rooms/Title.asset",
+      "kind": "generated",
+      "generator": "Assets/Editor/RoomMerger.cs",
+      "changes": "Simple shapes of the scene joined by place and material when HouseSceneGenerator builds it.",
+      "sha256": "87c5b4f251c8039bc9382cb6f4d406c3cd0d80173fca4beca90a8f462a0d626c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/Armchair_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/ArmChair_01/Armchair_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "a574d220f4eadd99ee69b21812db87e661d020f7bba154b52742ac519f93fa29"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/ClassicNightstand_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/ClassicNightstand_01/ClassicNightstand_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "f3683e81fadb37f24c4d18fe7d8002150c3efe2b1339c255703fcc22b8b709c4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/SchoolChair_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/SchoolChair_01/SchoolChair_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "074fb13f4f53fd8a177887466e64254adacef68bbc23ed88f46212949d7eeb40"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/Television_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/Television_01/Television_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "408d85b1ba88c4c4524a38a88a452c233d522a2bb222577b2b4365d44fa6df9f"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/alarm_clock_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/alarm_clock_01/alarm_clock_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "278ed788f37a719ad8ff111c7e13b3c53381ba7c4fdbfc79d841f215188892d5"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/boombox_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/boombox/boombox_diff_1k.jpg for the D-24 look.",
+      "sha256": "dbbe6047defd52a18abde78d42e81725f7f04899f121a6f22620ecf38df0dcf9"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/boombox_speakers_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/boombox/boombox_speakers_diff_1k.jpg for the D-24 look.",
+      "sha256": "692462f1ab722586fbd1eb4d1d52264565d294776e362d753ae0fdd899385487"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/caged_hanging_light_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/caged_hanging_light/caged_hanging_light_diff_1k.jpg for the D-24 look.",
+      "sha256": "6499feebed9b2deb70fd7ed8e26a3606eda7d0c1bb5214aa76afca7ce55a2c07"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/desk_lamp_arm_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/desk_lamp_arm_01/desk_lamp_arm_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "c8580ea5178b27b68564ca0574b46a4ac3a9755e6a0400a1c30f5b20bb57d592"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/garden_gloves_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/garden_gloves_01/garden_gloves_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "3c3c8b1569098bbeb2bfbe31a0c75c2f03a8583e3d957af534c0dda18a31009b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/mantel_clock_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/mantel_clock_01/mantel_clock_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "3f6f63542d5c13338a05b07e4d9c1446b7b2e995cc1f1b1fa93f8011433dd318"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/metal_toolbox_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/metal_toolbox/metal_toolbox_diff_1k.jpg for the D-24 look.",
+      "sha256": "ad89f0d06e2012cea06c9c1b3f834dc5ee4fbe189eb9e27367190a40c64b179e"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/planter_box_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/planter_box_01/planter_box_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "365d58523bd79c5e4a6efa6c90f73fda2c0b8cf1f096ea6ae32f64d45f704043"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/plastic_crate_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/plastic_crate_01/plastic_crate_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "8240cbc89743b609106c8f5edcf1dc17715a99e67fdea1a1550368a8101606a1"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/potted_plant_01_leaves_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_01/potted_plant_01_leaves_diff_1k.jpg for the D-24 look.",
+      "sha256": "b24f3b45f58b03ed735828a6b73599e5892beff140842a0b17bc512cf354346b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/potted_plant_01_pot_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_01/potted_plant_01_pot_diff_1k.jpg for the D-24 look.",
+      "sha256": "c2fad5de39c31e56ec75f91e33327d6bcf1b1c3089e8d5f8afe987c15c05e9ff"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/potted_plant_02_leaves_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_02/potted_plant_02_leaves_diff_1k.jpg for the D-24 look.",
+      "sha256": "dc934e99aa9fc8896d535e23aec82913aacb06927af0263e971610cd7c2d26f4"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/potted_plant_02_pot_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/potted_plant_02/potted_plant_02_pot_diff_1k.jpg for the D-24 look.",
+      "sha256": "9792db09f464ff835e33252e2933f0cd00f6b4a87927d3f66a6ee4ca9ceedf92"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/power_box_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/power_box_01/power_box_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "6dc8eba526f125dd138e48aca04cfeeb57a36897a071e7e43f1b9fb12de5ab2b"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/round_wooden_table_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/round_wooden_table_01/round_wooden_table_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "dd0c1d7a45600e5565b9b6f22018c678d394b9794cdf4b8318afe636a91f7e64"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/rubber_boots_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/rubber_boots/rubber_boots_diff_1k.jpg for the D-24 look.",
+      "sha256": "3ed6a69302aa91d5f7f0175738c242248575fc520a84b1312746f65738af96f5"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/rubber_boots_dirty_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/rubber_boots/rubber_boots_dirty_diff_1k.jpg for the D-24 look.",
+      "sha256": "e47b0d8b24f43a697f203ae995b0eff8212314fca6656d945145b5b9129311ed"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/tea_set_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/tea_set_01/tea_set_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "b2976b745ffb847523f312f4a09032193482405feab21644666d2d073303443d"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/utility_box_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/utility_box_01/utility_box_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "29c462541e499b98e83c24b3aed92a1deb90893d20f16e236ecbc12317a07149"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/vintage_day_bed_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_day_bed/vintage_day_bed_diff_1k.jpg for the D-24 look.",
+      "sha256": "6a235ca8cd3b77234f0921e1d9b3fe17551e45fadd86c4fdfdcbd7f7816b519c"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/vintage_suitcase_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_suitcase/vintage_suitcase_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "d9249a0628e03b8c5b6a27c6a04850675a1d3615429c9fe5bb6faa0c93dbd088"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/vintage_suitcase_02_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_suitcase/vintage_suitcase_02_diff_1k.jpg for the D-24 look.",
+      "sha256": "d96ab03f2959c3bb240a944a76778da991c1fe9e5c91f07e56a58696c4725448"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/vintage_wooden_drawer_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/vintage_wooden_drawer_01/vintage_wooden_drawer_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "5922b76c68a106afc69cf6716329035792f2fa80335d630362c44240a94bd591"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/watering_can_metal_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/watering_can_metal_01/watering_can_metal_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "3b7eb6c383293da43aa0f3892589499f31b54dcac8ada7ce985f1e848ae26435"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/wooden_bucket_01_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/wooden_bucket_01/wooden_bucket_01_diff_1k.jpg for the D-24 look.",
+      "sha256": "80071e61dbe2e5636c37899bd04ab28f5b6ace5d8f719d33a43d4a88ade3b404"
+    },
+    {
+      "path": "Assets/CommonHouse/Art/Retro/Textures/worn_metal_rack_diff_1k_64.png",
+      "kind": "generated",
+      "generator": "Assets/Editor/RetroLook.cs",
+      "changes": "Area-averaged to 64 px from Assets/CommonHouse/Art/Sourced/PolyHaven/worn_metal_rack/worn_metal_rack_diff_1k.jpg for the D-24 look.",
+      "sha256": "8f56fda55cb0944395c767accf1e28edc01b1774b50cb5a65ed2c18d31e7156a"
+    },
+    {
+      "path": "Assets/CommonHouse/House/Resources/Images/chart.png",
+      "kind": "generated",
+      "generator": "tools/season/draw_images.py",
+      "sha256": "ba2afdac3acab81c40fd7ab8931b2bf39388df822419f15ac3555ee6b069d285"
+    },
+    {
+      "path": "Assets/CommonHouse/House/Resources/Images/night-desk-1964.png",
+      "kind": "generated",
+      "generator": "tools/season/draw_images.py",
+      "sha256": "68fa001aa25062532f94d22e0a443d0ca971d60ea88e3293997c213e8f2a5249"
+    },
+    {
+      "path": "Assets/CommonHouse/House/Resources/Images/poster-smile.png",
+      "kind": "generated",
+      "generator": "tools/season/draw_images.py",
+      "sha256": "6d39a5840c573efad6441822216191f86da4ad0bf0265420b55558dce7fa6494"
+    },
+    {
+      "path": "Assets/CommonHouse/House/Resources/Images/ticket.png",
+      "kind": "generated",
+      "generator": "tools/season/draw_images.py",
+      "sha256": "f35da4f21afa06b7a94ff73d3c5cb631171b87b73c7286739174792596def0ba"
+    },
+    {
+      "path": "Assets/CommonHouse/House/Resources/Images/wallboard.png",
+      "kind": "generated",
+      "generator": "tools/season/draw_images.py",
+      "sha256": "3ba92d7bf626cde7fec8f1a2f2d89db6e98abc324325b38c0fef510510051348"
     }
   ]
 }
