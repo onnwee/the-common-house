@@ -1,0 +1,56 @@
+{
+  "id": "figure-director",
+  "materials": [
+    {
+      "kind": "basemesh",
+      "name": "Human.body",
+      "tint": [
+        0.62,
+        0.45,
+        0.37
+      ]
+    },
+    {
+      "diffuse": "clothes/male_elegantsuit01/male_elegantsuit01_diffuse.png",
+      "kind": "clothes",
+      "name": "Human.male_elegantsuit01"
+    },
+    {
+      "diffuse": "clothes/shoes03/shoes03_diffuse.png",
+      "kind": "clothes",
+      "name": "Human.shoes03"
+    },
+    {
+      "diffuse": "hair/short04/short04_diffuse.png",
+      "kind": "hair",
+      "name": "Human.short04"
+    }
+  ],
+  "recipe": "figure-director.json",
+  "textures": [
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/male_elegantsuit01/male_elegantsuit01_diffuse.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/shoes03/shoes03_diffuse.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "hair/short04/short04_diffuse.png"
+    }
+  ]
+}

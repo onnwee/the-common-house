@@ -1,0 +1,37 @@
+{
+  "id": "figure-hallam-1991",
+  "note": "Mrs Hallam (she) in 1991, 71, white-haired.",
+  "phenotype": {
+    "gender": 0.0,
+    "age": 0.85,
+    "muscle": 0.32,
+    "weight": 0.58,
+    "proportions": 0.5,
+    "height": 0.46,
+    "race": {
+      "african": 0.05,
+      "asian": 0.05,
+      "caucasian": 0.9
+    }
+  },
+  "skin": "old_caucasian_female/old_caucasian_female.mhmat",
+  "eyes": "high-poly/high-poly.mhclo",
+  "eyelashes": "eyelashes02/eyelashes02.mhclo",
+  "teeth": "teeth_base/teeth_base.mhclo",
+  "tongue": "tongue01/tongue01.mhclo",
+  "eyebrows": "eyebrow006/eyebrow006.mhclo",
+  "hair": "short02/short02.mhclo",
+  "clothes": [
+    "female_elegantsuit01/female_elegantsuit01.mhclo",
+    "shoes03/shoes03.mhclo"
+  ],
+  "tints": {
+    "female_elegantsuit01": [
+      0.55,
+      0.95,
+      0.62
+    ]
+  },
+  "grey": 2.8,
+  "rig": "game_engine"
+}

@@ -1,0 +1,173 @@
+{
+  "id": "resident-nell",
+  "materials": [
+    {
+      "diffuse": "skins/old_caucasian_female/old_lightskinned_female_diffuse.png",
+      "kind": "basemesh",
+      "name": "Human.body"
+    },
+    {
+      "diffuse": "eyebrows/eyebrow004/eyebrow004-grey.png",
+      "kind": "eyebrows",
+      "name": "Human.eyebrow004"
+    },
+    {
+      "diffuse": "eyelashes/eyelashes02/eyelashes02.png",
+      "kind": "eyelashes",
+      "name": "Human.eyelashes02"
+    },
+    {
+      "ao": "clothes/female_elegantsuit01/female_elegantsuit01_ao.png",
+      "diffuse": "clothes/female_elegantsuit01/female_elegantsuit01_diffuse.png",
+      "kind": "clothes",
+      "name": "Human.female_elegantsuit01",
+      "normal": "clothes/female_elegantsuit01/female_elegantsuit01_normal.png",
+      "tint": [
+        0.62,
+        0.7,
+        0.95
+      ]
+    },
+    {
+      "diffuse": "eyes/materials/brown_eye.png",
+      "kind": "eyes",
+      "name": "Human.high-poly"
+    },
+    {
+      "diffuse": "hair/ponytail01/ponytail01_diffuse-grey.png",
+      "kind": "hair",
+      "name": "Human.ponytail01"
+    },
+    {
+      "diffuse": "clothes/shoes04/shoes04_diffuse.png",
+      "kind": "clothes",
+      "name": "Human.shoes04",
+      "normal": "clothes/shoes04/shoes04_normal.png"
+    },
+    {
+      "diffuse": "teeth/teeth_base/teeth.png",
+      "kind": "teeth",
+      "name": "Human.teeth_base"
+    },
+    {
+      "diffuse": "tongue/tongue01/tongue01_diffuse.png",
+      "kind": "tongue",
+      "name": "Human.tongue01"
+    }
+  ],
+  "recipe": "resident-nell.json",
+  "textures": [
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/female_elegantsuit01/female_elegantsuit01_ao.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/female_elegantsuit01/female_elegantsuit01_diffuse.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/female_elegantsuit01/female_elegantsuit01_normal.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/shoes04/shoes04_diffuse.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/shoes04/shoes04_normal.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "eyebrows/eyebrow004/eyebrow004-grey.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "eyebrows/eyebrow004/eyebrow004.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "eyelashes/eyelashes02/eyelashes02.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "eyes/materials/brown_eye.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "hair/ponytail01/ponytail01_diffuse-grey.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "hair/ponytail01/ponytail01_diffuse.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "skins/old_caucasian_female/old_lightskinned_female_diffuse.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "teeth/teeth_base/teeth.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "tongue/tongue01/tongue01_diffuse.png"
+    }
+  ]
+}

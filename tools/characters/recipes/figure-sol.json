@@ -1,0 +1,34 @@
+{
+  "id": "figure-sol",
+  "note": "Sol (he), 30s, in the coat he never took off.",
+  "phenotype": {
+    "gender": 1.0,
+    "age": 0.55,
+    "muscle": 0.45,
+    "weight": 0.35,
+    "proportions": 0.5,
+    "height": 0.42,
+    "race": {
+      "african": 0.75,
+      "asian": 0.05,
+      "caucasian": 0.2
+    }
+  },
+  "skin": "young_african_male/young_african_male.mhmat",
+  "eyes": "high-poly/high-poly.mhclo",
+  "eyelashes": "eyelashes02/eyelashes02.mhclo",
+  "teeth": "teeth_base/teeth_base.mhclo",
+  "tongue": "tongue01/tongue01.mhclo",
+  "eyebrows": "eyebrow007/eyebrow007.mhclo",
+  "hair": "short01/short01.mhclo",
+  "clothes": [
+    "male_casualsuit02/male_casualsuit02.mhclo",
+    "shoes05/shoes05.mhclo"
+  ],
+  "coat": [
+    0.2,
+    0.13,
+    0.09
+  ],
+  "rig": "game_engine"
+}

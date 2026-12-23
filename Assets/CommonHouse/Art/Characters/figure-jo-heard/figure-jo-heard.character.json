@@ -1,0 +1,83 @@
+{
+  "id": "figure-jo-heard",
+  "materials": [
+    {
+      "kind": "basemesh",
+      "name": "Human.body",
+      "tint": [
+        0.55,
+        0.4,
+        0.32
+      ]
+    },
+    {
+      "ao": "clothes/male_casualsuit03/male_casualsuit03_ao.png",
+      "diffuse": "clothes/male_casualsuit03/male_casualsuit03_diffuse.png",
+      "kind": "clothes",
+      "name": "Human.male_casualsuit03",
+      "normal": "clothes/male_casualsuit03/male_casualsuit03_normal.png"
+    },
+    {
+      "diffuse": "hair/ponytail01/ponytail01_diffuse.png",
+      "kind": "hair",
+      "name": "Human.ponytail01"
+    },
+    {
+      "diffuse": "clothes/shoes01/shoes01_diffuse.png",
+      "kind": "clothes",
+      "name": "Human.shoes01",
+      "normal": "clothes/shoes01/shoes01_normal.png"
+    }
+  ],
+  "recipe": "figure-jo-heard.json",
+  "textures": [
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/male_casualsuit03/male_casualsuit03_ao.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/male_casualsuit03/male_casualsuit03_diffuse.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/male_casualsuit03/male_casualsuit03_normal.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/shoes01/shoes01_diffuse.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/shoes01/shoes01_normal.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "hair/ponytail01/ponytail01_diffuse.png"
+    }
+  ]
+}

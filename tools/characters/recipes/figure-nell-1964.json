@@ -1,0 +1,36 @@
+{
+  "id": "figure-nell-1964",
+  "note": "Nell (she) at 16 in 1964, dressed for a first job.",
+  "phenotype": {
+    "gender": 0.0,
+    "age": 0.42,
+    "muscle": 0.35,
+    "weight": 0.42,
+    "proportions": 0.5,
+    "height": 0.45,
+    "race": {
+      "african": 0.05,
+      "asian": 0.05,
+      "caucasian": 0.9
+    }
+  },
+  "skin": "young_caucasian_female/young_caucasian_female.mhmat",
+  "eyes": "high-poly/high-poly.mhclo",
+  "eyelashes": "eyelashes02/eyelashes02.mhclo",
+  "teeth": "teeth_base/teeth_base.mhclo",
+  "tongue": "tongue01/tongue01.mhclo",
+  "eyebrows": "eyebrow004/eyebrow004.mhclo",
+  "hair": "ponytail01/ponytail01.mhclo",
+  "clothes": [
+    "female_elegantsuit01/female_elegantsuit01.mhclo",
+    "shoes04/shoes04.mhclo"
+  ],
+  "tints": {
+    "female_elegantsuit01": [
+      0.62,
+      0.7,
+      0.95
+    ]
+  },
+  "rig": "game_engine"
+}

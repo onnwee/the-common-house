@@ -1,0 +1,83 @@
+{
+  "id": "figure-operator",
+  "materials": [
+    {
+      "diffuse": "hair/bob01/bob01_diffuse.png",
+      "kind": "hair",
+      "name": "Human.bob01"
+    },
+    {
+      "kind": "basemesh",
+      "name": "Human.body",
+      "tint": [
+        0.62,
+        0.45,
+        0.36
+      ]
+    },
+    {
+      "ao": "clothes/female_elegantsuit01/female_elegantsuit01_ao.png",
+      "diffuse": "clothes/female_elegantsuit01/female_elegantsuit01_diffuse.png",
+      "kind": "clothes",
+      "name": "Human.female_elegantsuit01",
+      "normal": "clothes/female_elegantsuit01/female_elegantsuit01_normal.png"
+    },
+    {
+      "diffuse": "clothes/shoes04/shoes04_diffuse.png",
+      "kind": "clothes",
+      "name": "Human.shoes04",
+      "normal": "clothes/shoes04/shoes04_normal.png"
+    }
+  ],
+  "recipe": "figure-operator.json",
+  "textures": [
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/female_elegantsuit01/female_elegantsuit01_ao.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/female_elegantsuit01/female_elegantsuit01_diffuse.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/female_elegantsuit01/female_elegantsuit01_normal.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/shoes04/shoes04_diffuse.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "clothes/shoes04/shoes04_normal.png"
+    },
+    {
+      "authors": [
+        "Data Collection AB",
+        "Joel Palmius",
+        "Jonas Hauquier"
+      ],
+      "path": "hair/bob01/bob01_diffuse.png"
+    }
+  ]
+}

@@ -162,10 +162,20 @@ def provenance_entries(character, description, fbx_path, index):
     }]
     for texture in description["textures"]:
         relative, authors = texture["path"], texture["authors"]
-        pack = index.get(relative)
+        original = relative.replace("-grey.png", ".png")
+        pack = index.get(original)
         if pack is None:
             raise ValueError(f"{relative} is not in any pinned asset pack")
         path = f"{CHARACTERS}/Textures/{relative}"
+        if original != relative:
+            entries.append({
+                "path": path,
+                "kind": "generated",
+                "generator": BUILD_SCRIPT,
+                "sha256": sha256(ROOT / path),
+                "changes": f"Colourless, lighter copy of MakeHuman's {original} (CC0-1.0, {PACK_PAGE.format(pack)}, by {', '.join(authors)}).",
+            })
+            continue
         entries.append({
             "path": path,
             "kind": "cc0",

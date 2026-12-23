@@ -1,0 +1,39 @@
+{
+  "id": "figure-caller-2",
+  "note": "Somebody else in a coat by the door (they). The recording did not catch the face.",
+  "phenotype": {
+    "gender": 0.0,
+    "age": 0.55,
+    "muscle": 0.4,
+    "weight": 0.5,
+    "proportions": 0.5,
+    "height": 0.5,
+    "race": {
+      "african": 0.05,
+      "asian": 0.05,
+      "caucasian": 0.9
+    }
+  },
+  "skin": "young_caucasian_female/young_caucasian_female.mhmat",
+  "eyes": "high-poly/high-poly.mhclo",
+  "eyelashes": "eyelashes02/eyelashes02.mhclo",
+  "teeth": "teeth_base/teeth_base.mhclo",
+  "tongue": "tongue01/tongue01.mhclo",
+  "eyebrows": "eyebrow003/eyebrow003.mhclo",
+  "hair": "bob01/bob01.mhclo",
+  "clothes": [
+    "female_elegantsuit01/female_elegantsuit01.mhclo",
+    "shoes04/shoes04.mhclo"
+  ],
+  "faceless": [
+    0.42,
+    0.29,
+    0.22
+  ],
+  "coat": [
+    0.24,
+    0.1,
+    0.1
+  ],
+  "rig": "game_engine"
+}

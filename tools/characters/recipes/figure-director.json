@@ -1,0 +1,34 @@
+{
+  "id": "figure-director",
+  "note": "The man in the good suit (he). The machine only ever heard him.",
+  "phenotype": {
+    "gender": 1.0,
+    "age": 0.75,
+    "muscle": 0.45,
+    "weight": 0.62,
+    "proportions": 0.5,
+    "height": 0.45,
+    "race": {
+      "african": 0.05,
+      "asian": 0.05,
+      "caucasian": 0.9
+    }
+  },
+  "skin": "middleage_caucasian_male/middleage_caucasian_male.mhmat",
+  "eyes": "high-poly/high-poly.mhclo",
+  "eyelashes": "eyelashes02/eyelashes02.mhclo",
+  "teeth": "teeth_base/teeth_base.mhclo",
+  "tongue": "tongue01/tongue01.mhclo",
+  "eyebrows": "eyebrow009/eyebrow009.mhclo",
+  "hair": "short04/short04.mhclo",
+  "clothes": [
+    "male_elegantsuit01/male_elegantsuit01.mhclo",
+    "shoes03/shoes03.mhclo"
+  ],
+  "faceless": [
+    0.62,
+    0.45,
+    0.37
+  ],
+  "rig": "game_engine"
+}

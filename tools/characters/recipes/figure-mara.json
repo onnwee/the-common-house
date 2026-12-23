@@ -1,0 +1,29 @@
+{
+  "id": "figure-mara",
+  "note": "Mara (she), about 50, water engineer, in overalls.",
+  "phenotype": {
+    "gender": 0.0,
+    "age": 0.68,
+    "muscle": 0.6,
+    "weight": 0.6,
+    "proportions": 0.5,
+    "height": 0.55,
+    "race": {
+      "african": 0.05,
+      "asian": 0.35,
+      "caucasian": 0.6
+    }
+  },
+  "skin": "middleage_asian_female/middleage_asian_female.mhmat",
+  "eyes": "high-poly/high-poly.mhclo",
+  "eyelashes": "eyelashes02/eyelashes02.mhclo",
+  "teeth": "teeth_base/teeth_base.mhclo",
+  "tongue": "tongue01/tongue01.mhclo",
+  "eyebrows": "eyebrow005/eyebrow005.mhclo",
+  "hair": "ponytail01/ponytail01.mhclo",
+  "clothes": [
+    "male_worksuit01/male_worksuit01.mhclo",
+    "shoes01/shoes01.mhclo"
+  ],
+  "rig": "game_engine"
+}

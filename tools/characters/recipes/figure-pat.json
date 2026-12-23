@@ -1,0 +1,29 @@
+{
+  "id": "figure-pat",
+  "note": "Pat (he), 60s, pump attendant, heavy.",
+  "phenotype": {
+    "gender": 1.0,
+    "age": 0.8,
+    "muscle": 0.5,
+    "weight": 0.8,
+    "proportions": 0.5,
+    "height": 0.45,
+    "race": {
+      "african": 0.05,
+      "asian": 0.05,
+      "caucasian": 0.9
+    }
+  },
+  "skin": "old_caucasian_male/old_caucasian_male.mhmat",
+  "eyes": "high-poly/high-poly.mhclo",
+  "eyelashes": "eyelashes02/eyelashes02.mhclo",
+  "teeth": "teeth_base/teeth_base.mhclo",
+  "tongue": "tongue01/tongue01.mhclo",
+  "eyebrows": "eyebrow008/eyebrow008.mhclo",
+  "hair": "short02/short02.mhclo",
+  "clothes": [
+    "male_casualsuit01/male_casualsuit01.mhclo",
+    "shoes03/shoes03.mhclo"
+  ],
+  "rig": "game_engine"
+}

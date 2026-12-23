@@ -24,6 +24,7 @@ namespace CommonHouse.Editor
             public string kind;
             public string diffuse;
             public string normal;
+            public float[] tint;
         }
 
         [Serializable]
@@ -143,12 +144,14 @@ namespace CommonHouse.Editor
             material.SetTexture("_NormalMap", entry.normal == null ? null : Texture(entry.normal, false, true));
             // This skin is far more saturated than the others, and turns orange under a warm lamp.
             material.SetColor("_BaseColor", entry.diffuse != null && entry.diffuse.Contains("cutoff3d_indian_female_enhanced") ? new Color(0.94f, 1.1f, 1.14f) : Color.white);
+            // Clothes the recipe colours, and parts that have a colour and no picture.
+            if (entry.tint != null && entry.tint.Length == 3) material.SetColor("_BaseColor", new Color(entry.tint[0], entry.tint[1], entry.tint[2]).gamma);
             material.SetFloat("_Metallic", 0f);
             material.SetFloat("_Smoothness", Smoothness(entry.kind));
             if (entry.kind == "hair") material.SetFloat("_SpecularOcclusionMode", 0f);
             HDMaterial.SetAlphaClipping(material, cutout);
             if (cutout) HDMaterial.SetAlphaCutoff(material, entry.kind == "eyes" ? 0.5f : entry.kind == "hair" ? 0.35f : 0.25f);
-            material.SetFloat("_DoubleSidedEnable", cutout && entry.kind != "eyes" ? 1f : 0f);
+            material.SetFloat("_DoubleSidedEnable", cutout && entry.kind != "eyes" || entry.kind == "cloth" ? 1f : 0f);
             if (entry.kind == "basemesh")
             {
                 // Subsurface scattering with HDRP's skin profile softens the scanned skin texture.
@@ -178,6 +181,7 @@ namespace CommonHouse.Editor
                 case "hair":
                 case "eyebrows":
                 case "eyelashes": return 0.12f;
+                case "cloth": return 0.1f;
                 default: return 0.25f;
             }
         }

@@ -1,0 +1,29 @@
+{
+  "id": "resident-sable",
+  "note": "Sable (she), about 45, small and strong, in a courier's jacket. The design is provisional.",
+  "phenotype": {
+    "gender": 0.0,
+    "age": 0.66,
+    "muscle": 0.62,
+    "weight": 0.4,
+    "proportions": 0.5,
+    "height": 0.22,
+    "race": {
+      "african": 0.85,
+      "asian": 0.05,
+      "caucasian": 0.1
+    }
+  },
+  "skin": "middleage_african_female/middleage_african_female.mhmat",
+  "eyes": "high-poly/high-poly.mhclo",
+  "eyelashes": "eyelashes02/eyelashes02.mhclo",
+  "teeth": "teeth_base/teeth_base.mhclo",
+  "tongue": "tongue01/tongue01.mhclo",
+  "eyebrows": "eyebrow006/eyebrow006.mhclo",
+  "hair": "short01/short01.mhclo",
+  "clothes": [
+    "male_casualsuit05/male_casualsuit05.mhclo",
+    "shoes02/shoes02.mhclo"
+  ],
+  "rig": "game_engine"
+}

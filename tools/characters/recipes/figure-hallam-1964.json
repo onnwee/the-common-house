@@ -1,0 +1,36 @@
+{
+  "id": "figure-hallam-1964",
+  "note": "Mrs Hallam (she) in 1964. The same woman as figure-tess, at the same age, in a cardigan and skirt.",
+  "phenotype": {
+    "gender": 0.0,
+    "age": 0.65,
+    "muscle": 0.45,
+    "weight": 0.58,
+    "proportions": 0.5,
+    "height": 0.5,
+    "race": {
+      "african": 0.05,
+      "asian": 0.05,
+      "caucasian": 0.9
+    }
+  },
+  "skin": "middleage_caucasian_female/middleage_caucasian_female.mhmat",
+  "eyes": "high-poly/high-poly.mhclo",
+  "eyelashes": "eyelashes02/eyelashes02.mhclo",
+  "teeth": "teeth_base/teeth_base.mhclo",
+  "tongue": "tongue01/tongue01.mhclo",
+  "eyebrows": "eyebrow006/eyebrow006.mhclo",
+  "hair": "short02/short02.mhclo",
+  "clothes": [
+    "female_elegantsuit01/female_elegantsuit01.mhclo",
+    "shoes03/shoes03.mhclo"
+  ],
+  "tints": {
+    "female_elegantsuit01": [
+      0.55,
+      0.95,
+      0.62
+    ]
+  },
+  "rig": "game_engine"
+}
