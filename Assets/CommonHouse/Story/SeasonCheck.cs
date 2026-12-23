@@ -59,6 +59,7 @@ namespace CommonHouse.Story
                         if (step.Kind == StepKind.Go && !places.Contains(step.Id)) problems.Add(scene.Id + " goes to " + step.Id + ", where there is nothing");
                         if (step.Kind == StepKind.Connect && (step.Line > Switchboard.LineCount || step.Options.SelectMany(option => option.Lines).Any(line => line < 1 || line > Switchboard.LineCount || line == step.Line)))
                             problems.Add(scene.Id + " connects a line the board does not have");
+                        if ((step.Kind == StepKind.Ring || step.Kind == StepKind.Lamp) && (step.Line < 1 || step.Line > Switchboard.LineCount)) problems.Add(scene.Id + " lights a lamp the board does not have");
                         var missing = step.Kind == StepKind.Source ? episode.Sources.All(item => item.Id != step.Id)
                             : step.Kind == StepKind.Compare ? episode.Comparisons.All(item => item.Id != step.Id)
                             : step.Kind == StepKind.Outcome ? episode.Outcomes.All(item => item.Id != step.Id)

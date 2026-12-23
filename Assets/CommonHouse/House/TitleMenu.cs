@@ -11,7 +11,7 @@ using UnityEngine;
 
 namespace CommonHouse.House
 {
-    /// <summary>The first screen: continue, start again, go back to an episode, or open the case file.</summary>
+    /// <summary>The first screen: continue, start again, go back to a chapter, or open the case file.</summary>
     public sealed class TitleMenu : MonoBehaviour
     {
         [SerializeField] private Transform view;

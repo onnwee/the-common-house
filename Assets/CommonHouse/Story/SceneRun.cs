@@ -12,8 +12,9 @@ namespace CommonHouse.Story
     }
 
     /// <summary>
-    /// Plays one scene step by step. It owns no timing or presentation. Facts are recorded only by the
-    /// player's explicit action: keeping a record, settling a comparison, or confirming an outcome.
+    /// Plays one scene step by step. It owns no timing or presentation. A record is kept, a comparison
+    /// settled and an outcome confirmed only by the player's explicit action. Notes, and what the scene
+    /// itself sets, are recorded as they come.
     /// </summary>
     public sealed class SceneRun
     {
@@ -26,6 +27,7 @@ namespace CommonHouse.Story
         private int wrongNumbers;
         private Step aside;
         private bool inAside;
+        private readonly Action putBoardBack;
         private static readonly Step Nobody = new Step { Kind = StepKind.Narration, Text = "It rings, and goes on ringing. Nobody comes." };
 
         public Scene Scene { get; private set; }
@@ -51,6 +53,7 @@ namespace CommonHouse.Story
         {
             this.state = state ?? throw new ArgumentNullException(nameof(state));
             Scene = scene ?? throw new ArgumentNullException(nameof(scene));
+            putBoardBack = state.Board.Remember();
             Settle();
         }
 
@@ -165,7 +168,10 @@ namespace CommonHouse.Story
         /// <summary>Walks away. What was explicitly kept stays kept; everything else can be started again.</summary>
         public void Leave()
         {
-            if (!IsOver) Finish(state.Has(Scene.Id) ? SceneEnding.Done : SceneEnding.LeftOpen);
+            if (IsOver) return;
+            // A call that was walked out on must not go on flashing.
+            if (!state.Has(Scene.Id)) putBoardBack();
+            Finish(state.Has(Scene.Id) ? SceneEnding.Done : SceneEnding.LeftOpen);
         }
 
         private void Expect(StepKind kind)

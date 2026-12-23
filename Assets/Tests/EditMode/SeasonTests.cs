@@ -129,6 +129,16 @@ namespace CommonHouse.Tests
         }
 
         [Test]
+        public void WalkingOutOnACallLeavesTheBoardAsItWas()
+        {
+            var (state, run) = At(StepKind.Connect, 6);
+            var line = run.Current.Line;
+            Assert.That(state.Board[line], Is.Not.EqualTo(LampState.Off));
+            run.Leave();
+            Assert.That(state.Board[line], Is.EqualTo(LampState.Off));
+        }
+
+        [Test]
         public void ALineWithACountInItIsWrittenOutForThisPlayer()
         {
             var state = new SeasonState(Season);
@@ -202,6 +212,7 @@ namespace CommonHouse.Tests
         }
 
         [TestCase("scene XX-S01 at ren \"Talk\"\n  -> nowhere\n", "nowhere")]
+        [TestCase("scene XX-S01 at ren \"Talk\"\n  ring 21\n", "lamp")]
         [TestCase("scene XX-S01 at ren \"Talk\"\n  source XX-T01\n", "XX-T01")]
         [TestCase("nonsense\n", "nonsense")]
         public void ContentMistakesNameTheProblem(string block, string expected)

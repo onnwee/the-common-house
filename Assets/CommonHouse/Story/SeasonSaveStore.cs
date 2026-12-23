@@ -26,13 +26,19 @@ namespace CommonHouse.Story
         public void Save(SeasonState state)
         {
             if (state == null) throw new ArgumentNullException(nameof(state));
-            Directory.CreateDirectory(Path.GetDirectoryName(SavePath));
-            var temporary = SavePath + ".new";
-            File.WriteAllText(temporary, state.Write(), new UTF8Encoding(false));
             // Never let a damaged primary replace the last good backup.
             if (File.Exists(SavePath) && TryRead(SavePath, out _, out _)) File.Copy(SavePath, BackupPath, true);
-            if (File.Exists(SavePath)) File.Replace(temporary, SavePath, null);
-            else File.Move(temporary, SavePath);
+            Write(SavePath, state);
+        }
+
+        /// <summary>Writes beside the file first, so that a crash never leaves half a save.</summary>
+        private static void Write(string path, SeasonState state)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            var temporary = path + ".new";
+            File.WriteAllText(temporary, state.Write(), new UTF8Encoding(false));
+            if (File.Exists(path)) File.Replace(temporary, path, null);
+            else File.Move(temporary, path);
         }
 
         /// <summary>Loads the save, or the backup when the save is damaged. Files are never changed by loading.</summary>
@@ -45,11 +51,7 @@ namespace CommonHouse.Story
         }
 
         /// <summary>Remembers how the current episode began, so that it can be started again later.</summary>
-        public void SaveEpisodeStart(SeasonState state)
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(SavePath));
-            File.WriteAllText(EpisodePath(state.EpisodeNumber), state.Write(), new UTF8Encoding(false));
-        }
+        public void SaveEpisodeStart(SeasonState state) => Write(EpisodePath(state.EpisodeNumber), state);
 
         public bool HasEpisodeStart(int episode) => TryRead(EpisodePath(episode), out var state, out _) && state.EpisodeNumber == episode;
 
@@ -60,6 +62,12 @@ namespace CommonHouse.Story
         }
 
         private string EpisodePath(int episode) => Path.Combine(Path.GetDirectoryName(SavePath), "episode-" + episode + ".save");
+
+        /// <summary>Copies the save beside itself before the player goes back to an earlier episode.</summary>
+        public void KeepCopy()
+        {
+            if (File.Exists(SavePath)) File.Copy(SavePath, SavePath + ".previous", true);
+        }
 
         /// <summary>Moves an old save aside when a new season starts, so that it can be recovered by hand.</summary>
         public void SetAside()

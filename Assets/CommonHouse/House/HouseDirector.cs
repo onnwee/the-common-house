@@ -103,17 +103,19 @@ namespace CommonHouse.House
         public float Reception { get; private set; }
         /// <summary>How loud the tone on the line is from here, 0 to 1; below 0 there is none to follow.</summary>
         public float Tone { get; private set; } = -1f;
-        /// <summary>Whether the board matters to what is on screen.</summary>
+        /// <summary>Whether what is on screen is about the board: a call, or a lamp in a scene that works it.</summary>
         public bool ShowsBoard
         {
             get
             {
                 if (Run == null || Run.IsOver) return false;
-                var kind = Run.Current.Kind;
-                return kind == StepKind.Ring || kind == StepKind.Connect || kind == StepKind.Listen
-                    || Enumerable.Range(1, Switchboard.LineCount).Any(line => State.Board[line] != LampState.Off);
+                if (IsCall(Run.Current)) return true;
+                if (!Run.Scene.Steps.Any(step => IsCall(step) || step.Kind == StepKind.Lamp)) return false;
+                for (var line = 1; line <= Switchboard.LineCount; line++) if (State.Board[line] != LampState.Off) return true;
+                return false;
             }
         }
+        private static bool IsCall(Step step) => step.Kind == StepKind.Ring || step.Kind == StepKind.Connect || step.Kind == StepKind.Listen;
         public string SaveProblem { get; private set; }
         public int LettersShown => GameSettings.InstantText ? int.MaxValue : Mathf.FloorToInt(letters);
 
@@ -159,7 +161,11 @@ namespace CommonHouse.House
             try
             {
                 if (HouseLaunch.Request == HouseLaunch.Kind.New) saves.SetAside();
-                else if (HouseLaunch.Request == HouseLaunch.Kind.Episode) state = saves.LoadEpisodeStart(HouseLaunch.Episode);
+                else if (HouseLaunch.Request == HouseLaunch.Kind.Episode)
+                {
+                    state = saves.LoadEpisodeStart(HouseLaunch.Episode);
+                    saves.KeepCopy();
+                }
                 else if (saves.Exists)
                 {
                     state = saves.Load(out var fromBackup);
@@ -170,7 +176,12 @@ namespace CommonHouse.House
             {
                 // Never overwrite a save that could not be read.
                 Tell("The save could not be read. It has been moved aside.");
-                saves.SetAside();
+                try { saves.SetAside(); }
+                catch (Exception stuck) when (stuck is IOException || stuck is UnauthorizedAccessException)
+                {
+                    Tell("The old save cannot be read or moved, so this game is not being saved.");
+                    saves = null;
+                }
             }
             // Coming back to the scene later continues instead of repeating the request.
             HouseLaunch.Set(HouseLaunch.Kind.Continue);
@@ -257,7 +268,8 @@ namespace CommonHouse.House
                 movement.Place(entrance.position, entrance.eulerAngles.y);
             }
             Recast(true);
-            if (!recording && from != place.Id && !Places.IsRecording(from)) Tell(place.Title);
+            if (recording) Notice = null;
+            else if (from != place.Id && !Places.IsRecording(from)) Tell(place.Title);
         }
 
         public string PromptAt(string target)
@@ -439,7 +451,8 @@ namespace CommonHouse.House
                 if (settling > 0f && FillsTheView) movement.StepBack(focus.Centre, 1.5f, 1.5f * seconds);
                 settling -= seconds;
             }
-            if (input.Log && Run.Heard.Count > 0) ShowsLog = !ShowsLog;
+            var moving = Run.Current.Kind == StepKind.Beat || Run.Current.Kind == StepKind.Stage || Run.Current.Kind == StepKind.Go;
+            if (input.Log && Run.Heard.Count > 0 && !moving) ShowsLog = !ShowsLog;
             if (ShowsLog)
             {
                 if (input.Accept) ShowsLog = false;

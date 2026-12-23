@@ -44,6 +44,20 @@ namespace CommonHouse.Story
             Changes++;
         }
 
+        /// <summary>The lamps and cords as they are now, to be put back by the result.</summary>
+        internal Action Remember()
+        {
+            var wasLit = (LampState[])lamps.Clone();
+            var were = cords.ToArray();
+            return () =>
+            {
+                wasLit.CopyTo(lamps, 0);
+                cords.Clear();
+                cords.AddRange(were);
+                Changes++;
+            };
+        }
+
         internal void Clear()
         {
             cords.Clear();

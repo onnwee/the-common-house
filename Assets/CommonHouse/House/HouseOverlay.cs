@@ -160,7 +160,8 @@ namespace CommonHouse.House
             var style = GameUi.Style(17);
             var width = Px(360);
             var height = GameUi.Height(text, width - Px(32), style) + Px(18);
-            var rect = new Rect(W - width - Px(24), Px(24), width, height);
+            // Below the switchboard while it is up there.
+            var rect = new Rect(W - width - Px(24), director.ShowsBoard ? Board.yMax + Px(12) : Px(24), width, height);
             var previous = GUI.color;
             GUI.color = new Color(1f, 1f, 1f, alpha);
             GameUi.Panel(rect, problem ? GameUi.Pink : GameUi.Yellow);
@@ -454,7 +455,8 @@ namespace CommonHouse.House
             foreach (var station in director.State.Season.House.Scenes.Where(scene => scene.Role == SceneRole.Program && director.State.Has(scene.Id)).GroupBy(scene => scene.Frequency))
                 Dot(new Vector2(At(station.Key), y - Px(7)), Px(3.5f), GameUi.Teal);
             GameUi.Fill(new Rect(At(director.Frequency) - Px(1.5f), y - Px(4), Px(3), Px(44)), GameUi.Pink);
-            Footer(rect, GameUi.Hint(("A/D", "Turn the dial"), ("W/S", "Next station"), ("E", tuned != null ? "Listen" : "-"), ("Esc", "Leave it")));
+            Footer(rect, tuned != null ? GameUi.Hint(("A/D", "Turn the dial"), ("W/S", "Next station"), ("E", "Listen"), ("Esc", "Leave it"))
+                : GameUi.Hint(("A/D", "Turn the dial"), ("W/S", "Next station"), ("Esc", "Leave it")));
             var band = new Rect(x, y - Px(14), width, Px(60));
             if (GUI.enabled && Event.current.type == EventType.MouseDrag && band.Contains(Event.current.mousePosition) || GameUi.Clicked(band))
                 director.SetFrequency(Mathf.Lerp(HouseDirector.LowestFrequency, HouseDirector.HighestFrequency, (Event.current.mousePosition.x - x) / width));

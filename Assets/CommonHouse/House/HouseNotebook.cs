@@ -8,8 +8,9 @@ using UnityEngine;
 namespace CommonHouse.House
 {
     /// <summary>
-    /// What the player has kept, in seven sections. It only repeats records, notes, and decisions that
-    /// were explicitly kept, each with where it came from and what it does not show.
+    /// What the player has kept, been told, decided and asked about, in seven sections. It only repeats
+    /// what the player has already seen: records with where they came from and what they do not show, and
+    /// the cards beside the switchboard.
     /// </summary>
     public sealed class HouseNotebook
     {

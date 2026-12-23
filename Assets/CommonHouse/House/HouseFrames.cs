@@ -6,15 +6,16 @@ using System.IO;
 using System.Linq;
 using CommonHouse.Player;
 using CommonHouse.Shell;
+using CommonHouse.Story;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace CommonHouse.House
 {
     /// <summary>
-    /// Measures how fast a built player draws the house and Case 01: from fixed places, with people in the
-    /// room and no frame limit, it looks once all the way round and writes the frame times. It runs only in
-    /// the test environment with its exact command flag.
+    /// Measures how fast a built player draws the whole building, the recordings and Case 01: from fixed
+    /// places, with people in the room and no frame limit, it looks once all the way round and writes the
+    /// frame times. It runs only in the test environment with its exact command flag.
     /// </summary>
     public sealed class HouseFrames : MonoBehaviour
     {
@@ -62,14 +63,23 @@ namespace CommonHouse.House
             yield return Open(SceneFlow.House);
             var spots = FindObjectsByType<HouseSpot>(FindObjectsSortMode.None).ToDictionary(spot => spot.Id);
             var residents = FindObjectsByType<HouseResident>(FindObjectsSortMode.None).ToDictionary(item => item.Id);
-            // The house as it is after every first outcome, with the front door open.
+            // The house on its last night, after every first outcome.
             foreach (var trace in FindObjectsByType<HouseTrace>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-                trace.Content.gameObject.SetActive(!trace.Condition.StartsWith("!") && !trace.Condition.EndsWith("O02"));
+                trace.Content.gameObject.SetActive(Condition.Parse(trace.Condition).Holds(fact => !fact.StartsWith("CC-") && !fact.StartsWith("MO-") && !fact.EndsWith("O02")));
             foreach (var (name, eye, target, people) in Places)
             {
                 foreach (var resident in residents.Values) resident.PlaceAt(null);
                 foreach (var parts in people.Select(entry => entry.Split(' '))) residents[parts[0]].PlaceAt(spots[parts[1]]);
                 yield return Measure(name, eye, target);
+            }
+            // The other floors and the recordings, from where the player comes in.
+            var places = FindObjectsByType<HousePlace>(FindObjectsInactive.Include, FindObjectsSortMode.InstanceID);
+            foreach (var place in places.Where(item => !item.gameObject.activeSelf).ToArray())
+            {
+                foreach (var item in places) item.gameObject.SetActive(item == place);
+                var entrance = place.Entrances[0];
+                var eye = entrance.position + Vector3.up * 1.65f;
+                yield return Measure(place.Id, eye, eye + entrance.forward);
             }
             yield return Open(SceneFlow.CaseFile);
             foreach (var (name, eye, target) in CasePlaces) yield return Measure(name, eye, target);

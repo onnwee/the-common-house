@@ -142,7 +142,9 @@ namespace CommonHouse.House
             var resident = target.GetComponent<HouseResident>();
             for (var waited = 0f; resident != null && !resident.Settled && waited < 25f; waited += Time.deltaTime) yield return null;
             yield return new WaitForSeconds(0.2f);
-            var point = target.GetComponentInChildren<Collider>().bounds.center;
+            var bounds = target.GetComponentInChildren<Collider>().bounds;
+            var point = bounds.center;
+            var top = new Vector3(point.x, bounds.max.y - 0.15f, point.z);
             // The nearest side first: the front door is closed at the start and routes do not know that.
             var here = movement.transform.position;
             foreach (var distance in new[] { 1.3f, 1.7f, 2.1f })
@@ -152,9 +154,14 @@ namespace CommonHouse.House
                     if (!Physics.Raycast(point + around + Vector3.up * 0.2f, Vector3.down, out var floor, 4f)
                         || !HouseRoutes.Nearest(floor.point, out var stand) || HouseRoutes.Route(here, stand) == null) continue;
                     movement.Place(stand + Vector3.up * 0.05f, 0f);
-                    for (var i = 0; i < 40; i++) movement.TurnToward(point, 90f);
-                    Physics.SyncTransforms();
-                    inspection.RefreshFocus();
+                    // A player aims at a face, or over somebody's shoulder, as readily as at the middle.
+                    foreach (var aim in new[] { point, top })
+                    {
+                        for (var i = 0; i < 40; i++) movement.TurnToward(aim, 90f);
+                        Physics.SyncTransforms();
+                        inspection.RefreshFocus();
+                        if (inspection.CurrentWorldFocus == target) break;
+                    }
                     if (inspection.CurrentWorldFocus != target) continue;
                     if (there) yield return Capture("find-" + goal.Id, 0.25f);
                     else yield return Capture("door-" + target.Id, 0.25f);
