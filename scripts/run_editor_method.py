@@ -48,6 +48,7 @@ def main(argv=None):
     try:
         editor, version = unity.resolve_editor(explicit=args.editor)
         unity.record_source(evidence, unity.snapshot(unity.ROOT, project))
+        unity.restore_library(project, version)
         for index, method in enumerate(args.methods):
             log = evidence / f"editor-{index}.log"
             command = [str(editor), "-batchmode", "-quit", "-force-vulkan", "-projectPath", str(project),
@@ -56,6 +57,7 @@ def main(argv=None):
             if code:
                 raise ValueError(f"{method} failed with exit {code}")
             unity.validate_log(log, require_import=True)
+        unity.keep_library(project, version)
         if args.copy_back:
             for name in SOURCES:
                 shutil.rmtree(unity.ROOT / name)

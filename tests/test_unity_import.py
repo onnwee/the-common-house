@@ -1,3 +1,5 @@
+import contextlib
+import io
 from pathlib import Path
 import json
 import tempfile
@@ -70,6 +72,28 @@ class UnityImportGuards(unittest.TestCase):
         self.assertEqual(path.parent.name, 'CommonHouseVerification')
         self.assertTrue(path.name.startswith('run-'))
         self.assertFalse(path.exists())
+
+    def test_kept_library_starts_the_next_copy_and_stays_untouched_by_it(self):
+        first, second, other = (self.root.parent / name for name in ['first', 'second', 'other'])
+        for project in [first, second, other]:
+            project.mkdir()
+        output = io.StringIO()
+        with patch.object(unity, 'LIBRARY_CACHE', self.root.parent / 'cache'), contextlib.redirect_stdout(output):
+            unity.restore_library(first, '6000.4.10f1')
+            self.assertFalse((first / 'Library').exists())
+            self.assertIn('imports and compiles everything', output.getvalue())
+            (first / 'Library').mkdir()
+            (first / 'Library/ArtifactDB').write_text('first')
+            unity.keep_library(first, '6000.4.10f1')
+            unity.restore_library(second, '6000.4.10f1')
+            (second / 'Library/ArtifactDB').write_text('second')
+            unity.restore_library(other, '6000.4.11f1')
+            self.assertFalse((other / 'Library').exists())
+            unity.restore_library(other, '6000.4.10f1')
+            self.assertEqual((other / 'Library/ArtifactDB').read_text(), 'first')
+            unity.keep_library(second, '6000.4.10f1')
+            unity.restore_library(first, '6000.4.10f1')
+            self.assertEqual((first / 'Library/ArtifactDB').read_text(), 'second')
 
 
 if __name__ == '__main__':

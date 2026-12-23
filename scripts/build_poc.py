@@ -69,6 +69,7 @@ def main(argv=None):
         editor, version = unity.resolve_editor(explicit=args.editor)
         hashes = unity.snapshot(unity.ROOT, project)
         unity.record_source(evidence, hashes)
+        unity.restore_library(project, version)
         save_path = unity.isolate_save_identity(project)
         build_command = [str(editor), "-batchmode", "-nographics", "-quit", "-projectPath", str(project),
                          "-executeMethod", "CommonHouse.Editor.LocalPocBuild.BuildLinux64", "-logFile", str(evidence / "editor.log")]
@@ -79,6 +80,7 @@ def main(argv=None):
         if code:
             raise ValueError(f"Linux standalone build failed with exit {code}")
         unity.validate_log(evidence / "editor.log", require_import=True)
+        unity.keep_library(project, version)
 
         output = evidence / "test-data" / "player"
         executable = output / "TheCommonHouse.x86_64"

@@ -66,12 +66,14 @@ def main(argv=None):
         editor, version = unity.resolve_editor(explicit=args.editor)
         hashes = unity.snapshot(unity.ROOT, project)
         unity.record_source(evidence, hashes)
+        unity.restore_library(project, version)
         save_path = unity.isolate_save_identity(project)
         argv = command(editor, project, evidence, args.platform, args.filter, args.graphics)
         code = unity.execute(argv, evidence, args.timeout, "test")
         if code:
             raise ValueError(f"Unity test process failed with exit {code}")
         unity.validate_log(evidence / "editor.log")
+        unity.keep_library(project, version)
         result = validate_results(evidence / "results.xml", args.filter)
         unity.receipt(evidence, status="passed", editor_version=version, command=argv,
                       results=result, disposable_save_path=str(save_path), graphics=args.graphics)
