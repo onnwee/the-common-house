@@ -12,6 +12,9 @@ tags:
 
 # Season 1 transition scenes
 
+> **Superseded for the game by [the whole game](whole-game.md) (D-45, 2026-12-22).** The game no longer
+> follows this page. It is kept because the story grew out of it.
+
 [Roadmap](season-01-story-roadmap.md) · [Branch ledger](season-01-writers-bible.md). Draft present-day household scenes, with namespace ST separate from IN, MD, and Case 01. No connector or sequence controller is implemented by this document.
 
 ## Entry, control, and recovery

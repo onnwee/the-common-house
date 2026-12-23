@@ -12,6 +12,9 @@ tags:
 
 # Line of sight
 
+> **Superseded for the game by [the whole game](../../whole-game.md) (D-45, 2026-12-22).** The game no longer
+> follows this page. It is kept because the story grew out of it.
+
 Episode 6. [Season roadmap](../../season-01-story-roadmap.md) · [Script](script.md) · [Contract](case-contract.md) · [Agent handoff](../../../planning/line-of-sight-agent-handoff.md).
 
 ## Draft authority and emotional core

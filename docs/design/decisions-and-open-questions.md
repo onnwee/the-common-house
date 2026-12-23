@@ -3,7 +3,7 @@ title: Decisions and Open Questions
 type: documentation
 status: draft
 created: 2026-09-24
-updated: 2026-12-22
+updated: 2026-12-23
 visibility: private
 tags:
 - project/the-common-house
@@ -68,6 +68,7 @@ tags:
 | D-43 | Turn the proof of concept into a playable game, with open choices left to the agent. | 2026-12-21: "Take this as far as you can to being a playable game I will not be available to answer questions or make decisions so use your recommendations". | Extends the scope past D-15 and the Case 01 baseline: the arrival, Episodes 1–8 and the finale are playable, with a title screen, player saves, settings and sound. It selects no release, price, platform, licence or final canon. The choices made under it are P-12 to P-20 and stay open to change. |
 
 | D-44 | Draw the game with real light on simple low-poly rooms, with detailed residents in them. | 2026-12-22, after five looks were rendered on the same rooms: "I can't decide between realistic and real light simple models", then, offered simple rooms with detailed people, "go with the mix". Later the same day, after a playable build: "merge it and move Case 01 to the new look". | Revises D-24 for the three scenes in the game: the house, the title screen and Case 01. Low-poly rooms and small square-edged textures stay. Vertex lighting, the 448-line picture, haze, dither and the painted residents go. Ivo and Ren in Case 01 look as they do in the season. The older scenes outside the game keep the D-24 look; see [the game's look](../development/look.md#the-games-look). |
+| D-45 | Make one whole game: a single story in fourteen chapters, in the whole building. | 2026-12-22: "I would like to give you full creative freedom to explore ideas and mechanics and try to write and complete a whole game using this as a framework. The telecom building can be much bigger, everything should have a back story, vingettes anything you can think of to improve it". | [The whole game](whole-game.md) is the plan and wins over older pages about the story. It replaces the separate cases of Season 1 with chapters of one story, opens every floor of the building, and answers Q-01 and W-01 to W-05 for this game. It adds the switchboard, recordings that can be walked into, the tone, the dial and the ledger of things. Consent, visible recipients, clues that do not depend on sound, and a whole outcome for refusing are kept. Case 01 stays as it was, as a separate case file. It selects no release, price, platform or licence. The story is an agent's draft until the owner has played it. |
 
 ## Proposed working choices
 
@@ -102,7 +103,7 @@ O-01 through O-06, O-08, and O-09 have current answers recorded in D-06 through 
 
 | ID | Question | What it changes | Needed before |
 |---|---|---|---|
-| Q-01 | How are memories accessed, whose perspective do they represent, and how reliable are they? | Evidence rules and presentation | Implementing a memory scene |
+| Q-01 | How are memories accessed, whose perspective do they represent, and how reliable are they? Answered for the whole game by [D-45](whole-game.md#rules-of-this-world). | Evidence rules and presentation | Implementing a memory scene |
 | Q-02 | A few months have passed, connected infrastructure survives, and the house is a telecommunications office (D-28–D-34). What are the exact geography, calendar, infrastructure condition, and former operator? | Material culture and case context | Detailed world canon and representative art |
 | Q-03 | Which Unity version/project location and desktop configuration are actually available? | Setup and a reproducible local build | Implementation |
 | Q-04 | Does the selected Case 01 baseline provide the desired mystery and unease in play? | Revisions to script and clue structure; baseline selected by D-16 | Finalizing case content after review and playtest |
@@ -116,11 +117,11 @@ The [author truth](incident-and-network-author-truth.md) owns the confirmed inci
 
 | ID | Question | Resolve before |
 |---|---|---|
-| W-01 | How do pockets form, persist, and respond to disconnection? | A case puts a refuge at risk through network maintenance |
-| W-02 | What counts as continuous wiring, and how do power loss and broken links affect travel? | A consequential route discovery |
-| W-03 | What is the AI's metaphysical pursuit, what does it need from humans, and what can it perceive or alter? | Its deliberate actions drive a case |
-| W-04 | How does personal or emotional relevance affect signal arrival? | Repeated attraction becomes a deduction rule |
-| W-05 | Can displaced signals support interaction, and can earlier events be changed? | A cross-time exchange has consequences |
+| W-01 | How do pockets form, persist, and respond to disconnection? Answered for the whole game by [D-45](whole-game.md#rules-of-this-world). | A case puts a refuge at risk through network maintenance |
+| W-02 | What counts as continuous wiring, and how do power loss and broken links affect travel? Answered for the whole game by [D-45](whole-game.md#rules-of-this-world). | A consequential route discovery |
+| W-03 | What is the AI's metaphysical pursuit, what does it need from humans, and what can it perceive or alter? Answered for the whole game by [D-45](whole-game.md#rules-of-this-world). | Its deliberate actions drive a case |
+| W-04 | How does personal or emotional relevance affect signal arrival? Answered for the whole game by [D-45](whole-game.md#rules-of-this-world). | Repeated attraction becomes a deduction rule |
+| W-05 | Can displaced signals support interaction, and can earlier events be changed? Answered for the whole game by [D-45](whole-game.md#rules-of-this-world). | A cross-time exchange has consequences |
 | W-06 | What is the player's experienced gap before arrival? | Writing arrival dialogue without imposing a biography |
 | W-07 | How much of the author truth is eventually revealed? | Planning global-arc revelations and the ending |
 
@@ -163,5 +164,7 @@ Release structure, commercial platforms, full-game length beyond the selected Se
 2026-12-22, season look: Recorded D-44. It covers the house and the title screen only. The five compared looks stay on `experiment/house-looks`. No story, consent, recipient, clue or refusal behaviour changed.
 
 2026-12-22, Case 01 look: Extended D-44 to Case 01 at the owner's request. Its test characters became the season's Ivo and Ren. Its text, clues, three resolutions, consent, recipient visibility and refusal outcome did not change.
+
+2026-12-23, whole game: Recorded D-45. The season's text was rewritten as one story, so the game no longer follows the episode scripts word for word, and the test that compared them was removed. Case 01 did not change. No external service, release plan or licence change was added.
 
 When a choice changes, record its date, rationale, affected documents, and remaining limits. Preserve superseded decisions explicitly.

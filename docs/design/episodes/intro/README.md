@@ -12,6 +12,9 @@ tags:
 
 # Intro: arrival at the Common House
 
+> **Superseded for the game by [the whole game](../../whole-game.md) (D-45, 2026-12-22).** The game no longer
+> follows this page. It is kept because the story grew out of it.
+
 [Design index](../../README.md) · [Season 1 roadmap](../../season-01-story-roadmap.md). Intro draft, ID prefix `IN`. The owner accepted writing up the arrival proposal. Exact lines, names, exterior staging, and the wrong-turn treatment remain draft choices rather than a fixed protagonist biography.
 
 ## Reading order

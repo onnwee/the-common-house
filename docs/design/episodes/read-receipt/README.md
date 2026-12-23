@@ -12,6 +12,9 @@ tags:
 
 # Read receipt
 
+> **Superseded for the game by [the whole game](../../whole-game.md) (D-45, 2026-12-22).** The game no longer
+> follows this page. It is kept because the story grew out of it.
+
 Episode 3. [Season roadmap](../../season-01-story-roadmap.md) · [Script](script.md) · [Contract](case-contract.md) · [Agent handoff](../../../planning/read-receipt-agent-handoff.md).
 
 ## Draft authority and emotional core

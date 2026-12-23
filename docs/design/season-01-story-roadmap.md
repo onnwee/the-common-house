@@ -12,6 +12,9 @@ tags:
 
 # Season 1 story roadmap
 
+> **Superseded for the game by [the whole game](whole-game.md) (D-45, 2026-12-22).** The game no longer
+> follows this page. It is kept because the story grew out of it.
+
 [Design index](README.md) · [Writers bible](season-01-writers-bible.md) · [Between-episode scenes](season-01-transition-scenes.md) · [Authoring workflow](episode-authoring-system.md). Owner-selected writing structure: intro, Episodes 1–8, then a Season 1 finale. The finale is not the end of the game. This is story organization, not a release, production, or distribution commitment.
 
 ## Writing order and current status

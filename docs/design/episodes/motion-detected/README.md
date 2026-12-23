@@ -12,6 +12,9 @@ tags:
 
 # Motion detected: episode authoring package
 
+> **Superseded for the game by [the whole game](../../whole-game.md) (D-45, 2026-12-22).** The game no longer
+> follows this page. It is kept because the story grew out of it.
+
 [Design index](../../README.md) · [Reusable authoring workflow](../../episode-authoring-system.md) · Draft episode, working ID `motion-detected`. This is a future episode proposal, not a replacement for Case 01. It is Episode 1 in the working [Season 1 roadmap](../../season-01-story-roadmap.md), selected under the owner's 2026-09-29 authorization to make creative decisions. Its stable MD IDs remain unchanged.
 
 ## How to use this package

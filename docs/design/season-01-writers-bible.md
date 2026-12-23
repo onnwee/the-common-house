@@ -12,6 +12,9 @@ tags:
 
 # Season 1 writers bible
 
+> **Superseded for the game by [the whole game](whole-game.md) (D-45, 2026-12-22).** The game no longer
+> follows this page. It is kept because the story grew out of it.
+
 [Roadmap](season-01-story-roadmap.md) · [Incident author truth](incident-and-network-author-truth.md) · [Authoring system](episode-authoring-system.md).
 
 ## Authority and promise

@@ -12,6 +12,8 @@ tags:
 
 # Incident and Network — Author Truth
 
+> Where this page and [the whole game](whole-game.md) (D-45, 2026-12-22) disagree, the whole game wins.
+
 [Project home](README.md) · Author-only spoilers. Confirmed choices and open rules from the 2026-09-29 writing conversation. This document describes fictional world rules, not real quantum computing or radio behavior.
 
 ## Purpose and knowledge boundary

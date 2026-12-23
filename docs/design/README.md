@@ -24,13 +24,14 @@ Read the Concept Brief for the pitch, then the Game Design Document for the prop
 
 | Document | Purpose |
 |---|---|
+| [The whole game](whole-game.md) | **Plan of record for the story**: fourteen chapters, the building, what the player does, and the endings; contains spoilers |
 | [Concept Brief](concept-brief.md) | Premise, audience hypothesis, design pillars, and creative boundaries |
 | [Game Design Document](game-design-document.md) | Core loop, progression, interactions, failure, and scope |
 | [Narrative and World Bible](narrative-and-world-bible.md) | World assumptions, character functions, themes, and story structure |
 | [Incident and Network — Author Truth](incident-and-network-author-truth.md) | Private causal history, AI limits, disrupted geography, and open world rules; contains spoilers |
 | [Episodic Story and Case Writing](episodic-story-and-case-writing.md) | Emotional release, social investigation, source-bound signals, domestic traces, and a proposed case seed |
 | [Episode authoring system](episode-authoring-system.md) | Reusable workflow, script/contract/handoff templates, and review gates |
-| [Season 1 story roadmap](season-01-story-roadmap.md) · [Season writers bible](season-01-writers-bible.md) · [Domestic transitions](season-01-transition-scenes.md) | Intro, eight numbered episodes, and a season finale; working season, branch continuity, and domestic bridges |
+| [Season 1 story roadmap](season-01-story-roadmap.md) · [Season writers bible](season-01-writers-bible.md) · [Domestic transitions](season-01-transition-scenes.md) | Superseded by the whole game. Intro, eight numbered episodes, and a season finale; working season, branch continuity, and domestic bridges |
 | [Intro arrival package](episodes/intro/README.md) | Playable arrival, setting orientation, source/scene contract, and staged handoff |
 | [Motion detected episode package](episodes/motion-detected/README.md) | First drafted future episode: playable script, evidence contract, and implementation handoff |
 | [Radio and Investigation Systems](radio-and-investigation-systems.md) | Evidence, transmissions, conversations, routing, and consequences |
