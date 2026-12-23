@@ -9,7 +9,7 @@ namespace CommonHouse.Editor
 {
     /// <summary>
     /// The pictures the season shows: tools/season/draw_images.py draws them, and this class renders the
-    /// frames of Jo's three camera clips for it from the Motion Detected source set.
+    /// frames of Jo's two camera clips for it from the Motion Detected source set.
     /// </summary>
     public static class SeasonImages
     {
@@ -92,12 +92,10 @@ namespace CommonHouse.Editor
                 pale.gameObject.SetActive(false);
                 lid.localRotation = Quaternion.identity;
 
-                // V02: he comes down with a hand on the rail, stops, and looks up. V03 begins where V02's last second does.
+                // V02: he comes down with a hand on the rail, stops, and looks up.
                 man.gameObject.SetActive(true);
                 Man(time);
                 Shoot(camera, output, "md-v02", frame);
-                Man(time + 7f);
-                Shoot(camera, output, "md-v03", frame);
             }
             AnimationMode.StopAnimationMode();
             Debug.Log("[house] rendered clip frames to " + output);
