@@ -121,6 +121,25 @@ namespace CommonHouse.Tests
             Assert.That(Vector3.Distance(resident.transform.position, spots["kitchen-chair-a"].transform.position), Is.LessThan(0.01f));
         }
 
+        [Test]
+        public void TheFirstLookIsAtTheRingingTelephone()
+        {
+            StartWalking();
+            inspection.RefreshFocus();
+            Assert.That((inspection.CurrentWorldFocus as HouseTarget)?.Id, Is.EqualTo("phonebox"));
+            Assert.That(inspection.TryActivateFocused(), Is.True);
+            Assert.That(director.Run.Scene.Id, Is.EqualTo("IN-S00"));
+        }
+
+        [Test]
+        public void TheFirstStepForwardDoesNotGoBack()
+        {
+            StartWalking();
+            var start = movement.transform.position;
+            for (var i = 0; i < 30; i++) movement.Tick(new FirstPersonInputFrame(Vector2.up, Vector2.zero), 1f / 60f);
+            Assert.That(Vector3.Dot(movement.transform.position - start, movement.transform.forward), Is.GreaterThan(-0.01f));
+        }
+
         [UnityTest]
         public IEnumerator KnockingWithYourNoseToTheDoorTakesAStepBack()
         {

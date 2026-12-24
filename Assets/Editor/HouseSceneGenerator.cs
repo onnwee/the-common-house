@@ -645,8 +645,11 @@ namespace CommonHouse.Editor
             Transform Point(string name, Vector3 position, float heading) => Group(root, name, position, heading);
             var lamp = Box(root, "On-air lamp", new Vector3(-9.4f, 2.35f, 3.82f), new Vector3(0.5f, 0.2f, 0.12f), Surface("on-air", new Color(4f, 0.35f, 0.25f)));
             root.gameObject.AddComponent<HouseRoutes>();
+            // Clear of the telephone, and looking down at it.
+            var arrival = Point("Arrival", new Vector3(0f, -0.1f, -26f), 180f);
+            arrival.Rotate(30f, 0f, 0f);
             root.gameObject.AddComponent<HouseDirector>().Configure(player.GetComponent<FirstPersonMovement>(), player.GetComponent<ModalInputCoordinator>(), camera, player.GetComponent<PauseMenu>(),
-                Point("Arrival", new Vector3(0f, -0.1f, -26.15f), 180f), Point("Step", new Vector3(0f, 0.05f, -18.6f), 0f), Point("Bedside", new Vector3(11.1f, 0.05f, -9.6f), 300f), lamp);
+                arrival, Point("Step", new Vector3(0f, 0.05f, -18.6f), 0f), Point("Bedside", new Vector3(11.1f, 0.05f, -9.6f), 300f), lamp);
             root.gameObject.AddComponent<HouseOverlay>().Configure(player.GetComponent<InspectionController>());
         }
     }

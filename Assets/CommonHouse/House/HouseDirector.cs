@@ -242,7 +242,7 @@ namespace CommonHouse.House
             dialing = false;
             Enter(State.Place);
             var start = State.EpisodeNumber > 0 || State.Has("IN-S03") ? bedPoint : State.Has("IN-S01") ? stepPoint : arrivalPoint;
-            movement.Place(start.position, start.eulerAngles.y);
+            movement.Place(start.position, start.eulerAngles.y, start.eulerAngles.x);
             ClearPlayer();
         }
 

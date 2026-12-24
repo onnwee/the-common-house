@@ -148,16 +148,16 @@ namespace CommonHouse.Player
             characterController.Move((gap > 0.05f ? away / gap : -transform.forward) * Mathf.Min(most, distance - gap));
         }
 
-        /// <summary>Puts the player somewhere else, facing a heading, with a level view.</summary>
-        public void Place(Vector3 position, float heading)
+        /// <summary>Puts the player somewhere else, facing a heading. The view is level, or tilted down by this many degrees.</summary>
+        public void Place(Vector3 position, float heading, float tilt = 0f)
         {
             var wasEnabled = characterController.enabled;
             characterController.enabled = false;
             transform.SetPositionAndRotation(position, Quaternion.Euler(0f, heading, 0f));
             characterController.enabled = wasEnabled;
             verticalVelocity = 0f;
-            pitch = 0f;
-            viewTransform.localRotation = Quaternion.identity;
+            pitch = NormalizePitch(tilt);
+            viewTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
         }
 
         /// <summary>Called by menu or pause presentation before it takes focus.</summary>
