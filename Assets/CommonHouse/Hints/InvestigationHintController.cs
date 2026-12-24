@@ -1,6 +1,7 @@
 using System;
 using CommonHouse.Domain;
 using CommonHouse.Interaction;
+using CommonHouse.Interface;
 using CommonHouse.Runtime;
 using UnityEngine;
 
@@ -33,7 +34,7 @@ namespace CommonHouse.Hints
         private void Update()
         {
             if (Application.isBatchMode || string.Equals(Environment.GetEnvironmentVariable("COMMON_HOUSE_ENV"), "test", StringComparison.Ordinal)) return;
-            if (Input.GetKeyDown(KeyCode.H)) RequestHint();
+            if (Input.GetKeyDown(KeyCode.H) || Pad.Pressed(PadButton.X)) RequestHint();
         }
 
         private void OnDestroy()

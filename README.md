@@ -43,9 +43,9 @@ change, and it has not been playtested.
 - **Title screen, saves and settings**: the game saves itself, any chapter you
   have reached can be started again, and text size, look speed, volume and
   fullscreen can be changed.
-- **Keyboard play**: the whole game can be played from the keyboard, with no timed
-  choices, no colour-only decisions and captions for every sound that matters. Text
-  scales from 100% to 150%.
+- **Keyboard or controller**: the whole game can be played from the keyboard alone or
+  with a game controller, with no timed choices, no colour-only decisions and captions for
+  every sound that matters. Text scales from 100% to 150%.
 - **Look and sound**: HDRP on Vulkan, with real light on simple low-poly rooms, detailed
   people in them, and CC0 scanned materials and models. All sound is made from code.
   Nobody is voiced.
@@ -58,6 +58,11 @@ their own review scenes and are not in the game.
 `WASD` moves; the mouse or arrow keys look. `E` uses what you are looking at and
 continues a conversation, and the number keys choose an answer. `N` opens the
 notebook, `H` marks the way, and `Escape` steps back or pauses.
+
+With a controller, the left stick moves, the right stick looks, `A` does what `E` does,
+`B` goes back, `Y` opens the notebook, `X` marks the way and `Start` pauses. The hints on
+the screen follow whichever you are using.
+
 [The playable game](docs/development/playable-game.md) lists the rest; the case
 file has [its own keys](docs/development/keyboard-route.md).
 

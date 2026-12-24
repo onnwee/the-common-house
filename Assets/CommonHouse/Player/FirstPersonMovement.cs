@@ -1,4 +1,5 @@
 using System;
+using CommonHouse.Interface;
 using UnityEngine;
 
 namespace CommonHouse.Player
@@ -214,6 +215,9 @@ namespace CommonHouse.Player
 
     internal sealed class LegacyFirstPersonInput : IFirstPersonInput
     {
+        /// <summary>How fast a controller turns the view at full tilt, in the units of <see cref="KeyboardLookBindings"/>.</summary>
+        private static readonly Vector2 PadLook = new Vector2(85f, 55f);
+
         public FirstPersonInputFrame Read()
         {
             var keyboardLook = KeyboardLookBindings.Resolve(Input.GetKey(KeyCode.LeftArrow), Input.GetKey(KeyCode.RightArrow),
@@ -221,8 +225,8 @@ namespace CommonHouse.Player
             var keyboardMove = KeyboardMovementBindings.Resolve(Input.GetKey(KeyCode.A), Input.GetKey(KeyCode.D),
                 Input.GetKey(KeyCode.W), Input.GetKey(KeyCode.S));
             return new FirstPersonInputFrame(
-                keyboardMove,
-                new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y")) + keyboardLook);
+                keyboardMove + Pad.Move,
+                new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y")) + keyboardLook + Vector2.Scale(Pad.Look, PadLook) * Time.deltaTime);
         }
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using CommonHouse.Domain;
 using CommonHouse.Interaction;
+using CommonHouse.Interface;
 using CommonHouse.Runtime;
 using UnityEngine;
 
@@ -50,7 +51,7 @@ namespace CommonHouse.Aftermath
         private void Update()
         {
             if (Application.isBatchMode || string.Equals(Environment.GetEnvironmentVariable("COMMON_HOUSE_ENV"), "test", StringComparison.Ordinal)) return;
-            Tick(new AftermathInputFrame(Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)));
+            Tick(new AftermathInputFrame(Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Pad.Pressed(PadButton.A)));
         }
 
         public void Configure(CaseSession caseSession, ModalInputCoordinator coordinator)

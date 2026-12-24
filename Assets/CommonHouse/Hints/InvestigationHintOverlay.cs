@@ -1,5 +1,6 @@
 using UnityEngine;
 using CommonHouse.Interaction;
+using CommonHouse.Interface;
 
 namespace CommonHouse.Hints
 {
@@ -18,7 +19,7 @@ namespace CommonHouse.Hints
             scroll = CaseUi.Scroll(scroll); scroll = GUILayout.BeginScrollView(scroll, GUILayout.ExpandHeight(true));
             GUILayout.Label(controller.CurrentHint.Text, wrapped);
             GUILayout.EndScrollView();
-            GUILayout.Label("[H] More detail  [PgUp/PgDn] Scroll  [-/=] Text size  [Escape] Close", wrapped);
+            GUILayout.Label(Pad.Hints("[H] More detail  [PgUp/PgDn] Scroll  [-/=] Text size  [Escape] Close"), wrapped);
             GUILayout.EndArea();
         }
     }

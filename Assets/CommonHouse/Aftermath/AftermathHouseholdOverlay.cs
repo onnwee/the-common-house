@@ -1,5 +1,6 @@
 using UnityEngine;
 using CommonHouse.Interaction;
+using CommonHouse.Interface;
 
 namespace CommonHouse.Aftermath
 {
@@ -26,9 +27,9 @@ namespace CommonHouse.Aftermath
             GUILayout.Label(aftermath.ActiveEntry.Text, wrapped);
             GUILayout.EndScrollView();
             GUILayout.FlexibleSpace();
-            GUILayout.Label(aftermath.IsAcknowledged
+            GUILayout.Label(Pad.Hints(aftermath.IsAcknowledged
                 ? "This check-in is complete. [Escape] Return to the kitchen"
-                : "[Enter] Acknowledge check-in    [Escape] Return to the kitchen", wrapped);
+                : "[Enter] Acknowledge check-in    [Escape] Return to the kitchen"), wrapped);
             if (!string.IsNullOrEmpty(aftermath.LastActionMessage)) GUILayout.Label(aftermath.LastActionMessage, wrapped);
             GUILayout.EndArea();
         }

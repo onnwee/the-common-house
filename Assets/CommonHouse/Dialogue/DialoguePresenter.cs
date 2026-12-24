@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using CommonHouse.Domain;
 using CommonHouse.Interaction;
+using CommonHouse.Interface;
 using CommonHouse.Runtime;
 using UnityEngine;
 
@@ -65,7 +66,7 @@ namespace CommonHouse.Dialogue
         private void Update()
         {
             if (Application.isBatchMode || string.Equals(Environment.GetEnvironmentVariable("COMMON_HOUSE_ENV"), "test", StringComparison.Ordinal)) return;
-            Tick(new DialogueInputFrame(Input.GetKeyDown(KeyCode.UpArrow), Input.GetKeyDown(KeyCode.DownArrow), Input.GetKeyDown(KeyCode.Return)));
+            Tick(new DialogueInputFrame(Input.GetKeyDown(KeyCode.UpArrow) || Pad.StepDown < 0, Input.GetKeyDown(KeyCode.DownArrow) || Pad.StepDown > 0, Input.GetKeyDown(KeyCode.Return) || Pad.Pressed(PadButton.A)));
         }
 
         public void Configure(CaseState caseState, ModalInputCoordinator coordinator, IEnumerable<DialogueNode> authoredNodes = null)

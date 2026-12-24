@@ -1,5 +1,5 @@
 {
   "name": "CommonHouse.Interface",
   "rootNamespace": "CommonHouse.Interface",
-  "references": []
+  "references": ["Unity.InputSystem"]
 }

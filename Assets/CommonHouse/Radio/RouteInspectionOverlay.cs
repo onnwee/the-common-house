@@ -1,5 +1,6 @@
 using UnityEngine;
 using CommonHouse.Interaction;
+using CommonHouse.Interface;
 
 namespace CommonHouse.Radio
 {
@@ -32,7 +33,7 @@ namespace CommonHouse.Radio
                 GUILayout.Label(route.RouteName + ": " + string.Join(", ", route.Recipients), wrapped);
             GUILayout.EndScrollView();
             GUILayout.FlexibleSpace();
-            GUILayout.Label("[Up/Down] Choose  [PgUp/PgDn] Scroll  [-/=] Text size  [Enter] Review  [V] Verify  [Escape] Close", CaseUi.WrappedLabel());
+            GUILayout.Label(Pad.Hints("[Up/Down] Choose  [PgUp/PgDn] Scroll  [-/=] Text size  [Enter] Review  [V] Verify  [Escape] Close"), CaseUi.WrappedLabel());
             if (!string.IsNullOrEmpty(controller.LastActionMessage)) GUILayout.Label(controller.LastActionMessage, wrapped);
             GUILayout.EndArea();
         }

@@ -1,4 +1,5 @@
 {
   "name": "CommonHouse.Player",
-  "rootNamespace": "CommonHouse.Player"
+  "rootNamespace": "CommonHouse.Player",
+  "references": ["CommonHouse.Interface"]
 }

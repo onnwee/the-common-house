@@ -5,6 +5,7 @@
     "CommonHouse.Domain",
     "CommonHouse.Content",
     "CommonHouse.Interaction",
+    "CommonHouse.Interface",
     "CommonHouse.Runtime"
   ]
 }

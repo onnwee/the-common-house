@@ -87,6 +87,22 @@ then the first view rested on the sign above the telephone, without a prompt, an
 9 cm back. Now "Pick up the telephone" shows at once, `W` goes forward and `E` starts the call. Two tests in
 `HouseTests` cover it; both failed before the change.
 
+## Played with a controller
+
+Also on the evening of 23 December, the built game was played on an off-screen display with a virtual Xbox 360
+controller, which Linux sees as a real one. Seen working, without an error in the log:
+
+- title screen, a new game, settings, chapters, and the pause menu;
+- the first call, walking and looking with the sticks, and the marker, from the bunk to the radio room;
+- choosing answers with the stick and with the D-pad, the notebook, and what has been said;
+- the switchboard: answering, a wrong line, the right one, and leaving;
+- the radio dial: turning it, jumping to the next station, and listening;
+- Case 01: the welcome, its notebook, a hint, a note that `A` opens and a second `A` records, and its pause menu;
+- the hints, which name keys again after a key press and buttons again after a stick is moved.
+
+`PadTests` covers the rest of the buttons. Case 01 was not played to its end with a controller, and no person
+has held one: whether the look speed is comfortable is unknown.
+
 ## Sound
 
 Nobody has listened to it. All 43 sounds were rendered outside Unity and measured: none clips, none has an

@@ -4,6 +4,7 @@
   "references": [
     "CommonHouse.Domain",
     "CommonHouse.Runtime",
-    "CommonHouse.Interaction"
+    "CommonHouse.Interaction",
+    "CommonHouse.Interface"
   ]
 }

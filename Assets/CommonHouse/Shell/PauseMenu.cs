@@ -28,6 +28,8 @@ namespace CommonHouse.Shell
         public bool IsOpen => IsOver || (modal != null && modal.IsPaused);
         /// <summary>Set by the scene when quitting is safe, for example after an automatic save.</summary>
         public string QuitNote { get; set; }
+        /// <summary>The controls to show while a controller is in use, when they are more than the keys renamed.</summary>
+        public string PadControls { get; set; }
 
         public void Configure(string controlsText) => controls = controlsText;
 
@@ -39,6 +41,7 @@ namespace CommonHouse.Shell
             var inspection = GetComponent<InspectionOverlay>();
             if (inspection != null) inspection.DrawsPauseText = false;
             settings = Menu.Settings(() => inSettings = false);
+            modal.StepBack = LeaveSettings;
             GameSettings.Changed += ApplyControls;
             ApplyControls();
         }
@@ -79,6 +82,15 @@ namespace CommonHouse.Shell
         }
 
         private void OpenSettings() { inSettings = true; settings.Reset(); }
+        /// <summary>B goes from the settings to the menu they were opened from.</summary>
+        private bool LeaveSettings()
+        {
+            if (!IsOpen || !inSettings) return false;
+            inSettings = false;
+            HouseSound.Small("ui-back");
+            return true;
+        }
+
         private void QuitToTitle() => SceneFlow.Go(SceneFlow.Title);
 
         private void Update()
@@ -106,8 +118,9 @@ namespace CommonHouse.Shell
             var style = GameUi.Style(17);
             var x = left + width + GameUi.Px(56);
             var column = Screen.width - x - GameUi.Px(48);
-            var height = GameUi.Height(controls, column, style);
-            GameUi.Text(new Rect(x, GameUi.Px(74) + GameUi.TextPx(44), column, height), controls, style, GameUi.Dim);
+            var shown = Pad.Hints(Pad.InUse && PadControls != null ? PadControls : controls);
+            var height = GameUi.Height(shown, column, style);
+            GameUi.Text(new Rect(x, GameUi.Px(74) + GameUi.TextPx(44), column, height), shown, style, GameUi.Dim);
         }
     }
 }

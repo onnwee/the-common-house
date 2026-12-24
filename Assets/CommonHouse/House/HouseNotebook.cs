@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using CommonHouse.Audio;
+using CommonHouse.Interface;
 using CommonHouse.Story;
 using UnityEngine;
 
@@ -79,7 +80,7 @@ namespace CommonHouse.House
                     {
                         Title = scene.Goal,
                         Tag = index == 0 && scene.Role == SceneRole.Main ? "Next" : "If you like",
-                        Body = scene.Prompt + ".\n\nPress H in the house to be shown the way.",
+                        Body = scene.Prompt + ".\n\n" + Pad.Hints("Press [H] in the house to be shown the way."),
                     }).ToArray();
                 case 1: return state.KeptSources.Select(source => new Entry { Title = source.Title, Tag = source.Tag, Body = Transcript(source), Image = source.Image }).ToArray();
                 case 2:

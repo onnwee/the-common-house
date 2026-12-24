@@ -122,7 +122,7 @@ namespace CommonHouse.House
             // A slow drift, as if somebody were standing there making up their mind.
             view.position = home + new Vector3(Mathf.Sin(age * 0.11f) * 0.45f, Mathf.Sin(age * 0.17f) * 0.06f, Mathf.Sin(age * 0.07f) * 0.6f);
             if (GameSettings.Automated || SceneFlow.Busy) return;
-            if (Input.GetKeyDown(KeyCode.Escape) && current != main) { HouseSound.Small("ui-back"); Show(main, null); }
+            if ((Input.GetKeyDown(KeyCode.Escape) || Pad.Pressed(PadButton.B)) && current != main) { HouseSound.Small("ui-back"); Show(main, null); }
             else current.ReadKeys();
         }
 

@@ -120,8 +120,8 @@ namespace CommonHouse.Interface
             return true;
         }
 
-        /// <summary>Keeps key hints in one form everywhere: "[E] Look".</summary>
+        /// <summary>Keeps key hints in one form everywhere: "[E] Look", or "[A] Look" with a controller.</summary>
         public static string Hint(params (string Key, string Action)[] hints)
-            => string.Join("    ", Array.ConvertAll(hints, hint => "[" + hint.Key + "] " + hint.Action));
+            => Pad.Hints(string.Join("    ", Array.ConvertAll(hints, hint => "[" + hint.Key + "] " + hint.Action)));
     }
 }

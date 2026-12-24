@@ -1,5 +1,6 @@
 using CommonHouse.Content;
 using CommonHouse.Interaction;
+using CommonHouse.Interface;
 using UnityEngine;
 
 namespace CommonHouse.Opening
@@ -27,7 +28,7 @@ namespace CommonHouse.Opening
             GUILayout.Label("At the radio desk", CaseUi.WrappedLabel());
             GUILayout.Space(12f);
             scrollPosition = CaseUi.Scroll(scrollPosition); scrollPosition = GUILayout.BeginScrollView(scrollPosition, GUILayout.ExpandHeight(true));
-            GUILayout.Label(VisibleGuidanceText, wrapped);
+            GUILayout.Label(Pad.Hints(VisibleGuidanceText), wrapped);
             GUILayout.Space(14f);
             foreach (var line in OpeningContent.CareLines)
             {
@@ -38,7 +39,7 @@ namespace CommonHouse.Opening
             GUILayout.Label(OpeningContent.CallAvailableText, wrapped);
             GUILayout.EndScrollView();
             GUILayout.FlexibleSpace();
-            GUILayout.Label("[PgUp/PgDn] Scroll  [-/=] Text size  [Escape] Return", CaseUi.WrappedLabel());
+            GUILayout.Label(Pad.Hints("[PgUp/PgDn] Scroll  [-/=] Text size  [Escape] Return"), CaseUi.WrappedLabel());
             GUILayout.EndArea();
         }
     }

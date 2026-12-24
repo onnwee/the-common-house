@@ -1,5 +1,6 @@
 using CommonHouse.Domain;
 using CommonHouse.Interaction;
+using CommonHouse.Interface;
 using UnityEngine;
 
 namespace CommonHouse.Intro
@@ -32,17 +33,18 @@ namespace CommonHouse.Intro
                     GUILayout.BeginArea(new Rect(pausePanel.x + 28f, pausePanel.y + 24f, pausePanel.width - 56f, pausePanel.height - 48f));
                     scroll = CaseUi.Scroll(scroll);
                     scroll = GUILayout.BeginScrollView(scroll);
-                    GUILayout.Label(VisiblePauseGuidanceText, CaseUi.WrappedLabel());
+                    GUILayout.Label(Pad.Hints(VisiblePauseGuidanceText), CaseUi.WrappedLabel());
                     GUILayout.EndScrollView();
                     GUILayout.EndArea();
                     return;
                 }
                 var style = CaseUi.WrappedLabel();
                 var width = Screen.width - 40f;
-                var height = style.CalcHeight(new GUIContent(Guidance), width - 16f) + 12f;
+                var guidance = Pad.Hints(Guidance);
+                var height = style.CalcHeight(new GUIContent(guidance), width - 16f) + 12f;
                 var area = new Rect(20f, Screen.height - height - 20f, width, height);
                 CaseUi.DrawOpaquePanel(area);
-                GUI.Label(new Rect(area.x + 8f, area.y + 6f, area.width - 16f, area.height - 12f), Guidance, style);
+                GUI.Label(new Rect(area.x + 8f, area.y + 6f, area.width - 16f, area.height - 12f), guidance, style);
                 if (opening.State.IsComplete)
                 {
                     var complete = new Rect(20f, 20f, width, style.CalcHeight(new GUIContent(CompletionGuidance), width - 16f) + 12f);
@@ -91,7 +93,7 @@ namespace CommonHouse.Intro
             if (Event.current.type == EventType.Repaint) previousSelection = opening.SelectedIndex;
             GUILayout.EndScrollView();
             if (!string.IsNullOrEmpty(opening.LastActionMessage)) GUILayout.Label(opening.LastActionMessage, CaseUi.WrappedLabel());
-            GUILayout.Label("[Up/Down] Choose  [Enter] Select  [Escape] Close\n[PgUp/PgDn] Scroll  [-/=] Text size", CaseUi.WrappedLabel());
+            GUILayout.Label(Pad.Hints("[Up/Down] Choose  [Enter] Select  [Escape] Close\n[PgUp/PgDn] Scroll  [-/=] Text size"), CaseUi.WrappedLabel());
             GUILayout.EndArea();
         }
     }

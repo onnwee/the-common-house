@@ -1,6 +1,7 @@
 using System;
 using CommonHouse.Domain;
 using CommonHouse.Interaction;
+using CommonHouse.Interface;
 using CommonHouse.Runtime;
 using UnityEngine;
 
@@ -65,8 +66,9 @@ namespace CommonHouse.Radio
         private void Update()
         {
             if (Application.isBatchMode || string.Equals(Environment.GetEnvironmentVariable("COMMON_HOUSE_ENV"), "test", StringComparison.Ordinal)) return;
-            Tick(new SendConfirmationInputFrame(Input.GetKeyDown(KeyCode.UpArrow), Input.GetKeyDown(KeyCode.DownArrow),
-                Input.GetKeyDown(KeyCode.Return), Input.GetKeyDown(KeyCode.A), Input.GetKeyDown(KeyCode.D), Input.GetKeyDown(KeyCode.R)));
+            Tick(new SendConfirmationInputFrame(Input.GetKeyDown(KeyCode.UpArrow) || Pad.StepDown < 0, Input.GetKeyDown(KeyCode.DownArrow) || Pad.StepDown > 0,
+                Input.GetKeyDown(KeyCode.Return) || Pad.Pressed(PadButton.A), Input.GetKeyDown(KeyCode.A) || Pad.Pressed(PadButton.X),
+                Input.GetKeyDown(KeyCode.D) || Pad.Pressed(PadButton.Y), Input.GetKeyDown(KeyCode.R) || Pad.Pressed(PadButton.RB)));
         }
 
         public void Configure(CaseSession caseSession, ModalInputCoordinator coordinator)

@@ -46,6 +46,10 @@ namespace CommonHouse.House
         private const float StationWidth = 0.6f;
         private const float RingSeconds = 2.6f;
         private const float ToneReach = 16f;
+        /// <summary>How fast a controller moves through a page, in pixels a second.</summary>
+        private const float PadScroll = 900f;
+        private const string PadControls =
+            "[Left stick]  Walk\n[Right stick]  Look, or move through a page\n[E]  Use, talk, go on\n[D-pad or left stick]  Choose an answer\n[Escape]  Go back\n[N]  Notebook, or what was said\n[H]  Show me where to go\n[Esc]  Menu";
 
         [SerializeField] private FirstPersonMovement movement;
         [SerializeField] private ModalInputCoordinator modal;
@@ -198,6 +202,7 @@ namespace CommonHouse.House
             State.Changed += OnChanged;
             Notebook = new HouseNotebook(State);
             Run = null;
+            pause.PadControls = PadControls;
             pause.QuitNote = store == null ? null : "The game saves itself as you go.";
             HouseSound.Music(null);
             StartEpisode();
@@ -438,7 +443,22 @@ namespace CommonHouse.House
                 Scroll = -Input.mouseScrollDelta.y * 60f + (Input.GetKeyDown(KeyCode.PageDown) ? 300f : 0f) - (Input.GetKeyDown(KeyCode.PageUp) ? 300f : 0f),
             };
             for (var i = 0; i < 9; i++) if (Input.GetKeyDown(KeyCode.Alpha1 + i) || Input.GetKeyDown(KeyCode.Keypad1 + i)) input.Number = i + 1;
+            ReadPad(ref input);
             return input;
+        }
+
+        /// <summary>Adds what a controller asks for. A button has one meaning in each part of the game, so several can share it.</summary>
+        public static void ReadPad(ref HouseInput input)
+        {
+            input.Accept |= Pad.Pressed(PadButton.A);
+            input.Notebook |= Pad.Pressed(PadButton.Y);
+            input.Log |= Pad.Pressed(PadButton.Y);
+            input.Where |= Pad.Pressed(PadButton.X);
+            input.Again |= Pad.Pressed(PadButton.RB);
+            if (input.Move == 0) input.Move = Pad.StepDown;
+            if (input.Turn == 0) input.Turn = Pad.StepRight;
+            if (input.Tune == 0f) input.Tune = Pad.Turn;
+            input.Scroll -= Pad.Look.y * PadScroll * Time.unscaledDeltaTime;
         }
 
         /// <summary>Everything that happens in one frame. Tests drive this directly.</summary>

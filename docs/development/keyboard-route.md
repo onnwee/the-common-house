@@ -21,6 +21,11 @@ acknowledge its warning before a separate `Enter` confirmation. `D` defers a
 response and `R` resumes a saved draft. The development save controls are `F5`
 for save, `F8` for a checkpoint, and `F9` for load.
 
+With a game controller, `A` is `E` and `Enter`, `B` is `Escape` inside a panel, and `Start` is
+`Escape` everywhere. `Y` opens the notebook and defers a response. `X` asks for a hint, compares,
+verifies a route, and acknowledges the warning before a public send, which still needs a separate `A`.
+`LB` is `Tab` and `RB` resumes a saved draft. Text size and the development save keys have no button.
+
 There are no timed choices, pitch-only clues, color-only decisions, or pointer
 requirements in this route. Essential audio information remains available in
 text and captions.

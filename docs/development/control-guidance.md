@@ -18,6 +18,9 @@ Escape closes that panel first; it does not open a second controls modal. The
 development save HUD stays hidden while paused, so resume with Escape before
 checking a save result message.
 
+While a game controller is in use, the same reference names its buttons instead
+of the keys and leaves out keys that have no button.
+
 The shared copy uses the normal wrapped and scrollable panel path. It is
 intended to remain readable at the supported text scale with `PgUp`, `PgDn`,
 `Home`, and `End` available for longer panels.

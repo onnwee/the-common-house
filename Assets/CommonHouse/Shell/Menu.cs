@@ -22,7 +22,7 @@ namespace CommonHouse.Shell
             => new MenuItem(label, null, help) { Value = value, Change = change };
     }
 
-    /// <summary>A vertical list used with either the keyboard or the mouse.</summary>
+    /// <summary>A vertical list used with the keyboard, the mouse, or a controller.</summary>
     public sealed class Menu
     {
         public IReadOnlyList<MenuItem> Items { get; private set; }
@@ -58,11 +58,11 @@ namespace CommonHouse.Shell
         /// <summary>Reads the keys a menu uses. Call it once per frame while the menu is the thing in front.</summary>
         public void ReadKeys()
         {
-            if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S)) Move(1);
-            if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) Move(-1);
-            if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D)) Change(1);
-            if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A)) Change(-1);
-            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Space)) Accept();
+            if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S) || Pad.StepDown > 0) Move(1);
+            if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W) || Pad.StepDown < 0) Move(-1);
+            if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D) || Pad.StepRight > 0) Change(1);
+            if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A) || Pad.StepRight < 0) Change(-1);
+            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Space) || Pad.Pressed(PadButton.A)) Accept();
         }
 
         /// <summary>Draws the list from the top of <paramref name="area"/> and returns the height it used.</summary>
@@ -93,6 +93,7 @@ namespace CommonHouse.Shell
             var help = Items[Selected].Help;
             if (help != null)
             {
+                help = Pad.Hints(help);
                 var small = GameUi.Style(15);
                 var height = GameUi.Height(help, area.width, small);
                 GameUi.Text(new Rect(area.x, y + GameUi.Px(8), area.width, height), help, small, GameUi.Dim);
@@ -116,7 +117,7 @@ namespace CommonHouse.Shell
                 MenuItem.Option("Show whole lines at once", () => OnOff(GameSettings.InstantText), step => GameSettings.InstantText = !GameSettings.InstantText,
                     "Lines never move on by themselves either way."),
                 MenuItem.Option("Always mark the way", () => OnOff(GameSettings.AlwaysShowWay), step => GameSettings.AlwaysShowWay = !GameSettings.AlwaysShowWay,
-                    "Keeps a marker on whatever you mean to do next. H shows it for a moment."),
+                    "Keeps a marker on whatever you mean to do next. [H] shows it for a moment."),
                 MenuItem.Option("Fullscreen", () => OnOff(GameSettings.Fullscreen), step => GameSettings.Fullscreen = !GameSettings.Fullscreen),
                 new MenuItem("Back", back));
         }

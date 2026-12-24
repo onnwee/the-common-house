@@ -1,5 +1,6 @@
 using UnityEngine;
 using CommonHouse.Interaction;
+using CommonHouse.Interface;
 
 namespace CommonHouse.Notebook
 {
@@ -40,9 +41,9 @@ namespace CommonHouse.Notebook
                 DrawNotebook(wrappedText);
             }
             GUILayout.FlexibleSpace();
-            GUILayout.Label(notebook.Comparison.IsOpen
+            GUILayout.Label(Pad.Hints(notebook.Comparison.IsOpen
                 ? "[Left/Right or Up/Down] Select  [Tab] Choose side  [Enter] Set  [PgUp/PgDn] Scroll  [-/=] Text size  [Escape] Return"
-                : "[Left/Right or Up/Down] Select  [C] Compare  [PgUp/PgDn] Scroll  [-/=] Text size  [Escape] Close", wrappedText);
+                : "[Left/Right or Up/Down] Select  [C] Compare  [PgUp/PgDn] Scroll  [-/=] Text size  [Escape] Close"), wrappedText);
             GUILayout.EndArea();
         }
 
@@ -97,7 +98,7 @@ namespace CommonHouse.Notebook
             scroll = GUILayout.BeginScrollView(scroll, GUILayout.ExpandHeight(true));
             if (entry == null)
             {
-                GUILayout.Label("Select an acquired source with Enter.", wrappedText);
+                GUILayout.Label(Pad.Hints("Select an acquired source with [Enter]."), wrappedText);
             }
             else
             {

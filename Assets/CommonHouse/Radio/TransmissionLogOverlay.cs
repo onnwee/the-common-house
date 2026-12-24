@@ -1,5 +1,6 @@
 using UnityEngine;
 using CommonHouse.Interaction;
+using CommonHouse.Interface;
 
 namespace CommonHouse.Radio
 {
@@ -37,7 +38,7 @@ namespace CommonHouse.Radio
                     GUILayout.Label((index == log.SelectedIndex ? "> " : "  ") + log.Records[index].SourceId + " — " + log.Records[index].SpeakerLabel, wrapped);
                 GUILayout.EndScrollView();
                 GUILayout.FlexibleSpace();
-                GUILayout.Label("[Up/Down] Select    [Enter] Open transcript    [Escape] Close", CaseUi.WrappedLabel());
+                GUILayout.Label(Pad.Hints("[Up/Down] Select    [Enter] Open transcript    [Escape] Close"), CaseUi.WrappedLabel());
             }
             else
             {
@@ -52,7 +53,7 @@ namespace CommonHouse.Radio
                         (record.IsAssertedContactIdentityConfirmed ? "confirmed" : "unconfirmed") + ")", wrapped);
                 GUILayout.EndScrollView();
                 GUILayout.FlexibleSpace();
-                GUILayout.Label("[Escape] Return to transmission list", CaseUi.WrappedLabel());
+                GUILayout.Label(Pad.Hints("[Escape] Return to transmission list"), CaseUi.WrappedLabel());
             }
             if (!string.IsNullOrEmpty(log.LastActionMessage)) GUILayout.Label(log.LastActionMessage, CaseUi.WrappedLabel());
             GUILayout.EndArea();

@@ -1,5 +1,6 @@
 using UnityEngine;
 using CommonHouse.Interaction;
+using CommonHouse.Interface;
 
 namespace CommonHouse.Radio
 {
@@ -52,7 +53,7 @@ namespace CommonHouse.Radio
                     ? "[Enter] Confirm    [A] Acknowledge public disclosure    [D] Defer    [Escape] Cancel"
                     : "[Enter] Confirm    [D] Defer    [Escape] Cancel"
                 : "[Up/Down] Choose route    [Enter] Review    [D] Defer    [R] Resume draft    [Escape] Close";
-            GUILayout.Label(controls + "  [PgUp/PgDn] Scroll  [-/=] Text size", wrapped);
+            GUILayout.Label(Pad.Hints(controls + "  [PgUp/PgDn] Scroll  [-/=] Text size"), wrapped);
             if (!string.IsNullOrEmpty(controller.LastActionMessage)) GUILayout.Label(controller.LastActionMessage, wrapped);
             GUILayout.EndArea();
         }

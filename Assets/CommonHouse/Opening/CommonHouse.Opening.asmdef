@@ -4,6 +4,7 @@
   "references": [
     "CommonHouse.Content",
     "CommonHouse.Interaction",
+    "CommonHouse.Interface",
     "CommonHouse.Radio",
     "CommonHouse.Runtime"
   ]

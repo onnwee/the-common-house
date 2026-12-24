@@ -70,7 +70,7 @@ Show focus, current channel, recording state, route destination, and send status
 - Adjustable mouse sensitivity and options to disable head bob and camera shake.
 - Pause, replay, and save/load support during investigation.
 
-Controller support, screen-reader integration, platform-specific accessibility, and localization require dedicated feasibility work. They are not claimed as implemented or fully scoped.
+Game controllers work since 2026-12-23; [the playable game](../development/playable-game.md) lists the buttons. Screen-reader integration, platform-specific accessibility, and localization require dedicated feasibility work. They are not claimed as implemented or fully scoped.
 
 ## Prototype asset budget
 

@@ -1,3 +1,4 @@
+using CommonHouse.Interface;
 using UnityEngine;
 
 namespace CommonHouse.Interaction
@@ -36,10 +37,10 @@ namespace CommonHouse.Interaction
                     GUILayout.BeginArea(new Rect(pausePanel.x + 28f, pausePanel.y + 24f, pausePanel.width - 56f, pausePanel.height - 48f));
                     scrollPosition = CaseUi.Scroll(scrollPosition);
                     scrollPosition = GUILayout.BeginScrollView(scrollPosition, GUILayout.ExpandHeight(true));
-                    GUILayout.Label(VisiblePauseGuidanceText, CaseUi.WrappedLabel());
+                    GUILayout.Label(Pad.Hints(VisiblePauseGuidanceText), CaseUi.WrappedLabel());
                     GUILayout.EndScrollView();
                     GUILayout.FlexibleSpace();
-                    GUILayout.Label("[Escape] Resume  [PgUp/PgDn] Scroll  [-/=] Text size", CaseUi.WrappedLabel());
+                    GUILayout.Label(Pad.Hints("[Escape] Resume  [PgUp/PgDn] Scroll  [-/=] Text size"), CaseUi.WrappedLabel());
                     GUILayout.EndArea();
                     return;
                 }
@@ -66,7 +67,7 @@ namespace CommonHouse.Interaction
             GUILayout.Label(controller.VisiblePanelText, CaseUi.WrappedLabel());
             GUILayout.EndScrollView();
             GUILayout.FlexibleSpace();
-            GUILayout.Label((controller.OpenTarget.HasAcquisition ? "[Enter] Record evidence    [Escape] Close" : "[Escape] Close") + "  [PgUp/PgDn] Scroll  [-/=] Text size", CaseUi.WrappedLabel());
+            GUILayout.Label(Pad.Hints((controller.OpenTarget.HasAcquisition ? "[Enter] Record evidence    [Escape] Close" : "[Escape] Close") + "  [PgUp/PgDn] Scroll  [-/=] Text size"), CaseUi.WrappedLabel());
             if (!string.IsNullOrEmpty(controller.LastActionMessage)) GUILayout.Label(controller.LastActionMessage, CaseUi.WrappedLabel());
             GUILayout.EndArea();
         }

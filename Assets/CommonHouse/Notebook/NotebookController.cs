@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using CommonHouse.Content;
 using CommonHouse.Interaction;
+using CommonHouse.Interface;
 using CommonHouse.Runtime;
 using UnityEngine;
 
@@ -117,12 +118,12 @@ namespace CommonHouse.Notebook
         {
             if (Application.isBatchMode || string.Equals(Environment.GetEnvironmentVariable("COMMON_HOUSE_ENV"), "test", StringComparison.Ordinal)) return;
             Tick(new NotebookInputFrame(
-                Input.GetKeyDown(KeyCode.N),
-                Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.RightArrow),
-                Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.LeftArrow),
-                Input.GetKeyDown(KeyCode.C),
-                Input.GetKeyDown(KeyCode.Tab),
-                Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)));
+                Input.GetKeyDown(KeyCode.N) || Pad.Pressed(PadButton.Y),
+                Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.RightArrow) || Pad.StepDown > 0 || Pad.StepRight > 0,
+                Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.LeftArrow) || Pad.StepDown < 0 || Pad.StepRight < 0,
+                Input.GetKeyDown(KeyCode.C) || Pad.Pressed(PadButton.X),
+                Input.GetKeyDown(KeyCode.Tab) || Pad.Pressed(PadButton.LB),
+                Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Pad.Pressed(PadButton.A)));
         }
 
         public void Configure(CaseSession caseSession, ModalInputCoordinator coordinator)

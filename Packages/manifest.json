@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.unity.inputsystem": "1.19.0",
     "com.unity.render-pipelines.high-definition": "17.4.0",
     "com.unity.sdk.linux-arm64": "1.1.0",
     "com.unity.sdk.linux-x86_64": "1.1.0",

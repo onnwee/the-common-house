@@ -1,5 +1,6 @@
 using UnityEngine;
 using CommonHouse.Interaction;
+using CommonHouse.Interface;
 
 namespace CommonHouse.Dialogue
 {
@@ -40,7 +41,7 @@ namespace CommonHouse.Dialogue
             if (Event.current.type == EventType.Repaint) previousSelection = presenter.SelectedIndex;
             GUILayout.EndScrollView();
             GUILayout.FlexibleSpace();
-            GUILayout.Label("[Up/Down] Choose  [PgUp/PgDn] Scroll  [-/=] Text size  [Enter] Ask  [Escape] Close", CaseUi.WrappedLabel());
+            GUILayout.Label(Pad.Hints("[Up/Down] Choose  [PgUp/PgDn] Scroll  [-/=] Text size  [Enter] Ask  [Escape] Close"), CaseUi.WrappedLabel());
             GUILayout.EndArea();
         }
     }

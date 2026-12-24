@@ -4,6 +4,7 @@ using System.Linq;
 using CommonHouse.Content;
 using CommonHouse.Domain;
 using CommonHouse.Interaction;
+using CommonHouse.Interface;
 using UnityEngine;
 
 namespace CommonHouse.Intro
@@ -59,7 +60,7 @@ namespace CommonHouse.Intro
         private void Update()
         {
             if (Application.isBatchMode || Environment.GetEnvironmentVariable("COMMON_HOUSE_ENV") == "test") return;
-            Tick(Input.GetKeyDown(KeyCode.UpArrow), Input.GetKeyDown(KeyCode.DownArrow), Input.GetKeyDown(KeyCode.Return));
+            Tick(Input.GetKeyDown(KeyCode.UpArrow) || Pad.StepDown < 0, Input.GetKeyDown(KeyCode.DownArrow) || Pad.StepDown > 0, Input.GetKeyDown(KeyCode.Return) || Pad.Pressed(PadButton.A));
         }
 
         public void Configure(ModalInputCoordinator coordinator)

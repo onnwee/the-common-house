@@ -45,6 +45,33 @@ jump to the next station, and `E` listens. While a tone is being followed, a met
 
 Case 01 keeps its own keys; see the [keyboard route](keyboard-route.md).
 
+### With a controller
+
+Plug it in at any time. Keyboard and mouse keep working beside it, and the hints on the screen name the
+buttons or the keys, whichever was used last. The names below are those of an Xbox controller. On other
+controllers it is the button in the same place, and the hints use the name printed on it.
+
+| Button | In the house | In a conversation or record |
+|---|---|---|
+| Left stick | Move | Up and down choose |
+| D-pad | | Choose |
+| Right stick | Look | Scroll |
+| `A` | Use what you are looking at | Continue, choose, keep, confirm |
+| `B` | | Step back, "not yet", or leave the conversation |
+| `X` | Mark the way for a few seconds | |
+| `Y` | Notebook | What has been said so far |
+| `RB` | | Read a record again |
+| `Start` | Pause | The same as `B` |
+
+At the switchboard the left stick or the D-pad moves from lamp to lamp. At the radio dial, left and right
+turn it, and up and down jump to the next station.
+
+`Pad` in `Interface/` reads the controller through Unity's Input System package. Keys and mouse still go
+through the older Input Manager, so both are switched on in the player settings. The Input System has a list
+of controllers built in. If a cheaper one has its buttons in the wrong places, start the game with a
+corrected line for it in `SDL_GAMECONTROLLERCONFIG`, in the format of SDL's
+[controller list](https://github.com/mdqinc/SDL_GameControllerDB).
+
 Settings are on the title screen and in the pause menu: look speed, inverted look, volume, music, text
 size from 100% to 150%, whole lines at once, a marker that stays on, and fullscreen. Nothing is timed.
 

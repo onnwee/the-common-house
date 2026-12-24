@@ -66,6 +66,7 @@ namespace CommonHouse.Interaction
             if (Input.GetKeyDown(KeyCode.PageUp)) value = ApplyScrollKey(value, KeyCode.PageUp, page);
             if (Input.GetKeyDown(KeyCode.Home)) value = ApplyScrollKey(value, KeyCode.Home, page);
             if (Input.GetKeyDown(KeyCode.End)) value = ApplyScrollKey(value, KeyCode.End, page);
+            value.y = Mathf.Max(0f, value.y - Pad.Look.y * 700f * ScreenScale * Time.unscaledDeltaTime);
             return value;
         }
 

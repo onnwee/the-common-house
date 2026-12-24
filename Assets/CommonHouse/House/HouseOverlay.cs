@@ -65,7 +65,7 @@ namespace CommonHouse.House
             GameUi.Fill(new Rect(centre.x - size / 2f, centre.y - size / 2f, size, size), active ? GameUi.Teal : new Color(1f, 1f, 1f, 0.5f));
             if (!active) return;
             var busy = prompt.EndsWith(" is busy", System.StringComparison.Ordinal);
-            GameUi.Tag(new Vector2(centre.x, centre.y + Px(110)), busy ? prompt : "[E]  " + prompt, GameUi.Style(20, Face.Bold, TextAnchor.UpperCenter), busy ? GameUi.Dim : GameUi.Bone);
+            GameUi.Tag(new Vector2(centre.x, centre.y + Px(110)), busy ? prompt : Pad.Hints("[E]  " + prompt), GameUi.Style(20, Face.Bold, TextAnchor.UpperCenter), busy ? GameUi.Dim : GameUi.Bone);
         }
 
         private void DrawGoals(float strength)
@@ -84,7 +84,7 @@ namespace CommonHouse.House
                 (goals[0].Goal, GameUi.Style(20, Face.Bold), GameUi.Bone),
             };
             foreach (var goal in goals.Skip(1).Take(3)) rows.Add((goal.Goal, GameUi.Style(16), GameUi.Yellow));
-            if (director.State.EpisodeNumber == 0) rows.Add(("[H] Show me where   [N] Notebook   [Esc] Menu", GameUi.Style(14, Face.Mono), GameUi.Dim));
+            if (director.State.EpisodeNumber == 0) rows.Add((Pad.Hints("[H] Show me where   [N] Notebook   [Esc] Menu"), GameUi.Style(14, Face.Mono), GameUi.Dim));
             var heights = rows.Select(row => GameUi.Height(row.Text, width, row.Style) + Px(3)).ToArray();
             goalsPanel = new Rect(Px(20), Px(20), width + Px(32), heights.Sum() + Px(20));
             GameUi.Panel(goalsPanel, WithAlpha(rows[0].Color, alpha), 0.72f * alpha);
@@ -802,7 +802,7 @@ namespace CommonHouse.House
             {
                 var row = index % heights.Length;
                 var place = new Rect(area.x + index / heights.Length * (width + Px(8)), area.y + heights.Take(row).Sum(), width, heights[row] - Px(4));
-                var clicked = GameUi.Row(place, options[index], index == director.Selected, out var hovered, style, accent, (index + 1).ToString());
+                var clicked = GameUi.Row(place, options[index], index == director.Selected, out var hovered, style, accent, Pad.InUse ? null : (index + 1).ToString());
                 if (GUI.enabled && hovered) director.Point(index);
                 if (GUI.enabled && clicked) picked = index;
             }
@@ -880,6 +880,8 @@ namespace CommonHouse.House
                 : asked.type == EventType.KeyDown && asked.keyCode == KeyCode.PageDown ? Px(180)
                 : asked.type == EventType.KeyDown && asked.keyCode == KeyCode.PageUp ? -Px(180) : 0f;
             if (down != 0f) asked.Use();
+            // A stick is held rather than pressed, so it moves the page a little in every frame drawn.
+            if (asked.type == EventType.Repaint) down = -Pad.Look.y * Px(700) * Time.unscaledDeltaTime;
             return GUI.enabled ? down : 0f;
         }
 

@@ -23,6 +23,7 @@
     "CommonHouse.Interface",
     "CommonHouse.Audio",
     "CommonHouse.Shell",
-    "CommonHouse.House"
+    "CommonHouse.House",
+    "Unity.InputSystem"
   ]
 }

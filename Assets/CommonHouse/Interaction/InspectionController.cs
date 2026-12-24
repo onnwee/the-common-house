@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CommonHouse.Interface;
 using CommonHouse.Player;
 using UnityEngine;
 
@@ -53,8 +54,8 @@ namespace CommonHouse.Interaction
         public bool IsOpen => openTarget != null;
         public float FocusRange => focusRange;
         public string FocusedPrompt => modalInput != null && modalInput.HasOwner ? string.Empty
-            : currentWorldFocus != null ? "[E] " + currentWorldFocus.Prompt
-            : currentFocus == null ? string.Empty : "[E] Inspect " + currentFocus.Title;
+            : currentWorldFocus != null ? Pad.Hints("[E] " + currentWorldFocus.Prompt)
+            : currentFocus == null ? string.Empty : Pad.Hints("[E] Inspect " + currentFocus.Title);
         public string VisiblePanelText => openTarget == null ? string.Empty : openTarget.ReadableText;
         public string LastActionMessage => lastActionMessage;
 
@@ -77,7 +78,9 @@ namespace CommonHouse.Interaction
             // The pause menu uses the same key, also in the frame that closes it.
             if (modalInput != null && modalInput.IsPaused) pausedFrame = Time.frameCount;
             if (Time.frameCount - pausedFrame <= 1) return;
-            Tick(new InspectionInputFrame(Input.GetKeyDown(KeyCode.E), false, Input.GetKeyDown(KeyCode.Return)));
+            // On a controller one button does both: it opens what is in view, and records what is open.
+            var pressed = Pad.Pressed(PadButton.A);
+            Tick(new InspectionInputFrame(Input.GetKeyDown(KeyCode.E) || pressed && !IsOpen, false, Input.GetKeyDown(KeyCode.Return) || pressed && IsOpen));
         }
 
         public void Configure(Camera camera, FirstPersonMovement playerMovement, ModalInputCoordinator coordinator, float range = 2.5f)
