@@ -100,6 +100,10 @@ controller, which Linux sees as a real one. Seen working, without an error in th
 - Case 01: the welcome, its notebook, a hint, a note that `A` opens and a second `A` records, and its pause menu;
 - the hints, which name keys again after a key press and buttons again after a stick is moved.
 
+With the controller code in, at commit `073792e`, EditMode passed 239 of 239 and PlayMode 141 of 141, with a
+real controller plugged in and untouched. The built game played the whole story again, 232 scenes in 717
+seconds (`game-build-20261224T041710Z-rlybpxu6`).
+
 `PadTests` covers the rest of the buttons. Case 01 was not played to its end with a controller, and no person
 has held one: whether the look speed is comfortable is unknown.
 
