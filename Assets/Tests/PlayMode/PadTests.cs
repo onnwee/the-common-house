@@ -107,6 +107,8 @@ namespace CommonHouse.Tests
             Assert.That(text.Any(line => line.Contains("F5") || line.Contains("Text size") || line.Length == 0), Is.False);
             Assert.That(text[1], Is.EqualTo("[Left stick] Move  [Right stick] Look"));
             Assert.That(text.Last(), Is.EqualTo("[Start] Pause or close the current panel."));
+            InputSystem.RemoveDevice(pad);
+            Assert.That(Pad.Hints("[E] Look"), Is.EqualTo("[E] Look"), "unplugged");
         }
 
         private sealed class Panel : IModalPanel

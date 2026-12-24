@@ -21,9 +21,10 @@ namespace CommonHouse.Interface
         private static readonly Regex KeyHint = new Regex(@"\[([^\]\n]+)\]([^\[\n]*)");
         private static int spentFrame = -1;
         private static float usedAt;
+        private static Gamepad used;
 
-        /// <summary>True from the first touch of a controller until a key or the mouse is used again.</summary>
-        public static bool InUse { get; private set; }
+        /// <summary>True from the first touch of a controller until a key or the mouse is used again, or it is unplugged.</summary>
+        public static bool InUse => used != null && used.added;
 
         /// <summary>The left stick, or nothing.</summary>
         public static Vector2 Move => Gamepad.current == null ? Vector2.zero : Gamepad.current.leftStick.ReadValue();
@@ -64,7 +65,7 @@ namespace CommonHouse.Interface
         public static void Spend() => spentFrame = Time.frameCount;
 
         /// <summary>Turns "[E] Look" into "[A] Look" while a controller is in use. Keys it has no button for are left out.</summary>
-        public static string Hints(string text) => InUse && Gamepad.current != null ? Hints(text, Gamepad.current) : text;
+        public static string Hints(string text) => InUse ? Hints(text, used) : text;
 
         public static string Hints(string text, Gamepad pad)
         {
@@ -151,10 +152,10 @@ namespace CommonHouse.Interface
             if (pad != null && (Buttons.Any(button => Control(pad, button).isPressed) || pad.dpad.ReadValue() != Vector2.zero
                 || pad.leftStick.ReadValue().magnitude > 0.3f || pad.rightStick.ReadValue().magnitude > 0.3f))
             {
-                InUse = true;
+                used = pad;
                 usedAt = Time.unscaledTime;
             }
-            else if (pad == null || Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame || MouseUsed()) InUse = false;
+            else if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame || MouseUsed()) used = null;
             if (!GameSettings.Automated && Cursor.lockState == CursorLockMode.None && Cursor.visible == InUse) Cursor.visible = !InUse;
         }
 
