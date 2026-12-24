@@ -82,6 +82,11 @@ was also started as a player would start it, on an off-screen display with key p
 - the radio dial: turning it, jumping to the next station, and listening;
 - following a tone: the meter falls and rises with distance, and the scene at the end of it starts.
 
+A new game was first started this way on the evening of 23 December, in a build with the opening changed. Until
+then the first view rested on the sign above the telephone, without a prompt, and the first step forward went
+9 cm back. Now "Pick up the telephone" shows at once, `W` goes forward and `E` starts the call. Two tests in
+`HouseTests` cover it; both failed before the change.
+
 ## Sound
 
 Nobody has listened to it. All 43 sounds were rendered outside Unity and measured: none clips, none has an
